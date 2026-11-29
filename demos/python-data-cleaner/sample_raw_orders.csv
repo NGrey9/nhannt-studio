@@ -1,0 +1,10 @@
+order_id,order_date,customer_name,customer_email,product,quantity,unit_price,currency,status
+ord-1001,2026-11-01,  alice   nguyen ,ALICE@EXAMPLE.COM,Workflow Automation Pack,2,$49.50,USD,Paid
+ORD-1001,2026-11-01,Alice Nguyen,alice@example.com,Workflow Automation Pack,2,$49.50,USD,Paid
+ord-1002,02/11/2026,bob smith,bob.smith@corp.io,Custom Python Scraper,1,€120.00,EUR,paid
+ord-1003,"Nov 05, 2026",claire davis,claire@startup.co,SaaS Landing Page,1,£140.00,GBP,Pending
+ord-1004,2026/11/08,david tran,invalid-email,API Integration,1,85.00,USD,paid
+ord-1005,2026-11-10,emma wilson,emma@agency.net,Sheets CRM Automation,3,35.00,USD,PAID
+ord-1006,bad-date,frank lee,frank@shop.com,Data Cleanup,1,50,USD,paid
+ord-1007,2026-11-12,grace Pham,grace@vnstudio.vn,Custom Script,1,1250000,VND,paid
+ord-1008,2026-11-15,henry cole,henry@labs.dev,Workflow Automation Pack,-2,49.50,USD,refunded

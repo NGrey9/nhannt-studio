@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+demos/python-data-cleaner/output/
+fiverr-assets/
+outreach/
+.DS_Store
+Thumbs.db

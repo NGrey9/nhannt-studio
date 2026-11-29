@@ -1,0 +1,118 @@
+{
+  "name": "nhannt Studio — Lead Intake to Google Sheets & Slack/Telegram Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nhannt-lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Lead Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json.body || $input.first().json;\nconst email = String(input.email || '').trim().toLowerCase();\nconst budget = Number(input.budget || 0);\nconst priority = budget >= 500 ? 'HIGH' : budget >= 150 ? 'MEDIUM' : 'STANDARD';\n\nreturn [{\n  json: {\n    received_at: new Date().toISOString(),\n    name: String(input.name || 'Unknown').trim(),\n    email,\n    company: String(input.company || '').trim(),\n    budget,\n    priority,\n    source: String(input.source || 'landing_page'),\n    notes: String(input.notes || '').trim(),\n    valid_email: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)\n  }\n}];"
+      },
+      "id": "node-normalize-score",
+      "name": "Normalize & Score Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.valid_email }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-validate-email",
+      "name": "Valid Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "node-sheets-append",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [960, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"priority\": $json.priority, \"message\": \"Lead captured\" } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-respond-ok",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1200, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": false, \"error\": \"Invalid email address\" }",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "node-respond-invalid",
+      "name": "Respond 400 Invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 420]
+    }
+  ],
+  "connections": {
+    "Lead Form Webhook": {
+      "main": [[{ "node": "Normalize & Score Lead", "type": "main", "index": 0 }]]
+    },
+    "Normalize & Score Lead": {
+      "main": [[{ "node": "Valid Email?", "type": "main", "index": 0 }]]
+    },
+    "Valid Email?": {
+      "main": [
+        [{ "node": "Append to Google Sheets", "type": "main", "index": 0 }],
+        [{ "node": "Respond 400 Invalid", "type": "main", "index": 0 }]
+      ]
+    },
+    "Append to Google Sheets": {
+      "main": [[{ "node": "Respond 200 OK", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

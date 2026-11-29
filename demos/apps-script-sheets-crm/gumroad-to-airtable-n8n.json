@@ -1,0 +1,82 @@
+{
+  "name": "nhannt Studio — Gumroad Sales Ping to Airtable Upsert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gumroad-sales-ping",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "gumroad-ping-webhook",
+      "name": "Gumroad Ping Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.body || $input.first().json;\nconst priceCents = Number(raw.price || 0);\nreturn [{\n  json: {\n    sale_id: String(raw.sale_id || '').trim(),\n    email: String(raw.email || '').trim().toLowerCase(),\n    purchaser_name: String(raw.full_name || raw.purchaser_name || '').trim(),\n    product_id: String(raw.product_id || '').trim(),\n    product_name: String(raw.product_name || '').trim(),\n    amount_usd: Number((priceCents / 100).toFixed(2)),\n    currency: String(raw.currency || 'usd').toUpperCase(),\n    sale_timestamp: raw.sale_timestamp || new Date().toISOString(),\n    refunded: String(raw.refunded || 'false').toLowerCase() === 'true',\n    test_sale: String(raw.test || 'false').toLowerCase() === 'true'\n  }\n}];"
+      },
+      "id": "normalize-gumroad-sale",
+      "name": "Normalize Gumroad Sale",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "REPLACE_WITH_AIRTABLE_BASE_ID",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Sales",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": ["sale_id"],
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "airtable-upsert-sale",
+      "name": "Upsert into Airtable (Deduplicated)",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"sale_id\": $json.sale_id } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-gumroad-ok",
+      "name": "Acknowledge Gumroad Ping (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 300]
+    }
+  ],
+  "connections": {
+    "Gumroad Ping Webhook": {
+      "main": [[{ "node": "Normalize Gumroad Sale", "type": "main", "index": 0 }]]
+    },
+    "Normalize Gumroad Sale": {
+      "main": [[{ "node": "Upsert into Airtable (Deduplicated)", "type": "main", "index": 0 }]]
+    },
+    "Upsert into Airtable (Deduplicated)": {
+      "main": [[{ "node": "Acknowledge Gumroad Ping (200)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
