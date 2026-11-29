@@ -3,5 +3,6 @@ __pycache__/
 demos/python-data-cleaner/output/
 fiverr-assets/
 outreach/
+gumroad-product/
 .DS_Store
 Thumbs.db
