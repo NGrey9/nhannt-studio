@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog Manager — Interactive Import Preview & Rollback Demo | nhannt</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --slate: #334155;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .role-btn.active.readonly {
+      background: #475569;
+      color: #fff;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .banner {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .banner-text {
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+    .banner-text strong { color: #1e40af; }
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-gray { background: var(--surface-2); color: var(--slate); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    input[type="text"], textarea, select {
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .input-grow { flex: 1; min-width: 170px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-2); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-danger {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.selected { background: var(--primary-soft); }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    .price-old {
+      text-decoration: line-through;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .price-new {
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+    .dropzone.drag {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .alert {
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-red { background: var(--red-soft); border-color: #fecaca; color: #991b1b; }
+    .alert-green { background: var(--green-soft); border-color: #a7f3d0; color: #065f46; }
+    .alert-amber { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
+    .alert-gray { background: var(--surface-2); border-color: var(--border); color: var(--slate); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 650px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .kpi .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 800px) {
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+    .arch-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .arch-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--text); }
+    .arch-box ul { margin: 0; padding-left: 16px; color: var(--slate); }
+    .arch-box li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">CM</div>
+      <div>
+        <h1>Product Catalog Manager — Interactive Preview</h1>
+        <p>PostgreSQL Transactional JSON Import • Diff Preview • Atomic Rollback • Authenticated REST SKU API</p>
+      </div>
+    </div>
+    <div class="role-switcher" role="group" aria-label="Simulate User Role">
+      <button id="btnRoleAdmin" class="role-btn active" onclick="setRole('admin')">Admin Role</button>
+      <button id="btnRoleReadonly" class="role-btn" onclick="setRole('readonly')">Read-Only Staff</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <div class="banner-text">
+        <strong>Interactive Verification Walkthrough:</strong> Starts with <span class="mono">SKU-A</span> &amp; <span class="mono">SKU-B</span>. Test the exact acceptance flow:
+        load revised JSON (updates <strong>A</strong>'s price, adds <strong>C</strong>, omits <strong>B</strong>) → inspect side-by-side diff → confirm import → verify <strong>B</strong> preserved &amp; <strong>C</strong> searchable → click <strong>Undo Latest Import</strong> → switch to <strong>Read-Only Staff</strong>.
+      </div>
+      <div class="banner-actions">
+        <button class="btn btn-sm" onclick="seedPaginationCatalog()">Seed 14 SKUs (Test Pagination)</button>
+        <button class="btn btn-sm" onclick="resetBaseline()">Reset A &amp; B Baseline</button>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="catalog" onclick="switchTab('catalog')">
+        Catalog Search <span id="catalogCountPill" class="pill pill-blue">2</span>
+      </button>
+      <button class="tab" data-tab="import" onclick="switchTab('import')">
+        JSON Import &amp; Preview <span id="importLockBadge" class="pill pill-gray hidden">Admin Only</span>
+      </button>
+      <button class="tab" data-tab="history" onclick="switchTab('history')">
+        Import History &amp; Rollback <span id="historyCountPill" class="pill pill-gray">0</span>
+      </button>
+      <button class="tab" data-tab="api" onclick="switchTab('api')">
+        REST SKU API &amp; Docker Spec
+      </button>
+    </nav>
+
+    <!-- TAB 1: CATALOG SEARCH -->
+    <section id="tab-catalog">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Product Catalog</h2>
+              <p class="card-sub">Exact SKU lookup, partial product-name search, and paginated listing</p>
+            </div>
+            <span id="roleIndicator" class="pill pill-blue">Signed in: admin@catalog.local (Admin)</span>
+          </div>
+
+          <div class="controls">
+            <input id="exactSkuInput" type="text" placeholder="Exact SKU lookup (e.g. SKU-A)..." oninput="renderCatalog(1)" style="width: 210px;" />
+            <input id="nameSearchInput" class="input-grow" type="text" placeholder="Partial product name search..." oninput="renderCatalog(1)" />
+            <button class="btn btn-sm" onclick="clearSearch()">Clear</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                </tr>
+              </thead>
+              <tbody id="catalogTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span id="pageInfo">Showing 1–2 of 2</span>
+            <div style="display:flex; gap:6px;">
+              <button id="prevPageBtn" class="btn btn-sm" onclick="changePage(-1)">← Prev</button>
+              <button id="nextPageBtn" class="btn btn-sm" onclick="changePage(1)">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Product Detail &amp; REST Endpoint</h2>
+              <p class="card-sub">Click any row to inspect metadata &amp; live authenticated SKU payload</p>
+            </div>
+          </div>
+          <div id="detailPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JSON IMPORT & PREVIEW -->
+    <section id="tab-import" class="hidden">
+      <div id="readonlyImportAlert" class="alert alert-amber hidden">
+        <strong>403 Forbidden (Read-Only Staff):</strong> Read-only users can search all products and query <span class="mono">GET /api/v1/products/:sku</span>, but cannot stage, confirm, or undo catalog imports. Switch back to <strong>Admin Role</strong> in the top bar to test imports.
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Upload or Load Revised Catalog JSON</h2>
+            <p class="card-sub">Validates required SKUs, duplicate SKUs in file, and numeric non-negative prices before previewing diffs</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary btn-sm admin-only" onclick="loadPreset('spec_abc')">
+              Load Spec Test JSON (Update A, Add C, Omit B)
+            </button>
+            <button class="btn btn-sm admin-only" onclick="loadPreset('invalid')">
+              Load Invalid JSON (Test Blocker)
+            </button>
+            <button class="btn btn-sm" onclick="downloadSampleJson()">Download Sample .json</button>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+          <input id="fileInput" type="file" accept=".json,application/json" style="display:none" onchange="handleFileSelect(event)" />
+          <div style="font-weight:600; margin-bottom:4px;">Drop a catalog <span class="mono">.json</span> file here or click to browse</div>
+          <div style="font-size:12px; color:var(--muted);">Or click one of the preset buttons above to immediately inspect the diff &amp; validation engine</div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label for="jsonEditor" style="font-size:12px; font-weight:600; color:var(--slate);">Staged File: <span id="stagedFilename" class="mono">none</span></label>
+            <button class="btn btn-sm admin-only" onclick="parseAndPreview()">Re-Validate &amp; Preview Diff</button>
+          </div>
+          <textarea id="jsonEditor" rows="7" style="width:100%; font-family:ui-monospace,Consolas,monospace; font-size:12px;" placeholder='[{"sku": "SKU-A", "name": "Industrial Pressure Valve A", "price": 135.00, "category": "Hydraulics", "stock": 42}]'></textarea>
+        </div>
+      </div>
+
+      <div id="previewCard" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Import Diff Preview (Nothing Saved Yet)</h2>
+            <p class="card-sub">Review every added, changed, unchanged, and preserved product before committing to PostgreSQL</p>
+          </div>
+          <button id="confirmImportBtn" class="btn btn-success admin-only" onclick="commitImport()">
+            Confirm Transactional Import
+          </button>
+        </div>
+
+        <div id="validationBox"></div>
+        <div id="omittedNotice" class="alert alert-gray hidden"></div>
+
+        <div class="kpi-row">
+          <div class="kpi"><div class="label">New SKUs</div><div id="kpiNew" class="val" style="color:var(--green)">0</div></div>
+          <div class="kpi"><div class="label">Changed</div><div id="kpiChanged" class="val" style="color:var(--amber)">0</div></div>
+          <div class="kpi"><div class="label">Unchanged</div><div id="kpiUnchanged" class="val" style="color:var(--slate)">0</div></div>
+          <div class="kpi"><div class="label">Omitted (Preserved)</div><div id="kpiPreserved" class="val" style="color:var(--primary)">0</div></div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>SKU</th>
+                <th>Product Name</th>
+                <th>Price (Old → New)</th>
+                <th>Other Field Changes</th>
+              </tr>
+            </thead>
+            <tbody id="diffTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IMPORT HISTORY & ROLLBACK -->
+    <section id="tab-history" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Import Audit History &amp; Atomic Rollback</h2>
+            <p class="card-sub">Every confirmed import stores per-SKU before/after snapshots inside PostgreSQL so Undo restores original values and removes newly inserted SKUs cleanly</p>
+          </div>
+          <button id="undoLatestBtn" class="btn btn-danger admin-only" onclick="undoLatestImport()" disabled>
+            Undo Latest Successful Import
+          </button>
+        </div>
+
+        <div id="readonlyUndoAlert" class="alert alert-amber hidden">
+          <strong>Read-Only Staff:</strong> You can audit import logs, but Rollback requires the <strong>Admin</strong> role.
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Import ID</th>
+                <th>Filename</th>
+                <th>User</th>
+                <th>Timestamp</th>
+                <th>Counts (New / Updated / Unchanged)</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REST API & DOCKER ARCHITECTURE -->
+    <section id="tab-api" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Authenticated SKU Lookup REST Endpoint Tester</h2>
+            <p class="card-sub">Live simulation of <span class="mono">GET /api/v1/products/:sku</span> for connecting internal tools</p>
+          </div>
+        </div>
+        <div class="controls">
+          <input id="apiSkuInput" type="text" value="SKU-A" placeholder="SKU (e.g. SKU-A, SKU-C)" style="width:180px;" />
+          <select id="apiAuthMode">
+            <option value="valid">Valid Bearer Token / API Key</option>
+            <option value="missing">Missing Authorization Header (401)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="testRestApi()">Send Request</button>
+        </div>
+        <div id="apiOutput" class="code-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Production Docker Compose &amp; PostgreSQL Transaction Architecture</h2>
+            <p class="card-sub">Self-hosted Linux VPS deployment blueprint (React + Node.js/TypeScript + PostgreSQL 16)</p>
+          </div>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-box">
+            <h4>1. PostgreSQL Schema &amp; Rollback</h4>
+            <ul>
+              <li><span class="mono">products</span> (unique <span class="mono">sku</span>, <span class="mono">name</span>, <span class="mono">price_cents</span>, <span class="mono">metadata jsonb</span>)</li>
+              <li><span class="mono">import_runs</span> (id, filename, user_id, status, counts, created_at, rolled_back_at)</li>
+              <li><span class="mono">import_changes</span> (run_id, sku, action <span class="mono">INSERT|UPDATE</span>, <span class="mono">before_json</span>, <span class="mono">after_json</span>)</li>
+              <li>Single <span class="mono">BEGIN...COMMIT</span> for both import &amp; undo; omitted SKUs untouched.</li>
+            </ul>
+          </div>
+          <div class="arch-box">
+            <h4>2. Node.js API &amp; RBAC</h4>
+            <ul>
+              <li>JWT / session auth with strict <span class="mono">admin</span> vs <span class="mono">readonly</span> middleware</li>
+              <li>API-key or Bearer auth for <span class="mono">GET /api/v1/products/:sku</span></li>
+              <li><span class="mono">POST /api/imports/preview</span> (pure dry-run + Zod row validation)</li>
+              <li><span class="mono">POST /api/imports/commit</span> &amp; <span class="mono">POST /api/imports/latest/undo</span></li>
+            </ul>
+          </div>
+          <div class="arch-box">
+            <h4>3. Docker Compose VPS Deployment</h4>
+            <ul>
+              <li>3 services: <span class="mono">web</span> (React + Nginx), <span class="mono">api</span> (Node.js), <span class="mono">db</span> (Postgres 16)</li>
+              <li>Named volume <span class="mono">pgdata</span> + automated nightly <span class="mono">pg_dump</span> recovery script</li>
+              <li>Healthchecks, <span class="mono">.env.example</span>, sample JSON fixtures &amp; runbook included.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const BASELINE_PRODUCTS = [
+      { sku: "SKU-A", name: "Industrial Pressure Valve A", category: "Hydraulics", price: 120.00, stock: 42, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-B", name: "Stainless Flange Kit B", category: "Fittings", price: 85.50, stock: 19, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" }
+    ];
+
+    const EXTRA_PRODUCTS = [
+      { sku: "SKU-D101", name: "Hydraulic Hose 12mm Braided", category: "Hydraulics", price: 34.90, stock: 120, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D102", name: "Brass Check Valve 1/2\"", category: "Valves", price: 24.50, stock: 85, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D103", name: "Digital Pressure Gauge 0-16 Bar", category: "Sensors", price: 149.00, stock: 14, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D104", name: "O-Ring Viton Seal Pack (50pc)", category: "Seals", price: 18.75, stock: 310, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D105", name: "Quick-Connect Coupling Steel", category: "Fittings", price: 41.20, stock: 64, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D106", name: "Manifold Distribution Block 4-Port", category: "Hydraulics", price: 210.00, stock: 9, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D107", name: "Pneumatic Air Filter Regulator", category: "Pneumatics", price: 67.40, stock: 28, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D108", name: "Solenoid Coil 24V DC IP65", category: "Electrical", price: 39.00, stock: 51, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D109", name: "Stainless Needle Valve 1/4\"", category: "Valves", price: 54.00, stock: 33, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D110", name: "Inline Flow Meter 5-50 L/min", category: "Sensors", price: 188.00, stock: 12, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D111", name: "High-Temp PTFE Thread Tape", category: "Seals", price: 6.50, stock: 500, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" },
+      { sku: "SKU-D112", name: "Heavy-Duty Pipe Clamp 28mm", category: "Fittings", price: 11.25, stock: 240, updatedAt: "2026-11-29 09:00 UTC", lastImportId: "SEED-000" }
+    ];
+
+    const PRESETS = {
+      spec_abc: {
+        filename: "catalog-revision-2026-11-30.json",
+        rows: [
+          { sku: "SKU-A", name: "Industrial Pressure Valve A", category: "Hydraulics", price: 135.00, stock: 42 },
+          { sku: "SKU-C", name: "Titanium Relief Cartridge C", category: "Valves", price: 199.90, stock: 15 }
+        ]
+      },
+      invalid: {
+        filename: "catalog-broken-validation-test.json",
+        rows: [
+          { sku: "SKU-A", name: "Industrial Pressure Valve A", category: "Hydraulics", price: 135.00, stock: 42 },
+          { sku: "", name: "Missing SKU Row", category: "Valves", price: 49.00, stock: 10 },
+          { sku: "SKU-A", name: "Duplicate SKU-A Entry", category: "Hydraulics", price: 140.00, stock: 42 },
+          { sku: "SKU-BAD", name: "Negative Price Item", category: "Fittings", price: -15.00, stock: 5 }
+        ]
+      }
+    };
+
+    let state = {
+      role: "admin",
+      products: structuredClone(BASELINE_PRODUCTS),
+      selectedSku: "SKU-A",
+      page: 1,
+      pageSize: 6,
+      stagedFilename: "none",
+      stagedPreview: null,
+      history: []
+    };
+
+    function fmtPrice(v) {
+      return "€" + Number(v).toFixed(2);
+    }
+
+    function nowStamp() {
+      return new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function setRole(role) {
+      state.role = role;
+      document.getElementById("btnRoleAdmin").className = "role-btn" + (role === "admin" ? " active" : "");
+      document.getElementById("btnRoleReadonly").className = "role-btn" + (role === "readonly" ? " active readonly" : "");
+      document.getElementById("importLockBadge").classList.toggle("hidden", role === "admin");
+      document.getElementById("readonlyImportAlert").classList.toggle("hidden", role === "admin");
+      document.getElementById("readonlyUndoAlert").classList.toggle("hidden", role === "admin");
+      document.getElementById("roleIndicator").textContent =
+        role === "admin" ? "Signed in: admin@catalog.local (Admin)" : "Signed in: staff@catalog.local (Read-Only)";
+      document.getElementById("roleIndicator").className =
+        "pill " + (role === "admin" ? "pill-blue" : "pill-gray");
+
+      document.querySelectorAll(".admin-only").forEach(btn => {
+        if (role !== "admin") {
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+        }
+      });
+      syncActionButtons();
+      toast(role === "admin" ? "Switched to Admin role (import & undo enabled)" : "Switched to Read-Only Staff (import & undo locked)");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+      ["catalog", "import", "history", "api"].forEach(id => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+      });
+      if (tab === "api") testRestApi();
+    }
+
+    function clearSearch() {
+      document.getElementById("exactSkuInput").value = "";
+      document.getElementById("nameSearchInput").value = "";
+      renderCatalog(1);
+    }
+
+    function getFilteredProducts() {
+      const exact = document.getElementById("exactSkuInput").value.trim().toLowerCase();
+      const partial = document.getElementById("nameSearchInput").value.trim().toLowerCase();
+      return state.products.filter(p => {
+        if (exact && p.sku.toLowerCase() !== exact) return false;
+        if (partial && !p.name.toLowerCase().includes(partial)) return false;
+        return true;
+      });
+    }
+
+    function renderCatalog(page = state.page) {
+      const filtered = getFilteredProducts();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      state.page = Math.min(Math.max(1, page), totalPages);
+      const start = (state.page - 1) * state.pageSize;
+      const slice = filtered.slice(start, start + state.pageSize);
+
+      document.getElementById("catalogCountPill").textContent = state.products.length;
+      const tbody = document.getElementById("catalogTbody");
+      if (slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;">No products match your search criteria.</td></tr>`;
+      } else {
+        tbody.innerHTML = slice.map(p => `
+          <tr class="${p.sku === state.selectedSku ? 'selected' : ''}" onclick="selectProduct('${p.sku.replace(/'/g, "\\'")}')">
+            <td class="mono" style="font-weight:700;">${escapeHtml(p.sku)}</td>
+            <td>${escapeHtml(p.name)}</td>
+            <td><span class="pill pill-gray">${escapeHtml(p.category || 'General')}</span></td>
+            <td style="font-weight:600;">${fmtPrice(p.price)}</td>
+            <td>${p.stock ?? 0}</td>
+          </tr>
+        `).join("");
+      }
+
+      const endIdx = Math.min(start + slice.length, filtered.length);
+      document.getElementById("pageInfo").textContent =
+        filtered.length ? `Showing ${start + 1}–${endIdx} of ${filtered.length} (Page ${state.page}/${totalPages})` : "Showing 0 results";
+      document.getElementById("prevPageBtn").disabled = state.page <= 1;
+      document.getElementById("nextPageBtn").disabled = state.page >= totalPages;
+
+      if (!state.products.some(p => p.sku === state.selectedSku)) {
+        state.selectedSku = state.products[0]?.sku || null;
+      }
+      renderDetail();
+    }
+
+    function changePage(delta) {
+      renderCatalog(state.page + delta);
+    }
+
+    function selectProduct(sku) {
+      state.selectedSku = sku;
+      document.getElementById("apiSkuInput").value = sku;
+      renderCatalog(state.page);
+    }
+
+    function renderDetail() {
+      const panel = document.getElementById("detailPanel");
+      const prod = state.products.find(p => p.sku === state.selectedSku);
+      if (!prod) {
+        panel.innerHTML = `<p style="color:var(--muted);font-size:13px;">Select a product to inspect details.</p>`;
+        return;
+      }
+      const apiPayload = JSON.stringify({
+        sku: prod.sku,
+        name: prod.name,
+        category: prod.category,
+        price: Number(prod.price.toFixed(2)),
+        currency: "EUR",
+        stock: prod.stock,
+        last_import_id: prod.lastImportId,
+        updated_at: prod.updatedAt
+      }, null, 2);
+
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="mono" style="font-size:14px;font-weight:800;color:var(--primary);">${escapeHtml(prod.sku)}</span>
+          <span class="pill pill-green">${fmtPrice(prod.price)}</span>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:16px;">${escapeHtml(prod.name)}</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:14px;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid var(--border);">
+          <div><span style="color:var(--muted);">Category:</span> <strong>${escapeHtml(prod.category || "General")}</strong></div>
+          <div><span style="color:var(--muted);">Stock:</span> <strong>${prod.stock ?? 0} units</strong></div>
+          <div><span style="color:var(--muted);">Last Import:</span> <strong class="mono">${escapeHtml(prod.lastImportId)}</strong></div>
+          <div><span style="color:var(--muted);">Updated:</span> <strong>${escapeHtml(prod.updatedAt)}</strong></div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">
+          Authenticated REST Response — GET /api/v1/products/${escapeHtml(prod.sku)}
+        </div>
+        <div class="code-box">${escapeHtml(apiPayload)}</div>
+      `;
+    }
+
+    function loadPreset(key) {
+      if (state.role !== "admin") return;
+      const preset = PRESETS[key];
+      state.stagedFilename = preset.filename;
+      document.getElementById("stagedFilename").textContent = preset.filename;
+      document.getElementById("jsonEditor").value = JSON.stringify(preset.rows, null, 2);
+      parseAndPreview();
+    }
+
+    function handleFileSelect(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      readJsonFile(file);
+      ev.target.value = "";
+    }
+
+    function readJsonFile(file) {
+      state.stagedFilename = file.name;
+      document.getElementById("stagedFilename").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById("jsonEditor").value = e.target.result;
+        parseAndPreview();
+      };
+      reader.readAsText(file);
+    }
+
+    const dz = document.getElementById("dropzone");
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+    dz.addEventListener("drop", e => {
+      e.preventDefault();
+      dz.classList.remove("drag");
+      if (state.role !== "admin") {
+        toast("Read-Only role cannot upload catalog imports");
+        return;
+      }
+      if (e.dataTransfer.files[0]) readJsonFile(e.dataTransfer.files[0]);
+    });
+
+    function parseAndPreview() {
+      const raw = document.getElementById("jsonEditor").value.trim();
+      const previewCard = document.getElementById("previewCard");
+      const valBox = document.getElementById("validationBox");
+      const omBox = document.getElementById("omittedNotice");
+      previewCard.classList.remove("hidden");
+
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        state.stagedPreview = { errors: [`Invalid JSON syntax: ${err.message}`], rows: [] };
+        valBox.innerHTML = `<div class="alert alert-red"><strong>JSON Parse Error:</strong> ${escapeHtml(err.message)} — confirmation blocked.</div>`;
+        omBox.classList.add("hidden");
+        document.getElementById("diffTbody").innerHTML = "";
+        updateKpis(0, 0, 0, state.products.length);
+        syncActionButtons();
+        return;
+      }
+
+      if (!Array.isArray(parsed)) {
+        state.stagedPreview = { errors: ["Root JSON value must be an array of product objects."], rows: [] };
+        valBox.innerHTML = `<div class="alert alert-red"><strong>Schema Error:</strong> Root JSON must be an array of products.</div>`;
+        omBox.classList.add("hidden");
+        document.getElementById("diffTbody").innerHTML = "";
+        updateKpis(0, 0, 0, state.products.length);
+        syncActionButtons();
+        return;
+      }
+
+      const errors = [];
+      const seenSkus = new Map();
+      const currentMap = new Map(state.products.map(p => [p.sku, p]));
+      const diffRows = [];
+      const validSkusInFile = new Set();
+
+      parsed.forEach((item, idx) => {
+        const rowNum = idx + 1;
+        const rowErrs = [];
+        const sku = typeof item?.sku === "string" ? item.sku.trim() : "";
+        if (!sku) rowErrs.push("Missing or empty SKU");
+        if (sku) {
+          if (seenSkus.has(sku)) {
+            rowErrs.push(`Duplicate SKU "${sku}" (first seen on row ${seenSkus.get(sku)})`);
+          } else {
+            seenSkus.set(sku, rowNum);
+          }
+        }
+        if (typeof item?.name !== "string" || !item.name.trim()) {
+          rowErrs.push("Missing product name");
+        }
+        const priceNum = Number(item?.price);
+        if (item?.price === "" || item?.price === null || item?.price === undefined || !Number.isFinite(priceNum) || priceNum < 0) {
+          rowErrs.push(`Invalid price (${JSON.stringify(item?.price)}) — must be >= 0`);
+        }
+
+        if (rowErrs.length) {
+          errors.push({ rowNum, sku: sku || "(empty)", reasons: rowErrs });
+          diffRows.push({ status: "ERROR", rowNum, sku: sku || "(missing)", name: item?.name || "—", item, reasons: rowErrs });
+          return;
+        }
+
+        validSkusInFile.add(sku);
+        const existing = currentMap.get(sku);
+        const norm = {
+          sku,
+          name: item.name.trim(),
+          category: (item.category || existing?.category || "General").toString().trim(),
+          price: Number(priceNum.toFixed(2)),
+          stock: Number.isFinite(Number(item.stock)) ? Number(item.stock) : (existing?.stock ?? 0)
+        };
+
+        if (!existing) {
+          diffRows.push({ status: "NEW", rowNum, sku, old: null, next: norm });
+        } else {
+          const otherDiffs = [];
+          if (existing.name !== norm.name) otherDiffs.push(`name: "${existing.name}" → "${norm.name}"`);
+          if (existing.category !== norm.category) otherDiffs.push(`category: ${existing.category} → ${norm.category}`);
+          if (existing.stock !== norm.stock) otherDiffs.push(`stock: ${existing.stock} → ${norm.stock}`);
+          const priceChanged = Number(existing.price.toFixed(2)) !== norm.price;
+          if (priceChanged || otherDiffs.length) {
+            diffRows.push({ status: "CHANGED", rowNum, sku, old: existing, next: norm, priceChanged, otherDiffs });
+          } else {
+            diffRows.push({ status: "UNCHANGED", rowNum, sku, old: existing, next: norm, priceChanged: false, otherDiffs: [] });
+          }
+        }
+      });
+
+      const omitted = state.products.filter(p => !validSkusInFile.has(p.sku));
+      const newCount = diffRows.filter(r => r.status === "NEW").length;
+      const changedCount = diffRows.filter(r => r.status === "CHANGED").length;
+      const unchangedCount = diffRows.filter(r => r.status === "UNCHANGED").length;
+
+      state.stagedPreview = {
+        filename: state.stagedFilename === "none" ? "pasted-catalog.json" : state.stagedFilename,
+        errors,
+        diffRows,
+        counts: { added: newCount, updated: changedCount, unchanged: unchangedCount, preserved: omitted.length }
+      };
+
+      if (errors.length) {
+        valBox.innerHTML = `
+          <div class="alert alert-red">
+            <strong>Import Blocked — ${errors.length} validation error(s) found:</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">
+              ${errors.map(e => `<li>Row #${e.rowNum} (<span class="mono">${escapeHtml(e.sku)}</span>): ${escapeHtml(e.reasons.join("; "))}</li>`).join("")}
+            </ul>
+          </div>`;
+      } else {
+        valBox.innerHTML = `
+          <div class="alert alert-green">
+            <strong>Validation Passed:</strong> ${parsed.length} rows verified with zero duplicate SKUs or invalid prices. Ready for atomic PostgreSQL transaction.
+          </div>`;
+      }
+
+      if (omitted.length > 0) {
+        omBox.classList.remove("hidden");
+        omBox.innerHTML = `<strong>Preservation Rule Active:</strong> ${omitted.length} existing SKU(s) omitted from this file (${omitted.slice(0, 6).map(o => `<span class="mono">${escapeHtml(o.sku)}</span>`).join(", ")}${omitted.length > 6 ? "…" : ""}) will be <strong>preserved untouched</strong>.`;
+      } else {
+        omBox.classList.add("hidden");
+      }
+
+      updateKpis(newCount, changedCount, unchangedCount, omitted.length);
+
+      document.getElementById("diffTbody").innerHTML = diffRows.map(r => {
+        if (r.status === "ERROR") {
+          return `<tr style="background:var(--red-soft);">
+            <td><span class="pill pill-red">ERROR (Row ${r.rowNum})</span></td>
+            <td class="mono">${escapeHtml(r.sku)}</td>
+            <td>${escapeHtml(r.name)}</td>
+            <td>—</td>
+            <td style="color:#991b1b;font-weight:600;">${escapeHtml(r.reasons.join(" • "))}</td>
+          </tr>`;
+        }
+        if (r.status === "NEW") {
+          return `<tr style="background:#f0fdf4;">
+            <td><span class="pill pill-green">NEW</span></td>
+            <td class="mono" style="font-weight:700;">${escapeHtml(r.sku)}</td>
+            <td>${escapeHtml(r.next.name)}</td>
+            <td style="color:var(--green);font-weight:700;">${fmtPrice(r.next.price)}</td>
+            <td>New SKU inserted (${escapeHtml(r.next.category)}, stock ${r.next.stock})</td>
+          </tr>`;
+        }
+        if (r.status === "CHANGED") {
+          const priceCell = r.priceChanged
+            ? `<span class="price-old">${fmtPrice(r.old.price)}</span><span class="price-new">${fmtPrice(r.next.price)}</span>`
+            : `${fmtPrice(r.next.price)} <span style="color:var(--muted);font-size:11px;">(same)</span>`;
+          return `<tr style="background:#fffbeb;">
+            <td><span class="pill pill-amber">CHANGED</span></td>
+            <td class="mono" style="font-weight:700;">${escapeHtml(r.sku)}</td>
+            <td>${escapeHtml(r.next.name)}</td>
+            <td>${priceCell}</td>
+            <td>${r.otherDiffs.length ? escapeHtml(r.otherDiffs.join(" • ")) : "Price revision"}</td>
+          </tr>`;
+        }
+        return `<tr>
+          <td><span class="pill pill-gray">UNCHANGED</span></td>
+          <td class="mono">${escapeHtml(r.sku)}</td>
+          <td>${escapeHtml(r.next.name)}</td>
+          <td>${fmtPrice(r.next.price)}</td>
+          <td style="color:var(--muted);">No changes</td>
+        </tr>`;
+      }).join("");
+
+      syncActionButtons();
+    }
+
+    function updateKpis(n, c, u, p) {
+      document.getElementById("kpiNew").textContent = n;
+      document.getElementById("kpiChanged").textContent = c;
+      document.getElementById("kpiUnchanged").textContent = u;
+      document.getElementById("kpiPreserved").textContent = p;
+    }
+
+    function commitImport() {
+      if (state.role !== "admin") return;
+      const pv = state.stagedPreview;
+      if (!pv || pv.errors.length > 0) return;
+
+      const importId = "IMP-" + String(state.history.length + 1).padStart(3, "0");
+      const ts = nowStamp();
+      const changes = [];
+
+      pv.diffRows.forEach(r => {
+        if (r.status === "NEW") {
+          const rec = { ...r.next, updatedAt: ts, lastImportId: importId };
+          state.products.push(rec);
+          changes.push({ action: "INSERT", sku: r.sku, before: null, after: structuredClone(rec) });
+        } else if (r.status === "CHANGED") {
+          const idx = state.products.findIndex(p => p.sku === r.sku);
+          const before = structuredClone(state.products[idx]);
+          const rec = { ...r.next, updatedAt: ts, lastImportId: importId };
+          state.products[idx] = rec;
+          changes.push({ action: "UPDATE", sku: r.sku, before, after: structuredClone(rec) });
+        }
+      });
+
+      state.history.unshift({
+        id: importId,
+        filename: pv.filename,
+        user: "admin@catalog.local",
+        timestamp: ts,
+        counts: pv.counts,
+        status: "COMMITTED",
+        changes
+      });
+
+      state.stagedPreview = null;
+      document.getElementById("previewCard").classList.add("hidden");
+      renderCatalog(1);
+      renderHistory();
+      syncActionButtons();
+      switchTab("catalog");
+      toast(`Committed ${importId}: +${pv.counts.added} new, ${pv.counts.updated} updated, ${pv.counts.preserved} preserved`);
+    }
+
+    function undoLatestImport() {
+      if (state.role !== "admin") return;
+      const latest = state.history.find(h => h.status === "COMMITTED");
+      if (!latest) return;
+
+      // Single atomic reverse pass
+      for (const ch of latest.changes) {
+        if (ch.action === "INSERT") {
+          state.products = state.products.filter(p => p.sku !== ch.sku);
+        } else if (ch.action === "UPDATE") {
+          const idx = state.products.findIndex(p => p.sku === ch.sku);
+          if (idx !== -1) state.products[idx] = structuredClone(ch.before);
+        }
+      }
+      latest.status = "ROLLED_BACK";
+      latest.rolledBackAt = nowStamp();
+
+      renderCatalog(1);
+      renderHistory();
+      syncActionButtons();
+      toast(`Rolled back ${latest.id} — original prices restored & added SKUs removed`);
+    }
+
+    function renderHistory() {
+      document.getElementById("historyCountPill").textContent = state.history.length;
+      const tbody = document.getElementById("historyTbody");
+      if (!state.history.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No imports committed yet. Go to <strong>JSON Import &amp; Preview</strong> to test an import.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.history.map(h => `
+        <tr>
+          <td class="mono" style="font-weight:700;">${escapeHtml(h.id)}</td>
+          <td class="mono">${escapeHtml(h.filename)}</td>
+          <td>${escapeHtml(h.user)}</td>
+          <td class="mono">${escapeHtml(h.timestamp)}</td>
+          <td>+${h.counts.added} new • ${h.counts.updated} updated • ${h.counts.unchanged} unchanged</td>
+          <td>
+            ${h.status === "COMMITTED"
+              ? '<span class="pill pill-green">COMMITTED</span>'
+              : `<span class="pill pill-amber">ROLLED BACK</span>`}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function syncActionButtons() {
+      const confirmBtn = document.getElementById("confirmImportBtn");
+      const undoBtn = document.getElementById("undoLatestBtn");
+      if (confirmBtn) {
+        const canCommit = state.role === "admin" && state.stagedPreview && state.stagedPreview.errors.length === 0;
+        confirmBtn.disabled = !canCommit;
+      }
+      if (undoBtn) {
+        const hasCommitted = state.history.some(h => h.status === "COMMITTED");
+        undoBtn.disabled = state.role !== "admin" || !hasCommitted;
+      }
+    }
+
+    function testRestApi() {
+      const sku = document.getElementById("apiSkuInput").value.trim();
+      const auth = document.getElementById("apiAuthMode").value;
+      const out = document.getElementById("apiOutput");
+      const curl = auth === "valid"
+        ? `curl -H "Authorization: Bearer cat_live_8f91e2..." https://catalog.your-vps.com/api/v1/products/${encodeURIComponent(sku)}`
+        : `curl https://catalog.your-vps.com/api/v1/products/${encodeURIComponent(sku)}`;
+
+      if (auth === "missing") {
+        out.textContent = `$ ${curl}\n\nHTTP/1.1 401 Unauthorized\nContent-Type: application/json\n\n` +
+          JSON.stringify({ error: "unauthorized", message: "Missing or invalid Bearer token" }, null, 2);
+        return;
+      }
+      const found = state.products.find(p => p.sku.toLowerCase() === sku.toLowerCase());
+      if (!found) {
+        out.textContent = `$ ${curl}\n\nHTTP/1.1 404 Not Found\nContent-Type: application/json\n\n` +
+          JSON.stringify({ error: "not_found", sku }, null, 2);
+        return;
+      }
+      out.textContent = `$ ${curl}\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n` +
+        JSON.stringify({ data: found }, null, 2);
+    }
+
+    function seedPaginationCatalog() {
+      const existing = new Set(state.products.map(p => p.sku));
+      EXTRA_PRODUCTS.forEach(p => { if (!existing.has(p.sku)) state.products.push(structuredClone(p)); });
+      renderCatalog(1);
+      toast(`Catalog now has ${state.products.length} SKUs — pagination active (6/page)`);
+    }
+
+    function resetBaseline() {
+      state.products = structuredClone(BASELINE_PRODUCTS);
+      state.history = [];
+      state.stagedPreview = null;
+      state.selectedSku = "SKU-A";
+      document.getElementById("previewCard").classList.add("hidden");
+      document.getElementById("jsonEditor").value = "";
+      document.getElementById("stagedFilename").textContent = "none";
+      renderCatalog(1);
+      renderHistory();
+      syncActionButtons();
+      toast("Reset to clean SKU-A & SKU-B baseline");
+    }
+
+    function downloadSampleJson() {
+      const blob = new Blob([JSON.stringify(PRESETS.spec_abc.rows, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = PRESETS.spec_abc.filename;
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // Init
+    renderCatalog(1);
+    renderHistory();
+    syncActionButtons();
+    testRestApi();
+  </script>
+</body>
+</html>
