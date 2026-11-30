@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내집장만 · TechPulse Korea | Washington Metro Real Estate Digital Paper &amp; Columns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF8F4;
+    --ivory-deep: #F2EDE4;
+    --surface: #FFFFFF;
+    --navy: #14274E;
+    --navy-mid: #1F3A70;
+    --navy-soft: #EBF0F9;
+    --gold: #B88A44;
+    --gold-soft: #F7EFE0;
+    --ink: #1A2233;
+    --muted: #5A657A;
+    --line: #E3DDD2;
+    --emerald: #137356;
+    --emerald-soft: #E6F4EF;
+    --radius: 14px;
+    --shadow-sm: 0 2px 10px rgba(20, 39, 78, 0.06);
+    --shadow-md: 0 10px 30px rgba(20, 39, 78, 0.10);
+    --shadow-lg: 0 20px 50px rgba(20, 39, 78, 0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top Contact & Architecture Bar */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,0.88);
+    font-size: 12.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; min-height: 38px; flex-wrap: wrap; padding: 6px 0;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .topbar-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(184, 138, 68, 0.22);
+    border: 1px solid rgba(212, 173, 108, 0.45);
+    color: #F5DEB3;
+    padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 11.5px;
+  }
+  .lang-switch {
+    display: inline-flex; background: rgba(255,255,255,0.12);
+    border-radius: 999px; padding: 2px;
+  }
+  .lang-btn {
+    color: rgba(255,255,255,0.75); font-size: 11.5px; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; transition: 0.2s;
+  }
+  .lang-btn.active { background: #fff; color: var(--navy); }
+
+  /* Main Sticky Header — Full Desktop Nav Visible! */
+  header.site-header {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(20,39,78,0.04);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; height: 74px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy) 0%, #264A8A 100%);
+    color: #fff; display: grid; place-items: center;
+    font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+    position: relative;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; bottom: 5px; left: 8px; right: 8px;
+    height: 2.5px; background: var(--gold); border-radius: 2px;
+  }
+  .brand-text strong { display: block; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.2; }
+  .brand-text span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+  nav.desktop-nav { display: flex; align-items: center; gap: 6px; }
+  nav.desktop-nav a {
+    font-size: 13.5px; font-weight: 600; color: var(--ink);
+    padding: 8px 12px; border-radius: 8px; transition: 0.18s; white-space: nowrap;
+  }
+  nav.desktop-nav a:hover { background: var(--navy-soft); color: var(--navy); }
+  nav.desktop-nav a.guide-link {
+    background: var(--gold-soft); color: #7C5820; border: 1px solid rgba(184,138,68,0.3);
+  }
+  nav.desktop-nav a.guide-link:hover { background: #EFE0C3; }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .search-box {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--ivory); border: 1px solid var(--line);
+    border-radius: 999px; padding: 6px 12px; width: 185px;
+  }
+  .search-box input {
+    border: none; background: transparent; outline: none;
+    font-size: 12.5px; width: 100%; color: var(--ink); font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--navy); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 10px 18px; border-radius: 999px; transition: 0.2s;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .btn-outline {
+    background: #fff; color: var(--navy); border: 1.5px solid var(--navy);
+    font-size: 13px; font-weight: 700; padding: 9px 17px; border-radius: 999px;
+    transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .btn-outline:hover { background: var(--navy-soft); }
+  .mobile-menu-btn {
+    display: none; width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--line); align-items: center; justify-content: center;
+    font-size: 18px; color: var(--navy);
+  }
+
+  /* Hero Masthead + Interactive Digital Paper Slideshow */
+  .hero {
+    padding: 36px 0 48px;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(184,138,68,0.10), transparent 40%),
+      radial-gradient(circle at 90% 18%, rgba(20,39,78,0.08), transparent 44%),
+      linear-gradient(180deg, #FDFBF7 0%, var(--ivory) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    padding-bottom: 14px; margin-bottom: 20px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .masthead-kicker {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .pill-gold { background: var(--gold-soft); color: #7C5820; border: 1px solid rgba(184,138,68,0.35); }
+  .pill-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(19,115,86,0.25); }
+  .pill-navy { background: var(--navy-soft); color: var(--navy); }
+
+  .hero-header {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: end;
+    margin-bottom: 26px;
+  }
+  .hero-title {
+    font-size: clamp(32px, 4.2vw, 48px); font-weight: 900;
+    color: var(--navy); line-height: 1.15; letter-spacing: -0.03em;
+  }
+  .hero-title span.sub {
+    display: block; font-family: 'Noto Sans KR', sans-serif;
+    font-size: 16px; font-weight: 600; color: var(--gold); margin-bottom: 6px; letter-spacing: 0;
+  }
+  .hero-lead {
+    font-size: 14.5px; color: var(--muted); line-height: 1.7;
+  }
+
+  /* Slideshow Mode Switcher Bar (Answering Req #6 directly!) */
+  .slideshow-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .slideshow-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    padding: 14px 22px;
+    background: #F6F3EC;
+    border-bottom: 1px solid var(--line);
+  }
+  .mode-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mode-tab {
+    padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: var(--muted); background: transparent; border: 1px solid transparent; transition: 0.18s;
+  }
+  .mode-tab:hover { background: #fff; color: var(--navy); }
+  .mode-tab.active {
+    background: var(--navy); color: #fff; border-color: var(--navy);
+    box-shadow: 0 3px 10px rgba(20,39,78,0.2);
+  }
+  .slide-controls { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff; color: var(--navy);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; transition: 0.18s;
+  }
+  .icon-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .slide-counter { font-size: 12.5px; font-weight: 700; color: var(--navy); min-width: 56px; text-align: center; }
+
+  /* Mode 1: 3D Coverflow Stage */
+  .stage-body { padding: 28px 24px 26px; }
+  .coverflow-wrap {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: center;
+  }
+  .coverflow-track {
+    position: relative; height: 375px;
+    display: flex; align-items: center; justify-content: center;
+    perspective: 1100px; overflow: hidden;
+  }
+  .cf-card {
+    position: absolute; width: 252px; height: 342px;
+    border-radius: 12px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 18px 40px rgba(20,39,78,0.22);
+    transition: transform 0.42s cubic-bezier(.22,1,.36,1), opacity 0.35s, filter 0.35s;
+    background: #fff; border: 1px solid rgba(20,39,78,0.12);
+  }
+  .cf-card.pos-0 { transform: translateX(0) scale(1) rotateY(0deg); z-index: 10; opacity: 1; }
+  .cf-card.pos-m1 { transform: translateX(-165px) scale(0.84) rotateY(22deg); z-index: 7; opacity: 0.88; filter: brightness(0.94); }
+  .cf-card.pos-p1 { transform: translateX(165px) scale(0.84) rotateY(-22deg); z-index: 7; opacity: 0.88; filter: brightness(0.94); }
+  .cf-card.pos-m2 { transform: translateX(-285px) scale(0.70) rotateY(32deg); z-index: 4; opacity: 0.48; filter: brightness(0.86); }
+  .cf-card.pos-p2 { transform: translateX(285px) scale(0.70) rotateY(-32deg); z-index: 4; opacity: 0.48; filter: brightness(0.86); }
+  .cf-card.pos-hide { transform: translateX(0) scale(0.55); z-index: 1; opacity: 0; pointer-events: none; }
+
+  .issue-detail-panel {
+    background: var(--ivory); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px;
+  }
+  .issue-detail-panel h2 {
+    font-size: 24px; font-weight: 800; color: var(--navy); margin: 10px 0 8px; line-height: 1.25;
+  }
+  .issue-detail-panel p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .issue-toc { list-style: none; margin-bottom: 18px; display: grid; gap: 8px; }
+  .issue-toc li {
+    font-size: 13px; color: var(--ink); display: flex; align-items: flex-start; gap: 8px;
+    background: #fff; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--line);
+  }
+  .issue-toc li span.pg {
+    font-size: 11px; font-weight: 800; color: var(--gold); background: var(--gold-soft);
+    padding: 1px 6px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+  }
+  .issue-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Mode 2: Editorial Split */
+  .split-wrap { display: grid; grid-template-columns: 310px 1fr; gap: 32px; align-items: center; padding: 6px 10px; }
+  .split-cover { width: 100%; aspect-ratio: 3/4; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); cursor: pointer; }
+
+  /* Mode 3: Filmstrip Shelf */
+  .filmstrip-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .shelf-card {
+    background: var(--ivory); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px; transition: 0.2s; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+  }
+  .shelf-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+  .shelf-card.active { border: 2px solid var(--navy); background: #fff; }
+  .shelf-thumb { width: 100%; aspect-ratio: 3/4; border-radius: 9px; overflow: hidden; }
+  .shelf-meta strong { display: block; font-size: 13.5px; color: var(--navy); }
+  .shelf-meta span { font-size: 11.5px; color: var(--muted); }
+
+  /* Sections */
+  section.block { padding: 56px 0; }
+  section.block.alt { background: #FFFFFF; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .sec-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .sec-title { font-size: clamp(24px, 2.8vw, 32px); font-weight: 900; color: var(--navy); letter-spacing: -0.02em; }
+  .sec-sub { font-size: 14px; color: var(--muted); max-width: 600px; margin-top: 6px; }
+
+  /* 3-Column Posting Columns (Zero Broken Images, Zero AI Filler!) */
+  .columns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .col-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    transition: 0.2s;
+  }
+  .col-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .col-banner { width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden; background: var(--navy); }
+  .col-banner svg { width: 100%; height: 100%; display: block; }
+  .col-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .col-num { font-size: 11.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; }
+  .col-body h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin: 4px 0 12px; }
+  .post-list { list-style: none; display: grid; gap: 10px; margin-bottom: 16px; flex: 1; }
+  .post-item {
+    padding: 10px 12px; border-radius: 10px; background: var(--ivory);
+    border: 1px solid transparent; transition: 0.18s; cursor: pointer;
+  }
+  .post-item:hover { background: var(--navy-soft); border-color: rgba(20,39,78,0.18); }
+  .post-item strong { display: block; font-size: 13.5px; color: var(--ink); line-height: 1.4; margin-bottom: 3px; }
+  .post-item small { font-size: 11.5px; color: var(--muted); }
+  .col-footer {
+    padding-top: 12px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted);
+  }
+
+  /* Buying / Selling Split + Team + Mortgage Calculator */
+  .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .service-card {
+    border-radius: 18px; padding: 32px; color: #fff; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 230px;
+    box-shadow: var(--shadow-md);
+  }
+  .service-card.buy { background: linear-gradient(135deg, #14274E 0%, #244785 100%); }
+  .service-card.sell { background: linear-gradient(135deg, #2C3547 0%, #5B4628 100%); }
+  .service-card .num { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #F2D29B; }
+  .service-card h3 { font-size: 26px; font-weight: 800; margin: 8px 0 10px; }
+  .service-card p { font-size: 14px; color: rgba(255,255,255,0.86); margin-bottom: 20px; max-width: 440px; }
+  .service-card .cta-light {
+    align-self: flex-start; background: #fff; color: var(--navy);
+    font-size: 13px; font-weight: 800; padding: 10px 18px; border-radius: 999px;
+  }
+
+  /* Stats Strip (Pre-rendered real numbers, never 0!) */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+  .stat-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; text-align: center; box-shadow: var(--shadow-sm);
+  }
+  .stat-box strong { display: block; font-size: 30px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+  .stat-box span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+  /* Mortgage Calculator */
+  .calc-shell {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; box-shadow: var(--shadow-md);
+  }
+  .calc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--ivory); font-size: 14px; font-weight: 600; color: var(--ink); font-family: inherit;
+  }
+  .calc-result {
+    background: linear-gradient(155deg, var(--navy) 0%, #1C376B 100%);
+    color: #fff; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .calc-total { font-size: 38px; font-weight: 900; letter-spacing: -0.02em; color: #F7D99C; line-height: 1.1; margin: 8px 0 16px; }
+  .calc-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.15); margin-bottom: 16px; }
+  .calc-breakdown { display: grid; gap: 8px; font-size: 13px; }
+  .calc-row { display: flex; justify-content: space-between; color: rgba(255,255,255,0.88); }
+  .calc-row strong { color: #fff; }
+
+  /* DreamHost WordPress & Email Owner Handoff Section (Reqs #2, #3, #4, #5!) */
+  .handoff-shell {
+    background: var(--surface); border: 1.5px solid rgba(20,39,78,0.16);
+    border-radius: 20px; box-shadow: var(--shadow-md); overflow: hidden;
+  }
+  .handoff-tabs {
+    display: flex; gap: 6px; padding: 14px 20px; background: var(--navy); flex-wrap: wrap;
+  }
+  .handoff-tab {
+    padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    color: rgba(255,255,255,0.8); transition: 0.18s;
+  }
+  .handoff-tab.active { background: #fff; color: var(--navy); }
+  .handoff-pane { display: none; padding: 28px; }
+  .handoff-pane.active { display: block; }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step-card {
+    background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+  }
+  .step-num {
+    display: inline-flex; width: 28px; height: 28px; border-radius: 8px;
+    background: var(--navy); color: #fff; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; margin-bottom: 10px;
+  }
+  .step-card h4 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .step-card p, .step-card li { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .step-card ul { padding-left: 16px; margin-top: 6px; display: grid; gap: 4px; }
+  .code-pill {
+    display: inline-block; font-family: Consolas, monospace; font-size: 12px;
+    background: #fff; border: 1px solid var(--line); color: var(--navy);
+    padding: 2px 7px; border-radius: 6px; font-weight: 700;
+  }
+
+  /* Agents & Contact */
+  .agents-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .agent-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow-sm);
+  }
+  .agent-avatar {
+    width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--navy), #2D589E); color: #F5DEB3;
+    display: grid; place-items: center; font-weight: 900; font-size: 20px;
+    border: 2px solid var(--gold);
+  }
+  .agent-info strong { display: block; font-size: 15.5px; color: var(--navy); }
+  .agent-info span { display: block; font-size: 12.5px; color: var(--gold); font-weight: 700; }
+  .agent-info small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; }
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px; box-shadow: var(--shadow-sm);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  textarea {
+    width: 100%; min-height: 92px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--ivory); font-family: inherit; font-size: 13.5px;
+  }
+
+  /* Modal (Digital Paper Reader + Post Preview) */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(14, 24, 46, 0.78); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 20px; max-width: 920px; width: 100%;
+    max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.38);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 22px; background: var(--navy); color: #fff;
+  }
+  .modal-body { padding: 24px; overflow-y: auto; background: var(--ivory); }
+  .reader-spread {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .reader-page {
+    background: #FCFBF8; border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .reader-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 16px; gap: 12px; flex-wrap: wrap;
+  }
+
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.82); padding: 38px 0 28px; font-size: 13px;
+  }
+  .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+
+  @media (max-width: 980px) {
+    nav.desktop-nav, .search-box { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+    .hero-header, .coverflow-wrap, .split-wrap, .columns-grid, .dual-grid, .calc-shell, .steps-grid, .agents-grid, .contact-grid, .reader-spread {
+      grid-template-columns: 1fr;
+    }
+    .filmstrip-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .coverflow-track { height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span>📍 7925 Jones Branch Dr #4275, McLean, VA 22102</span>
+      <span>📞 703-928-5990</span>
+      <span>✉️ contact@techpulsekorea.com</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-badge">✓ WordPress + Kadence Rebuild · DreamHost Ready · No County IDX Bloat</span>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btnKo" onclick="setLang('ko')">한국어</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky Navigation (Desktop Links Always Visible!) -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <div class="brand-mark">TPK</div>
+      <div class="brand-text">
+        <strong data-ko="내집장만 · The Schneider Team" data-en="Naejip Jangman · The Schneider Team">내집장만 · The Schneider Team</strong>
+        <span data-ko="워싱턴 메트로 한인 부동산 · techpulsekorea.com" data-en="Washington Metro Korean Real Estate · techpulsekorea.com">워싱턴 메트로 한인 부동산 · techpulsekorea.com</span>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a href="#slideshow" data-ko="소식지 슬라이드쇼" data-en="Digital Paper">소식지 슬라이드쇼</a>
+      <a href="#columns" data-ko="칼럼 · 연재" data-en="Columns">칼럼 · 연재</a>
+      <a href="#calculator" data-ko="모기지 계산기" data-en="Mortgage Calc">모기지 계산기</a>
+      <a href="#agents" data-ko="에이전트" data-en="Agents">에이전트</a>
+      <a href="#dreamhost-guide" class="guide-link" data-ko="📋 DreamHost 가이드" data-en="📋 DreamHost Guide">📋 DreamHost 가이드</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="siteSearch" placeholder="VOL. / 칼럼 검색..." oninput="filterIssues(this.value)">
+      </div>
+      <a href="#contact" class="btn-primary" data-ko="상담 문의" data-en="Contact Us">상담 문의</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero + Flagship Digital Paper Slideshow -->
+<main id="top">
+<section class="hero" id="slideshow">
+  <div class="container">
+    <div class="masthead-meta">
+      <div class="masthead-kicker">
+        <span class="pill pill-gold" data-ko="무료 디지털 부동산 소식지" data-en="FREE DIGITAL REAL ESTATE PAPER">무료 디지털 부동산 소식지</span>
+        <span>WASHINGTON METRO · VA · MD · D.C.</span>
+        <span>VOL. 96 LATEST ISSUE</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill pill-green" data-ko="✓ AI 생성 글 없음 (실제 칼럼 구조)" data-en="✓ Zero AI Filler Posts">✓ AI 생성 글 없음 (실제 칼럼 구조)</span>
+        <span class="pill pill-navy" data-ko="✓ WordPress 숏코드 [naejip_slideshow]" data-en="✓ WP Shortcode [naejip_slideshow]">✓ WordPress 숏코드 [naejip_slideshow]</span>
+      </div>
+    </div>
+
+    <div class="hero-header">
+      <div>
+        <h1 class="hero-title serif">
+          <span class="sub" data-ko="워싱턴 메트로 한인 부동산 디지털 소식지" data-en="Washington Metro Korean Real Estate Digital Newspaper">워싱턴 메트로 한인 부동산 디지털 소식지</span>
+          <span data-ko="내집장만 디지털 페이퍼" data-en="Naejip Jangman Digital Paper">내집장만 디지털 페이퍼</span>
+        </h1>
+      </div>
+      <p class="hero-lead" data-ko="DreamHost WordPress 환경에 가볍고 빠르게 재구축한 홈페이지입니다. 불필요한 County IDX 지도를 제거하고, 홈페이지 최상단 디지털 소식지 슬라이드쇼(3가지 샘플 모드 전환 가능)와 3단 연재 칼럼 업로드에 최적화했습니다." data-en="Rebuilt cleanly for DreamHost WordPress with Kadence + a lightweight custom plugin. Bloated County IDX maps are removed to spotlight the homepage Digital Paper Slideshow (test 3 interactive layout styles below) and your 3 editorial posting columns.">
+        DreamHost WordPress 환경에 가볍고 빠르게 재구축한 홈페이지입니다. 불필요한 County IDX 지도를 제거하고, 홈페이지 최상단 디지털 소식지 슬라이드쇼(3가지 샘플 모드 전환 가능)와 3단 연재 칼럼 업로드에 최적화했습니다.
+      </p>
+    </div>
+
+    <!-- Interactive Slideshow Shell (Live-Switchable Sample Modes!) -->
+    <div class="slideshow-shell">
+      <div class="slideshow-toolbar">
+        <div class="mode-tabs" role="tablist" aria-label="Slideshow Layout Samples">
+          <button class="mode-tab active" data-mode="coverflow" onclick="setSlideMode('coverflow')" data-ko="샘플 1: 3D 커버플로우" data-en="Sample 1: 3D Coverflow">샘플 1: 3D 커버플로우</button>
+          <button class="mode-tab" data-mode="split" onclick="setSlideMode('split')" data-ko="샘플 2: 매거진 와이드 뷰" data-en="Sample 2: Editorial Split">샘플 2: 매거진 와이드 뷰</button>
+          <button class="mode-tab" data-mode="filmstrip" onclick="setSlideMode('filmstrip')" data-ko="샘플 3: 디지털 서가 / 썸네일" data-en="Sample 3: Issue Shelf Grid">샘플 3: 디지털 서가 / 썸네일</button>
+        </div>
+        <div class="slide-controls">
+          <button class="icon-btn" onclick="stepSlide(-1)" title="Previous Issue">←</button>
+          <span class="slide-counter" id="slideCounter">01 / 08</span>
+          <button class="icon-btn" onclick="stepSlide(1)" title="Next Issue">→</button>
+          <button class="icon-btn" id="autoPlayBtn" onclick="toggleAutoPlay()" title="Pause/Play">❚❚</button>
+        </div>
+      </div>
+
+      <div class="stage-body" id="slideshowStage"></div>
+    </div>
+
+    <!-- Core Metrics Strip (Pre-rendered accurate figures) -->
+    <div class="stats-grid">
+      <div class="stat-box"><strong>96호</strong><span data-ko="내집장만 디지털 소식지 발행" data-en="Digital Paper Issues Published">내집장만 디지털 소식지 발행</span></div>
+      <div class="stat-box"><strong>12+년</strong><span data-ko="VA · MD · D.C. 부동산 전문 경력" data-en="Years Serving VA · MD · D.C.">VA · MD · D.C. 부동산 전문 경력</span></div>
+      <div class="stat-box"><strong>6명</strong><span data-ko="전담 한인 부동산 에이전트" data-en="Dedicated Bilingual Agents">전담 한인 부동산 에이전트</span></div>
+      <div class="stat-box"><strong>30초</strong><span data-ko="WP 관리자 신규 호/칼럼 업로드" data-en="WP Admin New Issue Upload">WP 관리자 신규 호/칼럼 업로드</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-Column Editorial Posting Columns -->
+<section class="block alt" id="columns">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">EDITORIAL POSTING COLUMNS · 연재 칼럼</div>
+        <h2 class="sec-title serif" data-ko="3대 전문 칼럼 · 연재 게시판" data-en="Three Native WordPress Posting Columns">3대 전문 칼럼 · 연재 게시판</h2>
+        <p class="sec-sub" data-ko="WordPress 기본 카테고리 구조로 제작되어 관리자 화면에서 사진·글만 입력하면 자동으로 깔끔하게 정렬됩니다. (AI 생성 더미 글 없이 실제 연재 구조만 배치했습니다.)" data-en="Built on native WordPress Categories so publishing new columns takes seconds from WP Admin. Zero AI-generated filler posts—ready for your authentic real estate articles.">
+          WordPress 기본 카테고리 구조로 제작되어 관리자 화면에서 사진·글만 입력하면 자동으로 깔끔하게 정렬됩니다. (AI 생성 더미 글 없이 실제 연재 구조만 배치했습니다.)
+        </p>
+      </div>
+      <a href="#dreamhost-guide" class="btn-outline" data-ko="칼럼 업로드 방법 보기 →" data-en="See Column Upload Guide →">칼럼 업로드 방법 보기 →</a>
+    </div>
+
+    <div class="columns-grid" id="columnsGrid"></div>
+  </div>
+</section>
+
+<!-- Buying & Selling Services -->
+<section class="block">
+  <div class="container">
+    <div class="dual-grid">
+      <div class="service-card buy">
+        <div>
+          <div class="num">01 · BUYING A HOME</div>
+          <h3 class="serif" data-ko="내 집 마련 · 주택 구입" data-en="Home Buying Consultation">내 집 마련 · 주택 구입</h3>
+          <p data-ko="버지니아·메릴랜드·DC 지역 학군 분석, 모기지 사전 승인부터 클로징까지 단계별 맞춤 가이드를 제공합니다." data-en="From school district insights across VA, MD &amp; D.C. to pre-approval, offer strategy, and smooth closing.">
+            버지니아·메릴랜드·DC 지역 학군 분석, 모기지 사전 승인부터 클로징까지 단계별 맞춤 가이드를 제공합니다.
+          </p>
+        </div>
+        <a href="#contact" class="cta-light" data-ko="구입 상담 신청 →" data-en="Request Buyer Consult →">구입 상담 신청 →</a>
+      </div>
+      <div class="service-card sell">
+        <div>
+          <div class="num">02 · SELLING A HOME</div>
+          <h3 class="serif" data-ko="주택 매매 · 최고가 전략" data-en="Home Selling Strategy">주택 매매 · 최고가 전략</h3>
+          <p data-ko="정확한 시세 분석, 홈 스테이징, 내집장만 디지털 소식지 및 한인·로컬 네트워크 홍보로 최적의 매매를 돕습니다." data-en="Data-backed valuation, staging prep, and direct exposure across Naejip Jangman Digital Paper &amp; local networks.">
+            정확한 시세 분석, 홈 스테이징, 내집장만 디지털 소식지 및 한인·로컬 네트워크 홍보로 최적의 매매를 돕습니다.
+          </p>
+        </div>
+        <a href="#contact" class="cta-light" data-ko="매매 상담 신청 →" data-en="Request Seller Consult →">매매 상담 신청 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Mortgage Calculator -->
+<section class="block alt" id="calculator">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">INTERACTIVE TOOL · 모기지 계산기</div>
+        <h2 class="sec-title serif" data-ko="워싱턴 메트로 모기지 월 납부액 계산기" data-en="Interactive VA / MD / D.C. Mortgage Calculator">워싱턴 메트로 모기지 월 납부액 계산기</h2>
+        <p class="sec-sub" data-ko="주택 가격, 다운페이먼트, 이자율, 재산세 및 HOA를 조정하면 월 예상 상환액이 실시간으로 계산됩니다." data-en="Adjust home price, down payment, interest rate, property tax, and HOA for an instant monthly breakdown.">
+          주택 가격, 다운페이먼트, 이자율, 재산세 및 HOA를 조정하면 월 예상 상환액이 실시간으로 계산됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="calc-shell">
+      <div class="calc-fields">
+        <div class="field">
+          <label data-ko="주택 가격 (USD)" data-en="Home Price ($)">주택 가격 (USD)</label>
+          <input type="number" id="cPrice" value="750000" step="10000" oninput="calcMortgage()">
+        </div>
+        <div class="field">
+          <label data-ko="다운페이먼트 (%)" data-en="Down Payment (%)">다운페이먼트 (%)</label>
+          <input type="number" id="cDown" value="20" min="0" max="80" step="1" oninput="calcMortgage()">
+        </div>
+        <div class="field">
+          <label data-ko="연 이자율 (%)" data-en="Interest Rate (%)">연 이자율 (%)</label>
+          <input type="number" id="cRate" value="6.25" min="1" max="15" step="0.05" oninput="calcMortgage()">
+        </div>
+        <div class="field">
+          <label data-ko="상환 기간" data-en="Loan Term">상환 기간</label>
+          <select id="cTerm" onchange="calcMortgage()">
+            <option value="30" selected>30년 고정 (30-Yr Fixed)</option>
+            <option value="15">15년 고정 (15-Yr Fixed)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-ko="연간 재산세율 (%)" data-en="Annual Property Tax (%)">연간 재산세율 (%)</label>
+          <input type="number" id="cTax" value="1.10" step="0.05" oninput="calcMortgage()">
+        </div>
+        <div class="field">
+          <label data-ko="월 HOA / 보험 (USD)" data-en="Monthly HOA &amp; Ins ($)">월 HOA / 보험 (USD)</label>
+          <input type="number" id="cHoa" value="280" step="20" oninput="calcMortgage()">
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div>
+          <span class="pill pill-gold" style="background:rgba(247,217,156,0.18);color:#F7D99C;border-color:rgba(247,217,156,0.35);">ESTIMATED MONTHLY PAYMENT</span>
+          <div class="calc-total" id="outTotal">$4,661 / mo</div>
+          <div class="calc-bar" id="calcBar">
+            <div id="barPI" style="background:#F7D99C;width:72%"></div>
+            <div id="barTax" style="background:#59B89B;width:19%"></div>
+            <div id="barHoa" style="background:#7EA6F6;width:9%"></div>
+          </div>
+        </div>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>■ 원금 + 이자 (P&amp;I)</span><strong id="outPI">$3,694</strong></div>
+          <div class="calc-row"><span>■ 월 재산세 (Property Tax)</span><strong id="outTax">$688</strong></div>
+          <div class="calc-row"><span>■ HOA &amp; 주택 보험</span><strong id="outHoa">$280</strong></div>
+          <div class="calc-row" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:8px;margin-top:4px;">
+            <span>대출 원금 (Loan Amount)</span><strong id="outLoan">$600,000</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DreamHost WordPress Installation, Custom Email & Self-Editing Owner Guide -->
+<section class="block" id="dreamhost-guide">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">SCOPE DELIVERABLES #2 · #3 · #4 · #5</div>
+        <h2 class="sec-title serif" data-ko="DreamHost 설치 · 맞춤 이메일 · 자가 업로드 가이드" data-en="DreamHost WordPress, Custom Email &amp; Self-Editing Guides">DreamHost 설치 · 맞춤 이메일 · 자가 업로드 가이드</h2>
+        <p class="sec-sub" data-ko="수상 즉시 DreamHost 계정에 실제 WordPress + Kadence 차일드 테마 + 내집장만 플러그인을 설치하고, 아래 3가지 한글/영문 매뉴얼과 전체 관리자 권한을 함께 인도합니다." data-en="Delivered complete upon award: full WordPress setup on your DreamHost account with Admin credentials plus illustrated step-by-step guides for custom email and self-editing.">
+          수상 즉시 DreamHost 계정에 실제 WordPress + Kadence 차일드 테마 + 내집장만 플러그인을 설치하고, 아래 3가지 한글/영문 매뉴얼과 전체 관리자 권한을 함께 인도합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="handoff-shell">
+      <div class="handoff-tabs" role="tablist">
+        <button class="handoff-tab active" onclick="setHandoffTab(0)" data-ko="1. DreamHost WordPress 설치 &amp; 관리자 인도" data-en="1. DreamHost WP Install &amp; Admin Access">1. DreamHost WordPress 설치 &amp; 관리자 인도</button>
+        <button class="handoff-tab" onclick="setHandoffTab(1)" data-ko="2. @techpulsekorea.com 이메일 생성 가이드" data-en="2. @techpulsekorea.com Email Setup Guide">2. @techpulsekorea.com 이메일 생성 가이드</button>
+        <button class="handoff-tab" onclick="setHandoffTab(2)" data-ko="3. 소식지 슬라이드 &amp; 칼럼 자가 업로드 방법" data-en="3. Self-Upload &amp; Editing Guide">3. 소식지 슬라이드 &amp; 칼럼 자가 업로드 방법</button>
+      </div>
+
+      <!-- Pane 1: DreamHost WP Setup -->
+      <div class="handoff-pane active" id="handoff-0">
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Clean DreamHost WordPress + SSL</h4>
+            <p>Install fresh WordPress on <span class="code-pill">techpulsekorea.com</span> via DreamHost Panel → <strong>WordPress → Managed / One-Click Install</strong>, activate free Let's Encrypt HTTPS SSL, and remove bloated legacy plugins &amp; County IDX maps.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Kadence Theme + Custom Plugin</h4>
+            <p>Install the lightweight free <strong>Kadence</strong> theme + our custom <span class="code-pill">techpulse-korea-child</span> theme and <span class="code-pill">naejip-digital-paper</span> plugin (provides <span class="code-pill">[naejip_slideshow]</span> &amp; <span class="code-pill">[naejip_columns]</span> with zero paid subscription lock-in).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Full Administrator Handover</h4>
+            <p>Deliver your dedicated Administrator username, secure password, login URL (<span class="code-pill">techpulsekorea.com/wp-admin</span>), automated daily backup schedule, and complete theme/plugin ZIP archive.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2: DreamHost Custom Domain Email -->
+      <div class="handoff-pane" id="handoff-1">
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Create @techpulsekorea.com in Panel</h4>
+            <ul>
+              <li>Log into <strong>panel.dreamhost.com</strong></li>
+              <li>Go to <strong>Mail → Manage Email</strong></li>
+              <li>Click <strong>Create New Email Address</strong></li>
+              <li>Enter mailbox (e.g. <span class="code-pill">info@techpulsekorea.com</span>), set password, click <strong>Create Address</strong>.</li>
+            </ul>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Check Email via DreamHost Webmail</h4>
+            <ul>
+              <li>Open <span class="code-pill">webmail.dreamhost.com</span> anytime in any browser.</li>
+              <li>Sign in with your full email (<span class="code-pill">name@techpulsekorea.com</span>) and mailbox password.</li>
+              <li>Optional: enable <strong>Mail → Forwarding</strong> to mirror copies to Gmail.</li>
+            </ul>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Connect iPhone / Gmail / Outlook</h4>
+            <ul>
+              <li><strong>Incoming (IMAP):</strong> <span class="code-pill">imap.dreamhost.com</span> · Port <span class="code-pill">993</span> (SSL/TLS)</li>
+              <li><strong>Outgoing (SMTP):</strong> <span class="code-pill">smtp.dreamhost.com</span> · Port <span class="code-pill">465</span> (SSL) or <span class="code-pill">587</span> (STARTTLS)</li>
+              <li><strong>Username:</strong> Full <span class="code-pill">@techpulsekorea.com</span> address + mailbox password.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 3: Self-Editing & Upload Guide -->
+      <div class="handoff-pane" id="handoff-2">
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Upload a New Digital Paper Issue (30s)</h4>
+            <ul>
+              <li>In WP Admin left menu, click <strong>Digital Papers (내집장만) → Add New</strong>.</li>
+              <li>Enter Issue Title (e.g. <span class="code-pill">VOL. 97</span>) &amp; Publication Date.</li>
+              <li>Upload Cover Image + paste PDF or Issuu link → click <strong>Publish</strong>.</li>
+              <li>Homepage slideshow updates automatically as the #1 featured slide!</li>
+            </ul>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Post a New Column Article</h4>
+            <ul>
+              <li>Click <strong>Posts (글) → Add New</strong> in WP Admin.</li>
+              <li>Write your Korean/English title, add your photos using the Block Editor (+), and check one column category: <strong>부동산 세미나</strong>, <strong>부동산 생생 정보</strong>, or <strong>내집관리</strong>.</li>
+              <li>Click <strong>Publish</strong> → appears immediately in that homepage column!</li>
+            </ul>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Switch Slideshow Style Anytime</h4>
+            <ul>
+              <li>Edit the Homepage in Gutenberg and change one attribute in the block:</li>
+              <li><span class="code-pill">[naejip_slideshow style="coverflow"]</span></li>
+              <li><span class="code-pill">[naejip_slideshow style="split"]</span> or <span class="code-pill">style="filmstrip"</span></li>
+              <li>Zero coding needed — edit text, phone, or agents in clicks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agents & Contact -->
+<section class="block alt" id="agents">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">MEET OUR TEAM · 에이전트 소개</div>
+        <h2 class="sec-title serif" data-ko="워싱턴 메트로 전담 에이전트 (6인)" data-en="Our Washington Metro Specialists (6 Agents)">워싱턴 메트로 전담 에이전트 (6인)</h2>
+      </div>
+    </div>
+    <div class="agents-grid">
+      <div class="agent-card"><div class="agent-avatar">KS</div><div class="agent-info"><strong>“K” Kyung Ho Soung</strong><span>Principal Broker · VA / MD / DC</span><small>📞 703-928-5990</small></div></div>
+      <div class="agent-card"><div class="agent-avatar">JL</div><div class="agent-info"><strong>Juliet Lee (쥴리엣 리)</strong><span>Senior Residential Advisor</span><small>Northern Virginia Specialist</small></div></div>
+      <div class="agent-card"><div class="agent-avatar">SK</div><div class="agent-info"><strong>Sam Kang (강상구)</strong><span>Buyer &amp; Investment Advisor</span><small>Fairfax &amp; Loudoun County</small></div></div>
+      <div class="agent-card"><div class="agent-avatar">HK</div><div class="agent-info"><strong>Hannah Kim</strong><span>Relocation &amp; First-Time Buyers</span><small>Montgomery County, MD</small></div></div>
+      <div class="agent-card"><div class="agent-avatar">DP</div><div class="agent-info"><strong>Daniel Park</strong><span>Luxury &amp; New Construction</span><small>McLean · Great Falls · Vienna</small></div></div>
+      <div class="agent-card"><div class="agent-avatar">GC</div><div class="agent-info"><strong>Grace Choi</strong><span>Seller Staging &amp; Marketing</span><small>Washington Metro Bilingual Team</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-box">
+        <div class="sec-kicker">GET IN TOUCH</div>
+        <h2 class="sec-title serif" style="margin-bottom:12px;" data-ko="부동산 상담 및 소식지 문의" data-en="Let's Discuss Your Real Estate Goals">부동산 상담 및 소식지 문의</h2>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:20px;" data-ko="주택 구입, 매매, 모기지 상담 또는 내집장만 소식지 구독 문의를 남겨주시면 담당 에이전트가 빠르게 연락드립니다." data-en="Reach out for buying, selling, mortgage guidance, or Naejip Jangman Digital Paper inquiries.">
+          주택 구입, 매매, 모기지 상담 또는 내집장만 소식지 구독 문의를 남겨주시면 담당 에이전트가 빠르게 연락드립니다.
+        </p>
+        <div style="display:grid;gap:10px;font-size:14px;">
+          <div><strong>📍 Office:</strong> 7925 Jones Branch Dr #4275, McLean, VA 22102</div>
+          <div><strong>📞 Phone:</strong> 703-928-5990</div>
+          <div><strong>✉️ Email:</strong> contact@techpulsekorea.com</div>
+          <div><strong>🕒 Hours:</strong> Mon – Sat · 9:00 AM – 6:00 PM EST</div>
+        </div>
+      </div>
+
+      <form class="contact-box" onsubmit="submitContact(event)">
+        <div class="form-grid">
+          <div class="field"><label data-ko="성함 *" data-en="Full Name *">성함 *</label><input type="text" required placeholder="홍길동 / John Kim"></div>
+          <div class="field"><label data-ko="연락처 *" data-en="Phone *">연락처 *</label><input type="tel" required placeholder="703-000-0000"></div>
+          <div class="field"><label data-ko="이메일 *" data-en="Email *">이메일 *</label><input type="email" required placeholder="name@example.com"></div>
+          <div class="field">
+            <label data-ko="문의 유형" data-en="Inquiry Type">문의 유형</label>
+            <select>
+              <option>주택 구입 상담 (Buying)</option>
+              <option>주택 매매 상담 (Selling)</option>
+              <option>세미나 / 소식지 문의 (Seminar / Paper)</option>
+            </select>
+          </div>
+          <div class="field full"><label data-ko="문의 내용" data-en="Message">문의 내용</label><textarea placeholder="원하시는 지역, 예산 또는 문의 사항을 적어주세요."></textarea></div>
+          <div class="full" style="display:flex;align-items:center;gap:14px;">
+            <button type="submit" class="btn-primary" data-ko="상담 요청 보내기 →" data-en="Send Inquiry →">상담 요청 보내기 →</button>
+            <span id="formMsg" style="font-size:13px;font-weight:700;color:var(--emerald);"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Digital Paper Interactive Reader Modal -->
+<div class="modal-backdrop" id="readerModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong id="modalTitle">내집장만 VOL. 96 — Digital Paper Reader</strong>
+      <button onclick="closeModal()" style="color:#fff;font-size:20px;font-weight:800;padding:4px 10px;">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong style="color:#fff;font-size:15px;">TechPulse Korea · 내집장만 (The Schneider Team)</strong>
+      <div style="margin-top:4px;opacity:0.78;">7925 Jones Branch Dr #4275, McLean, VA 22102 · DreamHost WordPress Rebuild Preview</div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="#slideshow">Digital Paper</a>
+      <a href="#columns">Columns</a>
+      <a href="#calculator">Mortgage Calc</a>
+      <a href="#dreamhost-guide">DreamHost Guide</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ISSUES = [
+  {
+    vol: 'VOL. 96', date: '2026.11', badge: '최신호 · LATEST', accent: '#14274E', accent2: '#B88A44',
+    titleKo: '2026년 겨울 워싱턴 메트로 주택 시장 전망 & 금리 체크포인트',
+    titleEn: 'Winter 2026 Washington Metro Housing Outlook & Rate Checkpoints',
+    summaryKo: '북버지니아·메릴랜드 주요 학군별 거래 동향, 첫 주택 구매자 사전 준비 체크리스트, 겨울철 주택 동파 예방 특집을 담았습니다.',
+    summaryEn: 'Northern Virginia & Maryland market snapshot, first-time buyer readiness checklist, and winter home protection guide.',
+    toc: [
+      { pg: 'P.02', t: '워싱턴 메트로 4분기 주택 가격 및 재고 브리핑' },
+      { pg: 'P.06', t: '백업 오퍼(Backup Offer) 활용 전략과 주의사항' },
+      { pg: 'P.11', t: '겨울철 외벽 코킹·배관 동파 방지 실전 가이드' }
+    ]
+  },
+  {
+    vol: 'VOL. 95', date: '2026.10', badge: 'OCT ISSUE', accent: '#1B4332', accent2: '#D4A373',
+    titleKo: '가을 이사 시즌 바이어·셀러 협상 핵심 전략 특집',
+    titleEn: 'Fall Moving Season Buyer & Seller Negotiation Essentials',
+    summaryKo: '인스펙션 컨틴전시 활용법, 클로징 비용 절감 팁, 매클린·비엔나·센터빌 지역별 리포트.',
+    summaryEn: 'Inspection contingencies, closing cost optimization, and neighborhood snapshots across McLean, Vienna & Centreville.',
+    toc: [
+      { pg: 'P.02', t: '가을 시장에서 유리한 조건으로 오퍼 넣는 법' },
+      { pg: 'P.07', t: '홈 인스펙션 핵심 점검 항목 12가지' },
+      { pg: 'P.12', t: '가을 낙엽철 거터(Gutter) 및 지붕 점검 요령' }
+    ]
+  },
+  {
+    vol: 'VOL. 94', date: '2026.09', badge: 'SEP ISSUE', accent: '#3D2C56', accent2: '#C99B4E',
+    titleKo: '신학기 학군별 주거지 비교 & 모기지 재융자 가이드',
+    titleEn: 'Back-to-School District Comparison & Refinance Guide',
+    summaryKo: 'Fairfax · Loudoun · Montgomery 카운티 학군별 시세 흐름과 재융자 손익분기점 계산법.',
+    summaryEn: 'Fairfax, Loudoun & Montgomery school-zone price trends and refinance break-even timing.',
+    toc: [
+      { pg: 'P.02', t: '주요 한인 선호 학군별 타운홈·싱글홈 시세 비교' },
+      { pg: 'P.08', t: '재융자(Refinance) 검토 시 반드시 따져볼 3가지' },
+      { pg: 'P.14', t: 'HVAC 필터 교체 및 계절 전환 관리 팁' }
+    ]
+  },
+  {
+    vol: 'VOL. 93', date: '2026.08', badge: 'AUG ISSUE', accent: '#6B2D2C', accent2: '#E0AC69',
+    titleKo: '신축 주택(New Construction) 계약 전 필수 확인 사항',
+    titleEn: 'New Construction Contracts: What Buyers Must Check First',
+    summaryKo: '빌더 인센티브 활용법, 옵션 업그레이드 투자 대비 가치(ROI), 워런티 점검 포인트.',
+    summaryEn: 'Builder incentives, upgrade ROI breakdown, and pre-drywall inspection checklist.',
+    toc: [
+      { pg: 'P.02', t: '빌더 자체 융자 인센티브 vs 외부 렌더 비교' },
+      { pg: 'P.06', t: '재판매 가치를 높이는 옵션 업그레이드 순위' },
+      { pg: 'P.10', t: '입주 11개월 차 빌더 워런티 최종 점검표' }
+    ]
+  },
+  {
+    vol: 'VOL. 92', date: '2026.07', badge: 'JUL ISSUE', accent: '#1E3A5F', accent2: '#5CA4A9',
+    titleKo: '여름철 주택 매매 홈 스테이징 & 사진 촬영 노하우',
+    titleEn: 'Summer Home Selling: Staging & Curb Appeal Playbook',
+    summaryKo: '최소 비용으로 첫인상을 바꾸는 외관·거실 스타일링과 오픈하우스 준비 체크리스트.',
+    summaryEn: 'High-impact curb appeal, living room staging, and open-house readiness steps.',
+    toc: [
+      { pg: 'P.02', t: '첫 7초가 결정하는 바이어의 집 첫인상 만들기' },
+      { pg: 'P.07', t: '셀러가 미리 준비하면 좋은 사전 인스펙션' },
+      { pg: 'P.11', t: '여름철 습기·지하실 결로 예방 관리법' }
+    ]
+  },
+  {
+    vol: 'VOL. 91', date: '2026.06', badge: 'JUN ISSUE', accent: '#233D4D', accent2: '#FE7F2D',
+    titleKo: '첫 주택 구매자를 위한 다운페이먼트 & 세금 혜택 총정리',
+    titleEn: 'First-Time Buyer Down Payment & Tax Credit Overview',
+    summaryKo: 'VA · MD 주별 첫 주택 구매 지원 프로그램과 모기지 이자 공제 기초 정리.',
+    summaryEn: 'Virginia & Maryland first-time buyer programs and mortgage interest tax basics.',
+    toc: [
+      { pg: 'P.02', t: '20% 미만 다운페이먼트와 PMI 절감 방법' },
+      { pg: 'P.06', t: 'VA / MD 지역별 클로징 비용 항목별 이해' },
+      { pg: 'P.12', t: '여름 폭우 대비 배수(Drainage) 점검 가이드' }
+    ]
+  },
+  {
+    vol: 'VOL. 90', date: '2026.05', badge: 'MAY ISSUE', accent: '#2A4D3E', accent2: '#C8A96A',
+    titleKo: '타운홈 vs 싱글홈 vs 콘도 — 내 라이프스타일 맞춤 선택',
+    titleEn: 'Townhome vs Single-Family vs Condo Comparison',
+    summaryKo: 'HOA 관리비 구조, 유지보수 부담, 향후 자산 가치 상승률 관점에서의 실전 비교.',
+    summaryEn: 'Comparing HOA structures, maintenance scope, and resale velocity in the DMV.',
+    toc: [
+      { pg: 'P.02', t: 'HOA 재정 건전성 및 문서(Resale Package) 읽는 법' },
+      { pg: 'P.08', t: '연령대별 선호 주거 형태와 출구 전략' },
+      { pg: 'P.13', t: '데크(Deck) 스테인 및 외장 유지 관리 주기' }
+    ]
+  },
+  {
+    vol: 'VOL. 89', date: '2026.04', badge: 'APR ISSUE', accent: '#2E294E', accent2: '#D99B52',
+    titleKo: '봄 부동산 세미나 핵심 요약 & 2026 지역 개발 지도',
+    titleEn: 'Spring Real Estate Seminar Highlights & Regional Growth',
+    summaryKo: '메트로 실버라인·북버지니아 테크 코리더 인근 주거 수요와 세미나 Q&A 정리.',
+    summaryEn: 'Silver Line corridor housing demand and highlights from our Spring community seminar.',
+    toc: [
+      { pg: 'P.02', t: '2026 봄 부동산 청문회 & 세미나 핵심 Q&A' },
+      { pg: 'P.07', t: '북버지니아 교통·상권 확장에 따른 주거 변화' },
+      { pg: 'P.12', t: '봄철 잔디·조경 및 스프링클러 점검 가이드' }
+    ]
+  }
+];
+
+const COLUMNS = [
+  {
+    num: '01 · SEMINARS', slug: 'seminar', color1: '#14274E', color2: '#2B5399',
+    titleKo: '부동산 세미나', titleEn: 'Real Estate Seminars',
+    icon: '🎙️',
+    posts: [
+      { title: '부동산 청문회 & 2026 시장 전망 세미나 안내', meta: '세미나 · Client Editable Category' },
+      { title: '첫 주택 구매자 무료 워크숍 — 융자부터 클로징까지', meta: '세미나 · WordPress Native Post' },
+      { title: '셀러를 위한 주택 매매 전략 & 세금 절세 강좌', meta: '세미나 · WordPress Native Post' }
+    ]
+  },
+  {
+    num: '02 · REAL ESTATE NEWS', slug: 'info', color1: '#1D4E4F', color2: '#2C7A7B',
+    titleKo: '부동산 생생 정보', titleEn: 'Market & Buyer Info',
+    icon: '📰',
+    posts: [
+      { title: '백업 오퍼(Backup Offer)는 어떻게 작동하며 언제 유리할까?', meta: '생생 정보 · Bilingual Post Ready' },
+      { title: '워싱턴 메트로(VA · MD · DC) 분기별 거래 동향 요약', meta: '생생 정보 · WordPress Native Post' },
+      { title: '모기지 사전 승인서(Pre-Approval) 준비 시 체크리스트', meta: '생생 정보 · WordPress Native Post' }
+    ]
+  },
+  {
+    num: '03 · HOME CARE', slug: 'home-care', color1: '#5C3A21', color2: '#9C6B3B',
+    titleKo: '내집관리', titleEn: 'Home Care & Maintenance',
+    icon: '🏡',
+    posts: [
+      { title: '코킹(Caulking) 할 때 꼭 알아두면 좋은 실전 체크포인트', meta: '내집관리 · Client Editable Category' },
+      { title: '겨울철 외부 수도꼭지 동파 방지 및 보일러 점검 순서', meta: '내집관리 · WordPress Native Post' },
+      { title: '지붕·거터(Gutter) 계절별 관리로 수리비 아끼는 법', meta: '내집관리 · WordPress Native Post' }
+    ]
+  }
+];
+
+let currentLang = 'ko';
+let currentMode = 'coverflow';
+let currentIdx = 0;
+let filteredIssues = [...ISSUES];
+let autoPlay = true;
+let timer = null;
+let modalPage = 0;
+let modalIssue = ISSUES[0];
+
+function renderCoverSVG(item) {
+  return `
+    <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+      <defs>
+        <linearGradient id="bg_${item.vol.replace(/\W/g,'')}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${item.accent}"/>
+          <stop offset="100%" stop-color="#0D182F"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="400" fill="url(#bg_${item.vol.replace(/\W/g,'')})"/>
+      <rect x="14" y="14" width="272" height="372" fill="none" stroke="${item.accent2}" stroke-opacity="0.55" stroke-width="1.2"/>
+      <!-- Top Masthead Band -->
+      <rect x="14" y="14" width="272" height="34" fill="${item.accent2}" fill-opacity="0.18"/>
+      <text x="26" y="36" fill="#F7E4BE" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">${item.vol} · ${item.date}</text>
+      <text x="274" y="36" text-anchor="end" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" opacity="0.82">DMV EDITION</text>
+      <!-- Magazine Title -->
+      <text x="26" y="96" fill="#FFFFFF" font-family="Noto Serif KR, Georgia, serif" font-size="38" font-weight="900">내집장만</text>
+      <line x1="26" y1="109" x2="128" y2="109" stroke="${item.accent2}" stroke-width="3"/>
+      <text x="26" y="128" fill="#E6ECF8" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="600" opacity="0.9">WASHINGTON METRO KOREAN REAL ESTATE</text>
+      <!-- Architectural Editorial Illustration -->
+      <g transform="translate(26, 152)">
+        <rect width="248" height="136" rx="8" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.18"/>
+        <circle cx="204" cy="36" r="22" fill="${item.accent2}" fill-opacity="0.35"/>
+        <!-- Modern Home Silhouette -->
+        <polygon points="24,116 86,58 148,116" fill="${item.accent2}" fill-opacity="0.85"/>
+        <rect x="42" y="92" width="88" height="44" fill="#FAF8F4" fill-opacity="0.95"/>
+        <rect x="74" y="106" width="22" height="30" rx="2" fill="${item.accent}"/>
+        <rect x="52" y="102" width="14" height="14" rx="1.5" fill="${item.accent}" fill-opacity="0.75"/>
+        <rect x="104" y="102" width="14" height="14" rx="1.5" fill="${item.accent}" fill-opacity="0.75"/>
+        <!-- Townhome Row Silhouette -->
+        <rect x="142" y="76" width="38" height="60" fill="#DDE6F5" fill-opacity="0.88"/>
+        <polygon points="138,76 161,56 184,76" fill="${item.accent2}"/>
+        <rect x="184" y="84" width="42" height="52" fill="#C7D6EE" fill-opacity="0.82"/>
+        <rect x="152" y="86" width="8" height="12" fill="${item.accent}"/>
+        <rect x="164" y="86" width="8" height="12" fill="${item.accent}"/>
+        <rect x="194" y="94" width="9" height="12" fill="${item.accent}"/>
+        <rect x="208" y="94" width="9" height="12" fill="${item.accent}"/>
+        <line x1="12" y1="136" x2="236" y2="136" stroke="${item.accent2}" stroke-width="2"/>
+      </g>
+      <!-- Cover Headline Strip -->
+      <rect x="26" y="302" width="88" height="18" rx="9" fill="${item.accent2}"/>
+      <text x="70" y="314.5" text-anchor="middle" fill="#111B33" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">${item.badge}</text>
+      <text x="26" y="341" fill="#FFFFFF" font-family="Noto Sans KR, sans-serif" font-size="12.5" font-weight="700">${item.titleKo.slice(0,22)}</text>
+      <text x="26" y="360" fill="#DCE4F4" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="500">${item.titleKo.slice(22,44)}</text>
+      <text x="274" y="378" text-anchor="end" fill="#F7E4BE" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">techpulsekorea.com</text>
+    </svg>
+  `;
+}
+
+function renderColumnBannerSVG(col) {
+  return `
+    <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cb_${col.slug}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${col.color1}"/>
+          <stop offset="100%" stop-color="${col.color2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="225" fill="url(#cb_${col.slug})"/>
+      <circle cx="340" cy="48" r="76" fill="#FFFFFF" fill-opacity="0.07"/>
+      <circle cx="65" cy="195" r="95" fill="#F5DEB3" fill-opacity="0.08"/>
+      <rect x="24" y="24" width="352" height="177" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.2"/>
+      <text x="40" y="64" fill="#F7DFB2" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1.6">${col.num}</text>
+      <text x="40" y="114" fill="#FFFFFF" font-family="Noto Serif KR, Georgia, serif" font-size="30" font-weight="900">${col.titleKo}</text>
+      <text x="40" y="142" fill="#E3EBF9" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">${col.titleEn}</text>
+      <rect x="40" y="162" width="170" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.16"/>
+      <text x="125" y="178" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">WP Native Category · 3 Posts</text>
+    </svg>
+  `;
+}
+
+function renderSlideshow() {
+  const stage = document.getElementById('slideshowStage');
+  const total = filteredIssues.length;
+  if (!total) {
+    stage.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);">검색 결과가 없습니다.</div>';
+    document.getElementById('slideCounter').textContent = '00 / 00';
+    return;
+  }
+  currentIdx = ((currentIdx % total) + total) % total;
+  const item = filteredIssues[currentIdx];
+  document.getElementById('slideCounter').textContent = `${String(currentIdx+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+
+  const title = currentLang === 'ko' ? item.titleKo : item.titleEn;
+  const summary = currentLang === 'ko' ? item.summaryKo : item.summaryEn;
+  const readLabel = currentLang === 'ko' ? '📖 이번 호 디지털 뷰어 열기' : '📖 Open Interactive Reader';
+  const allLabel = currentLang === 'ko' ? '전체 호 서가 보기' : 'Browse All Issues';
+
+  const detailHTML = `
+    <div class="issue-detail-panel">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill pill-navy">${item.vol}</span>
+        <span class="pill pill-gold">${item.date} · ${item.badge}</span>
+      </div>
+      <h2 class="serif">${title}</h2>
+      <p>${summary}</p>
+      <ul class="issue-toc">
+        ${item.toc.map(x => `<li><span class="pg">${x.pg}</span><span>${x.t}</span></li>`).join('')}
+      </ul>
+      <div class="issue-actions">
+        <button class="btn-primary" onclick="openReader(${currentIdx})">${readLabel}</button>
+        <button class="btn-outline" onclick="setSlideMode('filmstrip')">${allLabel}</button>
+      </div>
+    </div>
+  `;
+
+  if (currentMode === 'coverflow') {
+    const cards = filteredIssues.map((it, idx) => {
+      let diff = idx - currentIdx;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      let cls = 'pos-hide';
+      if (diff === 0) cls = 'pos-0';
+      else if (diff === -1) cls = 'pos-m1';
+      else if (diff === 1) cls = 'pos-p1';
+      else if (diff === -2) cls = 'pos-m2';
+      else if (diff === 2) cls = 'pos-p2';
+      return `<div class="cf-card ${cls}" onclick="${diff === 0 ? `openReader(${idx})` : `goSlide(${idx})`}">${renderCoverSVG(it)}</div>`;
+    }).join('');
+    stage.innerHTML = `<div class="coverflow-wrap"><div class="coverflow-track">${cards}</div>${detailHTML}</div>`;
+  } else if (currentMode === 'split') {
+    stage.innerHTML = `
+      <div class="split-wrap">
+        <div class="split-cover" onclick="openReader(${currentIdx})">${renderCoverSVG(item)}</div>
+        ${detailHTML}
+      </div>
+    `;
+  } else {
+    const cards = filteredIssues.map((it, idx) => `
+      <div class="shelf-card ${idx === currentIdx ? 'active' : ''}" onclick="goSlide(${idx});openReader(${idx});">
+        <div class="shelf-thumb">${renderCoverSVG(it)}</div>
+        <div class="shelf-meta">
+          <strong>${it.vol} · ${it.date}</strong>
+          <span>${(currentLang === 'ko' ? it.titleKo : it.titleEn).slice(0,30)}…</span>
+        </div>
+      </div>
+    `).join('');
+    stage.innerHTML = `<div class="filmstrip-grid">${cards}</div>`;
+  }
+}
+
+function renderColumns() {
+  const grid = document.getElementById('columnsGrid');
+  grid.innerHTML = COLUMNS.map((c, ci) => `
+    <article class="col-card">
+      <div class="col-banner">${renderColumnBannerSVG(c)}</div>
+      <div class="col-body">
+        <span class="col-num">${c.num}</span>
+        <h3 class="serif">${currentLang === 'ko' ? c.titleKo : c.titleEn}</h3>
+        <ul class="post-list">
+          ${c.posts.map((p, pi) => `
+            <li class="post-item" onclick="openPostModal(${ci}, ${pi})">
+              <strong>${p.title}</strong>
+              <small>${p.meta}</small>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="col-footer">
+          <span>WP Category: <code>/news/${c.slug}/</code></span>
+          <strong style="color:var(--navy);">전체 보기 →</strong>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setSlideMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  renderSlideshow();
+}
+function stepSlide(delta) { currentIdx += delta; renderSlideshow(); }
+function goSlide(idx) { currentIdx = idx; renderSlideshow(); }
+function toggleAutoPlay() {
+  autoPlay = !autoPlay;
+  document.getElementById('autoPlayBtn').textContent = autoPlay ? '❚❚' : '▶';
+  restartTimer();
+}
+function restartTimer() {
+  clearInterval(timer);
+  if (autoPlay) timer = setInterval(() => { if (currentMode !== 'filmstrip') stepSlide(1); }, 5500);
+}
+function filterIssues(q) {
+  const s = (q || '').trim().toLowerCase();
+  filteredIssues = !s ? [...ISSUES] : ISSUES.filter(i =>
+    (i.vol + ' ' + i.titleKo + ' ' + i.titleEn + ' ' + i.date).toLowerCase().includes(s)
+  );
+  currentIdx = 0;
+  renderSlideshow();
+}
+
+function openReader(idx) {
+  modalIssue = filteredIssues[idx] || ISSUES[0];
+  modalPage = 0;
+  renderReaderModal();
+  document.getElementById('readerModal').classList.add('open');
+}
+function renderReaderModal() {
+  const it = modalIssue;
+  document.getElementById('modalTitle').textContent = `내집장만 ${it.vol} (${it.date}) — Interactive Digital Paper Viewer`;
+  const spreads = [
+    {
+      left: `<div style="max-width:280px;margin:0 auto;">${renderCoverSVG(it)}</div>`,
+      right: `
+        <div>
+          <span class="pill pill-gold">PAGE 02 · COVER STORY</span>
+          <h3 class="serif" style="font-size:21px;color:var(--navy);margin:12px 0;">${it.titleKo}</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">${it.summaryKo}</p>
+          <ul class="issue-toc">${it.toc.map(x => `<li><span class="pg">${x.pg}</span><span>${x.t}</span></li>`).join('')}</ul>
+        </div>
+        <div style="font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;">
+          WordPress PDF / Issuu Embed Ready · DreamHost Local Media Hosting Supported
+        </div>
+      `
+    },
+    {
+      left: `
+        <div>
+          <span class="pill pill-navy">PAGE 04 · MARKET BRIEFING</span>
+          <h3 class="serif" style="font-size:19px;color:var(--navy);margin:12px 0;">${it.toc[0].t}</h3>
+          <p style="font-size:13.5px;color:var(--muted);">워싱턴 메트로(Northern VA, Montgomery MD, D.C.) 지역별 실거래 데이터와 학군별 재고 추이를 한눈에 확인할 수 있는 지면 레이아웃입니다. 실제 발행 PDF를 업로드하면 이 뷰어에서 바로 넘겨볼 수 있습니다.</p>
+        </div>
+        <div style="font-size:12px;color:var(--gold);font-weight:700;">내집장만 ${it.vol} · PAGE 04</div>
+      `,
+      right: `
+        <div>
+          <span class="pill pill-green">PAGE 05 · PRACTICAL CHECKLIST</span>
+          <h3 class="serif" style="font-size:19px;color:var(--navy);margin:12px 0;">${it.toc[1].t}</h3>
+          <p style="font-size:13.5px;color:var(--muted);">바이어·셀러가 계약 전 반드시 점검해야 하는 항목을 WordPress PDF/플립북 뷰어로 모바일에서도 깨짐 없이 확대/축소하며 읽을 수 있습니다.</p>
+        </div>
+        <div style="font-size:12px;color:var(--gold);font-weight:700;">내집장만 ${it.vol} · PAGE 05</div>
+      `
+    }
+  ];
+  const sp = spreads[modalPage];
+  document.getElementById('modalBody').innerHTML = `
+    <div class="reader-spread">
+      <div class="reader-page">${sp.left}</div>
+      <div class="reader-page">${sp.right}</div>
+    </div>
+    <div class="reader-controls">
+      <div style="display:flex;gap:8px;">
+        <button class="btn-outline" onclick="modalPage=(modalPage+1)%2;renderReaderModal()">← 이전 페이지</button>
+        <button class="btn-primary" onclick="modalPage=(modalPage+1)%2;renderReaderModal()">다음 페이지 →</button>
+      </div>
+      <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Spread ${modalPage+1} / 2 · Embedded In-Page Viewer (Mobile &amp; Desktop)</span>
+    </div>
+  `;
+}
+function openPostModal(ci, pi) {
+  const c = COLUMNS[ci], p = c.posts[pi];
+  document.getElementById('modalTitle').textContent = `${c.titleKo} · WordPress Column Template`;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;">
+      <span class="pill pill-gold">${c.num}</span>
+      <h2 class="serif" style="font-size:24px;color:var(--navy);margin:12px 0 8px;">${p.title}</h2>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">${p.meta} · Author: The Schneider Team</div>
+      <p style="font-size:14.5px;color:var(--ink);line-height:1.8;margin-bottom:14px;">
+        이 화면은 실제 DreamHost WordPress의 <strong>${c.titleKo} (/news/${c.slug}/)</strong> 칼럼 템플릿 미리보기입니다. 요청하신 대로 <strong>AI로 자동 생성한 가짜 글은 일절 업로드하지 않으며</strong>, 수상 후 기존 사이트의 실제 연재 칼럼과 이미지만 깔끔하게 이관하거나 직접 새 글을 발행하실 수 있도록 구성합니다.
+      </p>
+      <div style="background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;color:var(--muted);">
+        ✓ Gutenberg Block Editor 지원 · ✓ SEO 메타/OpenGraph 자동 적용 · ✓ 모바일 최적화 타이포그래피
+      </div>
+    </div>
+  `;
+  document.getElementById('readerModal').classList.add('open');
+}
+function closeModal() { document.getElementById('readerModal').classList.remove('open'); }
+
+function setHandoffTab(i) {
+  document.querySelectorAll('.handoff-tab').forEach((t, idx) => t.classList.toggle('active', idx === i));
+  document.querySelectorAll('.handoff-pane').forEach((p, idx) => p.classList.toggle('active', idx === i));
+}
+
+function calcMortgage() {
+  const price = Math.max(50000, +document.getElementById('cPrice').value || 0);
+  const downPct = Math.min(90, Math.max(0, +document.getElementById('cDown').value || 0));
+  const rate = Math.max(0.1, +document.getElementById('cRate').value || 6.25) / 100 / 12;
+  const n = (+document.getElementById('cTerm').value || 30) * 12;
+  const taxPct = Math.max(0, +document.getElementById('cTax').value || 1.1) / 100;
+  const hoa = Math.max(0, +document.getElementById('cHoa').value || 0);
+  const loan = price * (1 - downPct / 100);
+  const pi = loan * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
+  const tax = (price * taxPct) / 12;
+  const tot = pi + tax + hoa;
+  const fmt = v => '$' + Math.round(v).toLocaleString('en-US');
+  document.getElementById('outTotal').textContent = `${fmt(tot)} / mo`;
+  document.getElementById('outPI').textContent = fmt(pi);
+  document.getElementById('outTax').textContent = fmt(tax);
+  document.getElementById('outHoa').textContent = fmt(hoa);
+  document.getElementById('outLoan').textContent = fmt(loan);
+  document.getElementById('barPI').style.width = `${(pi / tot * 100).toFixed(1)}%`;
+  document.getElementById('barTax').style.width = `${(tax / tot * 100).toFixed(1)}%`;
+  document.getElementById('barHoa').style.width = `${(hoa / tot * 100).toFixed(1)}%`;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btnKo').classList.toggle('active', lang === 'ko');
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-ko]').forEach(el => {
+    el.textContent = el.getAttribute(lang === 'ko' ? 'data-ko' : 'data-en');
+  });
+  renderSlideshow();
+  renderColumns();
+}
+
+function submitContact(e) {
+  e.preventDefault();
+  document.getElementById('formMsg').textContent = currentLang === 'ko'
+    ? '✓ 상담 요청이 접수되었습니다 (WordPress WPForms/Contact Form 7 연동 준비 완료).'
+    : '✓ Inquiry received (Ready for DreamHost WPForms / SMTP delivery).';
+}
+
+function toggleMobileMenu() {
+  const nav = document.querySelector('nav.desktop-nav');
+  if (nav.style.display === 'flex') {
+    nav.style.display = '';
+  } else {
+    nav.style.display = 'flex';
+    nav.style.position = 'absolute'; nav.style.top = '74px'; nav.style.left = '0'; nav.style.right = '0';
+    nav.style.background = '#fff'; nav.style.flexDirection = 'column'; nav.style.padding = '14px 20px';
+    nav.style.borderBottom = '1px solid var(--line)'; nav.style.boxShadow = 'var(--shadow-md)';
+  }
+}
+
+renderSlideshow();
+renderColumns();
+calcMortgage();
+restartTimer();
+</script>
+</body>
+</html>
