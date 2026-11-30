@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BE Campbell Australia — Filled Meat Masterbrand Pitch Deck</title>
+<meta name="description" content="Interactive Brand Strategy, Dual Creative Territories & 4-SKU Coles/Woolworths Packaging Pitch for BE Campbell Australia's co-extruded filled meat range." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0F0E0D;
+    --surface: #171513;
+    --surface-2: #1F1C19;
+    --bone: #F6F1E7;
+    --ivory: #FFFBF4;
+    --espresso: #231A15;
+    --muted: #ADA498;
+    --border-dark: rgba(246, 241, 231, 0.11);
+    --border-light: rgba(22, 20, 18, 0.12);
+    --gold: #E89B25;
+    --herb: #5B8C4A;
+    --bbq: #B84326;
+    --harissa: #D43F33;
+    --terracotta: #C94E28;
+    --sage: #4D6B4A;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--bone);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-block;
+  }
+
+  /* ── Sticky Nav ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 14, 13, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .nav-inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--bone);
+  }
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(232,155,37,0.7);
+  }
+  .nav-brand span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .nav-brand small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: -2px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #CBC2B5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.18s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: #141210;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 8px;
+    transition: transform 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: #F5B241; transform: translateY(-1px); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(232,155,37,0.22);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #0F0E0D 0%, #0F0E0D 38%, rgba(15,14,13,0.82) 55%, rgba(15,14,13,0.25) 78%, rgba(15,14,13,0.08) 100%),
+      linear-gradient(180deg, rgba(15,14,13,0.35) 0%, rgba(15,14,13,0) 30%, rgba(15,14,13,0) 75%, #0F0E0D 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 76px 0 64px;
+    max-width: 760px;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(232,155,37,0.14);
+    border: 1px solid rgba(232,155,37,0.45);
+    color: #F6BC56;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(54px, 7.5vw, 96px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    margin-top: 18px;
+    color: var(--bone);
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    font-size: 18px;
+    color: #D2C9BC;
+    margin-top: 18px;
+    max-width: 630px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #141210;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-primary:hover { background: #F5B241; transform: translateY(-1px); }
+  .btn-ghost {
+    background: rgba(246,241,231,0.07);
+    color: var(--bone);
+    border: 1px solid rgba(246,241,231,0.22);
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+  .hm-card {
+    background: rgba(23,21,19,0.88);
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hm-card strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .hm-card span {
+    font-size: 12px;
+    line-height: 1.25;
+    color: #C7BEB0;
+  }
+
+  /* ── Sections ── */
+  section.block {
+    padding: 82px 0;
+  }
+  section.block--light {
+    background: var(--bone);
+    color: #161412;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .sec-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 0.98;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .sec-head p {
+    max-width: 520px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .block--light .sec-head p { color: #5D544B; }
+
+  /* ── Strategy Grid ── */
+  .strategy-top {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .card-dark {
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    padding: 28px;
+  }
+  .pillars-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .pillar-tile {
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-top: 3px solid var(--gold);
+    border-radius: 15px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .pillar-tile:hover { transform: translateY(-3px); border-color: rgba(232,155,37,0.55); }
+  .pillar-tile:nth-child(3) { border-top-color: #6EA45A; }
+  .pillar-tile:nth-child(4) { border-top-color: #D4583B; }
+  .pillar-tile:nth-child(5) { border-top-color: #E08A3C; }
+  .pillar-tile h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 23px;
+    text-transform: uppercase;
+    margin: 10px 0 8px;
+  }
+  .pillar-tile p { font-size: 13px; color: #C2B9AC; }
+  .pillar-tag {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-dark);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .traits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .trait-pill {
+    background: rgba(232,155,37,0.08);
+    border: 1px solid rgba(232,155,37,0.24);
+    border-radius: 10px;
+    padding: 11px 14px;
+  }
+  .trait-pill strong { display: block; font-size: 14px; color: var(--bone); }
+  .trait-pill span { font-size: 12px; color: var(--muted); }
+
+  /* ── Naming Territories Interactive ── */
+  .terr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+  .terr-box {
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .terr-box--1 { background: #161412; color: var(--bone); border: 1px solid #2A2520; }
+  .terr-box--2 { background: var(--ivory); color: var(--espresso); border: 1.5px solid rgba(201,78,40,0.3); }
+  .name-btn {
+    width: 100%;
+    text-align: left;
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-top: 11px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 14px;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .terr-box--1 .name-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(246,241,231,0.1);
+    color: var(--bone);
+  }
+  .terr-box--1 .name-btn:hover,
+  .terr-box--1 .name-btn.active {
+    background: rgba(232,155,37,0.16);
+    border-color: var(--gold);
+  }
+  .terr-box--2 .name-btn {
+    background: #F4ECE0;
+    border: 1px solid rgba(35,26,21,0.1);
+    color: var(--espresso);
+  }
+  .terr-box--2 .name-btn:hover,
+  .terr-box--2 .name-btn.active {
+    background: rgba(201,78,40,0.12);
+    border-color: var(--terracotta);
+  }
+  .nb-word {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 29px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .terr-box--2 .nb-word {
+    font-family: 'Fraunces', serif;
+    text-transform: none;
+    font-size: 24px;
+  }
+  .nb-tag {
+    display: inline-block;
+    margin-top: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .nb-tag--gold { background: var(--gold); color: #141210; }
+  .nb-tag--t2 { background: var(--terracotta); color: #FFFBF4; }
+  .nb-tag--muted1 { background: rgba(246,241,231,0.1); color: #CFC6B9; }
+  .nb-tag--muted2 { background: rgba(35,26,21,0.08); color: #5D534A; }
+
+  .name-tester {
+    margin-top: 26px;
+    background: #161412;
+    color: var(--bone);
+    border-radius: 18px;
+    padding: 24px 28px;
+    border-left: 5px solid var(--gold);
+  }
+  .tester-skus {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .ts-pill {
+    background: rgba(246,241,231,0.06);
+    border: 1px solid rgba(246,241,231,0.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .ts-pill strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+  .ts-pill span { font-size: 12px; color: #D4CBC0; display: block; margin-top: 2px; }
+
+  /* ── Visual Identity Comparison ── */
+  .vi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .vi-card {
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .vi-card--1 { background: #181614; border: 1.5px solid rgba(232,155,37,0.4); }
+  .vi-card--2 { background: #F6EFE3; color: var(--espresso); border: 1.5px solid rgba(201,78,40,0.35); }
+  .vi-logo-box {
+    border-radius: 14px;
+    padding: 26px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vi-card--1 .vi-logo-box { background: #0D0C0B; border: 1px solid rgba(246,241,231,0.1); }
+  .vi-card--2 .vi-logo-box { background: #231A15; }
+  .swatches-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .sw-btn {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #201D1A;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s;
+  }
+  .vi-card--2 .sw-btn { background: #FFFBF4; border-color: rgba(35,26,21,0.12); }
+  .sw-btn:hover { transform: translateY(-2px); }
+  .sw-color { height: 48px; }
+  .sw-meta { padding: 7px 8px; }
+  .sw-hex { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; display: block; }
+  .sw-lbl { font-size: 10px; opacity: 0.72; display: block; }
+
+  /* ── INTERACTIVE 4-SKU SHELF & PACK INSPECTOR ── */
+  .shelf-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+    background: #1A1715;
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+    padding: 16px 22px;
+  }
+  .concept-switcher {
+    display: inline-flex;
+    background: #0F0E0D;
+    border: 1px solid rgba(246,241,231,0.15);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .cs-btn {
+    border: none;
+    background: transparent;
+    color: #BEB5A8;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cs-btn.active[data-concept="c1"] { background: var(--gold); color: #141210; }
+  .cs-btn.active[data-concept="c2"] { background: var(--terracotta); color: #FFFBF4; }
+
+  .shelf-cabinet-live {
+    background: linear-gradient(180deg, #1E1C1A 0%, #141210 86%, #1D1A18 100%);
+    border: 1px solid rgba(246,241,231,0.13);
+    border-radius: 22px;
+    padding: 26px 24px 18px;
+  }
+  .shelf-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .sku-tray {
+    border-radius: 22px;
+    background: linear-gradient(145deg, #2D2A27 0%, #0E0D0C 55%, #221F1D 100%);
+    padding: 10px 10px 12px;
+    box-shadow: 0 18px 34px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.16);
+    cursor: pointer;
+    transition: transform 0.22s, box-shadow 0.22s;
+    position: relative;
+  }
+  .sku-tray:hover { transform: translateY(-6px); }
+  .sku-tray.selected {
+    box-shadow: 0 0 0 2.5px var(--gold), 0 22px 42px rgba(232,155,37,0.22);
+    transform: translateY(-6px);
+  }
+  .sku-sleeve {
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 430px;
+    background: #141210;
+    border: 1px solid rgba(246,241,231,0.12);
+    transition: background 0.25s;
+  }
+
+  /* Concept 1 Pack Styling */
+  .sku-sleeve .c1-top {
+    padding: 11px 12px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sku-sleeve .c1-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    color: #F6D265;
+    background: #1E3A26;
+    border: 1px solid #E8B838;
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+  .sku-sleeve .c1-band {
+    padding: 8px 12px 15px;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+  }
+  .sku-sleeve .c1-band small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.88;
+  }
+  .sku-sleeve .c1-band strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 0.96;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .sku-sleeve .c1-format {
+    padding: 4px 12px 7px;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--bone);
+    line-height: 1.02;
+  }
+  .sku-sleeve .pack-img-wrap {
+    flex: 1;
+    overflow: hidden;
+    background: #0D0C0B;
+  }
+  .sku-sleeve .pack-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sku-sleeve .c1-foot {
+    padding: 9px 12px;
+    background: #1A1715;
+    border-top: 1px solid rgba(246,241,231,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #DDD4C7;
+  }
+  .sku-sleeve .c1-foot strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    color: var(--bone);
+  }
+  .sku-sleeve .c1-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(246,241,231,0.1);
+    color: #F4BA52;
+  }
+
+  /* Concept 2 Pack Styling (First Cut Parchment Arch) */
+  .sku-sleeve.mode-c2 {
+    background: #FAF3E8;
+    color: #231A15;
+    border-color: rgba(35,26,21,0.18);
+  }
+  .c2-top {
+    padding: 12px 12px 6px;
+    text-align: center;
+  }
+  .c2-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
+    color: #231A15;
+  }
+  .c2-logo em { color: #C94E28; }
+  .c2-flavour {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c2-format {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.1;
+    color: #231A15;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c2-arch {
+    margin: 6px 14px 10px;
+    flex: 1;
+    border-radius: 110px 110px 10px 10px;
+    overflow: hidden;
+    border: 2.5px solid #C94E28;
+    background: #141210;
+  }
+  .c2-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .c2-foot {
+    background: #231A15;
+    color: #FAF3E8;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+  }
+  .c2-foot strong { font-family: 'Fraunces', serif; color: #F4BA52; font-size: 14px; }
+
+  .shelf-rail-live {
+    margin-top: 16px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #4A4846 0%, #2C2A28 50%, #1F1D1C 100%);
+    border-top: 2px solid rgba(255,255,255,0.2);
+    padding: 7px 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .ticket-live {
+    background: #FAF8F2;
+    color: #161412;
+    border-radius: 5px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 4px solid var(--gold);
+  }
+  .ticket-live strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .ticket-live small { font-size: 9px; display: block; color: #555; text-align: right; }
+
+  /* Inspector Drawer */
+  .inspector-panel {
+    margin-top: 24px;
+    background: #171513;
+    border: 1px solid rgba(232,155,37,0.32);
+    border-radius: 20px;
+    padding: 26px;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .insp-photo {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-dark);
+    position: relative;
+  }
+  .insp-photo img { width: 100%; height: 250px; object-fit: cover; display: block; }
+  .insp-specs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .is-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .is-box small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .is-box strong {
+    display: block;
+    font-size: 14px;
+    color: var(--bone);
+    margin-top: 3px;
+  }
+
+  /* ── Investment Estimator ── */
+  .est-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .est-card {
+    background: var(--ivory);
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .est-phase {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .est-phase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .est-phase-head label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .est-phase-head input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #161412;
+    cursor: pointer;
+  }
+  .est-sub-rows {
+    margin-top: 10px;
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .est-sub-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: #4D453D;
+  }
+  .addon-check {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(22,20,18,0.09);
+    cursor: pointer;
+  }
+  .addon-check:last-child { border-bottom: none; }
+  .addon-check input { width: 17px; height: 17px; accent-color: #C94E28; margin-top: 2px; cursor: pointer; }
+  .summary-box {
+    background: #161412;
+    color: var(--bone);
+    border-radius: 18px;
+    padding: 26px;
+    border-top: 4px solid var(--gold);
+  }
+  .sum-total {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 54px;
+    line-height: 1;
+    color: var(--gold);
+    margin: 8px 0 4px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #161412;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    background: #0B0A09;
+    border-top: 1px solid var(--border-dark);
+    padding: 36px 0;
+    font-size: 13px;
+    color: #9A9185;
+  }
+
+  @media (max-width: 1080px) {
+    .pillars-5 { grid-template-columns: repeat(2, 1fr); }
+    .strategy-top, .terr-grid, .vi-grid, .est-grid, .inspector-panel { grid-template-columns: 1fr; }
+    .shelf-4, .shelf-rail-live, .tester-skus { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    .pillars-5, .shelf-4, .shelf-rail-live, .tester-skus, .insp-specs, .swatches-5 { grid-template-columns: 1fr; }
+    .name-btn { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="nav-brand" href="#top">
+      <span class="nav-dot"></span>
+      <div>
+        <span>BE CAMPBELL</span>
+        <small>Filled Meat Masterbrand Pitch</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#strategy">01 Strategy</a></li>
+      <li><a href="#naming">02 Naming Territories</a></li>
+      <li><a href="#visuals">03 Visual Identities</a></li>
+      <li><a href="#shelf">04 Interactive 4-SKU Shelf</a></li>
+      <li><a href="#investment">05 Timeline &amp; Costing</a></li>
+    </ul>
+    <a class="nav-cta" href="#shelf">Test Both Concepts Live →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <img class="hero-bg" src="assets/cover-hero-cut.jpg" alt="Char-grilled beef burger sliced open showing molten aged cheddar core" />
+  <div class="hero-scrim"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-pill">Australia's First Co-Extruded Filled Meat Range</div>
+      <h1>FLAVOUR BUILT<br><span>RIGHT INSIDE.</span></h1>
+      <p>A complete Masterbrand strategy, two genuinely distinct creative territories, and a scalable Coles &amp; Woolworths chilled packaging architecture crafted for BE Campbell Australia.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#shelf">Explore Interactive 4-SKU Shelf</a>
+        <a class="btn-ghost" href="#investment">View 10-Week Plan &amp; AUD Costing</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="hm-card"><strong>2</strong><span>Distinct Naming &amp;<br>Visual Territories</span></div>
+        <div class="hm-card"><strong>4+</strong><span>Proteins &amp; Formats<br>Built to Scale</span></div>
+        <div class="hm-card"><strong>&lt;3.5s</strong><span>Chilled Aisle<br>Shelf-Stop Clarity</span></div>
+        <div class="hm-card"><strong>10 WKS</strong><span>Strategy-to-Print<br>Launch Roadmap</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PHASE 1: STRATEGY -->
+<section class="block" id="strategy">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Phase 01 · Strategic Foundation</span>
+        <h2>Masterbrand Purpose, Positioning &amp; Five Pillars</h2>
+      </div>
+      <p>Engineered for Coles &amp; Woolworths chilled meat aisles — ensuring cheese is the delicious launch door-opener, never the boundary of the brand.</p>
+    </div>
+
+    <div class="strategy-top">
+      <div class="card-dark">
+        <span class="eyebrow">Brand Purpose</span>
+        <p style="font-size:19px;font-weight:600;color:var(--bone);margin-top:8px;line-height:1.45;">To elevate everyday Australian weeknight dinners by sealing chef-crafted flavour directly inside butcher-grade Australian meat — delivering effortless restaurant indulgence in 10 minutes.</p>
+        <hr style="border:none;border-top:1px solid var(--border-dark);margin:20px 0;">
+        <span class="eyebrow">Positioning Statement</span>
+        <p style="font-size:14.5px;color:#C6BDB0;margin-top:8px;">For flavour-hungry Australian households tired of dry, predictable chilled meats, BE Campbell's new Masterbrand is Australia's first co-extruded filled-meat range that locks generous molten culinary centres inside real cuts — scaling seamlessly across proteins, sauces, compound butters, glazes, and world flavours.</p>
+      </div>
+      <div class="card-dark">
+        <span class="eyebrow">Brand Personality</span>
+        <p style="font-size:14px;color:var(--muted);margin-top:6px;">Balances authentic Australian butcher provenance with modern midweek culinary indulgence.</p>
+        <div class="traits-grid">
+          <div class="trait-pill"><strong>Confident Craft</strong><span>Butcher credibility, never novelty snack</span></div>
+          <div class="trait-pill"><strong>Unapologetically Appetising</strong><span>Sensory, warm, first-cut anticipation</span></div>
+          <div class="trait-pill"><strong>Everyday Clever</strong><span>Big chef payoff, zero messy prep</span></div>
+          <div class="trait-pill"><strong>Proudly Australian</strong><span>Straight-talking local meat provenance</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars-5">
+      <div class="pillar-tile">
+        <div>
+          <span class="mono" style="font-size:26px;font-weight:800;color:rgba(246,241,231,0.28);">01</span>
+          <h3>Product Differentiation</h3>
+          <p>Owns the co-extruded filled-core breakthrough as a clear category first — never confused with dry mixed-in patties.</p>
+        </div>
+        <div class="pillar-tag">True Sealed Core</div>
+      </div>
+      <div class="pillar-tile">
+        <div>
+          <span class="mono" style="font-size:26px;font-weight:800;color:rgba(246,241,231,0.28);">02</span>
+          <h3>Appetite Appeal</h3>
+          <p>Macro cross-section food styling heroes the moment molten cheddar, herb butter, or smoky BBQ glaze breaks out of charred sear marks.</p>
+        </div>
+        <div class="pillar-tag">Macro Cut Reveal</div>
+      </div>
+      <div class="pillar-tile">
+        <div>
+          <span class="mono" style="font-size:26px;font-weight:800;color:rgba(246,241,231,0.28);">03</span>
+          <h3>Discovery</h3>
+          <p>Cheese is the launch hero, not the ceiling. Invites repeat trial across compound butters, caramelised glazes, and spiced world cheeses.</p>
+        </div>
+        <div class="pillar-tag">Beyond Cheddar</div>
+      </div>
+      <div class="pillar-tile">
+        <div>
+          <span class="mono" style="font-size:26px;font-weight:800;color:rgba(246,241,231,0.28);">04</span>
+          <h3>Convenience</h3>
+          <p>Pan, BBQ, or air-fryer ready in 10 minutes with zero stuffing mess or extra sauces needed — winning 5pm weeknight dinners.</p>
+        </div>
+        <div class="pillar-tag">Ready In 10 Mins</div>
+      </div>
+      <div class="pillar-tile">
+        <div>
+          <span class="mono" style="font-size:26px;font-weight:800;color:rgba(246,241,231,0.28);">05</span>
+          <h3>Scalability</h3>
+          <p>Modular Masterbrand built to flex across Beef, Pork, Chicken &amp; Lamb in Burgers, Meatballs, Rissoles, Koftas &amp; skewers.</p>
+        </div>
+        <div class="pillar-tag">4+ Proteins &amp; Cuts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 1B: NAMING TERRITORIES -->
+<section class="block block--light" id="naming">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow" style="color:#B43D1B;">Phase 01 · Interactive Naming Explorer</span>
+        <h2>Two Naming Territories — Click Any Name to Stress-Test Across SKUs</h2>
+      </div>
+      <p>Eight original, supermarket-ready Australian Masterbrand options across two distinct strategic directions. Click any name below to see how it reads across all 4 launch &amp; roadmap SKUs.</p>
+    </div>
+
+    <div class="terr-grid">
+      <!-- Territory 1 -->
+      <div class="terr-box terr-box--1">
+        <span class="eyebrow">Territory 01 · Hero: Filled Product &amp; Flavour Within</span>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;text-transform:uppercase;margin-top:4px;">The Architecture of Flavour</h3>
+        <p style="font-size:13.5px;color:#B7AEA2;margin-bottom:14px;">Bold, unmistakable culinary craft engineered for instant 2-metre comprehension in chilled retail.</p>
+
+        <button class="name-btn active" data-name="CORECRAFT" data-tagline="Flavour Built Right In." data-why="Overall Hero Recommendation — 2-syllable butcher authority with unmistakable filled-core clarity and infinite protein scalability.">
+          <div>
+            <div class="nb-word">CORECRAFT</div>
+            <span class="nb-tag nb-tag--gold">★ Overall Hero</span>
+          </div>
+          <div style="font-size:13px;color:#D2C9BC;">Precision-built flavour sealed inside butcher-grade Australian meat. Scales seamlessly across cheese, herb butter, sauces &amp; world spices.</div>
+        </button>
+
+        <button class="name-btn" data-name="CENTREPIECE" data-tagline="Dinner's Best Part Is Inside." data-why="Distinctively Australian spelling ('Centre') bridging rich filled centres with effortless dinner-table appeal.">
+          <div>
+            <div class="nb-word">CENTREPIECE</div>
+            <span class="nb-tag nb-tag--muted1">Warm AU Spelling</span>
+          </div>
+          <div style="font-size:13px;color:#D2C9BC;">Clever double meaning: rich culinary centre inside every cut + the effortless centrepiece of tonight's dinner plate.</div>
+        </button>
+
+        <button class="name-btn" data-name="CENTRECUT" data-tagline="Prime Cut. Rich Core." data-why="Classic Australian butcher provenance reimagined for co-extruded filled meats.">
+          <div>
+            <div class="nb-word">CENTRECUT</div>
+            <span class="nb-tag nb-tag--muted1">Butcher Heritage</span>
+          </div>
+          <div style="font-size:13px;color:#D2C9BC;">Reinvents classic Australian butcher language ("centre-cut") to communicate prime meat quality + flavour at the heart.</div>
+        </button>
+
+        <button class="name-btn" data-name="FULLCORE" data-tagline="Packed Full of Real Flavour." data-why="Punchy, straight-talking Australian value cue with bold shelf energy.">
+          <div>
+            <div class="nb-word">FULLCORE</div>
+            <span class="nb-tag nb-tag--muted1">Bold Challenger</span>
+          </div>
+          <div style="font-size:13px;color:#D2C9BC;">Direct, generous promise of abundant edge-to-edge filling with strong visual standout on dark chilled trays.</div>
+        </button>
+      </div>
+
+      <!-- Territory 2 -->
+      <div class="terr-box terr-box--2">
+        <span class="eyebrow" style="color:var(--terracotta);">Territory 02 · Hero: Indulgence, Anticipation &amp; The Reveal</span>
+        <h3 style="font-family:'Fraunces',serif;font-weight:700;font-size:29px;margin-top:4px;">The Theatre of the First Cut</h3>
+        <p style="font-size:13.5px;color:#645A52;margin-bottom:14px;">Emotional, sensory break-open theatre celebrating the exact moment knife meets charred crust.</p>
+
+        <button class="name-btn" data-name="First Cut" data-tagline="Cut Open Something Better." data-why="Territory 2 Hero — captures both butcher prestige and the visceral sensory moment warm flavour reveals itself.">
+          <div>
+            <div class="nb-word">First Cut</div>
+            <span class="nb-tag nb-tag--t2">★ Territory Hero</span>
+          </div>
+          <div style="font-size:13px;color:#453B33;">Dual meaning of prime butcher cut + the unforgettable table-side moment knife breaks seared crust to unleash warm flavour.</div>
+        </button>
+
+        <button class="name-btn" data-name="Sear &amp; Reveal" data-tagline="Crisp Outside. Molten Inside." data-why="Owns the entire 10-minute weeknight cooking ritual in three unmistakable words.">
+          <div>
+            <div class="nb-word">Sear &amp; Reveal</div>
+            <span class="nb-tag nb-tag--muted2">Cooking Ritual</span>
+          </div>
+          <div style="font-size:13px;color:#453B33;">Tells the complete sensory story: caramelized pan-sear on the outside, warm culinary theatre waiting inside.</div>
+        </button>
+
+        <button class="name-btn" data-name="Split &amp; Savour" data-tagline="Every Bite Worth Breaking Into." data-why="Rhythmic, joyful, family-friendly sensory invitation with strong video and sampling appeal.">
+          <div>
+            <div class="nb-word">Split &amp; Savour</div>
+            <span class="nb-tag nb-tag--muted2">Sensory Rhythm</span>
+          </div>
+          <div style="font-size:13px;color:#453B33;">Playful table-side invitation centred on the anticipation of slicing open dinner together.</div>
+        </button>
+
+        <button class="name-btn" data-name="Reveal Co." data-tagline="Real Flavour Hidden Inside." data-why="Contemporary Melbourne/Sydney artisan food-maker stamp ready to flex across proteins and aisles.">
+          <div>
+            <div class="nb-word">Reveal Co.</div>
+            <span class="nb-tag nb-tag--muted2">Modern Maker</span>
+          </div>
+          <div style="font-size:13px;color:#453B33;">Clean modern culinary house built around flavour discovery sealed inside everyday cuts.</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live SKU Architecture Stress-Tester -->
+    <div class="name-tester">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="eyebrow">Live Masterbrand Range Stress-Test</span>
+          <h3 id="testerHeading" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:32px;text-transform:uppercase;margin-top:3px;">CORECRAFT — "Flavour Built Right In."</h3>
+        </div>
+        <div id="testerWhy" style="font-size:13px;color:#CFC6B9;max-width:560px;">Overall Hero Recommendation — 2-syllable butcher authority with unmistakable filled-core clarity and infinite protein scalability.</div>
+      </div>
+      <div class="tester-skus">
+        <div class="ts-pill"><strong class="dyn-brand">CORECRAFT</strong><span>Aged Cheddar Filled Beef Burgers · 400g</span></div>
+        <div class="ts-pill"><strong class="dyn-brand">CORECRAFT</strong><span>Roasted Garlic &amp; Herb Butter Pork &amp; Veal Meatballs · 360g</span></div>
+        <div class="ts-pill"><strong class="dyn-brand">CORECRAFT</strong><span>Caramelised Onion &amp; Smoky BBQ Beef Rissoles · 400g</span></div>
+        <div class="ts-pill"><strong class="dyn-brand">CORECRAFT</strong><span>Spiced Harissa &amp; Whipped Feta Lamb Koftas · 360g</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 2A: TWO VISUAL IDENTITIES -->
+<section class="block" id="visuals">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Phase 02 · Dual Visual Identity Exploration</span>
+        <h2>Concept 1 (CORECRAFT) vs Concept 2 (First Cut)</h2>
+      </div>
+      <p>Click any colour swatch to copy its HEX code. Both systems are production-ready vector identities engineered for Coles &amp; Woolworths chilled fixtures.</p>
+    </div>
+
+    <div class="vi-grid">
+      <!-- Concept 1 -->
+      <div class="vi-card vi-card--1">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <span class="eyebrow">Concept 01 · Territory 1</span>
+            <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase;">CORECRAFT — Modern Gastro-Butcher</h3>
+          </div>
+          <span class="nb-tag nb-tag--gold" style="padding:6px 11px;font-size:10px;">★ Recommended</span>
+        </div>
+
+        <div class="vi-logo-box">
+          <svg width="420" height="104" viewBox="0 0 520 122" fill="none">
+            <g transform="translate(56, 0)">
+              <text x="0" y="76" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="86" fill="#F6F1E7" letter-spacing="2">C</text>
+              <g transform="translate(75, 44)">
+                <path d="M -21 15 A 26 26 0 0 1 15 -21" stroke="#F6F1E7" stroke-width="11"/>
+                <path d="M 21 -15 A 26 26 0 0 1 -15 21" stroke="#F6F1E7" stroke-width="11"/>
+                <circle cx="0" cy="0" r="11.5" fill="#E89B25"/>
+              </g>
+              <text x="114" y="76" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="86" fill="#F6F1E7" letter-spacing="3.2">RECRAFT</text>
+            </g>
+            <line x1="56" y1="98" x2="148" y2="98" stroke="#E89B25" stroke-width="2"/>
+            <text x="260" y="103" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="13" fill="#E89B25" letter-spacing="4">FILLED MEAT CO.</text>
+            <line x1="372" y1="98" x2="464" y2="98" stroke="#E89B25" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="swatches-5">
+          <button class="sw-btn" data-hex="#161412"><div class="sw-color" style="background:#161412;"></div><div class="sw-meta"><span class="sw-hex">#161412</span><span class="sw-lbl">Cast-Iron</span></div></button>
+          <button class="sw-btn" data-hex="#F6F1E7"><div class="sw-color" style="background:#F6F1E7;"></div><div class="sw-meta"><span class="sw-hex">#F6F1E7</span><span class="sw-lbl">Bone</span></div></button>
+          <button class="sw-btn" data-hex="#E89B25"><div class="sw-color" style="background:#E89B25;"></div><div class="sw-meta"><span class="sw-hex">#E89B25</span><span class="sw-lbl">Cheddar</span></div></button>
+          <button class="sw-btn" data-hex="#5B8C4A"><div class="sw-color" style="background:#5B8C4A;"></div><div class="sw-meta"><span class="sw-hex">#5B8C4A</span><span class="sw-lbl">Herb</span></div></button>
+          <button class="sw-btn" data-hex="#C9422B"><div class="sw-color" style="background:#C9422B;"></div><div class="sw-meta"><span class="sw-hex">#C9422B</span><span class="sw-lbl">Harissa</span></div></button>
+        </div>
+
+        <p style="font-size:13.5px;color:#C6BDB0;"><strong>Typography &amp; Graphic System:</strong> Barlow Condensed ExtraBold + Plus Jakarta Sans anchored by a 45° diagonal <strong>Flavour-Core Ribbon</strong> and sliced-core "O" emblem over high-contrast dark-slate macro photography.</p>
+      </div>
+
+      <!-- Concept 2 -->
+      <div class="vi-card vi-card--2">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <span class="eyebrow" style="color:var(--terracotta);">Concept 02 · Territory 2</span>
+            <h3 style="font-family:'Fraunces',serif;font-weight:700;font-size:27px;">First Cut — Warm Editorial Indulgence</h3>
+          </div>
+          <span class="nb-tag nb-tag--t2" style="padding:6px 11px;font-size:10px;">Alternative</span>
+        </div>
+
+        <div class="vi-logo-box">
+          <svg width="420" height="104" viewBox="0 0 520 128" fill="none">
+            <path d="M 150 18 Q 260 2 370 18" stroke="#C94E28" stroke-width="1.6" fill="none"/>
+            <text x="260" y="33" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="10" fill="#E69F22" letter-spacing="3.2">AUSTRALIAN TABLE</text>
+            <text x="242" y="92" text-anchor="end" font-family="'Fraunces', serif" font-weight="700" font-size="68" fill="#FAF3E8">First</text>
+            <g transform="translate(268, 72)">
+              <line x1="-13" y1="24" x2="13" y2="-24" stroke="#C94E28" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="5.5" fill="#E69F22"/>
+            </g>
+            <text x="292" y="92" text-anchor="start" font-family="'Fraunces', serif" font-style="italic" font-weight="700" font-size="68" fill="#F2B34B">Cut</text>
+            <text x="260" y="118" text-anchor="middle" font-family="'DM Sans', sans-serif" font-weight="600" font-size="11.5" fill="#D5C8BA" letter-spacing="3.6">THE FLAVOUR REVEAL INSIDE</text>
+          </svg>
+        </div>
+
+        <div class="swatches-5">
+          <button class="sw-btn" data-hex="#F7F0E4"><div class="sw-color" style="background:#F7F0E4;"></div><div class="sw-meta"><span class="sw-hex">#F7F0E4</span><span class="sw-lbl">Parchment</span></div></button>
+          <button class="sw-btn" data-hex="#231A15"><div class="sw-color" style="background:#231A15;"></div><div class="sw-meta"><span class="sw-hex">#231A15</span><span class="sw-lbl">Espresso</span></div></button>
+          <button class="sw-btn" data-hex="#C94E28"><div class="sw-color" style="background:#C94E28;"></div><div class="sw-meta"><span class="sw-hex">#C94E28</span><span class="sw-lbl">Terracotta</span></div></button>
+          <button class="sw-btn" data-hex="#E69F22"><div class="sw-color" style="background:#E69F22;"></div><div class="sw-meta"><span class="sw-hex">#E69F22</span><span class="sw-lbl">Saffron</span></div></button>
+          <button class="sw-btn" data-hex="#4D6B4A"><div class="sw-color" style="background:#4D6B4A;"></div><div class="sw-meta"><span class="sw-hex">#4D6B4A</span><span class="sw-lbl">Sage</span></div></button>
+        </div>
+
+        <p style="font-size:13.5px;color:#4C433B;"><strong>Typography &amp; Graphic System:</strong> Fraunces 700 + Expressive Italic paired with DM Sans, framed inside a warm oat-parchment sleeve and tactile <strong>Break-Open Arch Window</strong> that disrupts dark-tray category monotony.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 2B: INTERACTIVE 4-SKU CHILLED SHELF SIMULATOR -->
+<section class="block" id="shelf" style="background:#0B0A09;border-top:1px solid var(--border-dark);border-bottom:1px solid var(--border-dark);">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Phase 02 · Live Coles / Woolworths Shelf Simulator</span>
+        <h2>Flip Both Concepts Live Across All 4 Chilled SKUs</h2>
+      </div>
+      <p>Toggle between Concept 1 (CORECRAFT) and Concept 2 (First Cut) below, then click any pack on the shelf to inspect its retail architecture &amp; specs.</p>
+    </div>
+
+    <div class="shelf-controls">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;">Active Packaging Direction</div>
+        <div id="activeConceptDesc" style="font-size:13.5px;color:#D4CBC0;margin-top:2px;">Showing Concept 1 (CORECRAFT) — Matte Cast-Iron Slate + 45° Flavour-Core Bands</div>
+      </div>
+      <div class="concept-switcher">
+        <button class="cs-btn active" data-concept="c1">Concept 1 · CORECRAFT</button>
+        <button class="cs-btn" data-concept="c2">Concept 2 · First Cut</button>
+      </div>
+    </div>
+
+    <div class="shelf-cabinet-live">
+      <div class="shelf-4" id="shelfGrid"></div>
+      <div class="shelf-rail-live" id="shelfRail"></div>
+    </div>
+
+    <!-- Interactive Pack Inspector -->
+    <div class="inspector-panel" id="skuInspector">
+      <div class="insp-photo">
+        <img id="inspImg" src="assets/hero-cheddar-burger.jpg" alt="Selected SKU food photography" />
+      </div>
+      <div>
+        <span class="eyebrow" id="inspBadge">HERO LAUNCH SKU · CONCEPT 1</span>
+        <h3 id="inspTitle" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:40px;text-transform:uppercase;line-height:1;margin-top:6px;">Aged Cheddar Filled Beef Burgers</h3>
+        <p id="inspDesc" style="font-size:14.5px;color:#CFC6B9;margin-top:10px;"></p>
+        <div class="insp-specs">
+          <div class="is-box"><small>Pack Weight</small><strong id="inspWeight">400g · 4 Pack</strong></div>
+          <div class="is-box"><small>Cook Time</small><strong id="inspCook">10 Mins (Pan/BBQ/AF)</strong></div>
+          <div class="is-box"><small>Flavour Core Hex</small><strong id="inspHex">#E89B25 Gold</strong></div>
+          <div class="is-box"><small>Target AU RRP</small><strong id="inspPrice">$9.50 ($23.75/kg)</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 3: INTERACTIVE TIMELINE & INVESTMENT ESTIMATOR -->
+<section class="block block--light" id="investment">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow" style="color:#B43D1B;">Phase 03 · Indicative Timelines &amp; Itemised Investment</span>
+        <h2>10-Week Roadmap &amp; Interactive AUD Scope Estimator</h2>
+      </div>
+      <p>Toggle phases or optional add-ons below to model your preferred commissioning structure (e.g., Phase 1 standalone vs full 10-week launch package).</p>
+    </div>
+
+    <div class="est-grid">
+      <div class="est-card">
+        <div class="est-phase">
+          <div class="est-phase-head">
+            <label><input type="checkbox" class="cost-toggle" data-cost="7200" data-weeks="3" checked> Phase 1 — Brand Strategy, Naming &amp; Verbal Identity (Weeks 1–3)</label>
+            <span class="mono" style="font-weight:700;font-size:15px;">$7,200</span>
+          </div>
+          <div class="est-sub-rows">
+            <div class="est-sub-row"><span>Category Audit, Brand Purpose, Positioning, 5 Pillars &amp; Personality</span><span class="mono">$2,800</span></div>
+            <div class="est-sub-row"><span>2 Naming Territories (8 Names) + IP Australia Class 29 Pre-Screening</span><span class="mono">$2,600</span></div>
+            <div class="est-sub-row"><span>Verbal Identity, Taglines, On-Pack Claims &amp; Tone of Voice Guide</span><span class="mono">$1,800</span></div>
+          </div>
+        </div>
+
+        <div class="est-phase">
+          <div class="est-phase-head">
+            <label><input type="checkbox" class="cost-toggle" data-cost="11400" data-weeks="4" checked> Phase 2 — Visual Identity &amp; 4-SKU Packaging System (Weeks 4–7)</label>
+            <span class="mono" style="font-weight:700;font-size:15px;">$11,400</span>
+          </div>
+          <div class="est-sub-rows">
+            <div class="est-sub-row"><span>2 Distinct Visual Identity Directions (Vector Wordmarks, Palettes, Type, Assets)</span><span class="mono">$5,200</span></div>
+            <div class="est-sub-row"><span>Hero Launch SKU Front-of-Pack Packaging Architecture</span><span class="mono">$3,400</span></div>
+            <div class="est-sub-row"><span>3 Roadmap Flavour Extensions &amp; Chilled Shelf-Blocking Planogram</span><span class="mono">$2,800</span></div>
+          </div>
+        </div>
+
+        <div class="est-phase" style="border-bottom:none;">
+          <div class="est-phase-head">
+            <label><input type="checkbox" class="cost-toggle" data-cost="6200" data-weeks="3" checked> Phase 3 — Print-Ready Artwork Rollout &amp; Toolkit (Weeks 8–10)</label>
+            <span class="mono" style="font-weight:700;font-size:15px;">$6,200</span>
+          </div>
+          <div class="est-sub-rows">
+            <div class="est-sub-row"><span>4-SKU Print-Ready Die-Line Mechanicals (CMYK/Spot, FSANZ NIP &amp; GS1)</span><span class="mono">$3,800</span></div>
+            <div class="est-sub-row"><span>Masterbrand Quick-Start Guide (20 pp) &amp; Coles/Woolworths Buyer Deck Assets</span><span class="mono">$2,400</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="est-card" style="padding:20px 22px;">
+          <span class="eyebrow" style="color:#B43D1B;margin-bottom:6px;">Optional Add-Ons (Toggle to Include)</span>
+          <label class="addon-check">
+            <div style="display:flex;gap:10px;"><input type="checkbox" class="cost-toggle" data-cost="8000" data-weeks="0"><div><strong style="display:block;font-size:13.5px;">Commercial Studio Food Photography (4 SKUs)</strong><span style="font-size:12px;color:#625950;">Styling, lighting &amp; high-res retouching (est. mid-range $6.5k–$9.5k)</span></div></div>
+            <span class="mono" style="font-size:13px;font-weight:700;color:#B43D1B;">+$8,000</span>
+          </label>
+          <label class="addon-check">
+            <div style="display:flex;gap:10px;"><input type="checkbox" class="cost-toggle" data-cost="2400" data-weeks="0"><div><strong style="display:block;font-size:13.5px;">Photorealistic 3D Pack Renders</strong><span style="font-size:12px;color:#625950;">Trade sell-in angles + 3D refrigerated shelf render</span></div></div>
+            <span class="mono" style="font-size:13px;font-weight:700;color:#B43D1B;">+$2,400</span>
+          </label>
+          <label class="addon-check">
+            <div style="display:flex;gap:10px;"><input type="checkbox" class="cost-toggle" data-cost="3200" data-weeks="0"><div><strong style="display:block;font-size:13.5px;">Comprehensive Brand Book (40+ pp)</strong><span style="font-size:12px;color:#625950;">POS, digital/social templates, OOH &amp; packaging spec</span></div></div>
+            <span class="mono" style="font-size:13px;font-weight:700;color:#B43D1B;">+$3,200</span>
+          </label>
+          <label class="addon-check">
+            <div style="display:flex;gap:10px;"><input type="checkbox" class="cost-toggle" data-cost="1400" data-weeks="0"><div><strong style="display:block;font-size:13.5px;">On-Site Printer Press Check (Sydney)</strong><span style="font-size:12px;color:#625950;">Colour proofing supervision &amp; print sign-off</span></div></div>
+            <span class="mono" style="font-size:13px;font-weight:700;color:#B43D1B;">+$1,400</span>
+          </label>
+        </div>
+
+        <div class="summary-box">
+          <span class="eyebrow">Estimated Engagement Total</span>
+          <div class="sum-total" id="estTotal">AUD $24,800</div>
+          <div id="estMeta" style="font-size:13px;color:#BFB6A9;">Ex. GST · <strong style="color:var(--bone);" id="estIncGst">AUD $27,280 inc. GST</strong> · Indicative Duration: <strong style="color:var(--gold);" id="estWeeks">10 Weeks</strong></div>
+          <p style="font-size:12.5px;color:#9E9588;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-dark);">Milestone Billing: 40% Kickoff · 40% Gate 2 Pack Approval · 20% Print Release. Additional future SKUs priced transparently at $950 / SKU.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div><strong style="color:var(--bone);">BE Campbell Australia</strong> · Filled Meat Masterbrand Strategy &amp; Packaging Pitch</div>
+    <div class="mono" style="font-size:11.5px;">CONCEPT 1: CORECRAFT &nbsp;|&nbsp; CONCEPT 2: FIRST CUT</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+const SKUS = [
+  {
+    id: 'burger',
+    badge: 'LAUNCH HERO',
+    flavour: 'AGED CHEDDAR',
+    flavourShort: 'Aged Cheddar Filled',
+    format: 'BEEF BURGERS',
+    formatTitle: 'Beef Burgers',
+    fullTitle: 'Aged Cheddar Filled Beef Burgers',
+    img: 'assets/hero-cheddar-burger.jpg',
+    weight: '400g',
+    pack: '4 Pack',
+    cook: '10 Mins · Pan / BBQ / Air Fryer',
+    timeShort: '10 MIN',
+    bandBg: 'linear-gradient(105deg, #E89B25 0%, #F2B241 100%)',
+    bandText: '#141210',
+    accent: '#E89B25',
+    hexLabel: '#E89B25 Vintage Gold',
+    price: '$9.50',
+    unit: '$23.75 / kg',
+    ticketName: 'CHEDDAR BEEF BURGERS 400G',
+    desc: 'Hero launch anchor introducing Australian shoppers to the sealed molten flavour core. Thick char-grilled Australian beef surrounding rich vintage cheddar that stays molten inside without burning on the grill.'
+  },
+  {
+    id: 'meatballs',
+    badge: 'ROADMAP 01',
+    flavour: 'ROASTED GARLIC & HERB BUTTER',
+    flavourShort: 'Garlic & Herb Butter Filled',
+    format: 'PORK & VEAL MEATBALLS',
+    formatTitle: 'Pork & Veal Meatballs',
+    fullTitle: 'Roasted Garlic & Herb Butter Filled Pork & Veal Meatballs',
+    img: 'assets/sku-garlic-meatballs.jpg',
+    weight: '360g',
+    pack: '12 Pack',
+    cook: '12 Mins · Pan / Oven / Air Fryer',
+    timeShort: '12 MIN',
+    bandBg: 'linear-gradient(105deg, #5A8E49 0%, #74AB61 100%)',
+    bandText: '#FFFBF4',
+    accent: '#5B8C4A',
+    hexLabel: '#5B8C4A Roasted Herb',
+    price: '$9.00',
+    unit: '$25.00 / kg',
+    ticketName: 'GARLIC BUTTER MEATBALLS 360G',
+    desc: 'Proves the Masterbrand effortlessly scales beyond cheese and beef. Plump Australian pork & veal meatballs infused with an aromatic compound butter centre that self-bastes the meat from within.'
+  },
+  {
+    id: 'rissoles',
+    badge: 'ROADMAP 02',
+    flavour: 'CARAMELISED ONION & SMOKY BBQ',
+    flavourShort: 'Caramelised Onion & BBQ Filled',
+    format: 'BEEF RISSOLES',
+    formatTitle: 'Beef Rissoles',
+    fullTitle: 'Caramelised Onion & Smoky BBQ Filled Beef Rissoles',
+    img: 'assets/sku-bbq-rissoles.jpg',
+    weight: '400g',
+    pack: '4 Pack',
+    cook: '10 Mins · BBQ / Pan',
+    timeShort: '10 MIN',
+    bandBg: 'linear-gradient(105deg, #B84326 0%, #D45838 100%)',
+    bandText: '#FFFBF4',
+    accent: '#B84326',
+    hexLabel: '#B84326 Smoky Mahogany',
+    price: '$9.50',
+    unit: '$23.75 / kg',
+    ticketName: 'ONION BBQ RISSOLES 400G',
+    desc: 'Reimagines an Australian family staple for the modern backyard BBQ. Deep mahogany slow-caramelised onions folded with smoky hickory glaze — eliminating dry rissoles and bottle-sauce clutter.'
+  },
+  {
+    id: 'koftas',
+    badge: 'ROADMAP 03',
+    flavour: 'SPICED HARISSA & WHIPPED FETA',
+    flavourShort: 'Harissa & Whipped Feta Filled',
+    format: 'LAMB KOFTAS',
+    formatTitle: 'Lamb Koftas',
+    fullTitle: 'Spiced Harissa & Whipped Feta Filled Lamb Koftas',
+    img: 'assets/sku-harissa-koftas.jpg',
+    weight: '360g',
+    pack: '6 Pack',
+    cook: '10 Mins · BBQ / Grill / Air Fryer',
+    timeShort: '10 MIN',
+    bandBg: 'linear-gradient(105deg, #D43F33 0%, #E85A4B 100%)',
+    bandText: '#FFFBF4',
+    accent: '#D43F33',
+    hexLabel: '#D43F33 Harissa Crimson',
+    price: '$10.00',
+    unit: '$27.78 / kg',
+    ticketName: 'HARISSA FETA KOFTAS 360G',
+    desc: 'Unlocks high-margin Mediterranean & world-flavour discovery across Australian lamb. High-contrast crimson harissa swirled through whipped feta creates unmistakable appetite theatre.'
+  }
+];
+
+let currentConcept = 'c1';
+let selectedSkuIdx = 0;
+
+function renderShelf() {
+  const grid = document.getElementById('shelfGrid');
+  const rail = document.getElementById('shelfRail');
+  const brandPrefix = currentConcept === 'c1' ? 'CORECRAFT' : 'FIRST CUT';
+
+  grid.innerHTML = SKUS.map((sku, idx) => {
+    const selClass = idx === selectedSkuIdx ? 'selected' : '';
+    if (currentConcept === 'c1') {
+      return `
+        <div class="sku-tray ${selClass}" data-idx="${idx}">
+          <div class="sku-sleeve">
+            <div class="c1-top">
+              <svg width="132" height="22" viewBox="0 0 280 46" fill="none">
+                <text x="0" y="38" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="44" fill="#F6F1E7" letter-spacing="1.5">C</text>
+                <g transform="translate(38, 22)">
+                  <path d="M -10 7 A 13 13 0 0 1 7 -10" stroke="#F6F1E7" stroke-width="5.5"/>
+                  <path d="M 10 -7 A 13 13 0 0 1 -7 10" stroke="#F6F1E7" stroke-width="5.5"/>
+                  <circle cx="0" cy="0" r="6" fill="${sku.accent}"/>
+                </g>
+                <text x="58" y="38" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="44" fill="#F6F1E7" letter-spacing="1.8">RECRAFT</text>
+              </svg>
+              <span class="c1-badge">${sku.badge}</span>
+            </div>
+            <div class="c1-band" style="background:${sku.bandBg};color:${sku.bandText};">
+              <small>Filled With</small>
+              <strong>${sku.flavour}</strong>
+            </div>
+            <div class="c1-format">${sku.format}</div>
+            <div class="pack-img-wrap"><img src="${sku.img}" alt="${sku.fullTitle}" /></div>
+            <div class="c1-foot">
+              <span><strong>${sku.weight}</strong> · ${sku.pack}</span>
+              <span class="c1-time">${sku.timeShort}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="sku-tray ${selClass}" data-idx="${idx}">
+          <div class="sku-sleeve mode-c2">
+            <div class="c2-top">
+              <div class="c2-logo">First <em>Cut</em></div>
+              <div class="c2-flavour" style="color:${sku.accent === '#E89B25' ? '#B4690E' : sku.accent};">${sku.flavourShort}</div>
+              <div class="c2-format">${sku.formatTitle}</div>
+            </div>
+            <div class="c2-arch" style="border-color:${sku.accent};">
+              <img src="${sku.img}" alt="${sku.fullTitle}" />
+            </div>
+            <div class="c2-foot">
+              <span><strong>${sku.weight}</strong> · ${sku.pack}</span>
+              <span class="mono" style="font-size:9px;color:#F4BA52;">${sku.timeShort}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }).join('');
+
+  rail.innerHTML = SKUS.map(sku => `
+    <div class="ticket-live" style="border-left-color:${sku.accent};">
+      <div style="font-size:9px;font-weight:800;line-height:1.15;max-width:140px;">${brandPrefix} ${sku.ticketName}</div>
+      <div><strong>${sku.price}</strong><small>${sku.unit}</small></div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.sku-tray').forEach(el => {
+    el.addEventListener('click', () => {
+      selectedSkuIdx = Number(el.dataset.idx);
+      renderShelf();
+      renderInspector();
+    });
+  });
+}
+
+function renderInspector() {
+  const sku = SKUS[selectedSkuIdx];
+  const conceptLabel = currentConcept === 'c1' ? 'CONCEPT 1 · CORECRAFT' : 'CONCEPT 2 · FIRST CUT';
+  document.getElementById('inspImg').src = sku.img;
+  document.getElementById('inspBadge').textContent = `${sku.badge} · ${conceptLabel}`;
+  document.getElementById('inspTitle').textContent = `${currentConcept === 'c1' ? 'CORECRAFT' : 'First Cut'} — ${sku.fullTitle}`;
+  document.getElementById('inspDesc').textContent = sku.desc;
+  document.getElementById('inspWeight').textContent = `${sku.weight} · ${sku.pack}`;
+  document.getElementById('inspCook').textContent = sku.cook;
+  document.getElementById('inspHex').textContent = sku.hexLabel;
+  document.getElementById('inspPrice').textContent = `${sku.price} (${sku.unit})`;
+}
+
+document.querySelectorAll('.cs-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cs-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentConcept = btn.dataset.concept;
+    document.getElementById('activeConceptDesc').textContent = currentConcept === 'c1'
+      ? 'Showing Concept 1 (CORECRAFT) — Matte Cast-Iron Slate + 45° Flavour-Core Bands'
+      : 'Showing Concept 2 (First Cut) — Warm Oat Parchment + Break-Open Editorial Arch';
+    renderShelf();
+    renderInspector();
+  });
+});
+
+// Naming tester interaction
+document.querySelectorAll('.name-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.name-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const name = btn.dataset.name;
+    document.getElementById('testerHeading').textContent = `${name} — "${btn.dataset.tagline}"`;
+    document.getElementById('testerWhy').textContent = btn.dataset.why;
+    document.querySelectorAll('.dyn-brand').forEach(el => el.textContent = name);
+  });
+});
+
+// Copy HEX swatches
+const toast = document.getElementById('toast');
+let toastTimer;
+document.querySelectorAll('.sw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const hex = btn.dataset.hex;
+    navigator.clipboard?.writeText(hex);
+    toast.textContent = `Copied ${hex}`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+});
+
+// Interactive Budget Calculator
+function recalcBudget() {
+  let total = 0;
+  let weeks = 0;
+  document.querySelectorAll('.cost-toggle:checked').forEach(cb => {
+    total += Number(cb.dataset.cost);
+    weeks += Number(cb.dataset.weeks);
+  });
+  const incGst = Math.round(total * 1.1);
+  document.getElementById('estTotal').textContent = `AUD $${total.toLocaleString()}`;
+  document.getElementById('estIncGst').textContent = `AUD $${incGst.toLocaleString()} inc. GST`;
+  document.getElementById('estWeeks').textContent = weeks > 0 ? `${weeks} Weeks` : 'Custom Add-Ons';
+}
+document.querySelectorAll('.cost-toggle').forEach(cb => cb.addEventListener('change', recalcBudget));
+
+renderShelf();
+renderInspector();
+recalcBudget();
+</script>
+</body>
+</html>
