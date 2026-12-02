@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-motion="auto">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>404 — This page hasn't been built yet | Freelancer</title>
+ <meta name="description" content="Looks like nobody posted a project for this URL. Want it built? Millions of skilled freelancers are ready to turn this 404 into something real." />
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+ <style>
+  /* Freelancer.com 404 — Lightweight Inline SVG + CSS (~40.9 KB raw / ~10.5 KB gzipped, Zero Dependencies) */
+  :root {
+   --fl-pink: #E60278;
+   --fl-pink-hover: #C80067;
+   --fl-blue: #1772EB;
+   --fl-gold: #E1B000;
+   --fl-yellow: #FFD747;
+   --bg-page: #FFFFFF;
+   --bg-subtle: #F7F8FA;
+   --bg-input: #FFFFFF;
+   --bg-pill: rgba(255,255,255,0.92);
+   --border-subtle: #E2E8F0;
+   --ink-primary: #12151B;
+   --ink-secondary: #4B5563;
+   --ink-muted: #64748B;
+   --link-color: #1772EB;
+   --link-hover: #0C56BC;
+   --grid-line: rgba(23,114,235,0.10);
+   --grid-axis: rgba(100,116,139,0.34);
+   --bp-fill: rgba(23,114,235,0.065);
+   --bp-slot: rgba(255,215,71,0.16);
+   --bp-stroke: #1772EB;
+   --bp-node: #FFFFFF;
+   --primer-front: #E2E8F0;
+   --primer-top: #F1F5F9;
+   --crane-metal: #64748B;
+   --crane-dark: #334155;
+   --shadow-gnd: rgba(18,21,27,0.09);
+   --dim-text: #64748B;
+   --ring-hole: #FFFFFF;
+   --shadow-cta: 0 8px 22px -6px rgba(230,2,120,0.45);
+   --shadow-cta-h: 0 12px 28px -6px rgba(230,2,120,0.58);
+   --shadow-card: 0 4px 16px -4px rgba(18,21,27,0.07);
+   --shadow-pill: 0 6px 20px -4px rgba(18,21,27,0.12);
+   --focus-ring: 0 0 0 3px rgba(23,114,235,0.35);
+  }
+  [data-theme="dark"] {
+   --bg-page: #0E121B;
+   --bg-subtle: #141A27;
+   --bg-input: #141B29;
+   --bg-pill: rgba(22,29,44,0.92);
+   --border-subtle: #253047;
+   --ink-primary: #F8FAFC;
+   --ink-secondary: #CBD5E1;
+   --ink-muted: #94A3B8;
+   --link-color: #60A5FA;
+   --link-hover: #93C5FD;
+   --grid-line: rgba(96,165,250,0.13);
+   --grid-axis: rgba(148,163,184,0.34);
+   --bp-fill: rgba(56,163,255,0.10);
+   --bp-slot: rgba(255,215,71,0.16);
+   --bp-stroke: #4EA3FF;
+   --bp-node: #0E121B;
+   --primer-front: #26324A;
+   --primer-top: #334260;
+   --crane-metal: #94A3B8;
+   --crane-dark: #CBD5E1;
+   --shadow-gnd: rgba(0,0,0,0.42);
+   --dim-text: #94A3B8;
+   --ring-hole: #0E121B;
+   --shadow-cta: 0 8px 26px -4px rgba(230,2,120,0.55);
+   --shadow-cta-h: 0 14px 32px -4px rgba(230,2,120,0.68);
+   --shadow-card: 0 6px 20px -4px rgba(0,0,0,0.35);
+   --shadow-pill: 0 8px 24px -4px rgba(0,0,0,0.45);
+   --focus-ring: 0 0 0 3px rgba(96,165,250,0.45);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+   font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+   background-color: var(--bg-page);
+   background-image: radial-gradient(920px 420px at 50% 0%, var(--bg-subtle) 0%, transparent 72%);
+   color: var(--ink-primary);
+   line-height: 1.5;
+   -webkit-font-smoothing: antialiased;
+   display: flex;
+   flex-direction: column;
+   min-height: 100vh;
+   transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font-family: inherit; }
+  :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  /* Header + Discreet Demo Preview Pill */
+  .site-header {
+   width: 100%; max-width: 1280px; margin: 0 auto;
+   padding: 16px 28px 6px;
+   display: flex; align-items: center; justify-content: space-between; gap: 16px;
+   position: relative; z-index: 20;
+  }
+  .brand-link { display: inline-flex; align-items: center; padding: 4px 6px; margin-left: -6px; border-radius: 8px; transition: opacity 0.2s; }
+  .brand-link:hover { opacity: 0.88; }
+  .brand-logo-svg { display: block; height: 29px; width: auto; }
+  .brand-wordmark { fill: var(--ink-primary); transition: fill 0.25s ease; }
+  .demo-controls {
+   display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+   border-radius: 999px; background: var(--bg-pill);
+   border: 1px solid var(--border-subtle); box-shadow: var(--shadow-pill);
+   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .demo-controls[hidden] { display: none; }
+  .demo-btn {
+   display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+   border: none; border-radius: 999px; background: transparent; color: var(--ink-secondary);
+   font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background-color 0.2s, color 0.2s;
+  }
+  .demo-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+  .demo-btn[aria-pressed="true"] { background: rgba(23,114,235,0.12); color: var(--link-color); font-weight: 700; }
+  .demo-divider { width: 1px; height: 16px; background: var(--border-subtle); }
+  .demo-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  /* Main 404 Hero Stage */
+  .error-main {
+   flex: 1 0 auto; width: 100%; max-width: 960px; margin: 0 auto;
+   padding: 4px 24px 24px;
+   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .stage-wrap { width: 100%; max-width: 700px; margin: 0 auto 4px; position: relative; }
+  .scene-svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; }
+  .copy-block { max-width: 610px; margin: 0 auto; }
+  .error-eyebrow {
+   display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; margin-bottom: 8px;
+   border-radius: 999px; background: rgba(23,114,235,0.08); border: 1px solid rgba(23,114,235,0.18);
+   color: var(--link-color); font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  [data-theme="dark"] .error-eyebrow { background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.25); }
+  .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fl-pink); display: inline-block; }
+  .error-headline {
+   margin: 0 0 8px; font-size: clamp(27px, 4.2vw, 41px); font-weight: 900;
+   line-height: 1.12; letter-spacing: -0.025em; color: var(--ink-primary);
+  }
+  .error-subcopy {
+   margin: 0 auto 20px; max-width: 548px; font-size: clamp(14.5px, 1.7vw, 16.5px);
+   font-weight: 400; line-height: 1.52; color: var(--ink-secondary);
+  }
+  .action-cluster {
+   width: 100%; max-width: 520px; margin: 0 auto 16px;
+   display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .primary-cta {
+   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+   min-height: 48px; padding: 0 30px; border-radius: 10px;
+   background-color: var(--fl-pink); color: #FFFFFF;
+   font-size: 16px; font-weight: 700; letter-spacing: 0.01em; box-shadow: var(--shadow-cta);
+   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .primary-cta:hover { background-color: var(--fl-pink-hover); transform: translateY(-2px); box-shadow: var(--shadow-cta-h); }
+  .primary-cta:active { transform: translateY(0); }
+  .primary-cta svg { width: 18px; height: 18px; transition: transform 0.2s ease; }
+  .primary-cta:hover svg { transform: translateX(3px); }
+  .search-form {
+   width: 100%; max-width: 460px; display: flex; align-items: center;
+   background: var(--bg-input); border: 1.5px solid var(--border-subtle); border-radius: 10px;
+   padding: 4px 5px 4px 13px; box-shadow: var(--shadow-card); transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-form:focus-within { border-color: var(--fl-blue); box-shadow: var(--focus-ring); }
+  .search-icon { width: 17px; height: 17px; color: var(--ink-muted); flex-shrink: 0; margin-right: 9px; }
+  .search-input { flex: 1 1 auto; min-width: 0; height: 34px; border: none; background: transparent; color: var(--ink-primary); font-size: 14px; outline: none; }
+  .search-input::placeholder { color: var(--ink-muted); }
+  .search-submit {
+   height: 34px; padding: 0 15px; border: none; border-radius: 7px;
+   background: var(--bg-subtle); color: var(--ink-primary); font-size: 13.5px; font-weight: 700;
+   cursor: pointer; white-space: nowrap; transition: background-color 0.18s, color 0.18s;
+  }
+  .search-submit:hover { background: var(--fl-blue); color: #FFFFFF; }
+  .search-feedback { margin: -6px 0 0; min-height: 16px; font-size: 12.5px; color: var(--link-color); font-weight: 500; }
+  .search-feedback:empty { display: none; }
+  .secondary-nav {
+   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px;
+   padding-top: 12px; border-top: 1px solid var(--border-subtle); width: 100%; max-width: 520px;
+  }
+  .secondary-link {
+   display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500;
+   color: var(--link-color); padding: 5px 8px; border-radius: 7px; transition: background-color 0.18s, color 0.18s;
+  }
+  .secondary-link:hover { background: rgba(23,114,235,0.08); color: var(--link-hover); }
+  [data-theme="dark"] .secondary-link:hover { background: rgba(96,165,250,0.12); }
+  .secondary-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  /* ==========================================================================
+   6.0s SEAMLESS SVG MOTION CHOREOGRAPHY
+   ========================================================================== */
+  .crane-pendulum { transform-origin: 512px 68px; animation: craneSway 3s ease-in-out infinite; }
+  .slot-glow { animation: slotHopeful 6s linear infinite; }
+  .origami-bird-track { animation: birdChoreography 6s linear infinite; }
+  .bird-wing-front { transform-origin: -4px -2px; animation: wingFlapFront 0.34s ease-in-out infinite; }
+  .bird-wing-back { transform-origin: -2px -4px; animation: wingFlapBack 0.34s ease-in-out infinite; }
+  .bird-head { transform-origin: 12px -4px; animation: birdHeadTilt 6s linear infinite; }
+  .bird-eye { transform-origin: 19px -6px; animation: birdBlink 6s linear infinite; }
+  .oops-marks { transform-origin: 12px -26px; animation: oopsBurst 6s linear infinite; }
+  .golden-block-track { animation: blockChoreography 6s linear infinite; }
+  .trampoline-spring { transform-origin: 656px 268px; animation: springSquash 6s linear infinite; }
+  .trampoline-pad { transform-origin: 656px 244px; animation: padBounce 6s linear infinite; }
+  .spark-1 { transform-origin: 656px 232px; animation: sparkBurst1 6s linear infinite; }
+  .spark-2 { transform-origin: 656px 232px; animation: sparkBurst2 6s linear infinite; }
+  .spark-3 { transform-origin: 656px 232px; animation: sparkBurst3 6s linear infinite; }
+  .cta-pointer-badge { transform-origin: 648px 146px; animation: pointerShow 6s linear infinite; }
+  .cta-pointer-ring { transform-origin: 648px 146px; animation: pointerPulse 6s linear infinite; }
+  .block-shadow { transform-origin: 656px 275px; animation: blockShadowAnim 6s linear infinite; }
+  @keyframes craneSway { 0%,100% { transform: rotate(-4.5deg); } 50% { transform: rotate(5deg); } }
+  @keyframes wingFlapFront { 0%,100% { transform: rotate(-16deg) scaleY(1); } 50% { transform: rotate(22deg) scaleY(0.82); } }
+  @keyframes wingFlapBack { 0%,100% { transform: rotate(14deg) scaleY(0.92); } 50% { transform: rotate(-18deg) scaleY(1); } }
+  @keyframes slotHopeful { 0%,22% { opacity: 0.25; } 28%,34% { opacity: 1; } 39%,100% { opacity: 0.25; } }
+  /* Origami Bird glides CLEAR ABOVE crane (y=18..28), tries to slot block, recoils, glides to (652, 84) & points to CTA, then scoops block back seamlessly */
+  @keyframes birdChoreography {
+   0%   { transform: translate(432px, 2px) rotate(-2deg); }
+   10%  { transform: translate(496px, 0px) rotate(2deg); }
+   18%  { transform: translate(552px, 36px) rotate(4deg); }
+   26%  { transform: translate(558px, 56px) rotate(7deg); }
+   32%  { transform: translate(558px, 58px) rotate(5deg); }
+   37%  { transform: translate(524px, 30px) rotate(-14deg); }
+   45%  { transform: translate(552px, 40px) rotate(6deg); }
+   54%  { transform: translate(604px, 58px) rotate(8deg); }
+   63%  { transform: translate(652px, 86px) rotate(-4deg); }
+   70%  { transform: translate(652px, 82px) rotate(-2deg); }
+   77%  { transform: translate(652px, 88px) rotate(-5deg); }
+   84%  { transform: translate(652px, 86px) rotate(-3deg); }
+   89%  { transform: translate(652px, 188px) rotate(12deg); }
+   94%  { transform: translate(566px, 24px) rotate(-14deg); }
+   100% { transform: translate(432px, 2px) rotate(-2deg); }
+  }
+  @keyframes birdHeadTilt { 0%,60% { transform: rotate(0deg); } 65%,83% { transform: rotate(15deg); } 87%,100% { transform: rotate(0deg); } }
+  @keyframes birdBlink { 0%,71%,74%,100% { transform: scaleY(1); } 72.5% { transform: scaleY(0.12); } }
+  @keyframes oopsBurst {
+   0%,33% { opacity: 0; transform: scale(0.4) translateY(6px); }
+   36%    { opacity: 1; transform: scale(1.12) translateY(0); }
+   42%    { opacity: 1; transform: scale(1) translateY(-3px); }
+   46%,100% { opacity: 0; transform: scale(0.5) translateY(-8px); }
+  }
+  /* Continuous Single Golden Finishing Block (0% -8deg == 100% 352deg Seamless!) */
+  @keyframes blockChoreography {
+   0%   { transform: translate(442px, 34px) rotate(-8deg); }
+   10%  { transform: translate(506px, 32px) rotate(-3deg); }
+   18%  { transform: translate(558px, 68px) rotate(0deg); }
+   26%  { transform: translate(558px, 100px) rotate(0deg); }
+   32%  { transform: translate(558px, 100px) rotate(3deg); }
+   36%  { transform: translate(578px, 106px) rotate(28deg); }
+   41%  { transform: translate(620px, 156px) rotate(102deg); }
+   47%  { transform: translate(656px, 224px) rotate(180deg); }
+   49%  { transform: translate(656px, 232px) rotate(185deg) scale(1.1,0.86); }
+   55%  { transform: translate(656px, 152px) rotate(296deg) scale(0.95,1.06); }
+   61%  { transform: translate(656px, 222px) rotate(358deg) scale(1.06,0.92); }
+   65%  { transform: translate(656px, 206px) rotate(368deg) scale(1,1); }
+   69%  { transform: translate(656px, 220px) rotate(370deg); }
+   84%  { transform: translate(656px, 220px) rotate(370deg); }
+   89%  { transform: translate(656px, 218px) rotate(362deg); }
+   94%  { transform: translate(574px, 56px) rotate(348deg); }
+   100% { transform: translate(442px, 34px) rotate(352deg); }
+  }
+  @keyframes springSquash {
+   0%,46% { transform: scaleY(1); }
+   49%    { transform: scaleY(0.54) scaleX(1.12); }
+   53%    { transform: scaleY(1.18) scaleX(0.94); }
+   57%    { transform: scaleY(0.92) scaleX(1.03); }
+   61%    { transform: scaleY(0.76) scaleX(1.06); }
+   65%    { transform: scaleY(1.06) scaleX(0.98); }
+   70%,100% { transform: scaleY(1) scaleX(1); }
+  }
+  @keyframes padBounce {
+   0%,46% { transform: translateY(0) scaleX(1); }
+   49%    { transform: translateY(11px) scaleX(1.08); }
+   53%    { transform: translateY(-4px) scaleX(0.96); }
+   57%    { transform: translateY(2px) scaleX(1.02); }
+   61%    { transform: translateY(6px) scaleX(1.04); }
+   65%    { transform: translateY(-1px) scaleX(0.99); }
+   70%,100% { transform: translateY(0) scaleX(1); }
+  }
+  @keyframes sparkBurst1 {
+   0%,46% { opacity: 0; transform: translate(0,0) scale(0.25) rotate(0deg); }
+   48.5%  { opacity: 1; transform: translate(-38px,-30px) scale(1.22) rotate(35deg); }
+   57%    { opacity: 0.92; transform: translate(-52px,-44px) scale(0.92) rotate(82deg); }
+   64%,100% { opacity: 0; transform: translate(-60px,-52px) scale(0.2) rotate(115deg); }
+  }
+  @keyframes sparkBurst2 {
+   0%,46% { opacity: 0; transform: translate(0,0) scale(0.25); }
+   49%    { opacity: 1; transform: translate(2px,-50px) scale(1.25); }
+   58%    { opacity: 0.9; transform: translate(4px,-68px) scale(0.88); }
+   65%,100% { opacity: 0; transform: translate(6px,-78px) scale(0.2); }
+  }
+  @keyframes sparkBurst3 {
+   0%,46% { opacity: 0; transform: translate(0,0) scale(0.25) rotate(0deg); }
+   48.5%  { opacity: 1; transform: translate(40px,-28px) scale(1.22) rotate(-32deg); }
+   57%    { opacity: 0.92; transform: translate(54px,-40px) scale(0.92) rotate(-78deg); }
+   64%,100% { opacity: 0; transform: translate(62px,-48px) scale(0.2) rotate(-110deg); }
+  }
+  @keyframes pointerShow {
+   0%,62% { opacity: 0; transform: translateY(-6px) scale(0.6); }
+   66%    { opacity: 1; transform: translateY(0) scale(1.06); }
+   71%    { opacity: 1; transform: translate(-3px,5px) scale(1); }
+   76%    { opacity: 1; transform: translate(0,0) scale(1); }
+   81%    { opacity: 1; transform: translate(-3px,5px) scale(1); }
+   85%,100% { opacity: 0; transform: translate(-4px,8px) scale(0.6); }
+  }
+  @keyframes pointerPulse {
+   0%,65% { opacity: 0; transform: scale(0.85); }
+   70%    { opacity: 0.6; transform: scale(1.18); }
+   77%    { opacity: 0; transform: scale(1.6); }
+   78%    { opacity: 0; transform: scale(0.85); }
+   82%    { opacity: 0.5; transform: scale(1.28); }
+   86%,100% { opacity: 0; transform: scale(1.55); }
+  }
+  @keyframes blockShadowAnim {
+   0%,42% { opacity: 0.22; transform: scaleX(0.72); }
+   49%    { opacity: 0.65; transform: scaleX(1.12); }
+   55%    { opacity: 0.28; transform: scaleX(0.68); }
+   61%,84% { opacity: 0.52; transform: scaleX(0.98); }
+   92%,100% { opacity: 0.22; transform: scaleX(0.72); }
+  }
+  /* Reduced Motion / Still Mode — Complete Overlap-Free Storytelling Composition */
+  @media (prefers-reduced-motion: reduce) {
+   [data-motion="auto"] .anim { animation: none !important; }
+   [data-motion="auto"] .origami-bird-track { transform: translate(652px, 84px) rotate(-3deg); }
+   [data-motion="auto"] .bird-head { transform: rotate(14deg); }
+   [data-motion="auto"] .golden-block-track { transform: translate(656px, 220px) rotate(10deg); }
+   [data-motion="auto"] .slot-glow { opacity: 0.55; }
+   [data-motion="auto"] .oops-marks { opacity: 0; }
+   [data-motion="auto"] .spark-1 { opacity: 0.9; transform: translate(-40px,-18px) scale(0.92) rotate(45deg); }
+   [data-motion="auto"] .spark-2 { opacity: 0.85; transform: translate(42px,-22px) scale(0.88); }
+   [data-motion="auto"] .spark-3 { opacity: 0.9; transform: translate(44px,6px) scale(0.86) rotate(-35deg); }
+   [data-motion="auto"] .cta-pointer-badge { opacity: 1; transform: translate(0,0) scale(1); }
+   [data-motion="auto"] .cta-pointer-ring { opacity: 0.35; transform: scale(1.22); }
+   [data-motion="auto"] .block-shadow { opacity: 0.5; transform: scaleX(0.98); }
+  }
+  [data-motion="reduced"] .anim { animation: none !important; }
+  [data-motion="reduced"] .origami-bird-track { transform: translate(652px, 84px) rotate(-3deg); }
+  [data-motion="reduced"] .bird-head { transform: rotate(14deg); }
+  [data-motion="reduced"] .golden-block-track { transform: translate(656px, 220px) rotate(10deg); }
+  [data-motion="reduced"] .slot-glow { opacity: 0.55; }
+  [data-motion="reduced"] .oops-marks { opacity: 0; }
+  [data-motion="reduced"] .spark-1 { opacity: 0.9; transform: translate(-40px,-18px) scale(0.92) rotate(45deg); }
+  [data-motion="reduced"] .spark-2 { opacity: 0.85; transform: translate(42px,-22px) scale(0.88); }
+  [data-motion="reduced"] .spark-3 { opacity: 0.9; transform: translate(44px,6px) scale(0.86) rotate(-35deg); }
+  [data-motion="reduced"] .cta-pointer-badge { opacity: 1; transform: translate(0,0) scale(1); }
+  [data-motion="reduced"] .cta-pointer-ring { opacity: 0.35; transform: scale(1.22); }
+  [data-motion="reduced"] .block-shadow { opacity: 0.5; transform: scaleX(0.98); }
+  /* Compact Laptop / 16:9 GIF Viewport Fit (e.g. 1200x675) */
+  @media (min-width: 641px) and (max-height: 740px) {
+   .site-header { padding: 12px 28px 0; }
+   .error-main { padding: 0 24px 14px; }
+   .stage-wrap { max-width: 550px; margin-bottom: 2px; }
+   .error-eyebrow { margin-bottom: 6px; padding: 3px 10px; font-size: 11px; }
+   .error-headline { font-size: 34px; margin-bottom: 6px; }
+   .error-subcopy { font-size: 15px; margin-bottom: 14px; }
+   .action-cluster { gap: 10px; margin-bottom: 12px; }
+   .primary-cta { min-height: 44px; padding: 0 26px; font-size: 15px; }
+   .secondary-nav { padding-top: 10px; }
+  }
+  /* Responsive Mobile (375px+) */
+  @media (max-width: 640px) {
+   .site-header { padding: 14px 16px 6px; gap: 8px; }
+   .brand-logo-svg { height: 24px; }
+   .demo-controls { padding: 3px; gap: 2px; }
+   .demo-btn { height: 28px; padding: 0 8px; font-size: 11px; gap: 4px; }
+   .error-main { padding: 10px 18px 26px; justify-content: flex-start; }
+   .stage-wrap { margin-bottom: 10px; }
+   .error-eyebrow { font-size: 11px; margin-bottom: 10px; }
+   .error-headline { font-size: 28px; margin-bottom: 10px; }
+   .error-subcopy { font-size: 15px; margin-bottom: 20px; }
+   .primary-cta { width: 100%; min-height: 48px; }
+   .search-form { padding: 4px 4px 4px 12px; }
+   .search-input { font-size: 13.5px; }
+   .search-submit { padding: 0 12px; font-size: 13px; }
+   .secondary-nav { gap: 6px 12px; padding-top: 14px; }
+   .secondary-link { font-size: 13.5px; padding: 6px; }
+  }
+ </style>
+</head>
+<body>
+ <header class="site-header">
+  <a class="brand-link" href="https://www.freelancer.com/" aria-label="Freelancer Home">
+   <svg class="brand-logo-svg" viewBox="0 0 176 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g>
+     <polygon points="10,4 23,13 15,15" fill="#29B2FE" />
+     <polygon points="2,3 14,9 10,14" fill="#1772EB" />
+     <polygon points="10,14 23,13 18,22 12,19" fill="#1772EB" />
+     <polygon points="23,13 31,10 26,16" fill="#29B2FE" />
+     <polygon points="31,10 38,11 28,14" fill="#1772EB" />
+     <polygon points="12,19 18,22 7,30" fill="#0D4BB0" />
+     <polygon points="18,22 25,18 16,26" fill="#29B2FE" />
+    </g>
+    <text x="44" y="24" class="brand-wordmark" font-family="Roboto, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="900" letter-spacing="-0.6">freelancer</text>
+   </svg>
+  </a>
+  <!-- DEMO PREVIEW CONTROLS (Remove this div for production deployment) -->
+  <div class="demo-controls" id="demoControls" role="group" aria-label="Preview controls">
+   <button type="button" class="demo-btn" id="themeToggle" aria-pressed="false" title="Switch Light or Dark Theme">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+    <span id="themeLabel">Dark</span>
+   </button>
+   <span class="demo-divider" aria-hidden="true"></span>
+   <button type="button" class="demo-btn" id="motionToggle" aria-pressed="false" title="Toggle Reduced-Motion Still Preview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+    <span id="motionLabel">Still</span>
+   </button>
+  </div>
+ </header>
+ <main class="error-main">
+  <div class="stage-wrap">
+   <svg class="scene-svg" viewBox="0 -26 760 342" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg404Title svg404Desc">
+    <title id="svg404Title">Animated 404 blueprint illustration</title>
+    <desc id="svg404Desc">The digits 4 and 0 are finished architectural blocks while the final 4 is an unfinished dashed blueprint. Freelancer's origami bird tries to drop in the missing golden block, bounces it off a spring pad with playful sparks, and points toward Post a Project.</desc>
+    <defs>
+     <radialGradient id="gridFade" cx="50%" cy="52%" r="52%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="74%" stop-color="#FFFFFF" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+     </radialGradient>
+     <mask id="gridMask"><rect x="30" y="6" width="700" height="298" fill="url(#gridFade)" /></mask>
+     <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0L0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1" /></pattern>
+     <pattern id="slotHatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--bp-stroke)" stroke-opacity="0.24" stroke-width="1.5" /></pattern>
+     <linearGradient id="pinkFront" x1="84" y1="78" x2="224" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F21888" /><stop offset="100%" stop-color="#D4006E" />
+     </linearGradient>
+     <linearGradient id="blueFront" x1="266" y1="78" x2="414" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D8CFF" /><stop offset="100%" stop-color="#115ED0" />
+     </linearGradient>
+     <linearGradient id="goldFront" x1="-20" y1="-22" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE066" /><stop offset="60%" stop-color="#FFD747" /><stop offset="100%" stop-color="#E1B000" />
+     </linearGradient>
+     <pattern id="hazard" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="4" height="8" fill="#FFD747" /><rect x="4" width="4" height="8" fill="#12151B" />
+     </pattern>
+    </defs>
+    <!-- Drafting Blueprint Grid & Dimension Line -->
+    <g aria-hidden="true">
+     <rect x="30" y="6" width="700" height="298" fill="url(#bpGrid)" mask="url(#gridMask)" />
+     <g stroke="var(--grid-axis)" stroke-width="1.2" stroke-linecap="round" opacity="0.75">
+      <path d="M62 78h8M66 74v8M62 268h8M66 264v8M696 78h8M700 74v8" />
+     </g>
+     <line x1="68" y1="269" x2="704" y2="269" stroke="var(--grid-axis)" stroke-width="1.5" stroke-dasharray="4 4" />
+     <g stroke="var(--grid-axis)" stroke-width="1.15">
+      <line x1="84" y1="295" x2="308" y2="295" /><line x1="376" y1="295" x2="596" y2="295" />
+      <line x1="84" y1="289" x2="84" y2="301" /><line x1="596" y1="289" x2="596" y2="301" />
+     </g>
+     <text x="342" y="299" text-anchor="middle" fill="var(--dim-text)" font-family="Roboto, monospace" font-size="11" font-weight="500" letter-spacing="0.06em">404 px</text>
+     <ellipse cx="186" cy="274" rx="48" ry="6" fill="var(--shadow-gnd)" />
+     <ellipse cx="342" cy="274" rx="64" ry="6.5" fill="var(--shadow-gnd)" />
+     <ellipse cx="560" cy="274" rx="46" ry="6" fill="var(--shadow-gnd)" />
+     <ellipse class="block-shadow anim" cx="656" cy="275" rx="34" ry="5.5" fill="var(--shadow-gnd)" />
+    </g>
+    <!-- Left Digit "4": Finished Freelancer Pink Architectural Blocks -->
+    <g id="digit-4-left">
+     <polygon points="166,78 176,70 216,70 206,78" fill="#FF66B5" />
+     <polygon points="206,78 216,70 216,260 206,268" fill="#A80057" />
+     <polygon points="206,166 216,158 234,158 224,166" fill="#FF66B5" />
+     <polygon points="224,166 234,158 234,196 224,204" fill="#A80057" />
+     <polygon points="84,166 94,158 176,70 166,78" fill="#FF66B5" />
+     <!-- Inner Triangular Counter Depth Bevel -->
+     <polygon points="129,166 139,158 171,118 166,120" fill="#A80057" />
+     <path d="M166 78H206V166H224V204H206V268H166V204H84V166ZM166 166V120L129 166Z" fill="url(#pinkFront)" fill-rule="evenodd" />
+     <rect x="166" y="166" width="40" height="38" fill="#1772EB" />
+     <line x1="166" y1="166" x2="206" y2="166" stroke="#60A5FA" stroke-width="2" />
+     <circle cx="174" cy="174" r="2" fill="#93C5FD" />
+     <circle cx="198" cy="196" r="2" fill="#0D4BB0" />
+     <line x1="166" y1="122" x2="206" y2="122" stroke="#B0005B" stroke-opacity="0.35" stroke-width="1.5" />
+     <line x1="166" y1="234" x2="206" y2="234" stroke="#B0005B" stroke-opacity="0.35" stroke-width="1.5" />
+     <line x1="88" y1="170" x2="162" y2="170" stroke="#FF8AC6" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <!-- Middle Digit "0": Finished Freelancer Blue Architectural Ring -->
+    <g id="digit-0-center">
+     <rect x="276" y="70" width="148" height="190" rx="74" fill="#0D4BB0" />
+     <rect x="266" y="78" width="148" height="190" rx="74" fill="url(#blueFront)" />
+     <!-- Crisp Subtle Top Rim Highlight -->
+     <path d="M282 134 A66 66 0 0 1 398 134" stroke="#7CC0FF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" fill="none" />
+     <rect x="311" y="114" width="66" height="114" rx="33" fill="#0A3B8F" />
+     <rect x="307" y="118" width="66" height="110" rx="33" fill="var(--ring-hole)" />
+     <g stroke="#0D4BB0" stroke-opacity="0.32" stroke-width="1.5">
+      <line x1="266" y1="173" x2="307" y2="173" /><line x1="373" y1="173" x2="414" y2="173" />
+      <line x1="340" y1="78" x2="340" y2="118" /><line x1="340" y1="228" x2="340" y2="268" />
+     </g>
+     <path d="M324 79.5A74 74 0 0 1 356 79.5L352 118.5A33 33 0 0 0 328 118.5Z" fill="#FFD747" />
+     <path d="M324 79.5A74 74 0 0 1 356 79.5L355 85.5A68 68 0 0 0 325 85.5Z" fill="#FFF0A6" />
+     <path d="M412 190A74 74 0 0 1 398 228L368 205A33 33 0 0 0 373 190Z" fill="#E60278" />
+    </g>
+    <!-- Right Digit "4": Half-Built Blueprint Scaffold + Mini Crane -->
+    <g id="digit-4-unfinished">
+     <path d="M538 78H578V166H596V204H578V268H538V204H456V166ZM538 166V120L501 166Z" fill="var(--bp-fill)" fill-rule="evenodd" />
+     <polygon points="578,204 588,196 588,260 578,268" fill="#0D4BB0" />
+     <rect x="538" y="204" width="40" height="64" fill="#1772EB" />
+     <line x1="538" y1="236" x2="578" y2="236" stroke="#0D4BB0" stroke-opacity="0.35" stroke-width="1.5" />
+     <circle cx="546" cy="258" r="2" fill="#93C5FD" /><circle cx="570" cy="258" r="2" fill="#93C5FD" />
+     <polygon points="456,166 466,158 548,158 538,166" fill="var(--primer-top)" />
+     <rect x="456" y="166" width="82" height="38" fill="var(--primer-front)" stroke="var(--bp-stroke)" stroke-opacity="0.4" stroke-width="1.2" />
+     <rect x="538" y="166" width="40" height="38" fill="#29B2FE" fill-opacity="0.22" stroke="var(--bp-stroke)" stroke-width="1.5" stroke-dasharray="4 3" />
+     <path d="M538 78H578V166H596V204H578V268H538V204H456V166ZM538 166V120L501 166Z" fill="none" fill-rule="evenodd" stroke="var(--bp-stroke)" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" />
+     <!-- Missing Golden Block Target Slot -->
+     <g id="missing-slot">
+      <rect x="538" y="78" width="40" height="44" fill="url(#slotHatch)" />
+      <rect class="slot-glow anim" x="538" y="78" width="40" height="44" fill="var(--bp-slot)" stroke="#E60278" stroke-width="2.2" stroke-dasharray="5 4" rx="2" />
+      <path d="M554 100H562M558 96V104" stroke="var(--bp-stroke)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+     </g>
+     <g fill="var(--bp-node)" stroke="var(--bp-stroke)" stroke-width="2">
+      <circle cx="538" cy="78" r="3.5" /><circle cx="578" cy="78" r="3.5" /><circle cx="578" cy="122" r="3.5" />
+      <circle cx="596" cy="166" r="3.5" /><circle cx="596" cy="204" r="3.5" /><circle cx="456" cy="166" r="3.5" />
+     </g>
+     <!-- Compact Miniature Construction Crane (Clear of Bird Flight Path!) -->
+     <g id="mini-crane">
+      <line x1="468" y1="166" x2="468" y2="68" stroke="var(--crane-metal)" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="477" y1="156" x2="477" y2="68" stroke="var(--crane-metal)" stroke-width="1.9" stroke-linecap="round" />
+      <path d="M468 148L477 136L468 124L477 112L468 100L477 88L468 76L477 68" stroke="var(--crane-metal)" stroke-width="1.25" fill="none" />
+      <line x1="452" y1="68" x2="520" y2="68" stroke="var(--crane-dark)" stroke-width="2.8" stroke-linecap="round" />
+      <line x1="472.5" y1="54" x2="455" y2="68" stroke="var(--crane-metal)" stroke-width="1.3" />
+      <line x1="472.5" y1="54" x2="516" y2="68" stroke="var(--crane-metal)" stroke-width="1.3" />
+      <polygon points="468,67 477,67 472.5,53" fill="var(--crane-metal)" />
+      <rect x="446" y="64" width="13" height="9" rx="2" fill="url(#hazard)" stroke="#12151B" stroke-width="1" />
+      <g class="crane-pendulum anim">
+      <circle cx="512" cy="68" r="3" fill="#FFD747" stroke="#12151B" stroke-width="1.1" />
+      <line x1="512" y1="71" x2="512" y2="98" stroke="var(--crane-dark)" stroke-width="1.5" />
+      <rect x="507.5" y="97" width="9" height="6.5" rx="1.8" fill="#FFD747" stroke="#12151B" stroke-width="1.1" />
+      <path d="M512 103.5V107C512 110.5 516.5 111.5 516.5 108C516.5 106.2 515 105.5 514 106.2" stroke="var(--crane-dark)" stroke-width="1.9" stroke-linecap="round" fill="none" />
+      </g>
+     </g>
+    </g>
+    <!-- Blueprint Trampoline / Coil Spring Pad -->
+    <g id="trampoline">
+     <rect x="626" y="264" width="60" height="5.5" rx="2.5" fill="var(--crane-dark)" />
+     <g class="trampoline-spring anim">
+      <path d="M638 265L674 260L638 254L674 248L644 244" stroke="var(--bp-stroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+     </g>
+     <g class="trampoline-pad anim">
+      <rect x="622" y="238" width="68" height="10" rx="5" fill="#E60278" />
+      <rect x="630" y="238" width="52" height="4" rx="2" fill="#FF66B5" />
+      <rect x="636" y="241" width="10" height="4" rx="1.5" fill="#FFD747" />
+      <rect x="666" y="241" width="10" height="4" rx="1.5" fill="#FFD747" />
+     </g>
+    </g>
+    <!-- 3 Crisp Geometric Spark Puffs -->
+    <g id="spark-puffs" aria-hidden="true">
+     <g class="spark-1 anim"><path d="M656 221L659.5 228.5L667 232L659.5 235.5L656 243L652.5 235.5L645 232L652.5 228.5Z" fill="#E60278" /></g>
+     <g class="spark-2 anim"><circle cx="656" cy="232" r="6.5" fill="none" stroke="#FFD747" stroke-width="3.2" /><circle cx="656" cy="232" r="2.2" fill="#E1B000" /></g>
+     <g class="spark-3 anim"><polygon points="656,222 665,238 647,238" fill="#1772EB" /></g>
+    </g>
+    <!-- Missing Golden Finishing Block -->
+    <g class="golden-block-track anim" id="golden-block">
+     <polygon points="-20,-22 -11,-29 29,-29 20,-22" fill="#FFF0A3" />
+     <polygon points="20,-22 29,-29 29,15 20,22" fill="#C99600" />
+     <rect x="-20" y="-22" width="40" height="44" rx="2.5" fill="url(#goldFront)" stroke="#D9A300" stroke-width="1.2" />
+     <polygon points="-15,-18 -4,-18 -15,-4" fill="#FFFFFF" opacity="0.45" />
+     <rect x="-12" y="-14" width="24" height="28" rx="1.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" />
+    </g>
+    <!-- Golden Pointer Badge (Clean Open-Air Positioning Aimed Toward "Post a Project") -->
+    <g aria-hidden="true">
+     <circle class="cta-pointer-ring anim" cx="648" cy="146" r="16" fill="none" stroke="#FFD747" stroke-width="2.5" />
+     <g class="cta-pointer-badge anim">
+      <circle cx="648" cy="146" r="16" fill="#FFD747" stroke="#E1B000" stroke-width="2" />
+      <g transform="rotate(24 648 146)">
+      <path d="M648 138.5V152.5M642 147L648 153.5L654 147" stroke="#12151B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+     </g>
+    </g>
+    <!-- Hero Character: Freelancer Origami Hummingbird -->
+    <g class="origami-bird-track anim" id="origami-bird">
+     <g class="bird-wing-back anim"><polygon points="-4,-3 -22,-25 6,-11" fill="#0D4BB0" /></g>
+     <polygon points="-14,5 -34,20 -8,14" fill="#0D4BB0" />
+     <polygon points="-14,5 -28,11 -6,9" fill="#1772EB" />
+     <polygon points="-16,5 12,-6 15,8 -6,15" fill="#1772EB" />
+     <polygon points="-6,15 15,8 6,16" fill="#38A3FF" />
+     <path d="M1 14L2 19M6 14L8 19" stroke="#E1B000" stroke-width="2" stroke-linecap="round" />
+     <g class="bird-wing-front anim">
+      <polygon points="-6,-1 -32,-26 4,-12" fill="#29B2FE" />
+      <polygon points="-32,-26 -17,-19 -20,-10" fill="#E60278" />
+      <polygon points="-6,-1 -20,-10 4,-12" fill="#1772EB" opacity="0.55" />
+     </g>
+     <g class="bird-head anim">
+      <polygon points="8,-7 24,-14 26,-1 12,4" fill="#1772EB" />
+      <polygon points="8,-7 24,-14 18,-4" fill="#5BB2FF" />
+      <polygon points="24,-11 39,-6 25,-2" fill="#FFD747" />
+      <polygon points="25,-6 39,-6 25,-2" fill="#E1B000" />
+      <g class="bird-eye anim">
+      <circle cx="19.5" cy="-6.5" r="3.3" fill="#FFFFFF" />
+      <circle cx="20.3" cy="-6.5" r="1.9" fill="#12151B" />
+      <circle cx="21" cy="-7.4" r="0.7" fill="#FFFFFF" />
+      </g>
+      <g class="oops-marks anim" stroke-linecap="round">
+      <line x1="12" y1="-21" x2="8" y2="-30" stroke="#E60278" stroke-width="2.6" />
+      <line x1="20" y1="-22" x2="24" y2="-31" stroke="#FFD747" stroke-width="2.6" />
+      <circle cx="16" cy="-32" r="2.2" fill="#1772EB" />
+      </g>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <!-- LIVE LOCALIZABLE HTML COPY -->
+  <section class="copy-block" aria-labelledby="errorHeadline">
+   <div class="error-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Error 404</span></div>
+   <h1 class="error-headline" id="errorHeadline">This page hasn&rsquo;t been built yet.</h1>
+   <p class="error-subcopy">Looks like nobody posted a project for this URL. Want it built? Millions of skilled freelancers are ready to turn this 404 into something real.</p>
+  </section>
+  <!-- PRIMARY CTA + OPTIONAL SEARCH BAR -->
+  <div class="action-cluster">
+   <a class="primary-cta" href="https://www.freelancer.com/post-project">
+    <span>Post a Project</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+   </a>
+   <form class="search-form" id="searchForm" action="https://www.freelancer.com/search/projects" method="get" role="search">
+    <label class="sr-only" for="freelancerSearch">Search skills, services, or projects</label>
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+    <input class="search-input" id="freelancerSearch" name="q" type="search" placeholder="Search skills, services, or projects..." autocomplete="off" />
+    <button class="search-submit" type="submit">Search</button>
+   </form>
+   <p class="search-feedback" id="searchFeedback" role="status" aria-live="polite"></p>
+  </div>
+  <!-- SECONDARY RECOVERY PATHS -->
+  <nav class="secondary-nav" aria-label="Helpful Freelancer links">
+   <a class="secondary-link" href="https://www.freelancer.com/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+    <span>Home</span>
+   </a>
+   <a class="secondary-link" href="https://www.freelancer.com/info/how-it-works">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" /></svg>
+    <span>How Freelancer Works</span>
+   </a>
+   <a class="secondary-link" href="https://www.freelancer.com/support">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+    <span>Get Support</span>
+   </a>
+  </nav>
+ </main>
+ <script>
+  (function () {
+   var root = document.documentElement;
+   var themeBtn = document.getElementById('themeToggle');
+   var themeLabel = document.getElementById('themeLabel');
+   var motionBtn = document.getElementById('motionToggle');
+   var motionLabel = document.getElementById('motionLabel');
+   var demoControls = document.getElementById('demoControls');
+   var params = new URLSearchParams(window.location.search);
+   function setTheme(m) {
+    var d = m === 'dark';
+    root.setAttribute('data-theme', d ? 'dark' : 'light');
+    themeBtn.setAttribute('aria-pressed', String(d));
+    themeLabel.textContent = d ? 'Light' : 'Dark';
+   }
+   function setMotion(m) {
+    var s = m === 'reduced';
+    root.setAttribute('data-motion', s ? 'reduced' : 'animated');
+    motionBtn.setAttribute('aria-pressed', String(s));
+    motionLabel.textContent = s ? 'Play' : 'Still';
+   }
+   setTheme(params.get('theme') === 'dark' ? 'dark' : 'light');
+   if (params.get('motion') === 'reduced') setMotion('reduced');
+   else if (params.get('motion') === 'animated') setMotion('animated');
+   else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    motionBtn.setAttribute('aria-pressed', 'true');
+    motionLabel.textContent = 'Play';
+   }
+   if (params.get('controls') === 'hide' && demoControls) demoControls.hidden = true;
+   themeBtn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+   });
+   motionBtn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-motion');
+    var pref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setMotion((cur === 'reduced' || (cur === 'auto' && pref)) ? 'animated' : 'reduced');
+   });
+   var form = document.getElementById('searchForm');
+   var input = document.getElementById('freelancerSearch');
+   var fb = document.getElementById('searchFeedback');
+   form.addEventListener('submit', function (e) {
+    if (!input.value.trim()) {
+     e.preventDefault();
+     fb.textContent = 'Try searching a skill like "Logo Design", "React", or "Copywriting".';
+     input.focus();
+    } else {
+     fb.textContent = '';
+    }
+   });
+  })();
+ </script>
+</body>
+</html>
