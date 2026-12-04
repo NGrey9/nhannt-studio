@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absolute Plumbing, LLC — West Palm Beach 24/7 Plumbing &amp; Trenchless Pipe Specialists (Redesign Preview)</title>
+  <meta name="description" content="Redesign Preview Concept for Absolute Plumbing, LLC in West Palm Beach, FL. Licensed (CFC057432), family-owned since 1999, BBB A+ rated, 24/7 emergency plumbing and Perma-Liner trenchless pipe rehabilitation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-deep: #071A33;
+      --navy-soft: #133662;
+      --hydro: #0077B6;
+      --hydro-dark: #005B8C;
+      --hydro-tint: #EFF8FC;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-800: #1E293B;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(11, 37, 69, 0.05);
+      --shadow-md: 0 12px 32px rgba(11, 37, 69, 0.08);
+      --shadow-lg: 0 24px 56px rgba(7, 26, 51, 0.16);
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--slate-800);
+      background-color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Transparent Preview Banner */
+    .preview-strip {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.01em;
+    }
+
+    .preview-strip strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--hydro) 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(0, 119, 182, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-meta {
+      font-size: 0.7rem;
+      color: var(--slate-500);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--hydro);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--navy-deep);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-dark);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .btn-hydro {
+      background: var(--hydro);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(0, 119, 182, 0.24);
+    }
+
+    .btn-hydro:hover {
+      background: var(--hydro-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-outline-navy {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--slate-200);
+    }
+
+    .btn-outline-navy:hover {
+      border-color: var(--hydro);
+      color: var(--hydro);
+    }
+
+    .header-call-btn {
+      display: none;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 16px 20px 22px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-drawer li a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--navy);
+      padding: 0 10px;
+      border-radius: 8px;
+    }
+
+    .mobile-drawer li a:hover {
+      background: var(--hydro-tint);
+      color: var(--hydro);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 85% 20%, rgba(0, 119, 182, 0.36) 0%, rgba(11, 37, 69, 0) 48%),
+                  linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 58%, #0E345E 100%);
+      color: var(--white);
+      padding: 36px 0 52px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .emergency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #FDE68A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.05rem, 5.2vw, 3.45rem);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #7DD3FC;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 560px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas .btn {
+      min-height: 54px;
+      padding: 0 24px;
+      font-size: 1rem;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    /* Hero Dispatch Architectural Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .license-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(125, 211, 252, 0.16);
+      color: #BAE6FD;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      white-space: nowrap;
+    }
+
+    .pipe-visual-box {
+      background: rgba(7, 26, 51, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .dispatch-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spec-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .spec-val {
+      font-family: var(--font-display);
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-card-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    .hero-card-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 26px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 4px;
+    }
+
+    .trust-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--hydro-tint);
+      color: var(--hydro);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .trust-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .trust-sub {
+      font-size: 0.81rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Generic Section Styling */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-soft {
+      background: var(--slate-50);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--hydro);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      font-size: 1.02rem;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-600);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--hydro);
+      color: var(--hydro);
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 119, 182, 0.35);
+    }
+
+    .service-card.is-hidden {
+      display: none;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--hydro-tint);
+      color: var(--hydro);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-600);
+    }
+
+    .service-badge.emergency {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .service-badge.certified {
+      background: #E0F2FE;
+      color: #075985;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      flex: 1;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--hydro);
+      margin-top: 4px;
+    }
+
+    .service-link:hover {
+      color: var(--navy);
+    }
+
+    /* Perma-Liner Trenchless Spotlight */
+    .spotlight-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-box::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: -120px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 119, 182, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .spotlight-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .spotlight-content .eyebrow {
+      color: #7DD3FC;
+    }
+
+    .spotlight-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .spotlight-content p {
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--hydro);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-row strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--white);
+    }
+
+    .step-row span {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .schematic-card {
+      position: relative;
+      z-index: 2;
+      background: #071A33;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .schematic-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #7DD3FC;
+      margin-bottom: 14px;
+    }
+
+    /* Coverage & Sectors */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .sector-cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .sector-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .sector-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .sector-card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    .coverage-panel {
+      background: linear-gradient(160deg, var(--hydro-tint) 0%, #FFFFFF 100%);
+      border: 1px solid #CBE7F5;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .coverage-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .coverage-panel p {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+    }
+
+    .coverage-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .coverage-tag {
+      background: var(--white);
+      border: 1px solid #BAE0F3;
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .hq-box {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hq-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.93rem;
+    }
+
+    .hq-box span {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    /* Estimate & Dispatch Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-sidebar {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+    }
+
+    .contact-sidebar h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .contact-sidebar > p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item small {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+      font-weight: 600;
+    }
+
+    .contact-item strong,
+    .contact-item a {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      color: var(--amber);
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      margin-bottom: 22px;
+    }
+
+    .urgency-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .urgency-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-600);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .urgency-btn.active[data-mode="emergency"] {
+      background: #FEF3C7;
+      border-color: var(--amber);
+      color: #92400E;
+    }
+
+    .urgency-btn.active[data-mode="scheduled"] {
+      background: var(--hydro-tint);
+      border-color: var(--hydro);
+      color: var(--navy);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-200);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--slate-800);
+      background: var(--white);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--hydro);
+      box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.14);
+    }
+
+    .form-submit {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .confirmation-box {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #ECFDF5;
+      border: 1.5px solid #6EE7B7;
+      color: #065F46;
+    }
+
+    .confirmation-box.visible {
+      display: block;
+    }
+
+    .confirmation-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+      color: #064E3B;
+    }
+
+    .confirmation-box p {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.76);
+      padding: 52px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      max-width: 360px;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--amber);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    /* Sticky Mobile Bottom Bar (< 768px) */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--slate-200);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(11, 37, 69, 0.12);
+    }
+
+    .mobile-sticky-bar .btn {
+      min-height: 48px;
+      padding: 0 12px;
+      font-size: 0.92rem;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 72px;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+    }
+
+    /* Tablet & Desktop Breakpoints */
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .mobile-sticky-bar,
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .header-call-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 54px 0 62px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .spotlight-box {
+        grid-template-columns: 1.05fr 0.95fr;
+        padding: 48px;
+      }
+
+      .split-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 36px;
+      }
+
+      .form-card,
+      .contact-sidebar {
+        padding: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Transparent Preview Notice Strip -->
+  <div class="preview-strip">
+    <strong>Redesign Preview Concept for Absolute Plumbing, LLC</strong> &middot; Mobile-First Upgrade Demo by NhanNT Studio
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Absolute Plumbing, LLC Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 5.5 9.8 5.5 14.5C5.5 18.09 8.41 21 12 21C15.59 21 18.5 18.09 18.5 14.5C18.5 9.8 12 2.5 12 2.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9.5 14.8C9.5 16.3 10.6 17.5 12.1 17.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Absolute Plumbing, LLC</span>
+          <span class="brand-meta">West Palm Beach, FL &middot; FL Lic CFC057432</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#perma-liner">Perma-Liner</a></li>
+          <li><a href="#coverage">Coverage</a></li>
+          <li><a href="#estimate">Fast Estimate</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:5618418220" class="btn btn-amber header-call-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Call Now: (561) 841-8220
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#services">Plumbing &amp; Drain Services</a></li>
+        <li><a href="#perma-liner">Perma-Liner Trenchless Lining</a></li>
+        <li><a href="#coverage">Palm Beach County Coverage</a></li>
+        <li><a href="#estimate">Request Fast Estimate</a></li>
+      </ul>
+      <a href="tel:5618418220" class="btn btn-amber" style="width:100%;">
+        Call 24/7 Dispatch: (561) 841-8220
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="emergency-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            24/7 Emergency Plumbing Service &middot; West Palm Beach, FL
+          </div>
+          <h1>Licensed Plumbing &amp; <span>Trenchless Pipe</span> Experts Since 1999</h1>
+          <p class="hero-lead">
+            Family-owned and operated in West Palm Beach by Robert Gugino. Absolute Plumbing, LLC delivers 24/7 emergency repairs, Perma-Liner trenchless rehabilitation, and medical gas certified plumbing across Residential, Commercial, and Industrial properties in Palm Beach County.
+          </p>
+          <div class="hero-ctas">
+            <a href="tel:5618418220" class="btn btn-amber">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call Now: (561) 841-8220
+            </a>
+            <a href="#estimate" class="btn btn-outline-light">
+              Request Fast Estimate
+            </a>
+          </div>
+          <div class="hero-facts">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Convenient 2-Hour Appointment Windows
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Perma-Liner &amp; Medical Gas Certified
+            </span>
+          </div>
+        </div>
+
+        <!-- Architectural Dispatch & Technical Overview Card -->
+        <aside class="hero-card" aria-label="Service credentials and dispatch summary">
+          <div class="hero-card-head">
+            <span class="hero-card-title">Palm Beach County Dispatch Profile</span>
+            <span class="license-chip">FL Lic CFC057432</span>
+          </div>
+
+          <div class="pipe-visual-box">
+            <svg viewBox="0 0 420 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trenchless pipe rehabilitation and hydro-jetting flow diagram">
+              <rect x="6" y="10" width="408" height="108" rx="10" fill="#0B2545" stroke="rgba(125,211,252,0.22)"/>
+              <!-- Outer host pipe -->
+              <rect x="28" y="34" width="364" height="58" rx="29" fill="#133662" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <!-- Inner rehabilitated liner -->
+              <rect x="42" y="45" width="336" height="36" rx="18" fill="url(#hydroFlow)" stroke="#7DD3FC" stroke-width="2"/>
+              <!-- Flow vectors -->
+              <path d="M88 63H148M140 56L148 63L140 70" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M188 63H248M240 56L248 63L240 70" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M288 63H344M336 56L344 63L336 70" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="28" y="25" fill="#93C5FD" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.06em">PERMA-LINER CERTIFIED TRENCHLESS REHABILITATION</text>
+              <text x="28" y="108" fill="rgba(255,255,255,0.72)" font-family="Inter, sans-serif" font-size="10">Video Sewer Inspection &bull; Large/Small Jett Clearing &bull; Structural Pipe Lining</text>
+              <defs>
+                <linearGradient id="hydroFlow" x1="42" y1="63" x2="378" y2="63" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#005B8C"/>
+                  <stop offset="0.5" stop-color="#0077B6"/>
+                  <stop offset="1" stop-color="#0284C7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="dispatch-specs">
+            <div class="spec-tile">
+              <div class="spec-label">Established</div>
+              <div class="spec-val">November 1999</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-label">BBB Standing</div>
+              <div class="spec-val">A+ Rated</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-label">Availability</div>
+              <div class="spec-val">24/7 Emergency</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-label">Scheduling</div>
+              <div class="spec-val">2-Hour Windows</div>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <div>1923 Church St., West Palm Beach, FL 33409</div>
+            <a href="mailto:info@absoluteplumbingwpb.com">info@absoluteplumbingwpb.com</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Credentials Strip -->
+    <section class="trust-strip" aria-label="Verified Credentials">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">Est. 1999</div>
+            <div class="trust-sub">Family-owned by Robert Gugino</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">FL Lic CFC057432</div>
+            <div class="trust-sub">Florida State Plumbing License</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">BBB A+ Rating</div>
+            <div class="trust-sub">Better Business Bureau Accredited</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="trust-title">24/7 Emergency</div>
+            <div class="trust-sub">Residential, Commercial &amp; Industrial</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Full-Service Plumbing Capabilities</div>
+          <h2>Engineered for West Palm Beach Homes, Businesses &amp; Industrial Sites</h2>
+          <p>From urgent 24/7 emergency plumbing calls to Perma-Liner trenchless pipe restoration and certified medical gas installations.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter plumbing services">
+          <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">All Services (8)</button>
+          <button class="filter-pill" type="button" data-filter="emergency" role="tab" aria-selected="false">Emergency &amp; Drains</button>
+          <button class="filter-pill" type="button" data-filter="trenchless" role="tab" aria-selected="false">Trenchless &amp; Sewer</button>
+          <button class="filter-pill" type="button" data-filter="commercial" role="tab" aria-selected="false">Commercial &amp; Certified</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <article class="service-card" data-cat="emergency">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <span class="service-badge emergency">24/7 Dispatch</span>
+            </div>
+            <h3>24/7 Emergency Plumbing Service Calls</h3>
+            <p>Round-the-clock emergency response for urgent leaks, sewer backups, and critical plumbing failures throughout Palm Beach County.</p>
+            <a href="tel:5618418220" class="service-link">Call (561) 841-8220 &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="trenchless">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+              </div>
+              <span class="service-badge certified">Certified Installer</span>
+            </div>
+            <h3>Perma-Liner Pipe Rehabilitation &amp; Trenchless Lining</h3>
+            <p>Restore compromised sewer and drain pipes structurally from the inside as a Perma-Liner Certified Installer without destructive trenching.</p>
+            <a href="#perma-liner" class="service-link">See Trenchless Process &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="emergency trenchless">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <span class="service-badge">Drain Care</span>
+            </div>
+            <h3>Sewer and Drain Cleaning</h3>
+            <p>Thorough clearing of stubborn residential, commercial, and industrial drain blockages and main sewer lines to restore full flow.</p>
+            <a href="#estimate" class="service-link">Request Estimate &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="trenchless">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </div>
+              <span class="service-badge">Diagnostics</span>
+            </div>
+            <h3>Video Inspection of Sewer Lines</h3>
+            <p>High-clarity in-line sewer camera diagnostics to pinpoint root intrusion, breaks, bellies, and blockages accurately before work begins.</p>
+            <a href="#estimate" class="service-link">Schedule Inspection &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="emergency">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              </div>
+              <span class="service-badge">Water Systems</span>
+            </div>
+            <h3>Hot Water Heaters</h3>
+            <p>Licensed installation, replacement, and repair for residential and commercial hot water heater systems with 2-hour appointment windows.</p>
+            <a href="#estimate" class="service-link">Request Estimate &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="commercial">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="service-badge">Compliance</span>
+            </div>
+            <h3>Backflow Installation and Testing</h3>
+            <p>Certified backflow preventer installation, compliance testing, and maintenance to protect potable water supplies for homes and facilities.</p>
+            <a href="#estimate" class="service-link">Book Testing &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="emergency trenchless">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M15 6l6 6-6 6"/><path d="M8 8l4 4-4 4"/></svg>
+              </div>
+              <span class="service-badge">Hydro-Jetting</span>
+            </div>
+            <h3>Jett Machine (Large/Small) Drain Line Clearing</h3>
+            <p>Large and small high-pressure Jett machine clearing for heavy grease, scale, and commercial drain lines requiring industrial scouring.</p>
+            <a href="#estimate" class="service-link">Request Dispatch &rarr;</a>
+          </article>
+
+          <article class="service-card" data-cat="commercial">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <span class="service-badge certified">Med Gas Certified</span>
+            </div>
+            <h3>Medical Gas Certified Plumbing, Renovations &amp; Excavation</h3>
+            <p>Medical gas certified plumbing installations alongside full-scale commercial renovations and heavy underground excavation work.</p>
+            <a href="#estimate" class="service-link">Discuss Project &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perma-Liner Trenchless Spotlight -->
+    <section class="section section-soft" id="perma-liner">
+      <div class="container">
+        <div class="spotlight-box">
+          <div class="spotlight-content">
+            <div class="eyebrow">Perma-Liner Certified Installer</div>
+            <h2>Trenchless Pipe Rehabilitation Without Tearing Up Your Property</h2>
+            <p>
+              Absolute Plumbing, LLC combines video sewer inspection, high-pressure Jett machine clearing, and certified Perma-Liner cured-in-place lining to rehabilitate failing underground lines cleanly and reliably.
+            </p>
+            <div class="step-list">
+              <div class="step-row">
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Video Inspection of Sewer Lines</strong>
+                  <span>Pinpoint cracks, offsets, or root intrusion with exact internal camera diagnostics.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Large / Small Jett Machine Clearing</strong>
+                  <span>Scour internal buildup and restore full pipe diameter prior to structural lining.</span>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Perma-Liner Trenchless Pipe Lining</strong>
+                  <span>Install a seamless structural liner inside the host pipe to renew line integrity.</span>
+                </div>
+              </div>
+            </div>
+            <a href="#estimate" class="btn btn-amber">Request Trenchless Assessment</a>
+          </div>
+
+          <div class="schematic-card">
+            <div class="schematic-caption">
+              <span>Cross-Section Schematic</span>
+              <span>Perma-Liner Certified</span>
+            </div>
+            <svg viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-stage Perma-Liner trenchless rehabilitation engineering schematic">
+              <!-- Ground surface line -->
+              <rect x="0" y="0" width="460" height="44" rx="8" fill="#0B2545"/>
+              <line x1="16" y1="44" x2="444" y2="44" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="20" y="27" fill="#E0F2FE" font-family="Inter, sans-serif" font-size="11" font-weight="600">INTACT SURFACE &mdash; LANDSCAPING, DRIVEWAYS &amp; FLOORS PRESERVED</text>
+
+              <!-- Stage 1 -->
+              <text x="20" y="76" fill="#7DD3FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">STAGE 1 &middot; CAMERA DIAGNOSTIC</text>
+              <rect x="20" y="86" width="420" height="36" rx="18" fill="#133662" stroke="#475569" stroke-width="1.5"/>
+              <path d="M124 86L133 97L127 104" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+              <path d="M394 122L403 108L412 115" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="88" cy="104" r="8" fill="#0077B6" stroke="#7DD3FC" stroke-width="1.8"/>
+              <line x1="20" y1="104" x2="80" y2="104" stroke="#7DD3FC" stroke-width="2"/>
+              <text x="150" y="108" fill="rgba(255,255,255,0.8)" font-family="Inter, sans-serif" font-size="10.5">Pinpoints fractures &amp; blockages internally</text>
+
+              <!-- Stage 2 -->
+              <text x="20" y="152" fill="#7DD3FC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">STAGE 2 &middot; JETT MACHINE CLEARING</text>
+              <rect x="20" y="162" width="420" height="36" rx="18" fill="#133662" stroke="#0284C7" stroke-width="1.5"/>
+              <path d="M56 180H140M130 173L140 180L130 187" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M168 180H252M242 173L252 180L242 187" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="272" y="184" fill="rgba(255,255,255,0.78)" font-family="Inter, sans-serif" font-size="10.5">Full-diameter hydro-scour</text>
+
+              <!-- Stage 3 -->
+              <text x="20" y="228" fill="#FDE68A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">STAGE 3 &middot; CURED PERMA-LINER STRUCTURAL PIPE</text>
+              <rect x="20" y="238" width="420" height="36" rx="18" fill="#133662" stroke="#38BDF8" stroke-width="1.5"/>
+              <rect x="28" y="244" width="404" height="24" rx="12" fill="#0077B6" stroke="#F59E0B" stroke-width="2"/>
+              <text x="115" y="260" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Seamless Structural Liner Installed Inside Host Pipe</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectors & Palm Beach County Coverage -->
+    <section class="section" id="coverage">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Built for Every Property Type</div>
+          <h2>Serving West Palm Beach &amp; Palm Beach County Since 1999</h2>
+          <p>Backed by Florida State Plumbing License CFC057432 and a Better Business Bureau A+ rating.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="sector-cards">
+            <div class="sector-card">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div>
+                <h3>Residential Plumbing</h3>
+                <p>Prompt drain cleaning, hot water heaters, sewer inspections, and 24/7 emergency home plumbing with convenient 2-hour appointment windows.</p>
+              </div>
+            </div>
+            <div class="sector-card">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><path d="M9 22v-4h6v4"/></svg>
+              </div>
+              <div>
+                <h3>Commercial &amp; Medical Facilities</h3>
+                <p>Medical Gas Certified installations, commercial renovations, backflow testing, and high-capacity Jett machine drain maintenance.</p>
+              </div>
+            </div>
+            <div class="sector-card">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l5 4V8l5 4V4h4v16"/></svg>
+              </div>
+              <div>
+                <h3>Industrial Plumbing &amp; Excavation</h3>
+                <p>Heavy-duty industrial plumbing infrastructure, excavation, trenchless pipe rehabilitation, and round-the-clock emergency support.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="coverage-panel">
+            <div>
+              <div class="eyebrow">Service Territory</div>
+              <h3>West Palm Beach &amp; Palm Beach County</h3>
+              <p>Dispatched directly from our West Palm Beach shop for scheduled 2-hour service windows and 24/7 emergency response across the county.</p>
+              <div class="coverage-tags">
+                <span class="coverage-tag">West Palm Beach</span>
+                <span class="coverage-tag">Palm Beach County</span>
+                <span class="coverage-tag">Residential</span>
+                <span class="coverage-tag">Commercial</span>
+                <span class="coverage-tag">Industrial</span>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 420 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="West Palm Beach and Palm Beach County service coverage diagram">
+              <rect x="0" y="0" width="420" height="156" rx="14" fill="#0B2545"/>
+              <!-- Coastline curve -->
+              <path d="M286 0C295 45 278 102 292 156H420V0H286Z" fill="#0077B6" fill-opacity="0.32"/>
+              <path d="M286 0C295 45 278 102 292 156" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4"/>
+              <!-- Radar rings centered on WPB -->
+              <circle cx="242" cy="78" r="64" stroke="rgba(125,211,252,0.22)" stroke-width="1.2"/>
+              <circle cx="242" cy="78" r="38" stroke="rgba(125,211,252,0.38)" stroke-width="1.2"/>
+              <circle cx="242" cy="78" r="9" fill="#F59E0B"/>
+              <circle cx="242" cy="78" r="16" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="2"/>
+              <!-- Labels -->
+              <text x="24" y="42" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">WEST PALM BEACH HQ</text>
+              <text x="24" y="61" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="11">1923 Church St., 33409</text>
+              <text x="24" y="96" fill="#FDE68A" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">24/7 EMERGENCY DISPATCH</text>
+              <text x="24" y="114" fill="rgba(255,255,255,0.72)" font-family="Inter, sans-serif" font-size="10">Serving all of Palm Beach County</text>
+              <text x="310" y="83" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em">ATLANTIC</text>
+            </svg>
+
+            <div class="hq-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0077B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <div>
+                <strong>Headquarters Address</strong>
+                <span>1923 Church St., West Palm Beach, FL 33409</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fast Estimate & 24/7 Dispatch Form -->
+    <section class="section section-soft" id="estimate">
+      <div class="container contact-grid">
+        <div class="contact-sidebar">
+          <h3>Need a Licensed Plumber Right Now?</h3>
+          <p>Call directly for 24/7 emergency dispatch or submit the form for a fast estimate and convenient 2-hour appointment window.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <small>24/7 Phone Dispatch</small>
+                <a href="tel:5618418220">(561) 841-8220</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <small>Email Office</small>
+                <a href="mailto:info@absoluteplumbingwpb.com">info@absoluteplumbingwpb.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <small>Office Location</small>
+                <strong>1923 Church St., West Palm Beach, FL 33409</strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <small>Service Availability</small>
+                <strong>24/7 Emergency Service &middot; FL Lic CFC057432</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Request Fast Estimate / 24/7 Dispatch</h3>
+          <p>Select your urgency and service needed below. For active emergencies, calling (561) 841-8220 is the fastest way to reach dispatch.</p>
+
+          <form id="estimateForm" novalidate>
+            <input type="hidden" id="urgencyInput" name="urgency" value="24/7 Emergency Dispatch">
+            <div class="urgency-toggle" role="group" aria-label="Dispatch urgency">
+              <button type="button" class="urgency-btn active" data-mode="emergency" data-value="24/7 Emergency Dispatch">
+                24/7 Emergency Dispatch
+              </button>
+              <button type="button" class="urgency-btn" data-mode="scheduled" data-value="Scheduled 2-Hour Window">
+                2-Hour Window Estimate
+              </button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">Your Name</label>
+                <input id="fullName" name="fullName" type="text" placeholder="Full name" required>
+              </div>
+              <div class="field">
+                <label for="phoneNum">Phone Number</label>
+                <input id="phoneNum" name="phoneNum" type="tel" placeholder="(561) 555-0199" required>
+              </div>
+              <div class="field">
+                <label for="propertyType">Property Type</label>
+                <select id="propertyType" name="propertyType">
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                  <option value="Industrial">Industrial</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="serviceType">Service Needed</label>
+                <select id="serviceType" name="serviceType">
+                  <option value="24/7 Emergency Plumbing Service Calls">24/7 Emergency Plumbing Service</option>
+                  <option value="Sewer and Drain Cleaning">Sewer and Drain Cleaning</option>
+                  <option value="Perma-Liner Pipe Rehabilitation & Trenchless Lining">Perma-Liner Trenchless Pipe Lining</option>
+                  <option value="Video Inspection of Sewer Lines">Video Inspection of Sewer Lines</option>
+                  <option value="Hot Water Heaters">Hot Water Heaters</option>
+                  <option value="Backflow Installation and Testing">Backflow Installation &amp; Testing</option>
+                  <option value="Jett Machine (Large/Small) Drain Line Clearing">Jett Machine Drain Line Clearing</option>
+                  <option value="Medical Gas Certified Plumbing, Renovations & Excavation">Medical Gas, Renovations &amp; Excavation</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="details">Issue or Project Details</label>
+                <textarea id="details" name="details" placeholder="Briefly describe your plumbing issue, property address in Palm Beach County, or preferred 2-hour window..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-hydro form-submit">Submit Estimate Request</button>
+            <p class="form-note">Interactive preview form &mdash; no data is transmitted externally in this redesign demo.</p>
+          </form>
+
+          <div class="confirmation-box" id="confirmationBox" role="status" aria-live="polite">
+            <h4>Request Preview Ready</h4>
+            <p id="confirmationSummary"></p>
+            <a href="tel:5618418220" class="btn btn-amber" style="min-height:44px;font-size:0.9rem;">Call Absolute Plumbing Directly: (561) 841-8220</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Absolute Plumbing, LLC</h4>
+          <p>Family-owned and operated in West Palm Beach since November 1999 by Robert Gugino. Florida State Plumbing License CFC057432 &middot; BBB A+ Rated &middot; Perma-Liner &amp; Medical Gas Certified.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Core Services</h5>
+          <ul>
+            <li><a href="#services">24/7 Emergency Service Calls</a></li>
+            <li><a href="#perma-liner">Perma-Liner Trenchless Lining</a></li>
+            <li><a href="#services">Sewer &amp; Drain Cleaning</a></li>
+            <li><a href="#services">Backflow &amp; Medical Gas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Direct Contact</h5>
+          <ul>
+            <li><a href="tel:5618418220">(561) 841-8220</a></li>
+            <li><a href="mailto:info@absoluteplumbingwpb.com">info@absoluteplumbingwpb.com</a></li>
+            <li>1923 Church St., West Palm Beach, FL 33409</li>
+            <li>24/7 Emergency Service</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Redesign Preview Concept for Absolute Plumbing, LLC &mdash; Created by NhanNT Studio.</span>
+        <span>All business facts sourced directly from verified public records of Absolute Plumbing, LLC.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Click-to-Call Bar (< 768px) -->
+  <div class="mobile-sticky-bar" aria-label="Quick mobile contact actions">
+    <a href="tel:5618418220" class="btn btn-amber">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Call Now
+    </a>
+    <a href="#estimate" class="btn btn-hydro">Free Quote</a>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile navigation drawer
+      var toggle = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Service category filter
+      var filterButtons = document.querySelectorAll('.filter-pill');
+      var serviceCards = document.querySelectorAll('#servicesGrid .service-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          serviceCards.forEach(function (card) {
+            var cats = (card.getAttribute('data-cat') || '').split(' ');
+            if (filter === 'all' || cats.indexOf(filter) !== -1) {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      // Urgency mode toggle
+      var urgencyBtns = document.querySelectorAll('.urgency-btn');
+      var urgencyInput = document.getElementById('urgencyInput');
+      urgencyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          urgencyBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (urgencyInput) {
+            urgencyInput.value = btn.getAttribute('data-value') || '';
+          }
+        });
+      });
+
+      // Interactive preview form confirmation
+      var form = document.getElementById('estimateForm');
+      var confirmBox = document.getElementById('confirmationBox');
+      var confirmSummary = document.getElementById('confirmationSummary');
+      if (form && confirmBox && confirmSummary) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('fullName').value || '').trim() || 'Valued Customer';
+          var service = document.getElementById('serviceType').value;
+          var propType = document.getElementById('propertyType').value;
+          var urgency = urgencyInput ? urgencyInput.value : 'Service Request';
+
+          confirmSummary.textContent =
+            'Thank you, ' + name + '. In the live deployment, this ' + urgency +
+            ' request (' + propType + ' — ' + service + ') routes straight to info@absoluteplumbingwpb.com with instant mobile confirmation.';
+          confirmBox.classList.add('visible');
+          confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

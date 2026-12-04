@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statewide Exterminating Company, Inc. | Termite &amp; Pest Control in Baltimore, MD</title>
+  <meta name="description" content="Family-owned since 1986. Licensed Maryland termite &amp; pest control (MDA #1461) serving residential, commercial, and industrial properties across Baltimore and Maryland.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest-950: #022C22;
+      --forest-900: #064E3B;
+      --forest-800: #065F46;
+      --forest-700: #047857;
+      --mint-50: #ECFDF5;
+      --mint-100: #D1FAE5;
+      --mint-200: #A7F3D0;
+      --gold-600: #D97706;
+      --gold-500: #F59E0B;
+      --gold-100: #FEF3C7;
+      --white: #FFFFFF;
+      --surface: #F8FAFC;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-600: #475569;
+      --border: #E2E8F0;
+      --border-mint: #BBF7D0;
+      --shadow-sm: 0 1px 3px rgba(6, 78, 59, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(6, 78, 59, 0.1), 0 4px 10px -4px rgba(6, 78, 59, 0.06);
+      --shadow-lg: 0 22px 45px -12px rgba(2, 44, 34, 0.28);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink-900);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold-500);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Slim Transparent Preview Notice */
+    .preview-strip {
+      background: var(--forest-950);
+      color: #D1FAE5;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.01em;
+    }
+
+    .preview-strip strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--forest-900);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 480px) {
+      .brand {
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+      }
+    }
+
+    .brand-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-600);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .desktop-nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-700);
+      transition: color 0.18s ease;
+      padding: 6px 2px;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--forest-900);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-gold {
+      background: var(--gold-600);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-gold:hover {
+      background: #B45309;
+      box-shadow: 0 6px 18px rgba(180, 83, 9, 0.34);
+    }
+
+    .btn-forest {
+      background: var(--forest-900);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22);
+    }
+
+    .btn-forest:hover {
+      background: var(--forest-800);
+    }
+
+    .btn-white-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-white-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--white);
+    }
+
+    .btn-mint-outline {
+      background: var(--mint-50);
+      color: var(--forest-900);
+      border-color: var(--mint-200);
+    }
+
+    .btn-mint-outline:hover {
+      background: var(--mint-100);
+    }
+
+    .header-call-desktop {
+      display: none;
+    }
+
+    .header-call-mobile {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      font-size: 0.85rem;
+    }
+
+    .header-call-mobile span {
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .header-call-mobile {
+        width: auto;
+        padding: 8px 14px;
+      }
+
+      .header-call-mobile span {
+        display: inline;
+      }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--forest-900);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 16px 20px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--ink-900);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--mint-50);
+      color: var(--forest-900);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(217, 119, 6, 0.16), transparent 42%),
+        linear-gradient(145deg, #064E3B 0%, #04392B 58%, #022C22 100%);
+      color: var(--white);
+      padding: 52px 0 60px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(236, 253, 245, 0.13);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      color: var(--mint-100);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5.2vw, 3.25rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 18px;
+      max-width: 17ch;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #D1FAE5;
+      max-width: 56ch;
+      margin-bottom: 26px;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-ctas .btn {
+      min-height: 52px;
+      padding: 13px 24px;
+      font-size: 1rem;
+    }
+
+    .hero-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+      color: #ECFDF5;
+      font-weight: 500;
+    }
+
+    .hero-perk {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Hero Info Card */
+    .hero-card {
+      background: var(--white);
+      color: var(--ink-900);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .license-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mint-50);
+      color: var(--forest-900);
+      border: 1px solid var(--border-mint);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-100);
+      color: #92400E;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero-card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--forest-900);
+      margin-bottom: 6px;
+    }
+
+    .hero-card-desc {
+      font-size: 0.9rem;
+      color: var(--ink-600);
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      background: var(--mint-50);
+      border-radius: 10px;
+      border: 1px solid #D1FAE5;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--forest-900);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest-700);
+      margin-bottom: 2px;
+    }
+
+    .info-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-900);
+      word-break: break-word;
+    }
+
+    .info-val a:hover {
+      color: var(--forest-700);
+      text-decoration: underline;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--mint-50);
+      border-bottom: 1px solid var(--mint-200);
+      padding: 22px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #D1FAE5;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--forest-900);
+      color: var(--gold-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--forest-900);
+      line-height: 1.2;
+    }
+
+    .trust-sub {
+      font-size: 0.78rem;
+      color: var(--ink-600);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-mint {
+      background: var(--mint-50);
+      border-top: 1px solid #D1FAE5;
+      border-bottom: 1px solid #D1FAE5;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-600);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      color: var(--forest-900);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 1rem;
+      color: var(--ink-600);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink-700);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--forest-900);
+      color: var(--forest-900);
+    }
+
+    .filter-btn.active {
+      background: var(--forest-900);
+      border-color: var(--forest-900);
+      color: var(--white);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--mint-200);
+    }
+
+    .service-card.hidden {
+      display: none;
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--mint-50);
+      color: var(--forest-900);
+      border: 1px solid var(--mint-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest-700);
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--ink-600);
+      flex-grow: 1;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--forest-900);
+      margin-top: 4px;
+    }
+
+    .service-link:hover {
+      color: var(--gold-600);
+    }
+
+    .service-card-cta {
+      background: linear-gradient(155deg, #064E3B 0%, #022C22 100%);
+      color: var(--white);
+      border-color: var(--forest-900);
+    }
+
+    .service-card-cta .service-icon {
+      background: rgba(217, 119, 6, 0.22);
+      color: var(--gold-500);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .service-card-cta .service-tag {
+      color: #FCD34D;
+    }
+
+    .service-card-cta h3 {
+      color: var(--white);
+    }
+
+    .service-card-cta p {
+      color: #D1FAE5;
+    }
+
+    /* Why Statewide + WDI Spotlight */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .why-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .why-item {
+      background: var(--white);
+      border: 1px solid #D1FAE5;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .why-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--forest-900);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-item h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--forest-900);
+      margin-bottom: 4px;
+    }
+
+    .why-item p {
+      font-size: 0.9rem;
+      color: var(--ink-600);
+    }
+
+    .wdi-panel {
+      background: var(--white);
+      border: 1px solid #D1FAE5;
+      border-top: 5px solid var(--gold-600);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .wdi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gold-100);
+      color: #92400E;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .wdi-panel h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--forest-900);
+    }
+
+    .wdi-panel > p {
+      font-size: 0.95rem;
+      color: var(--ink-700);
+    }
+
+    .wdi-bullets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .wdi-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-700);
+      font-weight: 500;
+    }
+
+    .wdi-bullets svg {
+      color: var(--forest-700);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .discount-banner {
+      background: var(--mint-50);
+      border: 1px dashed var(--forest-700);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--forest-900);
+      font-weight: 600;
+    }
+
+    /* Inspection Form Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .direct-card {
+      background: var(--forest-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .direct-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .direct-card > p {
+      color: #D1FAE5;
+      font-size: 0.95rem;
+    }
+
+    .direct-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .direct-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+    }
+
+    .direct-item svg {
+      color: var(--gold-500);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .direct-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #A7F3D0;
+      margin-bottom: 2px;
+    }
+
+    .direct-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    .direct-value a:hover {
+      text-decoration: underline;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--forest-900);
+      margin-bottom: 6px;
+    }
+
+    .form-card .form-intro {
+      font-size: 0.92rem;
+      color: var(--ink-600);
+      margin-bottom: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #CBD5E1;
+      background: var(--white);
+      color: var(--ink-900);
+      font-size: 0.95rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--forest-900);
+      box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.14);
+    }
+
+    .form-error {
+      display: none;
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      background: var(--mint-50);
+      border: 1.5px solid var(--forest-700);
+      border-radius: 12px;
+      padding: 22px;
+      color: var(--forest-900);
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    .form-success h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      font-size: 0.92rem;
+      color: var(--ink-700);
+      margin-bottom: 14px;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--ink-600);
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--forest-950);
+      color: #A7F3D0;
+      padding: 48px 0 96px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      color: #D1FAE5;
+      max-width: 44ch;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: #D1FAE5;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-500);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #6EE7B7;
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(2, 44, 34, 0.12);
+    }
+
+    .mobile-bar .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+
+      .site-footer {
+        padding-bottom: 44px;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .header-call-mobile {
+        display: none;
+      }
+
+      .header-call-desktop {
+        display: inline-flex;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .hero {
+        padding: 72px 0 80px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.85fr;
+        gap: 44px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.9fr 1.15fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-strip">
+    Redesign Preview Concept for <strong>Statewide Exterminating Company, Inc.</strong> &middot; Mobile-First Upgrade Demo by NhanNT Studio
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Statewide Exterminating Company, Inc. Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 3L42 10.5V23.2C42 34.4 34.3 42.6 24 45.5C13.7 42.6 6 34.4 6 23.2V10.5L24 3Z" fill="#064E3B"/>
+          <path d="M24 6.5L38.5 12.6V23.1C38.5 32.2 32.3 38.9 24 41.6C15.7 38.9 9.5 32.2 9.5 23.1V12.6L24 6.5Z" stroke="#F59E0B" stroke-width="2"/>
+          <path d="M16.5 24.5L21.5 29.5L32 18.5" stroke="#ECFDF5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Statewide Exterminating</span>
+          <span class="brand-meta">Est. 1986 &middot; MDA #1461</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#why-statewide">Why Statewide</a>
+        <a href="#wdi-reports">WDI &amp; Termite</a>
+        <a href="#inspection">Free Inspection</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:4104885200" class="btn btn-gold header-call-desktop">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (410) 488-5200
+        </a>
+        <a href="tel:4104885200" class="btn btn-gold header-call-mobile" aria-label="Call (410) 488-5200">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call Now</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile Navigation">
+        <a href="#services">Services &amp; Treatments</a>
+        <a href="#why-statewide">Why Choose Statewide</a>
+        <a href="#wdi-reports">Termite &amp; Real Estate WDI Reports</a>
+        <a href="#inspection">Schedule Free Inspection</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Serving Maryland Since 1986 &middot; MDA #1461
+          </div>
+          <h1>Dependable Termite &amp; Pest Protection for Maryland Properties</h1>
+          <p class="hero-sub">
+            Family-owned and operated in Baltimore since 1986, Statewide Exterminating Company, Inc. brings over 30 years of Wood Destroying Insect inspection expertise and guaranteed pest solutions for residential, commercial, and industrial properties.
+          </p>
+          <div class="hero-ctas">
+            <a href="tel:4104885200" class="btn btn-gold">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call (410) 488-5200
+            </a>
+            <a href="#inspection" class="btn btn-white-outline">
+              Schedule Free Inspection
+            </a>
+          </div>
+          <div class="hero-perks">
+            <span class="hero-perk">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Free Estimates
+            </span>
+            <span class="hero-perk">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Guaranteed Results
+            </span>
+            <span class="hero-perk">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Senior &amp; Military Discounts
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Baltimore Office Direct Contact">
+          <div class="hero-card-top">
+            <span class="license-pill">MDA License #1461</span>
+            <span class="award-pill">Baltimore Sun BEST 2019</span>
+          </div>
+          <h2 class="hero-card-title">Baltimore Office &amp; Direct Dispatch</h2>
+          <p class="hero-card-desc">Speak directly with our local Maryland pest &amp; WDI team for estimates, certificates, and tailored programs.</p>
+          <div class="info-list">
+            <div class="info-row">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <span class="info-label">Phone</span>
+                <span class="info-val"><a href="tel:4104885200">(410) 488-5200</a></span>
+              </div>
+            </div>
+            <div class="info-row">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <span class="info-label">Location</span>
+                <span class="info-val">5907 Belair Road, Baltimore, MD 21206</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div>
+                <span class="info-label">Office Hours</span>
+                <span class="info-val">Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM<br><span style="font-weight:500;color:#475569;font-size:0.84rem;">After-hours voicemail &amp; email response</span></span>
+              </div>
+            </div>
+          </div>
+          <a href="#inspection" class="btn btn-forest" style="width:100%;">Request a Free Estimate</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Verified Trust Strip -->
+    <section class="trust-strip" aria-label="Verified Credentials">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="trust-title">Since 1986</div>
+              <div class="trust-sub">Family-Owned &amp; Operated</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="trust-title">MDA #1461</div>
+              <div class="trust-sub">Maryland Dept. of Agriculture</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="trust-title">NPMA &amp; MSPCA</div>
+              <div class="trust-sub">National &amp; State Member</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon-wrap" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <div class="trust-title">Baltimore Sun BEST</div>
+              <div class="trust-sub">Best Pest Control (2019)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tailored Pest Management Programs</span>
+          <h2>Termite, WDI &amp; Pest Control Services</h2>
+          <p>Whether safeguarding a family home, commercial facility, industrial site, or real estate closing, we deliver comprehensive pest management tailored to your property.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter pest control services">
+          <button type="button" class="filter-btn active" data-filter="all">All Services</button>
+          <button type="button" class="filter-btn" data-filter="termite">Termite &amp; WDI</button>
+          <button type="button" class="filter-btn" data-filter="general">General Pests &amp; Bed Bugs</button>
+          <button type="button" class="filter-btn" data-filter="wildlife">Wildlife &amp; Construction</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <article class="service-card" data-category="general">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="service-tag">All Property Types</span>
+            <h3>Residential, Commercial &amp; Industrial General Pest Control</h3>
+            <p>Tailored ongoing and one-time pest management programs built for Maryland homes, offices, commercial spaces, and industrial facilities.</p>
+            <a href="#inspection" class="service-link" data-service="Residential, Commercial & Industrial General Pest Control">Request Estimate &rarr;</a>
+          </article>
+
+          <article class="service-card" data-category="termite">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <span class="service-tag">30+ Years Experience</span>
+            <h3>Wood Destroying Insect (WDI) Inspections &amp; Treatments</h3>
+            <p>Thorough inspections and targeted treatment programs backed by over three decades of Maryland WDI inspection expertise.</p>
+            <a href="#inspection" class="service-link" data-service="Wood Destroying Insect (WDI) Inspections & Treatments">Schedule WDI Inspection &rarr;</a>
+          </article>
+
+          <article class="service-card" data-category="termite">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <span class="service-tag">Renewable Protection</span>
+            <h3>Termite Solutions with Renewable Guarantee</h3>
+            <p>Comprehensive termite control designed to protect your structure long-term, backed by a renewable guarantee.</p>
+            <a href="#inspection" class="service-link" data-service="Termite Solutions with Renewable Guarantee">Ask About Guarantee &rarr;</a>
+          </article>
+
+          <article class="service-card" data-category="termite">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <span class="service-tag">Buyers, Sellers &amp; Agents</span>
+            <h3>Real Estate Termite Certificates / WDI Reports</h3>
+            <p>Certified Wood Destroying Insect reports and termite certificates prepared accurately by Maryland licensed inspectors.</p>
+            <a href="#inspection" class="service-link" data-service="Real Estate Termite Certificates / WDI Reports">Order WDI Report &rarr;</a>
+          </article>
+
+          <article class="service-card" data-category="wildlife">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            </div>
+            <span class="service-tag">New Builds</span>
+            <h3>Pre-Construction Termite Treatments</h3>
+            <p>Preventive pre-construction soil and structural termite treatments for new residential and commercial builds.</p>
+            <a href="#inspection" class="service-link" data-service="Pre-Construction Termite Treatments">Request Builder Quote &rarr;</a>
+          </article>
+
+          <article class="service-card" data-category="general">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M4 12V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/><path d="M2 16v-4"/><path d="M22 16v-4"/></svg>
+            </div>
+            <span class="service-tag">Targeted Elimination</span>
+            <h3>Bed Bug Extermination</h3>
+            <p>Discreet, thorough inspection and extermination protocols tailored to resolve active bed bug infestations completely.</p>
+            <a href="#inspection" class="service-link" data-service="Bed Bug Extermination">Schedule Inspection &rarr;</a>
+          </article>
+
+          <article class="service-card" data-category="wildlife">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <span class="service-tag">Property Protection</span>
+            <h3>Nuisance Wildlife Control</h3>
+            <p>Safe, reliable nuisance wildlife management to protect attics, crawlspaces, and building perimeters from unwanted intrusion.</p>
+            <a href="#inspection" class="service-link" data-service="Nuisance Wildlife Control">Request Assessment &rarr;</a>
+          </article>
+
+          <article class="service-card service-card-cta" data-category="all">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <span class="service-tag">Free Estimates</span>
+            <h3>Not Sure What Pest Problem You Have?</h3>
+            <p>Call our Baltimore office for clear answers, free estimates, and senior citizen &amp; military discounts.</p>
+            <a href="tel:4104885200" class="btn btn-gold" style="width:100%;margin-top:6px;">Call (410) 488-5200</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Statewide & WDI Spotlight -->
+    <section class="section section-mint" id="why-statewide">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Licensed Maryland Professionals</span>
+          <h2>Why Baltimore Trusts Statewide Exterminating</h2>
+          <p>Four decades of local reputation built on certified Maryland licensing, transparent free estimates, and guaranteed workmanship.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-check" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h3>Family-Owned &amp; Operated Since 1986</h3>
+                <p>Rooted on Belair Road in Baltimore with over 30 years of hands-on WDI inspection and pest management experience.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-check" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h3>Maryland Dept. of Agriculture Licensed (MDA #1461)</h3>
+                <p>Fully licensed and certified in Maryland, plus active membership in the NPMA and Maryland State Pest Control Association (MSPCA).</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-check" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h3>Recognized Quality Across Baltimore</h3>
+                <p>Named BEST Pest Control Company of 2019 in the Baltimore Sun&rsquo;s BEST Contest, delivering competitive rates and guaranteed results.</p>
+              </div>
+            </div>
+
+            <div class="why-item">
+              <div class="why-check" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h3>Free Estimates &amp; Community Discounts</h3>
+                <p>Every treatment starts with an honest, no-obligation estimate &mdash; with special discounts available for senior citizens and military members.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wdi-panel" id="wdi-reports">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <span class="wdi-badge">Real Estate &amp; Termite Specialists</span>
+              <h3>Real Estate WDI Reports &amp; Termite Protection</h3>
+              <p>Buying, selling, or building in Maryland? Rely on over 30 years of Wood Destroying Insect inspection experience to keep your closing and structure protected.</p>
+              <ul class="wdi-bullets">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Certified Real Estate Termite Certificates &amp; WDI Reports</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Termite Solutions with Renewable Guarantee</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Pre-Construction Termite Treatments for Builders</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="discount-banner">
+                Senior Citizen &amp; Military Discounts &middot; Free Estimates &middot; Guaranteed Results
+              </div>
+              <a href="#inspection" class="btn btn-forest" style="width:100%;">Book a WDI or Termite Inspection</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Free Inspection Section -->
+    <section class="section" id="inspection">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get Started Today</span>
+          <h2>Schedule Your Free Inspection &amp; Estimate</h2>
+          <p>Call our Baltimore office directly or send your property details below. After-hours voicemail and email inquiries receive prompt follow-up.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="direct-card">
+            <div>
+              <h3>Statewide Exterminating Company, Inc.</h3>
+              <p style="margin-top:8px;">Serving residential, commercial, and industrial clients across Baltimore and Maryland since 1986.</p>
+            </div>
+
+            <div class="direct-items">
+              <div class="direct-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div>
+                  <span class="direct-label">Direct Phone</span>
+                  <span class="direct-value"><a href="tel:4104885200">(410) 488-5200</a></span>
+                </div>
+              </div>
+
+              <div class="direct-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <div>
+                  <span class="direct-label">Email</span>
+                  <span class="direct-value"><a href="mailto:statewideextmd@gmail.com">statewideextmd@gmail.com</a></span>
+                </div>
+              </div>
+
+              <div class="direct-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <span class="direct-label">Address</span>
+                  <span class="direct-value">5907 Belair Road, Baltimore, MD 21206</span>
+                </div>
+              </div>
+
+              <div class="direct-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>
+                  <span class="direct-label">Office Hours</span>
+                  <span class="direct-value">Monday&ndash;Friday, 9:00 AM &ndash; 5:00 PM<br><span style="font-weight:400;font-size:0.86rem;color:#D1FAE5;">After-hours voicemail &amp; email response</span></span>
+                </div>
+              </div>
+            </div>
+
+            <a href="tel:4104885200" class="btn btn-gold" style="width:100%;">Call (410) 488-5200 Now</a>
+          </div>
+
+          <div class="form-card">
+            <h3>Schedule Free Inspection</h3>
+            <p class="form-intro">Tell us about your property and pest or termite concern for a free estimate.</p>
+
+            <form id="inspectionForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fullName">Full Name *</label>
+                  <input type="text" id="fullName" name="fullName" placeholder="Your full name" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="phone">Phone Number *</label>
+                  <input type="tel" id="phone" name="phone" placeholder="(410) 555-0199" required autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="propertyType">Property Type</label>
+                  <select id="propertyType" name="propertyType">
+                    <option value="Residential">Residential Home</option>
+                    <option value="Commercial">Commercial Property</option>
+                    <option value="Industrial">Industrial Facility</option>
+                    <option value="Real Estate Transaction">Real Estate Transaction / Closing</option>
+                  </select>
+                </div>
+                <div class="field field-full">
+                  <label for="serviceSelect">Service Needed *</label>
+                  <select id="serviceSelect" name="serviceSelect" required>
+                    <option value="Residential, Commercial & Industrial General Pest Control">Residential, Commercial &amp; Industrial General Pest Control</option>
+                    <option value="Wood Destroying Insect (WDI) Inspections & Treatments">Wood Destroying Insect (WDI) Inspections &amp; Treatments</option>
+                    <option value="Termite Solutions with Renewable Guarantee">Termite Solutions with Renewable Guarantee</option>
+                    <option value="Real Estate Termite Certificates / WDI Reports">Real Estate Termite Certificates / WDI Reports</option>
+                    <option value="Pre-Construction Termite Treatments">Pre-Construction Termite Treatments</option>
+                    <option value="Bed Bug Extermination">Bed Bug Extermination</option>
+                    <option value="Nuisance Wildlife Control">Nuisance Wildlife Control</option>
+                  </select>
+                </div>
+                <div class="field field-full">
+                  <label for="details">Property Address or Pest Details</label>
+                  <textarea id="details" name="details" placeholder="Share your neighborhood/ZIP, pest issue, or preferred inspection timing (note if senior or military discount applies)."></textarea>
+                </div>
+                <div class="field field-full">
+                  <div class="form-error" id="formError" role="alert"></div>
+                </div>
+                <div class="field field-full">
+                  <button type="submit" class="btn btn-gold" style="width:100%;min-height:52px;font-size:1rem;">Request Free Inspection</button>
+                  <p class="form-note">Interactive preview demo: submitting prepares a direct email to <strong>statewideextmd@gmail.com</strong> without transmitting data to third-party servers.</p>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <h4>Inspection Request Prepared</h4>
+              <p id="successSummary"></p>
+              <div class="success-actions">
+                <a id="mailtoDispatch" href="mailto:statewideextmd@gmail.com" class="btn btn-forest">Send via Email App</a>
+                <a href="tel:4104885200" class="btn btn-gold">Call (410) 488-5200</a>
+                <button type="button" id="resetFormBtn" class="btn btn-mint-outline">Edit Request</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Statewide Exterminating Company, Inc.</div>
+          <p class="footer-text">
+            Family-owned and operated in Baltimore, MD since 1986. Licensed &amp; certified by the Maryland Department of Agriculture (MDA #1461). Member of NPMA &amp; MSPCA.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#services">Termite &amp; Pest Services</a></li>
+            <li><a href="#why-statewide">Why Choose Statewide</a></li>
+            <li><a href="#wdi-reports">Real Estate WDI Reports</a></li>
+            <li><a href="#inspection">Schedule Free Inspection</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Baltimore Office</div>
+          <ul class="footer-links">
+            <li>5907 Belair Road, Baltimore, MD 21206</li>
+            <li><a href="tel:4104885200">(410) 488-5200</a></li>
+            <li><a href="mailto:statewideextmd@gmail.com">statewideextmd@gmail.com</a></li>
+            <li>Mon&ndash;Fri, 9:00 AM &ndash; 5:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Statewide Exterminating Company, Inc. &middot; MDA #1461</span>
+        <span>Redesign Preview Concept by NhanNT Studio &middot; Built from publicly listed company details</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-bar" role="region" aria-label="Quick Contact Actions">
+    <a href="tel:4104885200" class="btn btn-gold">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (410) 488-5200
+    </a>
+    <a href="#inspection" class="btn btn-forest">Free Inspection</a>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Service category filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#servicesGrid .service-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter || cat === 'all') {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Pre-select service when clicking a service card link
+      const serviceSelect = document.getElementById('serviceSelect');
+      document.querySelectorAll('.service-link[data-service]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const val = link.getAttribute('data-service');
+          if (serviceSelect && val) {
+            serviceSelect.value = val;
+          }
+        });
+      });
+
+      // Interactive Free Inspection Form
+      const form = document.getElementById('inspectionForm');
+      const errorBox = document.getElementById('formError');
+      const successBox = document.getElementById('formSuccess');
+      const summaryEl = document.getElementById('successSummary');
+      const mailtoLink = document.getElementById('mailtoDispatch');
+      const resetBtn = document.getElementById('resetFormBtn');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const propertyType = document.getElementById('propertyType').value;
+          const service = serviceSelect.value;
+          const details = document.getElementById('details').value.trim();
+
+          if (!name || !phone) {
+            errorBox.textContent = 'Please enter both your name and phone number so Statewide Exterminating can reach you.';
+            errorBox.classList.add('show');
+            return;
+          }
+
+          errorBox.classList.remove('show');
+          const subject = encodeURIComponent('Free Inspection Request: ' + service);
+          const body = encodeURIComponent(
+            'Name: ' + name + '\n' +
+            'Phone: ' + phone + '\n' +
+            (email ? 'Email: ' + email + '\n' : '') +
+            'Property Type: ' + propertyType + '\n' +
+            'Service Needed: ' + service + '\n' +
+            (details ? '\nDetails:\n' + details : '')
+          );
+          mailtoLink.setAttribute('href', 'mailto:statewideextmd@gmail.com?subject=' + subject + '&body=' + body);
+          summaryEl.textContent = 'Thank you, ' + name + '. Your free inspection inquiry for ' + service + ' (' + propertyType + ') is ready. In the live launch version, this form emails statewideextmd@gmail.com automatically.';
+          form.style.display = 'none';
+          successBox.classList.add('show');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          successBox.classList.remove('show');
+          form.style.display = 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dickson &amp; Funke Pty. Ltd. — Melbourne Electrical Contractors Since 1950 | R.E.C. 1002 (Redesign Preview)</title>
+  <meta name="description" content="Redesign Preview Concept for Dickson & Funke Pty. Ltd. in Mordialloc, Melbourne, VIC. Three generations of Commercial, Industrial & Domestic electrical contractors since 1950. R.E.C. 1002.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --charcoal: #0F172A;
+      --charcoal-deep: #070C18;
+      --graphite: #1E293B;
+      --gold: #EAB308;
+      --gold-dark: #CA8A04;
+      --gold-soft: #FEF9C3;
+      --steel: #F8FAFC;
+      --steel-100: #F1F5F9;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --white: #FFFFFF;
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--steel);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Transparent Preview Strip */
+    .preview-strip {
+      background: var(--charcoal-deep);
+      color: rgba(248, 250, 252, 0.86);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(234, 179, 8, 0.25);
+    }
+
+    .preview-strip strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Sticky Architectural Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--charcoal);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--charcoal);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.93rem;
+      letter-spacing: -0.01em;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      color: var(--charcoal-deep);
+    }
+
+    .btn-charcoal {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .btn-charcoal:hover {
+      background: var(--graphite);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(248, 250, 252, 0.34);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--charcoal);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 22px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-drawer li a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      font-weight: 600;
+      color: var(--charcoal);
+      border-radius: var(--radius-xs);
+    }
+
+    .mobile-drawer li a:hover {
+      background: var(--steel-100);
+    }
+
+    /* Architectural Hero */
+    .hero {
+      position: relative;
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 34px 0 50px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(234, 179, 8, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(234, 179, 8, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      background: rgba(234, 179, 8, 0.12);
+      border-left: 3px solid var(--gold);
+      color: #FDE047;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.05rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: rgba(248, 250, 252, 0.8);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions .btn {
+      min-height: 54px;
+      padding: 0 24px;
+      font-size: 0.98rem;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.84rem;
+      color: rgba(248, 250, 252, 0.74);
+    }
+
+    .hero-meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Engineering Schematic Panel */
+    .blueprint-panel {
+      background: var(--graphite);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+    }
+
+    .blueprint-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .blueprint-label {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .rec-badge {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .schematic-svg-wrap {
+      background: var(--charcoal-deep);
+      border: 1px solid rgba(234, 179, 8, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .blueprint-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .bp-stat {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-xs);
+      padding: 12px;
+    }
+
+    .bp-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .bp-stat-label {
+      font-size: 0.77rem;
+      color: rgba(248, 250, 252, 0.72);
+      margin-top: 2px;
+    }
+
+    /* Heritage Strip */
+    .heritage-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .heritage-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      background: var(--steel);
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+
+    .heritage-cell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--charcoal);
+    }
+
+    .heritage-cell span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Section Architecture */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--charcoal);
+    }
+
+    .section-head p {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* Sector Tabs */
+    .sector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .sector-tab {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sector-tab:hover {
+      border-color: var(--charcoal);
+      color: var(--charcoal);
+    }
+
+    .sector-tab.active {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: var(--gold);
+    }
+
+    /* Capability Grid */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .cap-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .cap-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .cap-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .cap-card:hover::before {
+      background: var(--gold);
+    }
+
+    .cap-card.is-hidden {
+      display: none;
+    }
+
+    .cap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cap-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-xs);
+      background: var(--charcoal);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cap-sector-tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--steel-100);
+      color: var(--charcoal);
+    }
+
+    .cap-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.26;
+    }
+
+    .cap-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .cap-cta {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cap-cta:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Published Project Experience Ledger (Replaces broken logo carousel) */
+    .clients-ledger {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .client-cell {
+      background: var(--white);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .client-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .client-cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      text-align: right;
+    }
+
+    /* Three-Generation Heritage & Melbourne Coverage */
+    .heritage-feature {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .heritage-story {
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .heritage-story h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .heritage-story p {
+      color: rgba(248, 250, 252, 0.8);
+      font-size: 0.96rem;
+    }
+
+    .pillar-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+
+    .pillar-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      color: var(--white);
+    }
+
+    .pillar-item span {
+      font-size: 0.84rem;
+      color: rgba(248, 250, 252, 0.74);
+    }
+
+    .melbourne-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .melbourne-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .melbourne-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .suburb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .suburb-chip {
+      padding: 7px 13px;
+      border-radius: var(--radius-xs);
+      background: var(--steel-100);
+      border: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .suburb-chip.hq {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .address-plate {
+      background: var(--steel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .address-plate small {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .address-plate strong {
+      font-size: 0.94rem;
+      color: var(--charcoal);
+    }
+
+    /* Quote / Site Inspection Form */
+    .enquire-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .enquire-panel {
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 30px 24px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .enquire-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .enquire-panel > p {
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px;
+      border-radius: var(--radius-xs);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-row-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: rgba(234, 179, 8, 0.16);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-row small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(248, 250, 252, 0.6);
+    }
+
+    .contact-row a,
+    .contact-row strong {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    .contact-row a:hover {
+      color: var(--gold);
+    }
+
+    .quote-form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .quote-form-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .quote-form-card > p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--border);
+      background: var(--steel);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--charcoal);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
+    }
+
+    .form-submit {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .confirm-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: #FEFCE8;
+      border: 1.5px solid var(--gold);
+      color: var(--charcoal);
+    }
+
+    .confirm-banner.visible {
+      display: block;
+    }
+
+    .confirm-banner h4 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .confirm-banner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--charcoal-deep);
+      color: rgba(248, 250, 252, 0.74);
+      padding: 52px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      max-width: 380px;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: rgba(248, 250, 252, 0.56);
+    }
+
+    /* Sticky Mobile Bottom Click-to-Call Bar (< 768px) */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 10px;
+    }
+
+    .mobile-sticky-bar .btn {
+      min-height: 48px;
+      padding: 0 12px;
+      font-size: 0.9rem;
+    }
+
+    .cap-card.cta-span {
+      background: var(--charcoal);
+      border-color: rgba(234, 179, 8, 0.45);
+      color: var(--white);
+      justify-content: space-between;
+    }
+
+    .cap-card.cta-span::before {
+      background: var(--gold);
+    }
+
+    .cap-card.cta-span h3 {
+      color: var(--white);
+      font-size: 1.25rem;
+    }
+
+    .cap-card.cta-span p {
+      color: rgba(248, 250, 252, 0.78);
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 72px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .hero-lead {
+        font-size: 0.96rem;
+        margin-bottom: 20px;
+      }
+      .hero-actions {
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .mobile-sticky-bar,
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .header-cta {
+        display: inline-flex;
+      }
+
+      .heritage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .clients-ledger {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 54px 0 62px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 48px;
+      }
+
+      .heritage-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .cap-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cap-card.cta-span {
+        grid-column: span 2;
+      }
+
+      .heritage-feature {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 32px;
+      }
+
+      .enquire-grid {
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: 36px;
+      }
+
+      .enquire-panel,
+      .quote-form-card {
+        padding: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Transparent Preview Notice Strip -->
+  <div class="preview-strip">
+    <strong>Redesign Preview Concept for Dickson &amp; Funke Pty. Ltd.</strong> &middot; Mobile-First Upgrade Demo by NhanNT Studio
+  </div>
+
+  <!-- Sticky Architectural Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Dickson & Funke Pty. Ltd. Home">
+        <div class="brand-crest" aria-hidden="true">D&amp;F</div>
+        <div class="brand-text">
+          <span class="brand-name">Dickson &amp; Funke Pty. Ltd.</span>
+          <span class="brand-sub">Melbourne, VIC &middot; R.E.C. 1002 &middot; Est. 1950</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#clients">Project Experience</a></li>
+          <li><a href="#heritage">Heritage</a></li>
+          <li><a href="#enquire">Enquire</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="tel:+61395581288" class="btn btn-gold header-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Call (03) 9558 1288
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#capabilities">Electrical &amp; Security Capabilities</a></li>
+        <li><a href="#clients">Published Project Experience</a></li>
+        <li><a href="#heritage">Three-Generation Heritage</a></li>
+        <li><a href="#enquire">Request a Quote / Site Inspection</a></li>
+      </ul>
+      <a href="tel:+61395581288" class="btn btn-gold" style="width:100%;">
+        Call (03) 9558 1288
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">Family-Owned Since 1950 &middot; R.E.C. 1002</div>
+          <h1>Three Generations of <em>Melbourne</em> Electrical Engineering</h1>
+          <p class="hero-lead">
+            Dickson &amp; Funke Pty. Ltd. delivers Commercial, Industrial, and Domestic electrical contracting, security CCTV, structured data cabling, and Power Factor Correction across Melbourne — prioritising Australian-made and Australian-designed equipment with ongoing after-sales support.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+61395581288" class="btn btn-gold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call (03) 9558 1288
+            </a>
+            <a href="#enquire" class="btn btn-outline-light">
+              Request a Quote / Site Inspection
+            </a>
+          </div>
+          <div class="hero-meta-row">
+            <span>Mordialloc &middot; Braeside &middot; Keysborough &middot; Dandenong &amp; Melbourne</span>
+            <span>Australian-Made &amp; Designed Equipment</span>
+          </div>
+        </div>
+
+        <!-- Architectural Circuit & Credential Panel -->
+        <aside class="blueprint-panel" aria-label="Technical credentials and schematic">
+          <div class="blueprint-top">
+            <span class="blueprint-label">Victoria Electrical &amp; Security Systems</span>
+            <span class="rec-badge">R.E.C. 1002</span>
+          </div>
+
+          <div class="schematic-svg-wrap">
+            <svg viewBox="0 0 420 154" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commercial electrical distribution, power factor correction, and structured cabling schematic">
+              <!-- Grid guidelines -->
+              <line x1="20" y1="36" x2="400" y2="36" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="20" y1="84" x2="400" y2="84" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="20" y1="128" x2="400" y2="128" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+              <!-- Power Bus Rail -->
+              <rect x="20" y="20" width="98" height="32" rx="4" fill="#1E293B" stroke="#EAB308" stroke-width="1.5"/>
+              <text x="69" y="40" text-anchor="middle" fill="#FDE047" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">COMMERCIAL</text>
+
+              <rect x="161" y="20" width="98" height="32" rx="4" fill="#1E293B" stroke="#EAB308" stroke-width="1.5"/>
+              <text x="210" y="40" text-anchor="middle" fill="#FDE047" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">INDUSTRIAL</text>
+
+              <rect x="302" y="20" width="98" height="32" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="351" y="40" text-anchor="middle" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">DOMESTIC</text>
+
+              <!-- Circuit trace lines -->
+              <path d="M69 52V74H351V52" stroke="#EAB308" stroke-width="1.6"/>
+              <path d="M210 52V96" stroke="#EAB308" stroke-width="1.8"/>
+              <circle cx="210" cy="74" r="4" fill="#EAB308"/>
+
+              <!-- Corrected AC Sine Wave / Power Factor -->
+              <rect x="20" y="96" width="380" height="44" rx="5" fill="#0F172A" stroke="rgba(234,179,8,0.35)"/>
+              <path d="M34 118 Q54 99 74 118 T114 118 T154 118" stroke="#EAB308" stroke-width="2" fill="none"/>
+              <path d="M34 118 Q54 108 74 118 T114 118 T154 118" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/>
+              <text x="172" y="114" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">POWER FACTOR &amp; LED EFFICIENCY</text>
+              <text x="172" y="129" fill="#94A3B8" font-family="Inter, sans-serif" font-size="9.5">Security CCTV &bull; Data Cabling &bull; Fit-Outs</text>
+            </svg>
+          </div>
+
+          <div class="blueprint-stats">
+            <div class="bp-stat">
+              <div class="bp-stat-num">Est. 1950</div>
+              <div class="bp-stat-label">3-Gen Victorian Family Business</div>
+            </div>
+            <div class="bp-stat">
+              <div class="bp-stat-num">60+ Years</div>
+              <div class="bp-stat-label">Electrical Industry Experience</div>
+            </div>
+            <div class="bp-stat">
+              <div class="bp-stat-num">35+ Years</div>
+              <div class="bp-stat-label">Security &amp; CCTV Experience</div>
+            </div>
+            <div class="bp-stat">
+              <div class="bp-stat-num">Mordialloc</div>
+              <div class="bp-stat-label">Factory 25, 28/36 Japaddy St</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Heritage Strip -->
+    <section class="heritage-strip" aria-label="Core credentials">
+      <div class="container heritage-grid">
+        <div class="heritage-cell">
+          <div>
+            <strong>Family-Owned Since 1950</strong>
+            <span>Three generations operating in Victoria</span>
+          </div>
+        </div>
+        <div class="heritage-cell">
+          <div>
+            <strong>R.E.C. 1002</strong>
+            <span>Registered Electrical Contractor</span>
+          </div>
+        </div>
+        <div class="heritage-cell">
+          <div>
+            <strong>Commercial, Industrial &amp; Domestic</strong>
+            <span>End-to-end installations &amp; upgrades</span>
+          </div>
+        </div>
+        <div class="heritage-cell">
+          <div>
+            <strong>Australian-Made Focus</strong>
+            <span>Quality equipment &amp; after-sales support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Sector Capability Grid -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Electrical, Energy &amp; Security Capabilities</div>
+          <h2>Precision Contracting Across Three Core Sectors</h2>
+          <p>Filter our core capabilities across Commercial, Industrial, and Domestic divisions — engineered for reliability, compliance, and long-term performance.</p>
+        </div>
+
+        <div class="sector-tabs" role="tablist" aria-label="Filter capabilities by sector">
+          <button class="sector-tab active" type="button" data-sector="all" role="tab" aria-selected="true">All Capabilities (7)</button>
+          <button class="sector-tab" type="button" data-sector="commercial" role="tab" aria-selected="false">Commercial &amp; Energy</button>
+          <button class="sector-tab" type="button" data-sector="industrial" role="tab" aria-selected="false">Industrial &amp; Infrastructure</button>
+          <button class="sector-tab" type="button" data-sector="domestic" role="tab" aria-selected="false">Domestic &amp; Security</button>
+        </div>
+
+        <div class="cap-grid" id="capGrid">
+          <article class="cap-card" data-sectors="commercial">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </div>
+              <span class="cap-sector-tag">Commercial</span>
+            </div>
+            <h3>Commercial Electrical Installations &amp; Fit-Outs</h3>
+            <p>Complete commercial office, retail, and institutional electrical installations, switchboard upgrades, and fit-outs across Melbourne.</p>
+            <a href="#enquire" class="cap-cta">Enquire About Fit-Outs &rarr;</a>
+          </article>
+
+          <article class="cap-card" data-sectors="industrial">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20V9l6 4V9l6 4V4h4v16"/></svg>
+              </div>
+              <span class="cap-sector-tag">Industrial</span>
+            </div>
+            <h3>Industrial Electrical Contracting</h3>
+            <p>Heavy-duty industrial power distribution, factory machinery connections, and compliance contracting for Melbourne manufacturing hubs.</p>
+            <a href="#enquire" class="cap-cta">Request Site Inspection &rarr;</a>
+          </article>
+
+          <article class="cap-card" data-sectors="domestic">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <span class="cap-sector-tag">Domestic</span>
+            </div>
+            <h3>Domestic Electrical Services</h3>
+            <p>Trusted residential electrical installations, upgrades, safety compliance, and reliable ongoing maintenance from a third-generation Melbourne contractor.</p>
+            <a href="#enquire" class="cap-cta">Book Domestic Enquiry &rarr;</a>
+          </article>
+
+          <article class="cap-card" data-sectors="commercial industrial domestic">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+              </div>
+              <span class="cap-sector-tag">35+ Yrs Security</span>
+            </div>
+            <h3>Security Systems &amp; Remote-Access CCTV Installations</h3>
+            <p>Over 35 years of security industry experience delivering commercial and residential alarm systems and remote-access CCTV monitoring.</p>
+            <a href="#enquire" class="cap-cta">Discuss Security Specs &rarr;</a>
+          </article>
+
+          <article class="cap-card" data-sectors="commercial industrial">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="1"/><rect x="2" y="14" width="20" height="7" rx="1"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+              </div>
+              <span class="cap-sector-tag">Infrastructure</span>
+            </div>
+            <h3>Data &amp; Communications Cabling Infrastructure</h3>
+            <p>Clean, structured data and communications cabling installations built for commercial offices, campuses, and industrial facilities.</p>
+            <a href="#enquire" class="cap-cta">Request Cabling Quote &rarr;</a>
+          </article>
+
+          <article class="cap-card" data-sectors="commercial industrial">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <span class="cap-sector-tag">Energy Savings</span>
+            </div>
+            <h3>Power Factor Correction (Commercial Energy Savings)</h3>
+            <p>Optimised Power Factor Correction systems engineered to reduce wasted reactive power and improve commercial electrical efficiency.</p>
+            <a href="#enquire" class="cap-cta">Enquire About Efficiency &rarr;</a>
+          </article>
+
+          <article class="cap-card" data-sectors="commercial industrial domestic">
+            <div class="cap-top">
+              <div class="cap-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V16h8v-1.26A7 7 0 0 0 12 2z"/></svg>
+              </div>
+              <span class="cap-sector-tag">Lighting</span>
+            </div>
+            <h3>LED Lighting Upgrades</h3>
+            <p>High-efficiency LED lighting retrofits and modern architectural installations for warehouses, commercial offices, and homes.</p>
+            <a href="#enquire" class="cap-cta">Request Lighting Quote &rarr;</a>
+          </article>
+
+          <aside class="cap-card cta-span" data-sectors="all-only">
+            <div class="cap-top">
+              <span class="rec-badge">R.E.C. 1002 &middot; EST. 1950</span>
+              <span style="font-size:0.78rem;color:rgba(248,250,252,0.7);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Mordialloc &amp; Melbourne</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom:8px;">Planning a Commercial Fit-Out, Industrial Upgrade, or Security System?</h3>
+              <p>Speak directly with our Victorian electrical contracting desk to arrange a site inspection and specification using Australian-made and Australian-designed equipment.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <a href="tel:+61395581288" class="btn btn-gold">Call (03) 9558 1288</a>
+              <a href="#enquire" class="btn btn-outline-light">Request a Quote / Site Inspection</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Project Experience -->
+    <section class="section section-white" id="clients">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Published Project Experience</div>
+          <h2>Trusted by Major Australian Institutions &amp; Enterprises</h2>
+          <p>Selected organisations featured in Dickson &amp; Funke Pty. Ltd.’s published project history across Victoria.</p>
+        </div>
+
+        <div class="clients-ledger" aria-label="Published project clients">
+          <div class="client-cell">
+            <span class="client-name">CSIRO</span>
+            <span class="client-cat">National Science</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">Telstra</span>
+            <span class="client-cat">Telecommunications</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">Australia Post</span>
+            <span class="client-cat">National Logistics</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">Westpac</span>
+            <span class="client-cat">Banking &amp; Finance</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">ANZ</span>
+            <span class="client-cat">Banking &amp; Finance</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">Commonwealth Bank</span>
+            <span class="client-cat">Banking &amp; Finance</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">Monash University</span>
+            <span class="client-cat">Higher Education</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">La Trobe University</span>
+            <span class="client-cat">Higher Education</span>
+          </div>
+          <div class="client-cell">
+            <span class="client-name">Kingston City Council</span>
+            <span class="client-cat">Local Government</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage & Melbourne South-East Coverage -->
+    <section class="section" id="heritage">
+      <div class="container heritage-feature">
+        <div class="heritage-story">
+          <div>
+            <div class="eyebrow" style="color:#FDE047;">Operating in Victoria Since 1950</div>
+            <h3>Built on Three Generations of Accountability</h3>
+            <p>
+              Founded in 1950, Dickson &amp; Funke Pty. Ltd. brings over 60 years of electrical industry experience and over 35 years in security systems to commercial, industrial, and domestic clients across Melbourne.
+            </p>
+          </div>
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <div>
+                <strong>Registered Electrical Contractor (R.E.C. 1002)</strong>
+                <span>Established Victorian licensing and multi-generational compliance standards.</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div>
+                <strong>Australian-Made &amp; Australian-Designed Priority</strong>
+                <span>Equipment selected for durability, local standards, and dependable ongoing after-sales support.</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div>
+                <strong>Unified Electrical, Data &amp; Security Delivery</strong>
+                <span>One accountable contractor covering power, LED lighting, structured cabling, and CCTV.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="melbourne-card">
+          <div>
+            <div class="eyebrow">Melbourne Service Area</div>
+            <h3>Based in Mordialloc &mdash; Serving Melbourne’s Industrial &amp; Commercial South-East</h3>
+            <p>
+              Positioned directly in Mordialloc’s commercial-industrial corridor for prompt site inspections and contracting across Melbourne.
+            </p>
+            <div class="suburb-grid">
+              <span class="suburb-chip hq">Mordialloc (Base)</span>
+              <span class="suburb-chip">Braeside</span>
+              <span class="suburb-chip">Keysborough</span>
+              <span class="suburb-chip">Dandenong</span>
+              <span class="suburb-chip">Greater Melbourne</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 420 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mordialloc, Braeside, Keysborough, and Dandenong Melbourne corridor map graphic">
+            <rect x="0" y="0" width="420" height="144" rx="10" fill="#0F172A"/>
+            <!-- Corridor lines -->
+            <path d="M98 76L190 66L282 78L352 60" stroke="#EAB308" stroke-width="2" stroke-dasharray="5 4"/>
+            <!-- Nodes -->
+            <circle cx="98" cy="76" r="9" fill="#EAB308"/>
+            <circle cx="98" cy="76" r="16" stroke="#EAB308" stroke-opacity="0.35" stroke-width="2"/>
+            <circle cx="190" cy="66" r="6" fill="#F8FAFC"/>
+            <circle cx="282" cy="78" r="6" fill="#F8FAFC"/>
+            <circle cx="352" cy="60" r="6" fill="#F8FAFC"/>
+            <!-- Labels -->
+            <text x="98" y="108" text-anchor="middle" fill="#FDE047" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">MORDIALLOC</text>
+            <text x="190" y="48" text-anchor="middle" fill="#E2E8F0" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600">BRAESIDE</text>
+            <text x="282" y="104" text-anchor="middle" fill="#E2E8F0" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600">KEYSBOROUGH</text>
+            <text x="352" y="42" text-anchor="middle" fill="#E2E8F0" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600">DANDENONG</text>
+            <text x="20" y="24" fill="#94A3B8" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.08em">MELBOURNE SOUTH-EAST CORRIDOR &middot; VIC</text>
+          </svg>
+
+          <div class="address-plate">
+            <small>Victorian Office &amp; Operations</small>
+            <strong>Factory 25, 28/36 Japaddy Street, Mordialloc, VIC 3195, Australia</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request a Quote / Site Inspection -->
+    <section class="section section-white" id="enquire">
+      <div class="container enquire-grid">
+        <div class="enquire-panel">
+          <h3>Speak Directly With Our Team</h3>
+          <p>Call our Mordialloc office to discuss Commercial, Industrial, or Domestic electrical work, security CCTV, or a site inspection across Melbourne.</p>
+
+          <div class="contact-stack">
+            <div class="contact-row">
+              <div class="contact-row-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <small>Telephone</small>
+                <a href="tel:+61395581288">(03) 9558 1288</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-row-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <small>Email Administration</small>
+                <a href="mailto:admin@electricians.com.au">admin@electricians.com.au</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-row-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <small>Address</small>
+                <strong>Factory 25, 28/36 Japaddy Street, Mordialloc, VIC 3195, Australia</strong>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-row-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <small>Victorian Registration</small>
+                <strong>Registered Electrical Contractor &middot; R.E.C. 1002</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-form-card">
+          <h3>Request a Quote / Site Inspection</h3>
+          <p>Tell us about your Melbourne project or electrical requirement and we will prepare your enquiry summary.</p>
+
+          <form id="enquireForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="clientName">Your Name</label>
+                <input id="clientName" type="text" placeholder="Full name or company contact" required>
+              </div>
+              <div class="field">
+                <label for="clientPhone">Phone Number</label>
+                <input id="clientPhone" type="tel" placeholder="(03) 9000 0000 or 04xx xxx xxx" required>
+              </div>
+              <div class="field">
+                <label for="sectorSelect">Project Sector</label>
+                <select id="sectorSelect">
+                  <option value="Commercial">Commercial</option>
+                  <option value="Industrial">Industrial</option>
+                  <option value="Domestic">Domestic</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="capabilitySelect">Service Required</label>
+                <select id="capabilitySelect">
+                  <option value="Commercial Electrical Installations & Fit-Outs">Commercial Electrical Installations &amp; Fit-Outs</option>
+                  <option value="Industrial Electrical Contracting">Industrial Electrical Contracting</option>
+                  <option value="Domestic Electrical Services">Domestic Electrical Services</option>
+                  <option value="Security Systems & Remote-Access CCTV Installations">Security Systems &amp; Remote-Access CCTV</option>
+                  <option value="Data & Communications Cabling Infrastructure">Data &amp; Communications Cabling</option>
+                  <option value="Power Factor Correction">Power Factor Correction (Energy Savings)</option>
+                  <option value="LED Lighting Upgrades">LED Lighting Upgrades</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="suburbInput">Melbourne Suburb / Site Address</label>
+                <input id="suburbInput" type="text" placeholder="e.g. Mordialloc, Braeside, Keysborough, Dandenong">
+              </div>
+              <div class="field field-full">
+                <label for="projectScope">Scope of Works / Site Inspection Notes</label>
+                <textarea id="projectScope" placeholder="Outline your fit-out, industrial requirement, security CCTV, cabling, or LED upgrade details..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-charcoal form-submit">Submit Quote Enquiry</button>
+            <p class="form-note">Interactive preview concept &mdash; form submissions are demonstrated locally and not transmitted externally.</p>
+          </form>
+
+          <div class="confirm-banner" id="confirmBanner" role="status" aria-live="polite">
+            <h4>Enquiry Preview Confirmed</h4>
+            <p id="confirmText"></p>
+            <a href="tel:+61395581288" class="btn btn-gold" style="min-height:44px;font-size:0.9rem;">Call Dickson &amp; Funke: (03) 9558 1288</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Dickson &amp; Funke Pty. Ltd.</h4>
+          <p>Three generations of family-owned Commercial, Industrial &amp; Domestic electrical contractors operating in Victoria since 1950. Registered Electrical Contractor R.E.C. 1002.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Capabilities</h5>
+          <ul>
+            <li><a href="#capabilities">Commercial Installations &amp; Fit-Outs</a></li>
+            <li><a href="#capabilities">Industrial Contracting</a></li>
+            <li><a href="#capabilities">Security &amp; Remote-Access CCTV</a></li>
+            <li><a href="#capabilities">Power Factor &amp; LED Upgrades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact Details</h5>
+          <ul>
+            <li><a href="tel:+61395581288">(03) 9558 1288</a></li>
+            <li><a href="mailto:admin@electricians.com.au">admin@electricians.com.au</a></li>
+            <li>Factory 25, 28/36 Japaddy Street, Mordialloc, VIC 3195</li>
+            <li>R.E.C. 1002 &middot; Melbourne, Australia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Redesign Preview Concept for Dickson &amp; Funke Pty. Ltd. &mdash; Created by NhanNT Studio.</span>
+        <span>All facts verified directly from public records of Dickson &amp; Funke Pty. Ltd.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Click-to-Call Bar (< 768px) -->
+  <div class="mobile-sticky-bar" aria-label="Quick mobile contact bar">
+    <a href="tel:+61395581288" class="btn btn-gold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Call (03) 9558 1288
+    </a>
+    <a href="#enquire" class="btn btn-outline-light">Free Quote</a>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var open = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var tabs = document.querySelectorAll('.sector-tab');
+      var cards = document.querySelectorAll('#capGrid .cap-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var sector = tab.getAttribute('data-sector');
+          tabs.forEach(function (t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+
+          cards.forEach(function (card) {
+            var list = (card.getAttribute('data-sectors') || '').split(' ');
+            if (sector === 'all' || list.indexOf(sector) !== -1) {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      var form = document.getElementById('enquireForm');
+      var banner = document.getElementById('confirmBanner');
+      var confirmText = document.getElementById('confirmText');
+      if (form && banner && confirmText) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('clientName').value || '').trim() || 'Valued Client';
+          var sector = document.getElementById('sectorSelect').value;
+          var cap = document.getElementById('capabilitySelect').value;
+          var suburb = (document.getElementById('suburbInput').value || '').trim() || 'Melbourne';
+
+          confirmText.textContent =
+            'Thank you, ' + name + '. In production, this ' + sector +
+            ' site inspection enquiry (' + cap + ' — ' + suburb + ') routes directly to admin@electricians.com.au.';
+          banner.classList.add('visible');
+          banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
