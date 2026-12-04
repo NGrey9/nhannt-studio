@@ -2,7 +2,17 @@
 
 > **Decentralized Milestone Escrow, Independent Arbiter Jury & Proof-of-Delivery Ledger built natively for Gno.land (`v1.8.1` / `onyx-1`).**
 
-Built for the **Gnome Tavern Hackathon** on DoraHacks.
+Built for the **Gnome Tavern Hackathon** on DoraHacks — **LIVE on Gno.land Onyx Testnet (`onyx-1`)!**
+
+| Resource | Live Link / Path |
+| :--- | :--- |
+| **Live Escrow Realm (`gnoweb`)** | https://onyx.testnets.gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow |
+| **Live Pure Package (`gnoweb`)** | https://onyx.testnets.gno.land/p/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/pactmath |
+| **Live On-Chain Pact #1** | https://onyx.testnets.gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow:?view=pact&id=1 |
+| **Live Solvency Audit (`Render`)** | https://onyx.testnets.gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow:?view=stats |
+| **GnoScan Explorer (`onyx`)** | https://gnoscan.io/realms/details?path=gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow&type=onyx |
+| **Live Interactive Companion dApp** | https://ngrey9.github.io/nhannt-studio/demos/pactforge/ |
+| **Public GitHub Source** | https://github.com/NGrey9/nhannt-studio/tree/main/projects/pactforge |
 
 PactForge replaces informal multisig grants, off-chain spreadsheets, and trust-heavy contractor payouts with deterministic, verifiable milestone escrow custody in native `ugnot` — paired with an on-chain SHA-256 / IPFS Proof-of-Delivery ledger, conflict-free odd-sized arbiter juries (`2-of-3`, `3-of-5`), a permissionless anti-griefing timeout safety valve, deterministic `0–1000` Builder Trust Scores, a full multi-view `gnoweb` `Render()` interface, and an institutional React + TypeScript companion dApp.
 
@@ -91,11 +101,41 @@ We also executed a full live blockchain deployment and transaction lifecycle aga
 
 ---
 
-## Deploying Live to Gno.land Onyx Testnet (`onyx-1`)
+## Live Deployment & Verified On-Chain Activity on Gno.land Onyx Testnet (`onyx-1`)
 
-Onyx (`https://rpc.onyx.testnets.gno.land:443`, Chain ID `onyx-1`) is verified live, and address-namespace deployment (`gno.land/p/<ADDR>/pactmath` and `gno.land/r/<ADDR>/escrow`) is authorized without prior username registration (`r/sys/names.IsAuthorizedAddressForNamespace == true`).
+Both PactForge packages are deployed **LIVE** on `onyx-1` (`https://rpc.onyx.testnets.gno.land:443`) with real end-to-end escrow funding, verifiable SHA-256 deliverable submission, and live milestone payout settled on-chain:
 
-Because the Onyx faucet (`https://faucet.gno.land`) is protected by an anti-bot verification UI, fund your testnet key with `>= 15 GNOT` via the web faucet first, then run the 3-step automated deploy script:
+- **Pure Package (`pactmath`):** `gno.land/p/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/pactmath`
+- **Core Escrow Realm (`escrow`):** `gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow`
+- **Realm Custody Address:** `g1d6frdw7nchmfydpjtufp4cuq3c65wjjcequtwn` (`2,250,000 ugnot` = `2.25 GNOT` locked TVL, **`✅ PASS (100% Backed)`**)
+- **Deployer / Client:** `g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq`
+- **Builder:** `g13m2awchk5j9x2cg548fdgdj6p8e986xlqlajqv` (Trust Score **`627 / 1000` · `Trusted`**, `100%` on-time)
+- **2-of-3 Arbiter Jury:** `g1aq5x5l4eguehgnaya7fj0mcp00ym408u4m5ett`, `g1fq2gs9thx3q9kmhs4qtcg0uxs4ywsffr92yj9f`, `g106zsammgc7usavkk0fwtlm4sxl9fa4tgv0vkra`
+
+| # | On-Chain Action (`onyx-1`) | Block | Gas Used | TX Hash (Base64 / Hex) |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | `addpkg` **`pactmath`** | `#1618384` | `13,007,738` | `eqLwznTdANRTk2F/HDdWZoK3F11ky0k1Jtz9wH9JlZ8=`<br>`0x7aa2f0ce74dd00d45393617f1c37566682b7175d64cb493526dcfdc07f49959f` |
+| 2 | `addpkg` **`escrow`** | `#1618385` | `52,993,843` | `zYhWDdJRmvl6CXVwIAx4dzXYxoKVTWWWW9Dmozl+zug=`<br>`0xcd88560dd2519af97a097570200c787735d8c682954d65965bd0e6a3397ecee8` |
+| 3 | `send` Fund Builder (`2.00 GNOT`) | `#1618434` | `1,238,041` | `UAHiGe4T48yxNiMxgnMgkOSWD1bjUmTLKBYTcg7vgnA=`<br>`0x5001e219ee13e3ccb136233182732090e4960f56e35264cb281613720eef8270` |
+| 4 | **`CreatePact`** (Pact `#1`, `3.00 GNOT`, 3 milestones, 2-of-3 jury) | `#1618441` | `11,657,465` | `ROZCs57aqbIftox+tEOyQlsJE55rzBXRIGSEbUatTxQ=`<br>`0x44e642b39edaa9b21fb68c7eb443b2425b09139e6bcc15d12064846d46ad4f14` |
+| 5 | **`SubmitDeliverable`** (Pact `#1`, Milestone `#0`, SHA-256 + GitHub URI) | `#1618447` | `8,088,678` | `8WHxGxMJhkT+7rQr06UeRMAtXR6Zs82uv4w+XGHXrqo=`<br>`0xf161f11b13098644feeeb42bd3a51e44c02d5d1e99b3cdaebf8c3e5c61d7aeaa` |
+| 6 | **`ApproveMilestone`** (Pact `#1`, Milestone `#0` → `0.75 GNOT` released) | `#1618453` | `10,229,471` | `VmbOwHFtG01hNzJxS+wRS/ip0bjlnNDwIKeM/CRKOho=`<br>`0x5666cec0716d1b4d613732714bec114bf8a9d1b8e59cd0f020a78cfc244a3a1a` |
+
+### Query Live On-Chain State Anytime (`gnokey`)
+
+```bash
+# Inspect live solvency invariant & TVL audit directly from onyx-1:
+gnokey query vm/qrender \
+  -data "gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow:?view=stats" \
+  -remote https://rpc.onyx.testnets.gno.land:443
+
+# Inspect live Pact #1 milestone schedule & SHA-256 deliverable proof:
+gnokey query vm/qrender \
+  -data "gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow:?view=pact&id=1" \
+  -remote https://rpc.onyx.testnets.gno.land:443
+```
+
+### Deploy Your Own Instance (`scripts/deploy_testnet.sh`)
 
 ```bash
 # 1. Create or reuse a testnet deployer key (kept outside git!)

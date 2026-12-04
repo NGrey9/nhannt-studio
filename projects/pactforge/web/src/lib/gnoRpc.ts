@@ -1,7 +1,12 @@
 // Live Gno.land TM2 JSON-RPC (abci_query vm/qrender + /status) & Adena Wallet client.
 
 export const DEFAULT_ONYX_RPC = 'https://rpc.onyx.testnets.gno.land';
+export const DEFAULT_MATH_PKG_PATH = 'gno.land/p/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/pactmath';
 export const DEFAULT_REALM_PATH = 'gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow';
+export const LIVE_GNOWEB_URL = 'https://onyx.testnets.gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow';
+export const LIVE_MATH_GNOWEB_URL = 'https://onyx.testnets.gno.land/p/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/pactmath';
+export const LIVE_EXPLORER_URL =
+  'https://gnoscan.io/realms/details?path=gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow&type=onyx';
 
 export interface ChainStatus {
   online: boolean;

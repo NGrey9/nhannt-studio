@@ -14,6 +14,7 @@ interface Props {
 const ROUTES = [
   { label: 'Dashboard ("")', route: '' },
   { label: '?view=pacts', route: '?view=pacts' },
+  { label: '?view=pact&id=1', route: '?view=pact&id=1' },
   { label: '?view=pact&id=2', route: '?view=pact&id=2' },
   { label: '?view=builders', route: '?view=builders' },
   { label: '?view=disputes', route: '?view=disputes' },
@@ -130,9 +131,17 @@ export const RenderInspector: React.FC<Props> = ({
               </div>
               <p className="font-mono text-[11px] text-amber-100/90 whitespace-pre-wrap">{liveErr}</p>
               <p className="text-slate-300">
-                Tip: Fund deployer key <code className="text-emerald-300">g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq</code>{' '}
-                via <code>https://faucet.gno.land</code> and run <code>./scripts/deploy_testnet.sh</code>, or switch
-                back to <strong>Sandbox Mode</strong> for instant interactive testing!
+                Live Onyx Testnet realm is deployed at{' '}
+                <a
+                  href="https://onyx.testnets.gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-emerald-300 underline hover:text-emerald-200"
+                >
+                  gno.land/r/g1zn847whr4mun32c6ggprncczzlat5ejmcksgxq/escrow
+                </a>
+                . Click <strong>Re-query RPC</strong> or switch back to <strong>Sandbox Mode</strong> for instant
+                interactive testing!
               </p>
             </div>
           ) : (

@@ -42,9 +42,13 @@ import {
   callAdenaContract,
   type ChainStatus,
   connectAdena,
+  DEFAULT_MATH_PKG_PATH,
   DEFAULT_ONYX_RPC,
   DEFAULT_REALM_PATH,
   fetchChainStatus,
+  LIVE_EXPLORER_URL,
+  LIVE_GNOWEB_URL,
+  LIVE_MATH_GNOWEB_URL,
 } from './lib/gnoRpc';
 import { CreatePactModal } from './components/CreatePactModal';
 import { DisputeDocket } from './components/DisputeDocket';
@@ -374,6 +378,26 @@ export default function App() {
                   onChange={(e) => setRealmPath(e.target.value)}
                   className="flex-1 rounded-md border border-slate-700 bg-obsidian-950 px-2.5 py-1 font-mono text-[11px] text-emerald-200 focus:border-emerald-500 focus:outline-none"
                 />
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={LIVE_GNOWEB_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 hover:bg-emerald-500/25 font-mono text-[11px] transition"
+                >
+                  Live gnoweb
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+                <a
+                  href={LIVE_EXPLORER_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-obsidian-950 border border-slate-700 text-slate-300 hover:border-emerald-500 font-mono text-[11px] transition"
+                >
+                  GnoScan
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
               </div>
             </div>
           </div>
@@ -1009,8 +1033,26 @@ export default function App() {
       {/* Footer */}
       <footer className="border-t border-slate-800/80 py-4 mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-mono">
-          <span>PactForge · Built for Gnome Tavern Hackathon · Gno.land v1.8.1 (onyx-1)</span>
-          <span>Packages: gno.land/p/pactforge/pactmath · gno.land/r/pactforge/escrow</span>
+          <span>PactForge · Live on Gno.land Onyx Testnet (onyx-1 · v1.8.1)</span>
+          <span className="flex flex-wrap items-center gap-2">
+            <a
+              href={LIVE_MATH_GNOWEB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-400 hover:text-emerald-300 underline decoration-slate-700"
+            >
+              {DEFAULT_MATH_PKG_PATH}
+            </a>
+            <span>·</span>
+            <a
+              href={LIVE_GNOWEB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-emerald-400/90 hover:text-emerald-300 underline decoration-emerald-700/60"
+            >
+              {DEFAULT_REALM_PATH}
+            </a>
+          </span>
         </div>
       </footer>
 
