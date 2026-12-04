@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mostly Air — Air Conditioning &amp; Refrigeration | Adelaide Hills, SA (Redesign Preview)</title>
+  <meta name="description" content="Redesign Preview Concept for Mostly Air in Blakiston & Adelaide Hills, South Australia. Owner-operated by Andrew Moseley since 1994, qualified A-Class electrician, Daikin specialist & all makes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --slate-950: #091020;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --sky-700: #0369A1;
+      --sky-600: #0284C7;
+      --sky-500: #0EA5E9;
+      --sky-400: #38BDF8;
+      --sky-100: #E0F2FE;
+      --sky-50: #F0F9FF;
+      --amber-600: #EA580C;
+      --amber-500: #F97316;
+      --amber-100: #FFEDD5;
+      --white: #FFFFFF;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 56px rgba(9, 16, 32, 0.22);
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--slate-800);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Transparent Preview Banner */
+    .preview-strip {
+      background: var(--slate-950);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      letter-spacing: 0.01em;
+    }
+
+    .preview-strip strong {
+      color: var(--sky-400);
+      font-weight: 600;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--slate-900) 0%, var(--sky-600) 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--slate-900);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate-500);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky-600);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      min-height: 46px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-500) 0%, var(--amber-600) 100%);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-amber:hover {
+      background: linear-gradient(135deg, #FB923C 0%, var(--amber-500) 100%);
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-sky {
+      background: var(--sky-600);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-sky:hover {
+      background: var(--sky-700);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .header-phone-btn {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-900);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+      padding: 16px 20px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--slate-800);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--sky-50);
+      color: var(--sky-600);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 82% 18%, rgba(2, 132, 199, 0.34), transparent 44%),
+                  radial-gradient(circle at 12% 85%, rgba(249, 115, 22, 0.14), transparent 42%),
+                  linear-gradient(155deg, var(--slate-950) 0%, var(--slate-900) 56%, #0D2542 100%);
+      color: var(--white);
+      padding: 36px 0 56px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #BAE6FD;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-500);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.25);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      color: var(--white);
+    }
+
+    .hero h1 .accent {
+      color: var(--sky-400);
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.68;
+      color: #CBD5E1;
+      max-width: 570px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-row .btn {
+      padding: 14px 24px;
+      font-size: 15.5px;
+    }
+
+    .hero-direct-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      color: #CBD5E1;
+    }
+
+    .hero-direct-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-direct-item a {
+      color: var(--sky-400);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-direct-item a:hover {
+      color: var(--white);
+    }
+
+    /* Hero Technical Profile Card */
+    .tech-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .tech-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: nowrap;
+    }
+
+    .tech-card-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .tech-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      background: rgba(2, 132, 199, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .schematic-box {
+      background: linear-gradient(180deg, rgba(2, 132, 199, 0.12) 0%, rgba(15, 23, 42, 0.55) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tech-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spec-tile {
+      background: rgba(30, 41, 59, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .spec-value {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .tech-card-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .tech-card-foot a {
+      color: #FB923C;
+      font-weight: 600;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 28px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--sky-50);
+      border: 1px solid var(--sky-100);
+      color: var(--sky-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .trust-item h2 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .trust-item p {
+      font-size: 13px;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--slate-50);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sky-600);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--slate-600);
+      line-height: 1.65;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #BAE6FD;
+    }
+
+    .service-card.featured {
+      border-top: 4px solid var(--sky-600);
+    }
+
+    .service-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--sky-50);
+      color: var(--sky-600);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sky-600);
+    }
+
+    .service-link:hover {
+      color: var(--amber-600);
+    }
+
+    /* End-to-End Advantage Section */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .about-card p {
+      font-size: 15px;
+      color: var(--slate-600);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .about-card p:last-of-type {
+      margin-bottom: 22px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14.5px;
+      color: var(--slate-800);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sky-100);
+      color: var(--sky-700);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .daikin-panel {
+      background: linear-gradient(155deg, var(--slate-900) 0%, #0C3258 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .daikin-panel::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .warranty-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #FDBA74;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .daikin-panel h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .daikin-panel p {
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--sky-600);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .process-step strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .process-step span {
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+
+    .sector-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sector-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E0F2FE;
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Enquiry Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      background: var(--slate-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-panel h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .contact-panel > p {
+      font-size: 14.5px;
+      color: #CBD5E1;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .contact-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    a.contact-item:hover {
+      background: rgba(2, 132, 199, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(2, 132, 199, 0.25);
+      color: var(--sky-400);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #94A3B8;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .contact-val {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      font-size: 14.5px;
+      color: var(--slate-600);
+      margin-bottom: 22px;
+    }
+
+    .sector-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sector-btn {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      min-height: 42px;
+    }
+
+    .sector-btn.active {
+      background: var(--sky-600);
+      border-color: var(--sky-600);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 12px 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--sky-600);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 15.5px;
+      padding: 15px 22px;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+      line-height: 1.5;
+    }
+
+    .form-confirmation {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--sky-50);
+      border: 1px solid #BAE6FD;
+      color: var(--slate-900);
+    }
+
+    .form-confirmation.visible {
+      display: block;
+    }
+
+    .form-confirmation h4 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sky-700);
+      margin-bottom: 6px;
+    }
+
+    .form-confirmation p {
+      font-size: 13.5px;
+      color: var(--slate-700);
+      margin-bottom: 12px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--slate-950);
+      color: #94A3B8;
+      padding: 52px 0 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .footer-links a:hover {
+      color: var(--sky-400);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    /* Sticky Mobile Action Bar (< 768px) */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 -8px 28px rgba(9, 16, 32, 0.24);
+    }
+
+    .mobile-sticky-bar .btn {
+      min-height: 46px;
+      padding: 11px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 72px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-card.span-wide {
+        grid-column: 1 / -1;
+      }
+
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-bar,
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .header-phone-btn {
+        display: inline-flex;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 74px 0 82px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 44px;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .service-card.span-wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        background: linear-gradient(135deg, var(--sky-50) 0%, var(--white) 65%);
+        border-color: #BAE6FD;
+      }
+
+      .service-card.span-wide .span-wide-body {
+        max-width: 760px;
+      }
+
+      .service-card.span-wide p {
+        margin-bottom: 0;
+      }
+
+      .advantage-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.86fr 1.14fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Transparent Redesign Preview Notice -->
+  <div class="preview-strip">
+    Redesign Preview Concept for <strong>Mostly Air</strong> &middot; Mobile-First Upgrade Demo by NhanNT Studio
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Mostly Air Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 10.5C8.5 7.5 12 7.5 15.5 10.5C18.5 13 21.5 13 23.5 11" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M4.5 16C8 13 11.5 13 15 16C18.5 19 21.5 19 24 16.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="21.5" cy="7.5" r="2.2" fill="#F97316"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Mostly Air</span>
+          <span class="brand-sub">Air Conditioning &amp; Refrigeration &middot; Adelaide Hills</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#why-andrew">Why Mostly Air</a>
+        <a href="#daikin">Daikin &amp; Warranty</a>
+        <a href="#enquire">Enquire</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:0411135918" class="btn btn-amber header-phone-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 0411 135 918
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile Navigation">
+        <a href="#services">Air Conditioning Services</a>
+        <a href="#why-andrew">Meet Andrew Moseley</a>
+        <a href="#daikin">Daikin 5-Year Warranty</a>
+        <a href="#enquire">Request a Quote</a>
+        <a href="mailto:andrew@mostlyair.com.au">Email andrew@mostlyair.com.au</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Blakiston &amp; Adelaide Hills, South Australia &middot; Since 1994
+          </div>
+          <h1>
+            Adelaide Hills <span class="accent">Air Conditioning</span> &amp; Refrigeration — Handled End-to-End
+          </h1>
+          <p class="hero-lead">
+            Owner-operated by lifelong Adelaide Hills local Andrew Moseley. With over three decades in the trade and A-Class electrical qualifications, Mostly Air delivers complete split system, ducted, repair, and maintenance servicing with one direct phone call.
+          </p>
+          <div class="hero-cta-row">
+            <a href="tel:0411135918" class="btn btn-amber">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call 0411 135 918
+            </a>
+            <a href="#enquire" class="btn btn-outline-light">
+              Request Quote or Summer Service
+            </a>
+          </div>
+
+          <div class="hero-direct-links">
+            <span class="hero-direct-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Direct Email: <a href="mailto:andrew@mostlyair.com.au">andrew@mostlyair.com.au</a>
+            </span>
+            <span class="hero-direct-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              126 Bald Hills Road, Blakiston SA
+            </span>
+          </div>
+        </div>
+
+        <!-- Technical Climate & Single-Tradesman Card -->
+        <aside class="tech-card" aria-label="Mostly Air Technical Summary">
+          <div class="tech-card-head">
+            <span class="tech-card-title">Complete End-to-End Delivery</span>
+            <span class="tech-badge">A-Class Electrician</span>
+          </div>
+
+          <div class="schematic-box">
+            <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-end air conditioning installation and electrical commissioning workflow">
+              <defs>
+                <linearGradient id="airflowGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="55%" stop-color="#0EA5E9"/>
+                  <stop offset="100%" stop-color="#F97316"/>
+                </linearGradient>
+              </defs>
+              <!-- Grid horizon -->
+              <rect x="4" y="4" width="412" height="140" rx="10" fill="#0B1930" stroke="#1E3A5F" stroke-width="1"/>
+              <!-- Airflow curves -->
+              <path d="M24 38C96 22 148 52 214 38C276 24 334 48 396 34" stroke="url(#airflowGrad)" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/>
+              <path d="M24 50C98 34 152 62 214 50C274 38 336 58 396 46" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <!-- Pipeline nodes -->
+              <line x1="68" y1="92" x2="352" y2="92" stroke="#1E3A5F" stroke-width="2.5"/>
+              <line x1="68" y1="92" x2="352" y2="92" stroke="url(#airflowGrad)" stroke-width="2" stroke-dasharray="6 5"/>
+
+              <g>
+                <circle cx="68" cy="92" r="18" fill="#0F2948" stroke="#38BDF8" stroke-width="1.8"/>
+                <text x="68" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">01</text>
+                <text x="68" y="126" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10" font-weight="600">Quotation</text>
+              </g>
+              <g>
+                <circle cx="163" cy="92" r="18" fill="#0F2948" stroke="#38BDF8" stroke-width="1.8"/>
+                <text x="163" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">02</text>
+                <text x="163" y="126" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10" font-weight="600">Installation</text>
+              </g>
+              <g>
+                <circle cx="258" cy="92" r="18" fill="#0F2948" stroke="#F97316" stroke-width="1.8"/>
+                <text x="258" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">03</text>
+                <text x="258" y="126" text-anchor="middle" fill="#FDBA74" font-family="Inter, sans-serif" font-size="10" font-weight="600">A-Class Elec.</text>
+              </g>
+              <g>
+                <circle cx="352" cy="92" r="18" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.8"/>
+                <text x="352" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">04</text>
+                <text x="352" y="126" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" font-weight="600">Full Backup</text>
+              </g>
+
+              <text x="210" y="24" text-anchor="middle" fill="#7DD3FC" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em">NO EXTRA TRADESMEN REQUIRED &middot; ONE DIRECT CONTACT</text>
+            </svg>
+          </div>
+
+          <div class="tech-specs">
+            <div class="spec-tile">
+              <div class="spec-label">Owner-Operator</div>
+              <div class="spec-value">Andrew Moseley</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-label">Trade Experience</div>
+              <div class="spec-value">Since 1994</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-label">Brand Specialist</div>
+              <div class="spec-value">Daikin &amp; All Makes</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-label">Sectors Serviced</div>
+              <div class="spec-value">Domestic &middot; Comm. &middot; Ind.</div>
+            </div>
+          </div>
+
+          <div class="tech-card-foot">
+            <span>Servicing the Adelaide Hills, South Australia</span>
+            <span>Mobile: <a href="tel:0411135918">0411 135 918</a> &middot; <a href="mailto:andrew@mostlyair.com.au">andrew@mostlyair.com.au</a></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Verified Credentials Bar -->
+    <section class="trust-strip" aria-label="Verified Credentials">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h2>In the Trade Since 1994</h2>
+            <p>Over three decades of hands-on air conditioning and refrigeration expertise.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h2>Qualified A-Class Electrician</h2>
+            <p>Installations completed end-to-end without waiting on separate tradesmen.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h2>Daikin 5-Year Warranty</h2>
+            <p>Recommends and installs Daikin (5-year parts &amp; labour) plus services all makes.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h2>Lifelong Hills Resident</h2>
+            <p>Deep local understanding of Adelaide Hills winter chills and summer heat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Air Conditioning &amp; Refrigeration Services</span>
+          <h2 class="section-title">Practical Climate Solutions Built for Adelaide Hills Properties</h2>
+          <p class="section-desc">
+            From residential split systems to large ducted installations and commercial refrigeration maintenance, every job is quoted honestly and completed with thorough technical care.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card featured">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 12v2"/><path d="M12 12v4"/><path d="M18 12v2"/><path d="M5 19c1.5-1 3-1 4.5 0"/><path d="M14.5 19c1.5-1 3-1 4.5 0"/></svg>
+            </div>
+            <h3>Split System Air Conditioner Installations</h3>
+            <p>Precision sizing, clean wall-mount installation, electrical connection, and full commissioning for reliable year-round heating and cooling across individual rooms and living spaces.</p>
+            <a href="#enquire" class="service-link" data-prefill="Split System Air Conditioner Installation">Enquire about Split Systems &rarr;</a>
+          </article>
+
+          <article class="service-card featured">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 14h6"/><path d="M9 17h6"/></svg>
+            </div>
+            <h3>Ducted Air Conditioning System Installations</h3>
+            <p>Whole-home and commercial ducted air conditioning systems engineered for the Adelaide Hills climate — delivering balanced airflow, quiet operation, and single-tradesman installation.</p>
+            <a href="#enquire" class="service-link" data-prefill="Ducted Air Conditioning Installation">Enquire about Ducted Systems &rarr;</a>
+          </article>
+
+          <article class="service-card featured">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            </div>
+            <h3>Air Conditioning Sales (Daikin Specialist &amp; All Makes)</h3>
+            <p>Straightforward equipment advice tailored to your home or business. Recommends and supplies Daikin air conditioners backed by Daikin Australia's 5-year parts &amp; labour warranty.</p>
+            <a href="#enquire" class="service-link" data-prefill="Air Conditioning Sales (Daikin / All Makes)">Request System Advice &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Air Conditioning &amp; Refrigeration Repairs</h3>
+            <p>Accurate fault diagnosis and repairs across all types and makes of air conditioning and refrigeration equipment — getting cooling and heating back online reliably.</p>
+            <a href="#enquire" class="service-link" data-prefill="Air Conditioning / Refrigeration Repair">Book a Repair &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Preventative Air Conditioning Maintenance</h3>
+            <p>Routine servicing before peak Adelaide summer heatwaves or cold Hills winters to maintain efficiency, protect components, and prevent avoidable mid-season breakdowns.</p>
+            <a href="#enquire" class="service-link" data-prefill="Preventative Maintenance / Summer Service">Schedule Servicing &rarr;</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="8" width="7" height="13" rx="1"/><path d="M6.5 7h.01"/><path d="M6.5 11h.01"/><path d="M6.5 15h.01"/><path d="M17.5 12h.01"/><path d="M17.5 16h.01"/></svg>
+            </div>
+            <h3>Domestic, Commercial &amp; Industrial Service</h3>
+            <p>Experienced across residential homes, local offices, retail storefronts, and industrial workspaces throughout the Adelaide Hills region.</p>
+            <a href="#enquire" class="service-link" data-prefill="Commercial / Industrial Air Conditioning Service">Discuss Your Site &rarr;</a>
+          </article>
+
+          <article class="service-card span-wide">
+            <div class="span-wide-body">
+              <div class="service-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <h3>End-to-End Quotation, Electrical Commissioning &amp; Full Backup Service</h3>
+              <p>Because Andrew Moseley is both an experienced air conditioning &amp; refrigeration technician and a qualified A-Class electrician, Mostly Air handles every stage in-house — from initial quotation and mechanical installation through electrical commissioning and ongoing local backup service without calling in extra tradesmen.</p>
+            </div>
+            <a href="#enquire" class="btn btn-sky" style="flex-shrink:0;" data-prefill="End-to-End Air Conditioning Quotation">Request a Complete Quote &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Daikin Advantage Section -->
+    <section class="section section-alt" id="why-andrew">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Local Trade Accountability</span>
+          <h2 class="section-title">One Direct Phone Call to an Adelaide Hills Specialist</h2>
+          <p class="section-desc">
+            When you call Mostly Air, you deal directly with owner-operator Andrew Moseley — not a call centre or rotating subcontractors.
+          </p>
+        </div>
+
+        <div class="advantage-grid">
+          <div class="about-card">
+            <h3>Meet Andrew Moseley — Servicing the Adelaide Hills Since 1994</h3>
+            <p>
+              Working in the air conditioning and refrigeration trade since 1994, Andrew Moseley brings over three decades of practical field knowledge across domestic, commercial, and industrial systems.
+            </p>
+            <p>
+              As a lifelong Adelaide Hills resident based in Blakiston, Andrew has firsthand understanding of the region's heating and cooling demands — from crisp winter mornings to prolonged South Australian summer heat.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span class="check-dot" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Qualified A-Class electrician — full installation &amp; electrical commissioning done in one seamless visit</span>
+              </li>
+              <li>
+                <span class="check-dot" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Installs, services, and repairs all types and makes of air conditioning &amp; refrigeration equipment</span>
+              </li>
+              <li>
+                <span class="check-dot" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Honest, fair pricing backed by pride in workmanship and complete local backup support</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="daikin-panel" id="daikin">
+            <div class="warranty-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Daikin Australia 5-Year Parts &amp; Labour Warranty
+            </div>
+            <h3>Daikin Specialist — Servicing &amp; Repairing All Makes</h3>
+            <p>
+              Mostly Air recommends and installs Daikin air conditioners for proven Australian climate reliability, while continuing to service and repair all major air conditioning brands across the Adelaide Hills.
+            </p>
+
+            <div class="process-steps">
+              <div class="process-step">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Site-Specific Quotation</strong>
+                  <span>Honest capacity sizing tailored to your Adelaide Hills property layout.</span>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Installation &amp; A-Class Electrical Commissioning</strong>
+                  <span>Mechanical and electrical work handled directly — no separate sparky needed.</span>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Full Local Backup &amp; Maintenance</strong>
+                  <span>Ongoing preventative servicing and warranty support from Blakiston SA.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sector-tags">
+              <span class="sector-tag">Domestic Homes</span>
+              <span class="sector-tag">Commercial Spaces</span>
+              <span class="sector-tag">Industrial Sites</span>
+              <span class="sector-tag">Adelaide Hills, SA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote & Summer Service Request Section -->
+    <section class="section" id="enquire">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Direct Enquiry</span>
+          <h2 class="section-title">Request a Quote or Summer AC Service</h2>
+          <p class="section-desc">
+            Call Andrew directly on <a href="tel:0411135918" style="color:var(--sky-600);font-weight:700;text-decoration:underline;">0411 135 918</a>, email <a href="mailto:andrew@mostlyair.com.au" style="color:var(--sky-600);font-weight:700;text-decoration:underline;">andrew@mostlyair.com.au</a>, or send your job details below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-panel">
+            <h3>Mostly Air Contact Details</h3>
+            <p>
+              Based in Blakiston and servicing domestic, commercial, and industrial clients throughout the Adelaide Hills, South Australia.
+            </p>
+
+            <div class="contact-card-list">
+              <a href="tel:0411135918" class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Direct Mobile</div>
+                  <div class="contact-val">0411 135 918</div>
+                </div>
+              </a>
+
+              <a href="mailto:andrew@mostlyair.com.au" class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Email Andrew Moseley</div>
+                  <div class="contact-val">andrew@mostlyair.com.au</div>
+                </div>
+              </a>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="contact-label">Workshop &amp; Base Address</div>
+                  <div class="contact-val">126 Bald Hills Road, Blakiston SA, Australia</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="tel:0411135918" class="btn btn-amber" style="width:100%;">
+              Tap to Call 0411 135 918
+            </a>
+          </aside>
+
+          <div class="form-card">
+            <h3>Quote &amp; AC Service Enquiry</h3>
+            <p>Select your property type and service needed for a clear, honest quotation.</p>
+
+            <form id="enquiryForm" novalidate>
+              <div class="field" style="margin-bottom: 8px;">
+                <label>Property Type</label>
+              </div>
+              <div class="sector-selector" role="group" aria-label="Property Type">
+                <button type="button" class="sector-btn active" data-sector="Domestic">Domestic</button>
+                <button type="button" class="sector-btn" data-sector="Commercial">Commercial</button>
+                <button type="button" class="sector-btn" data-sector="Industrial">Industrial</button>
+              </div>
+              <input type="hidden" id="sectorInput" name="sector" value="Domestic">
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fullName">Your Name *</label>
+                  <input type="text" id="fullName" name="fullName" placeholder="e.g. Sarah Mitchell" required>
+                </div>
+                <div class="field">
+                  <label for="mobilePhone">Mobile / Phone *</label>
+                  <input type="tel" id="mobilePhone" name="mobilePhone" placeholder="e.g. 0412 345 678" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="emailAddr">Email Address</label>
+                  <input type="email" id="emailAddr" name="emailAddr" placeholder="you@example.com.au">
+                </div>
+                <div class="field">
+                  <label for="suburb">Adelaide Hills Suburb *</label>
+                  <input type="text" id="suburb" name="suburb" placeholder="e.g. Blakiston, Mount Barker, Stirling" required>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 14px;">
+                <label for="serviceSelect">Service Required</label>
+                <select id="serviceSelect" name="serviceSelect">
+                  <option value="Split System Air Conditioner Installation">Split System AC Installation</option>
+                  <option value="Ducted Air Conditioning Installation">Ducted AC Installation</option>
+                  <option value="Air Conditioning Sales (Daikin / All Makes)">AC Sales (Daikin &amp; All Makes)</option>
+                  <option value="Air Conditioning / Refrigeration Repair">AC &amp; Refrigeration Repair</option>
+                  <option value="Preventative Maintenance / Summer Service">Preventative Maintenance / Summer Service</option>
+                  <option value="Commercial / Industrial Air Conditioning Service">Commercial / Industrial AC Service</option>
+                  <option value="End-to-End Air Conditioning Quotation">End-to-End Quotation &amp; Commissioning</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-bottom: 10px;">
+                <label for="jobNotes">System Details or Enquiry Notes</label>
+                <textarea id="jobNotes" name="jobNotes" placeholder="Tell us about the rooms, existing make/model, or fault symptoms..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-sky form-submit">
+                Prepare Enquiry for Andrew Moseley
+              </button>
+              <p class="form-note">
+                Interactive preview demo: submitting validates your details and prepares a pre-filled direct email to <strong>andrew@mostlyair.com.au</strong>.
+              </p>
+
+              <div class="form-confirmation" id="formConfirmation" role="status" aria-live="polite">
+                <h4>Enquiry Ready to Send</h4>
+                <p id="confirmSummary"></p>
+                <div class="confirm-actions">
+                  <a id="mailtoLaunch" href="mailto:andrew@mostlyair.com.au" class="btn btn-sky" style="min-height:42px;padding:10px 16px;font-size:13.5px;">Open Pre-Filled Email</a>
+                  <a href="tel:0411135918" class="btn btn-amber" style="min-height:42px;padding:10px 16px;font-size:13.5px;">Call 0411 135 918</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-title">Mostly Air</div>
+          <p>
+            Owner-operated air conditioning and refrigeration specialist in the Adelaide Hills, South Australia. In the trade since 1994 &middot; Qualified A-Class Electrician &middot; Daikin specialist servicing all makes.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title">Quick Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#services">Split &amp; Ducted Installations</a></li>
+            <li><a href="#services">Repairs &amp; Preventative Maintenance</a></li>
+            <li><a href="#why-andrew">About Andrew Moseley</a></li>
+            <li><a href="#daikin">Daikin 5-Year Warranty</a></li>
+            <li><a href="#enquire">Request a Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title">Direct Contact</div>
+          <ul class="footer-links">
+            <li>126 Bald Hills Road, Blakiston SA, Australia</li>
+            <li><a href="tel:0411135918">Mobile: 0411 135 918</a></li>
+            <li><a href="mailto:andrew@mostlyair.com.au">Email: andrew@mostlyair.com.au</a></li>
+            <li>Servicing Domestic, Commercial &amp; Industrial</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Mostly Air &middot; Blakiston / Adelaide Hills, South Australia</span>
+        <span>Redesign Preview Concept by NhanNT Studio &middot; Built from verified public business details</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar (< 768px) -->
+  <div class="mobile-sticky-bar" aria-label="Quick Mobile Actions">
+    <a href="tel:0411135918" class="btn btn-amber">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call 0411 135 918
+    </a>
+    <a href="#enquire" class="btn btn-sky">
+      Free Quote
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const sectorButtons = document.querySelectorAll('.sector-btn');
+      const sectorInput = document.getElementById('sectorInput');
+      sectorButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sectorButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (sectorInput) sectorInput.value = btn.getAttribute('data-sector') || 'Domestic';
+        });
+      });
+
+      const serviceSelect = document.getElementById('serviceSelect');
+      document.querySelectorAll('[data-prefill]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const val = link.getAttribute('data-prefill');
+          if (serviceSelect && val) {
+            serviceSelect.value = val;
+          }
+        });
+      });
+
+      const form = document.getElementById('enquiryForm');
+      const confirmation = document.getElementById('formConfirmation');
+      const confirmSummary = document.getElementById('confirmSummary');
+      const mailtoLaunch = document.getElementById('mailtoLaunch');
+
+      if (form && confirmation && confirmSummary && mailtoLaunch) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('mobilePhone').value.trim();
+          const email = document.getElementById('emailAddr').value.trim();
+          const suburb = document.getElementById('suburb').value.trim();
+          const sector = sectorInput ? sectorInput.value : 'Domestic';
+          const service = serviceSelect ? serviceSelect.value : 'Air Conditioning Enquiry';
+          const notes = document.getElementById('jobNotes').value.trim();
+
+          if (!name || !phone || !suburb) {
+            confirmSummary.textContent = 'Please enter your name, mobile number, and Adelaide Hills suburb so Andrew can respond promptly.';
+            confirmation.classList.add('visible');
+            return;
+          }
+
+          const subject = encodeURIComponent(sector + ' Enquiry: ' + service + ' — ' + suburb);
+          const bodyLines = [
+            'Hi Andrew,',
+            '',
+            'Name: ' + name,
+            'Phone: ' + phone,
+            email ? 'Email: ' + email : null,
+            'Suburb: ' + suburb,
+            'Property Type: ' + sector,
+            'Service Required: ' + service,
+            notes ? 'Details: ' + notes : null
+          ].filter(Boolean).join('\n');
+
+          mailtoLaunch.setAttribute('href', 'mailto:andrew@mostlyair.com.au?subject=' + subject + '&body=' + encodeURIComponent(bodyLines));
+          confirmSummary.textContent = 'Thank you, ' + name + '. Your ' + sector.toLowerCase() + ' enquiry for ' + service + ' in ' + suburb + ' is formatted and ready to email directly to andrew@mostlyair.com.au — or call 0411 135 918 now.';
+          confirmation.classList.add('visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

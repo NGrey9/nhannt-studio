@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harbor Home Services — Kitchen &amp; Bath Design Studio | Rotonda Lakes &amp; Englewood, FL (Redesign Preview)</title>
+  <meta name="description" content="Redesign Preview Concept for Harbor Home Services — Kitchen & Bath Design Studio in Rotonda Lakes & Englewood, FL. Licensed FL General Contractor renovating Southwest Florida homes since 2008.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso-950: #141210;
+      --espresso-900: #1C1917;
+      --espresso-800: #292524;
+      --espresso-700: #44403C;
+      --espresso-600: #57534E;
+      --espresso-500: #78716C;
+      --brass-700: #92400E;
+      --brass-600: #B45309;
+      --brass-500: #C97A2B;
+      --brass-300: #E2B376;
+      --brass-100: #FEF3C7;
+      --brass-tint: #FBF5EC;
+      --stone-bg: #FAF8F5;
+      --stone-alt: #F3EFE9;
+      --stone-border: #E6DFD5;
+      --white: #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 12px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 14px 36px rgba(28, 25, 23, 0.08);
+      --shadow-lg: 0 24px 56px rgba(20, 18, 16, 0.2);
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--espresso-800);
+      background: var(--stone-bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Transparent Preview Strip */
+    .preview-strip {
+      background: var(--espresso-950);
+      color: rgba(250, 248, 245, 0.88);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(226, 179, 118, 0.24);
+      letter-spacing: 0.015em;
+    }
+
+    .preview-strip strong {
+      color: var(--brass-300);
+      font-weight: 600;
+    }
+
+    /* Sticky Editorial Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 80px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--espresso-900);
+      border: 1.5px solid var(--brass-500);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(28, 25, 23, 0.16);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--espresso-900);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass-600);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--espresso-700);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brass-600);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      min-height: 46px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-brass {
+      background: linear-gradient(135deg, var(--brass-600) 0%, var(--brass-700) 100%);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(180, 83, 9, 0.26);
+    }
+
+    .btn-brass:hover {
+      background: linear-gradient(135deg, var(--brass-500) 0%, var(--brass-600) 100%);
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .btn-espresso {
+      background: var(--espresso-900);
+      color: var(--white);
+      box-shadow: 0 8px 22px rgba(28, 25, 23, 0.18);
+    }
+
+    .btn-espresso:hover {
+      background: var(--espresso-800);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--stone-bg);
+      border-color: rgba(226, 179, 118, 0.38);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--brass-300);
+    }
+
+    .header-phone-btn {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--stone-border);
+      background: var(--white);
+      color: var(--espresso-900);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--stone-border);
+      background: var(--white);
+      padding: 14px 20px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      padding: 12px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--espresso-800);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--brass-tint);
+      color: var(--brass-600);
+    }
+
+    /* Editorial Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 86% 14%, rgba(180, 83, 9, 0.24), transparent 45%),
+                  linear-gradient(155deg, var(--espresso-950) 0%, var(--espresso-900) 62%, #241F1B 100%);
+      color: var(--stone-bg);
+      padding: 36px 0 56px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .editorial-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-300);
+      margin-bottom: 18px;
+    }
+
+    .editorial-kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--brass-300);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 600;
+      line-height: 1.09;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--brass-300);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.72;
+      color: #D6D0C6;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-row .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(250, 248, 245, 0.14);
+      font-size: 13px;
+      color: #D6D0C6;
+    }
+
+    .hero-meta-bar a {
+      color: var(--brass-300);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Architectural Showroom Elevation Card */
+    .studio-card {
+      background: var(--stone-bg);
+      color: var(--espresso-900);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid rgba(226, 179, 118, 0.35);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .studio-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: nowrap;
+    }
+
+    .studio-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-600);
+    }
+
+    .license-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--espresso-800);
+      background: var(--stone-alt);
+      border: 1px solid var(--stone-border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .elevation-frame {
+      background: var(--white);
+      border: 1px solid var(--stone-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .studio-details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .studio-detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 13.5px;
+      color: var(--espresso-700);
+      line-height: 1.45;
+    }
+
+    .studio-detail-row svg {
+      color: var(--brass-600);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .studio-detail-row strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--espresso-500);
+      margin-bottom: 1px;
+    }
+
+    .studio-card-cta {
+      width: 100%;
+    }
+
+    /* Credentials Strip */
+    .credentials-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--stone-border);
+      padding: 26px 0;
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .cred-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .cred-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--brass-tint);
+      border: 1px solid #F3DFC1;
+      color: var(--brass-600);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cred-item h2 {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--espresso-900);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .cred-item p {
+      font-size: 13px;
+      color: var(--espresso-600);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-sand {
+      background: var(--stone-alt);
+      border-top: 1px solid var(--stone-border);
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-600);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 600;
+      color: var(--espresso-900);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--espresso-600);
+      line-height: 1.7;
+    }
+
+    /* Showcase Services Grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .showcase-card {
+      background: var(--white);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius-md);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brass-300);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--stone-bg);
+      border: 1px solid var(--stone-border);
+      color: var(--brass-600);
+      display: grid;
+      place-items: center;
+    }
+
+    .card-index {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--brass-600);
+      opacity: 0.85;
+    }
+
+    .showcase-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--espresso-900);
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    .showcase-card p {
+      font-size: 14.5px;
+      color: var(--espresso-600);
+      line-height: 1.65;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .showcase-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brass-600);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .showcase-link:hover {
+      color: var(--espresso-900);
+    }
+
+    /* Authorized Brands Directory */
+    .dealers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .dealer-group {
+      background: var(--white);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dealer-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brass-600);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--stone-border);
+    }
+
+    .brand-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .brand-chip {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--espresso-900);
+      background: var(--stone-bg);
+      border: 1px solid var(--stone-border);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    /* Service Area & Military Appreciation Split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .service-area-card {
+      background: var(--white);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+
+    .service-area-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--espresso-900);
+      margin-bottom: 10px;
+    }
+
+    .service-area-card p {
+      font-size: 14.5px;
+      color: var(--espresso-600);
+      margin-bottom: 18px;
+    }
+
+    .town-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .town-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--espresso-800);
+      background: var(--stone-alt);
+      border: 1px solid var(--stone-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .military-card {
+      background: linear-gradient(145deg, var(--espresso-900) 0%, #2A231E 100%);
+      color: var(--stone-bg);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid rgba(226, 179, 118, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .military-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-300);
+      background: rgba(180, 83, 9, 0.2);
+      border: 1px solid rgba(226, 179, 118, 0.38);
+      padding: 6px 12px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .military-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .military-card p {
+      font-size: 14.5px;
+      color: #D6D0C6;
+      line-height: 1.65;
+    }
+
+    /* Consultation Section */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .showroom-panel {
+      background: var(--espresso-900);
+      color: var(--stone-bg);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .showroom-panel h3 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .showroom-panel > p {
+      font-size: 14.5px;
+      color: #D6D0C6;
+      margin-bottom: 24px;
+    }
+
+    .showroom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .showroom-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(226, 179, 118, 0.18);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    a.showroom-item:hover {
+      background: rgba(180, 83, 9, 0.18);
+      border-color: var(--brass-300);
+    }
+
+    .showroom-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(180, 83, 9, 0.25);
+      color: var(--brass-300);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .showroom-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #A8A29E;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .showroom-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--white);
+      word-break: break-word;
+      line-height: 1.45;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-card h3 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--espresso-900);
+      margin-bottom: 6px;
+    }
+
+    .form-card > p {
+      font-size: 14.5px;
+      color: var(--espresso-600);
+      margin-bottom: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--espresso-800);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--espresso-900);
+      background: var(--stone-bg);
+      border: 1px solid var(--stone-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--brass-600);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+    }
+
+    .field textarea {
+      min-height: 102px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--brass-tint);
+      border: 1px solid #F3DFC1;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--espresso-800);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brass-600);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .form-submit {
+      width: 100%;
+      font-size: 15px;
+      padding: 15px 24px;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--espresso-500);
+      line-height: 1.5;
+    }
+
+    .form-confirmation {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-300);
+      color: var(--espresso-900);
+    }
+
+    .form-confirmation.visible {
+      display: block;
+    }
+
+    .form-confirmation h4 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brass-700);
+      margin-bottom: 6px;
+    }
+
+    .form-confirmation p {
+      font-size: 13.5px;
+      color: var(--espresso-700);
+      margin-bottom: 12px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--espresso-950);
+      color: #A8A29E;
+      padding: 56px 0 36px;
+      border-top: 1px solid rgba(226, 179, 118, 0.18);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .footer-links a:hover {
+      color: var(--brass-300);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: #78716C;
+    }
+
+    /* Sticky Mobile Bar (< 768px) */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(28, 25, 23, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(226, 179, 118, 0.25);
+      box-shadow: 0 -8px 28px rgba(20, 18, 16, 0.24);
+    }
+
+    .mobile-sticky-bar .btn {
+      min-height: 46px;
+      padding: 11px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 72px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .credentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-bar,
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .header-phone-btn {
+        display: inline-flex;
+      }
+
+      .dealers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 74px 0 84px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 46px;
+      }
+
+      .credentials-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .showcase-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .editorial-split {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .consult-grid {
+        grid-template-columns: 0.88fr 1.12fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Transparent Redesign Preview Notice -->
+  <div class="preview-strip">
+    Redesign Preview Concept for <strong>Harbor Home Services — Kitchen &amp; Bath Design Studio</strong> &middot; Mobile-First Upgrade Demo by NhanNT Studio
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Harbor Home Services Home">
+        <div class="brand-crest" aria-hidden="true">
+          <!-- Bespoke Compass-Rose Emblem Honoring Original HHS Identity -->
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="11.5" stroke="#E2B376" stroke-width="1.2" stroke-opacity="0.75"/>
+            <path d="M16 2.5L18.4 13.6L29.5 16L18.4 18.4L16 29.5L13.6 18.4L2.5 16L13.6 13.6L16 2.5Z" fill="#E2B376"/>
+            <path d="M16 7.5L17.4 14.6L24.5 16L17.4 17.4L16 24.5L14.6 17.4L7.5 16L14.6 14.6L16 7.5Z" fill="#1C1917"/>
+            <circle cx="16" cy="16" r="2.2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Harbor Home Services</span>
+          <span class="brand-sub">Kitchen &amp; Bath Design Studio</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Remodeling &amp; Cabinetry</a>
+        <a href="#brands">Authorized Dealers</a>
+        <a href="#areas">Service Areas</a>
+        <a href="#consultation">Free Consultation</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:9416981133" class="btn btn-brass header-phone-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          941-698-1133
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile Navigation">
+        <a href="#services">Kitchen, Bath &amp; Custom Cabinetry</a>
+        <a href="#brands">Authorized Dealer Brands</a>
+        <a href="#areas">Southwest Florida Service Areas</a>
+        <a href="#consultation">Book a Free Design Consultation</a>
+        <a href="mailto:harborhomeswfl@gmail.com">Email harborhomeswfl@gmail.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="editorial-kicker">Rotonda Lakes &amp; Englewood, FL &middot; Renovating Since 2008</div>
+          <h1>
+            Bespoke <em>Kitchen &amp; Bath</em> Remodeling and Custom Cabinetry
+          </h1>
+          <p class="hero-lead">
+            From initial design studio planning to licensed Florida General Contractor execution, Harbor Home Services guides homeowners across Englewood, Rotonda, and Southwest Florida through cabinetry, countertops, outdoor kitchens, closets, flooring, and custom window treatments.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="tel:9416981133" class="btn btn-brass">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call 941-698-1133
+            </a>
+            <a href="#consultation" class="btn btn-outline-light">
+              Schedule Free Design Consultation
+            </a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <span>Design Studio Email: <a href="mailto:harborhomeswfl@gmail.com">harborhomeswfl@gmail.com</a></span>
+            <span>Military Discount Available (Valid ID / DD214)</span>
+          </div>
+        </div>
+
+        <!-- Architectural Elevation & Showroom Profile Card -->
+        <aside class="studio-card" aria-label="Rotonda Lakes Design Studio Information">
+          <div class="studio-card-top">
+            <span class="studio-label">Rotonda Lakes Studio</span>
+            <span class="license-pill">FL Licensed GC</span>
+          </div>
+
+          <!-- Bespoke Architectural Kitchen Millwork Elevation SVG -->
+          <div class="elevation-frame">
+            <svg viewBox="0 0 420 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural elevation drawing of custom kitchen cabinetry and waterfall island">
+              <rect width="420" height="170" rx="8" fill="#FAF8F5"/>
+              <!-- Subtle dimension lines -->
+              <line x1="20" y1="16" x2="400" y2="16" stroke="#D6C8B8" stroke-width="0.9"/>
+              <line x1="20" y1="12" x2="20" y2="20" stroke="#B45309" stroke-width="1"/>
+              <line x1="400" y1="12" x2="400" y2="20" stroke="#B45309" stroke-width="1"/>
+              <text x="210" y="13" text-anchor="middle" fill="#78716C" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.12em">CUSTOM MILLWORK ELEVATION &middot; CABINETRY &amp; STONE</text>
+
+              <!-- Upper Cabinets Left -->
+              <rect x="28" y="32" width="108" height="50" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.3"/>
+              <rect x="34" y="38" width="44" height="38" stroke="#B45309" stroke-width="0.9"/>
+              <rect x="86" y="38" width="44" height="38" stroke="#B45309" stroke-width="0.9"/>
+              <line x1="74" y1="62" x2="74" y2="70" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="90" y1="62" x2="90" y2="70" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+
+              <!-- Sculptural Range Hood Center -->
+              <path d="M180 32H240L248 74H172L180 32Z" fill="#F3EFE9" stroke="#1C1917" stroke-width="1.3"/>
+              <line x1="173" y1="68" x2="247" y2="68" stroke="#B45309" stroke-width="1.6"/>
+
+              <!-- Upper Cabinets Right -->
+              <rect x="284" y="32" width="108" height="50" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.3"/>
+              <rect x="290" y="38" width="44" height="38" stroke="#B45309" stroke-width="0.9"/>
+              <rect x="342" y="38" width="44" height="38" stroke="#B45309" stroke-width="0.9"/>
+              <line x1="330" y1="62" x2="330" y2="70" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="346" y1="62" x2="346" y2="70" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+
+              <!-- Tile Backsplash Pattern -->
+              <line x1="28" y1="92" x2="392" y2="92" stroke="#E6DFD5" stroke-width="1"/>
+              <line x1="28" y1="101" x2="392" y2="101" stroke="#E6DFD5" stroke-width="1"/>
+
+              <!-- Countertop Slab -->
+              <rect x="24" y="106" width="372" height="7" fill="#1C1917"/>
+              <rect x="24" y="106" width="372" height="2" fill="#E2B376"/>
+
+              <!-- Base Cabinetry & Center Island -->
+              <rect x="28" y="113" width="364" height="44" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.3"/>
+              <line x1="118" y1="113" x2="118" y2="157" stroke="#1C1917" stroke-width="1.1"/>
+              <line x1="172" y1="113" x2="172" y2="157" stroke="#1C1917" stroke-width="1.1"/>
+              <line x1="248" y1="113" x2="248" y2="157" stroke="#1C1917" stroke-width="1.1"/>
+              <line x1="302" y1="113" x2="302" y2="157" stroke="#1C1917" stroke-width="1.1"/>
+              <!-- Drawer pulls -->
+              <line x1="62" y1="125" x2="84" y2="125" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="62" y1="142" x2="84" y2="142" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="182" y="121" width="56" height="28" rx="2" fill="#FAF8F5" stroke="#B45309" stroke-width="1"/>
+              <line x1="336" y1="125" x2="358" y2="125" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="336" y1="142" x2="358" y2="142" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="studio-details">
+            <div class="studio-detail-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Showroom Address</strong>
+                41 Chailett Road, Rotonda Lakes, FL 33947
+              </div>
+            </div>
+            <div class="studio-detail-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div>
+                <strong>Studio Hours</strong>
+                Monday&ndash;Friday 8:00 AM &ndash; 4:30 PM ET<br>Evenings &amp; Saturdays Available by Appointment
+              </div>
+            </div>
+            <div class="studio-detail-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div>
+                <strong>Florida General Contractor Credentials</strong>
+                Licensed &amp; Insured &middot; CGC#1517671 &middot; CGC#1263525
+              </div>
+            </div>
+          </div>
+
+          <a href="#consultation" class="btn btn-espresso studio-card-cta">
+            Request Your Free Consultation
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Credentials Strip -->
+    <section class="credentials-bar" aria-label="Verified Studio Credentials">
+      <div class="container credentials-grid">
+        <div class="cred-item">
+          <div class="cred-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <h2>Renovating Since 2008</h2>
+            <p>Serving Englewood, Rotonda Lakes, and Southwest Florida homeowners.</p>
+          </div>
+        </div>
+
+        <div class="cred-item">
+          <div class="cred-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h2>FL General Contractor</h2>
+            <p>Licensed &amp; insured remodeling execution (CGC#1517671 &middot; CGC#1263525).</p>
+          </div>
+        </div>
+
+        <div class="cred-item">
+          <div class="cred-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div>
+            <h2>Free Design Consultations</h2>
+            <p>Dedicated Rotonda Lakes showroom plus evening &amp; Saturday appointments.</p>
+          </div>
+        </div>
+
+        <div class="cred-item">
+          <div class="cred-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <h2>Military Discount</h2>
+            <p>Honoring past and present military personnel with valid Military ID or DD214.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remodeling & Custom Cabinetry Showcase -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Design Studio &amp; Remodeling Capabilities</span>
+          <h2 class="section-title">Complete Interior &amp; Outdoor Living Craftsmanship</h2>
+          <p class="section-desc">
+            Every project combines design studio material curation with licensed Florida General Contractor installation — guiding your kitchen, bath, storage, or outdoor renovation smoothly from concept to completion.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="10" x2="12" y2="21"/></svg>
+              </div>
+              <span class="card-index">01</span>
+            </div>
+            <h3>Kitchen Cabinet Design, Sales &amp; Installation</h3>
+            <p>Custom layout planning, wood species and finish selection, and precision cabinetry installation as an authorized dealer for Decor Cabinet Company, Bertch, American Value Cabinetry, and Raywal Cabinets.</p>
+            <a href="#consultation" class="showcase-link" data-project="Kitchen Cabinet Design, Sales & Installation">Plan Your Kitchen &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4Z"/><path d="M6 12V6a2 2 0 0 1 2-2h1"/><line x1="7" y1="20" x2="7" y2="22"/><line x1="17" y1="20" x2="17" y2="22"/></svg>
+              </div>
+              <span class="card-index">02</span>
+            </div>
+            <h3>Bathroom Vanities &amp; Complete Bath Remodeling</h3>
+            <p>Tailored bathroom vanities, architectural storage, tile surrounds, and full bath transformations crafted for lasting beauty and everyday comfort.</p>
+            <a href="#consultation" class="showcase-link" data-project="Bathroom Vanities & Complete Bath Remodeling">Plan Your Bath &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="card-index">03</span>
+            </div>
+            <h3>Kitchen &amp; Bath Countertops</h3>
+            <p>Natural and engineered surfaces including Granite, Marble, Quartz, Soapstone, and Solid Surface — featuring Cambria, Silestone, and Corian.</p>
+            <a href="#consultation" class="showcase-link" data-project="Kitchen & Bath Countertops">Explore Surfaces &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <span class="card-index">04</span>
+            </div>
+            <h3>Tile &amp; Custom Backsplashes</h3>
+            <p>Curated Ceramic, Porcelain, Natural Stone, and Glass Tile designs installed with clean alignments for kitchen backsplashes, showers, and feature walls.</p>
+            <a href="#consultation" class="showcase-link" data-project="Ceramic, Porcelain, Natural Stone & Glass Tile & Backsplashes">Discuss Tile Design &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </div>
+              <span class="card-index">05</span>
+            </div>
+            <h3>Outdoor Kitchen Design &amp; Appliances</h3>
+            <p>Weather-resilient Southwest Florida outdoor culinary spaces built with architectural cabinetry and appliances as an authorized Challenger Designs dealer.</p>
+            <a href="#consultation" class="showcase-link" data-project="Outdoor Kitchen Design & Appliances (Challenger Designs)">Design Outdoor Living &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="10" y1="3" x2="10" y2="21"/><line x1="10" y1="9" x2="20" y2="9"/><line x1="10" y1="15" x2="20" y2="15"/></svg>
+              </div>
+              <span class="card-index">06</span>
+            </div>
+            <h3>Custom Elfa Closets, Home Offices &amp; Built-Ins</h3>
+            <p>Tailored Elfa closet systems, organized pantries, custom home office cabinetry, and architectural entertainment centers sized to your floor plan.</p>
+            <a href="#consultation" class="showcase-link" data-project="Custom Elfa Closet Systems, Home Offices & Entertainment Centers">Organize Your Home &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M3 20h18"/><path d="M9 5v5"/><path d="M15 10v5"/><path d="M11 15v5"/></svg>
+              </div>
+              <span class="card-index">07</span>
+            </div>
+            <h3>Hardwood, Engineered, Laminate &amp; Tile Flooring</h3>
+            <p>Complete flooring specification and installation across Hardwood, Engineered Wood, Laminate, and Tile to unify open-concept living spaces.</p>
+            <a href="#consultation" class="showcase-link" data-project="Hardwood, Engineered Wood, Laminate & Tile Flooring">Request Flooring Quote &rarr;</a>
+          </article>
+
+          <article class="showcase-card">
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="13" x2="21" y2="13"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+              </div>
+              <span class="card-index">08</span>
+            </div>
+            <h3>Custom Window Treatments</h3>
+            <p>Authorized dealer for Hunter Douglas and Graber blinds, architectural shutters, and light-filtering shades customized to coastal Florida sunlight.</p>
+            <a href="#consultation" class="showcase-link" data-project="Custom Window Treatments (Hunter Douglas & Graber)">Explore Treatments &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authorized Dealer Directory & Service Area -->
+    <section class="section section-sand" id="brands">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Authorized Dealer Partners</span>
+          <h2 class="section-title">Curated Architectural Brands in Our Rotonda Lakes Showroom</h2>
+          <p class="section-desc">
+            Explore genuine cabinetry doors, quartz and stone slabs, hardware finishes, outdoor cabinetry, and window treatment collections in person with our design studio team.
+          </p>
+        </div>
+
+        <div class="dealers-grid">
+          <div class="dealer-group">
+            <div class="dealer-group-title">Custom &amp; Semi-Custom Cabinetry</div>
+            <div class="brand-chips">
+              <span class="brand-chip">Decor Cabinet Company</span>
+              <span class="brand-chip">Bertch</span>
+              <span class="brand-chip">American Value Cabinetry</span>
+              <span class="brand-chip">Raywal Cabinets</span>
+            </div>
+          </div>
+
+          <div class="dealer-group">
+            <div class="dealer-group-title">Countertops &amp; Hardware</div>
+            <div class="brand-chips">
+              <span class="brand-chip">Cambria</span>
+              <span class="brand-chip">Silestone</span>
+              <span class="brand-chip">Corian</span>
+              <span class="brand-chip">Top Knobs</span>
+            </div>
+          </div>
+
+          <div class="dealer-group">
+            <div class="dealer-group-title">Outdoor Kitchens &amp; Window Treatments</div>
+            <div class="brand-chips">
+              <span class="brand-chip">Challenger Designs</span>
+              <span class="brand-chip">Hunter Douglas</span>
+              <span class="brand-chip">Graber</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-split" id="areas">
+          <div class="service-area-card">
+            <h3>Serving Charlotte, Sarasota &amp; Lee Counties</h3>
+            <p>
+              From our Design Studio at 41 Chailett Road in Rotonda Lakes, Harbor Home Services renovates residential coastal and mainland properties throughout Southwest Florida:
+            </p>
+            <div class="town-tags">
+              <span class="town-tag">Englewood</span>
+              <span class="town-tag">Rotonda</span>
+              <span class="town-tag">Placida</span>
+              <span class="town-tag">Cape Haze</span>
+              <span class="town-tag">Port Charlotte</span>
+              <span class="town-tag">Punta Gorda</span>
+              <span class="town-tag">North Port</span>
+              <span class="town-tag">Venice</span>
+              <span class="town-tag">Boca Grande</span>
+              <span class="town-tag">Palm Island</span>
+              <span class="town-tag">Gasparilla Island</span>
+            </div>
+          </div>
+
+          <div class="military-card">
+            <div>
+              <span class="military-badge">Military Appreciation</span>
+              <h3>Military Discount for Past &amp; Present Service Members</h3>
+              <p>
+                Harbor Home Services proudly offers a Military Discount for past or present military personnel with a valid Military ID or DD214. Mention your service during your free design consultation.
+              </p>
+            </div>
+            <a href="#consultation" class="btn btn-brass" style="align-self:flex-start;">
+              Claim Free Design Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation & Showroom Contact Section -->
+    <section class="section" id="consultation">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Start Your Renovation</span>
+          <h2 class="section-title">Request a Free Design Consultation</h2>
+          <p class="section-desc">
+            Visit our Rotonda Lakes Design Studio Monday&ndash;Friday, request an evening or Saturday appointment, or call us directly at <a href="tel:9416981133" style="color:var(--brass-600);font-weight:700;text-decoration:underline;white-space:nowrap;">941-698-1133</a>.
+          </p>
+        </div>
+
+        <div class="consult-grid">
+          <aside class="showroom-panel">
+            <h3>Visit the Design Studio</h3>
+            <p>
+              Licensed and insured Florida General Contractor renovating homes across Englewood, Rotonda, and Southwest Florida since 2008.
+            </p>
+
+            <div class="showroom-list">
+              <a href="tel:9416981133" class="showroom-item">
+                <div class="showroom-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <div class="showroom-label">Studio Phone</div>
+                  <div class="showroom-val">941-698-1133</div>
+                </div>
+              </a>
+
+              <a href="mailto:harborhomeswfl@gmail.com" class="showroom-item">
+                <div class="showroom-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div class="showroom-label">Studio Email</div>
+                  <div class="showroom-val">harborhomeswfl@gmail.com</div>
+                </div>
+              </a>
+
+              <div class="showroom-item">
+                <div class="showroom-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="showroom-label">Design Studio Showroom</div>
+                  <div class="showroom-val">41 Chailett Road, Rotonda Lakes, FL 33947</div>
+                </div>
+              </div>
+
+              <div class="showroom-item">
+                <div class="showroom-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="showroom-label">Hours of Operation</div>
+                  <div class="showroom-val">Mon&ndash;Fri 8:00 AM &ndash; 4:30 PM ET<br>Evenings &amp; Saturdays by Appointment</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="tel:9416981133" class="btn btn-brass" style="width:100%;">
+              Call Studio: 941-698-1133
+            </a>
+          </aside>
+
+          <div class="form-card">
+            <h3>Design Consultation Inquiry</h3>
+            <p>Share your remodeling goals and preferred appointment timing for a complimentary consultation.</p>
+
+            <form id="consultForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="clientName">Full Name *</label>
+                  <input type="text" id="clientName" name="clientName" placeholder="e.g. Patricia & Mark Sullivan" required>
+                </div>
+                <div class="field">
+                  <label for="clientPhone">Phone Number *</label>
+                  <input type="tel" id="clientPhone" name="clientPhone" placeholder="(941) 555-0192" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="clientEmail">Email Address</label>
+                  <input type="email" id="clientEmail" name="clientEmail" placeholder="you@example.com">
+                </div>
+                <div class="field">
+                  <label for="clientArea">Community / Area *</label>
+                  <select id="clientArea" name="clientArea">
+                    <option value="Rotonda Lakes / Rotonda">Rotonda Lakes / Rotonda</option>
+                    <option value="Englewood">Englewood</option>
+                    <option value="Placida / Cape Haze">Placida / Cape Haze</option>
+                    <option value="Port Charlotte / Punta Gorda">Port Charlotte / Punta Gorda</option>
+                    <option value="North Port / Venice">North Port / Venice</option>
+                    <option value="Boca Grande / Palm Island / Gasparilla Island">Boca Grande / Palm Island / Gasparilla Island</option>
+                    <option value="Other Charlotte, Sarasota or Lee County">Other Charlotte, Sarasota or Lee County</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 14px;">
+                <label for="projectScope">Primary Project Focus</label>
+                <select id="projectScope" name="projectScope">
+                  <option value="Kitchen Cabinet Design, Sales & Installation">Kitchen Cabinetry &amp; Design</option>
+                  <option value="Bathroom Vanities & Complete Bath Remodeling">Bath Vanities &amp; Remodeling</option>
+                  <option value="Kitchen & Bath Countertops">Kitchen &amp; Bath Countertops</option>
+                  <option value="Ceramic, Porcelain, Natural Stone & Glass Tile & Backsplashes">Tile &amp; Custom Backsplashes</option>
+                  <option value="Outdoor Kitchen Design & Appliances (Challenger Designs)">Outdoor Kitchens (Challenger Designs)</option>
+                  <option value="Custom Elfa Closet Systems, Home Offices & Entertainment Centers">Elfa Closets, Home Offices &amp; Built-Ins</option>
+                  <option value="Hardwood, Engineered Wood, Laminate & Tile Flooring">Hardwood, Laminate &amp; Tile Flooring</option>
+                  <option value="Custom Window Treatments (Hunter Douglas & Graber)">Hunter Douglas &amp; Graber Window Treatments</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-bottom: 14px;">
+                <label for="apptPref">Preferred Appointment</label>
+                <select id="apptPref" name="apptPref">
+                  <option value="Weekday Showroom Visit (Mon–Fri 8:00 AM – 4:30 PM ET)">Weekday Showroom (Mon&ndash;Fri, 8:00 AM &ndash; 4:30 PM ET)</option>
+                  <option value="Evening Appointment (By Request)">Evening Appointment (By Request)</option>
+                  <option value="Saturday Appointment (By Request)">Saturday Appointment (By Request)</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-bottom: 14px;">
+                <label for="projectVision">Tell Us About Your Vision</label>
+                <textarea id="projectVision" name="projectVision" placeholder="Share room dimensions, preferred cabinet or countertop styles (e.g. Cambria quartz, Bertch cabinetry, Challenger outdoor kitchen), or target timeline..."></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="militaryCheck" name="militaryCheck">
+                <span><strong>Military Discount Inquiry:</strong> Past or present military personnel (valid Military ID or DD214).</span>
+              </label>
+
+              <button type="submit" class="btn btn-espresso form-submit">
+                Prepare Free Consultation Request
+              </button>
+              <p class="form-note">
+                Interactive preview demo: submitting formats a direct email to <strong>harborhomeswfl@gmail.com</strong> with your studio appointment preferences.
+              </p>
+
+              <div class="form-confirmation" id="consultConfirm" role="status" aria-live="polite">
+                <h4>Design Consultation Summary Ready</h4>
+                <p id="consultSummary"></p>
+                <div class="confirm-actions">
+                  <a id="consultMailto" href="mailto:harborhomeswfl@gmail.com" class="btn btn-espresso" style="min-height:42px;padding:10px 16px;font-size:13.5px;">Open Pre-Filled Email</a>
+                  <a href="tel:9416981133" class="btn btn-brass" style="min-height:42px;padding:10px 16px;font-size:13.5px;">Call 941-698-1133</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-title">Harbor Home Services — Kitchen &amp; Bath Design Studio</div>
+          <p>
+            Licensed &amp; insured Florida General Contractor (CGC#1517671 &middot; CGC#1263525) renovating homes in Englewood, Rotonda Lakes, and Charlotte, Sarasota &amp; Lee Counties since 2008.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title">Design Studio</div>
+          <ul class="footer-links">
+            <li><a href="#services">Kitchen &amp; Bath Remodeling</a></li>
+            <li><a href="#services">Outdoor Kitchens &amp; Closets</a></li>
+            <li><a href="#brands">Authorized Dealer Brands</a></li>
+            <li><a href="#areas">Service Areas &amp; Military Discount</a></li>
+            <li><a href="#consultation">Free Design Consultations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-title">Rotonda Lakes Showroom</div>
+          <ul class="footer-links">
+            <li>41 Chailett Road, Rotonda Lakes, FL 33947</li>
+            <li><a href="tel:9416981133">Phone: 941-698-1133</a></li>
+            <li><a href="mailto:harborhomeswfl@gmail.com">Email: harborhomeswfl@gmail.com</a></li>
+            <li>Mon&ndash;Fri 8:00 AM &ndash; 4:30 PM ET (Evenings &amp; Sat by Appt.)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Harbor Home Services &middot; Rotonda Lakes / Englewood, Florida</span>
+        <span>Redesign Preview Concept by NhanNT Studio &middot; Built from verified public business details</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar (< 768px) -->
+  <div class="mobile-sticky-bar" aria-label="Quick Mobile Actions">
+    <a href="tel:9416981133" class="btn btn-brass">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call 941-698-1133
+    </a>
+    <a href="#consultation" class="btn btn-outline-light" style="background:rgba(255,255,255,0.12);">
+      Free Quote
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const projectScope = document.getElementById('projectScope');
+      document.querySelectorAll('[data-project]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const val = link.getAttribute('data-project');
+          if (projectScope && val) {
+            projectScope.value = val;
+          }
+        });
+      });
+
+      const form = document.getElementById('consultForm');
+      const confirmBox = document.getElementById('consultConfirm');
+      const summaryEl = document.getElementById('consultSummary');
+      const mailtoEl = document.getElementById('consultMailto');
+
+      if (form && confirmBox && summaryEl && mailtoEl) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('clientName').value.trim();
+          const phone = document.getElementById('clientPhone').value.trim();
+          const email = document.getElementById('clientEmail').value.trim();
+          const area = document.getElementById('clientArea').value;
+          const scope = projectScope ? projectScope.value : 'Kitchen & Bath Remodeling';
+          const appt = document.getElementById('apptPref').value;
+          const vision = document.getElementById('projectVision').value.trim();
+          const military = document.getElementById('militaryCheck').checked;
+
+          if (!name || !phone) {
+            summaryEl.textContent = 'Please provide your name and phone number so our Design Studio can confirm your free consultation.';
+            confirmBox.classList.add('visible');
+            return;
+          }
+
+          const subject = encodeURIComponent('Free Design Consultation Request: ' + scope + ' (' + area + ')');
+          const bodyLines = [
+            'Hello Harbor Home Services Design Studio,',
+            '',
+            'Name: ' + name,
+            'Phone: ' + phone,
+            email ? 'Email: ' + email : null,
+            'Community / Area: ' + area,
+            'Project Focus: ' + scope,
+            'Preferred Appointment: ' + appt,
+            military ? 'Military Discount Requested (Valid Military ID / DD214)' : null,
+            vision ? 'Project Vision: ' + vision : null
+          ].filter(Boolean).join('\n');
+
+          mailtoEl.setAttribute('href', 'mailto:harborhomeswfl@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(bodyLines));
+          summaryEl.textContent = 'Thank you, ' + name + '. Your consultation request for ' + scope + ' in ' + area + ' is ready to email to harborhomeswfl@gmail.com — or call our showroom directly at 941-698-1133.';
+          confirmBox.classList.add('visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

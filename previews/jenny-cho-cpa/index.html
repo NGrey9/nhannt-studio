@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenny Cho, CPA | Tax Preparation &amp; Business Consulting — Pleasanton, CA</title>
+  <meta name="description" content="Jenny Cho, CPA in Pleasanton, CA. Independent licensed CPA offering federal, state &amp; local tax preparation, year-round tax planning, small business accounting, and executive advisory across East Bay &amp; Tri-Valley.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #091B2D;
+      --navy-900: #0F2942;
+      --navy-800: #173B5E;
+      --emerald-700: #047857;
+      --emerald-800: #065F46;
+      --emerald-100: #D1FAE5;
+      --emerald-50: #ECFDF5;
+      --ivory: #FAF9F6;
+      --ivory-alt: #F3F0E8;
+      --ink-900: #111827;
+      --ink-700: #374151;
+      --ink-600: #4B5563;
+      --ink-500: #6B7280;
+      --line: #E5E0D5;
+      --white: #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-xs: 0 2px 6px rgba(15, 41, 66, 0.05);
+      --shadow-sm: 0 10px 26px -8px rgba(15, 41, 66, 0.1);
+      --shadow-lg: 0 24px 48px -14px rgba(9, 27, 45, 0.42);
+      --max-w: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--ivory);
+      color: var(--ink-900);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 78px;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      margin: 0;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--emerald-700);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Slim Transparent Top Preview Bar */
+    .preview-banner {
+      background: rgba(9, 27, 45, 0.96);
+      color: #D5E0EC;
+      font-size: 0.76rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .preview-banner strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Sticky Executive Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 249, 246, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--navy-900);
+      border: 1.5px solid rgba(4, 120, 87, 0.65);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .desktop-nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-700);
+      transition: color 0.16s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--navy-900);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-700);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.28);
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-800);
+    }
+
+    .btn-navy {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-800);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--white);
+    }
+
+    .btn-outline-navy {
+      background: var(--white);
+      color: var(--navy-900);
+      border-color: var(--line);
+    }
+
+    .btn-outline-navy:hover {
+      border-color: var(--navy-900);
+    }
+
+    .desktop-phone {
+      display: none;
+    }
+
+    .mobile-phone-btn {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--navy-900);
+      cursor: pointer;
+    }
+
+    .drawer {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 16px 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer nav {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .drawer nav a {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .drawer nav a:hover {
+      background: var(--ivory);
+      color: var(--emerald-700);
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+      .desktop-phone {
+        display: inline-flex;
+      }
+      .mobile-phone-btn,
+      .nav-toggle,
+      .drawer {
+        display: none !important;
+      }
+    }
+
+    /* Executive Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 86% 20%, rgba(4, 120, 87, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 92%, rgba(23, 59, 94, 0.6), transparent 50%),
+        linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 64%, #0C353C 100%);
+      color: var(--white);
+      padding: 54px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 34px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 78px 0 86px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6EE7B7;
+      margin-bottom: 16px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: #34D399;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #A7F3D0;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: #D5E0EC;
+      max-width: 56ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-ctas .btn {
+      flex: 1 1 210px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-ctas .btn {
+        flex: 0 1 auto;
+      }
+    }
+
+    .hero-direct-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    .hero-direct-line a {
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .hero-direct-line a:hover {
+      color: #6EE7B7;
+      text-decoration: underline;
+    }
+
+    /* Executive Practice Card */
+    .practice-card {
+      background: var(--white);
+      color: var(--ink-900);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--emerald-700);
+    }
+
+    .practice-card-head {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .practice-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-700);
+      margin-bottom: 5px;
+    }
+
+    .practice-card h2 {
+      font-size: 1.4rem;
+      color: var(--navy-900);
+    }
+
+    .practice-sub {
+      font-size: 0.86rem;
+      color: var(--ink-600);
+      margin-top: 4px;
+    }
+
+    .office-rows {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .office-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 11px;
+      align-items: start;
+    }
+
+    .office-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .office-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+
+    .office-val {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .office-val a:hover {
+      color: var(--emerald-700);
+      text-decoration: underline;
+    }
+
+    .office-note {
+      font-size: 0.8rem;
+      color: var(--ink-600);
+    }
+
+    /* Region Strip */
+    .region-strip {
+      background: var(--ivory-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--ink-700);
+    }
+
+    .region-strip strong {
+      color: var(--navy-900);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-size: 0.74rem;
+      margin-right: 8px;
+    }
+
+    .region-sep {
+      color: var(--emerald-700);
+      margin: 0 7px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 66px 0;
+    }
+
+    .section-surface {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emerald-700);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 0.98rem;
+      color: var(--ink-600);
+    }
+
+    /* Practice Cards */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .practice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .practice-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald-700);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      color: var(--navy-900);
+      display: grid;
+      place-items: center;
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-700);
+      background: var(--emerald-50);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy-900);
+      line-height: 1.28;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--ink-600);
+      flex: 1;
+    }
+
+    .card-link {
+      background: none;
+      border: none;
+      padding: 4px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-link:hover {
+      color: var(--emerald-700);
+      text-decoration: underline;
+    }
+
+    /* Advisory Advantage */
+    .advantage-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    @media (min-width: 860px) {
+      .advantage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pillar-box {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.28rem;
+      color: var(--navy-900);
+      margin-bottom: 14px;
+    }
+
+    .pillar-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .pillar-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 0.92rem;
+      color: var(--ink-700);
+    }
+
+    .diamond {
+      color: var(--emerald-700);
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+
+    /* Banner Callout */
+    .callout {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-900));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      border-left: 5px solid var(--emerald-700);
+      display: grid;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .callout {
+        padding: 40px 42px;
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .callout-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+      margin-bottom: 8px;
+    }
+
+    .callout h3 {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .callout p {
+      font-size: 0.95rem;
+      color: #D5E0EC;
+    }
+
+    .callout-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .callout-card h4 {
+      font-size: 1.08rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .callout-card p {
+      font-size: 0.87rem;
+      color: #CBD5E1;
+    }
+
+    /* Consultation Form Section */
+    .consult-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 920px) {
+      .consult-grid {
+        grid-template-columns: 0.82fr 1.18fr;
+        align-items: start;
+      }
+    }
+
+    .direct-box {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      gap: 15px;
+    }
+
+    .direct-box h3 {
+      font-size: 1.38rem;
+      color: var(--white);
+    }
+
+    .direct-box > p {
+      font-size: 0.9rem;
+      color: #D5E0EC;
+    }
+
+    .info-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .info-panel-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #6EE7B7;
+      margin-bottom: 4px;
+    }
+
+    .info-panel-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .info-panel-val a:hover {
+      color: #A7F3D0;
+      text-decoration: underline;
+    }
+
+    .form-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-box h3 {
+      font-size: 1.35rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .form-box > p {
+      font-size: 0.9rem;
+      color: var(--ink-600);
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--ivory);
+      color: var(--ink-900);
+      font-size: 0.94rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--emerald-700);
+      background: var(--white);
+    }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-500);
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-50);
+      border: 1.5px solid var(--emerald-700);
+      color: var(--ink-900);
+      font-size: 0.9rem;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-950);
+      color: #CBD5E1;
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.35fr 1fr 1fr;
+      }
+    }
+
+    .footer-head {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a:hover {
+      color: #6EE7B7;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 20px;
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      background: rgba(9, 27, 45, 0.98);
+      border-top: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(9, 27, 45, 0.25);
+    }
+
+    .mobile-bar a {
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .bar-call {
+      background: var(--emerald-700);
+      color: var(--white);
+    }
+
+    .bar-consult {
+      background: var(--ivory);
+      color: var(--navy-900);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">
+    Redesign Preview Concept for <strong>Jenny Cho, CPA</strong> · Mobile-First Upgrade Demo by NhanNT Studio
+  </div>
+
+  <header class="header">
+    <div class="container header-row">
+      <a href="#top" class="brand" aria-label="Jenny Cho, CPA Home">
+        <div class="monogram" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="5" stroke="#34D399" stroke-width="1.4"/>
+            <text x="14" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700">JC</text>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">Jenny Cho, CPA</span>
+          <span class="brand-sub">Pleasanton, CA · Tax &amp; Advisory</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#practice">Tax &amp; Advisory Services</a>
+        <a href="#advantage">Client Approach</a>
+        <a href="#consultation">Consultation</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:9258030200" class="btn btn-navy desktop-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          925-803-0200
+        </a>
+        <a href="tel:9258030200" class="btn btn-emerald mobile-phone-btn" aria-label="Call 925-803-0200">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <button type="button" class="nav-toggle" id="cpaMenuBtn" aria-expanded="false" aria-controls="cpaDrawer" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer" id="cpaDrawer">
+      <nav aria-label="Mobile Navigation">
+        <a href="#practice">Tax &amp; Advisory Practice</a>
+        <a href="#advantage">Why Clients Choose Us</a>
+        <a href="#consultation">Schedule Consultation</a>
+      </nav>
+      <a href="mailto:jenny@jchocpa.com" class="btn btn-outline-navy" style="width: 100%;">Email jenny@jchocpa.com</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">Pleasanton, California · East Bay &amp; Tri-Valley CPA</div>
+          <h1>Strategic Tax Preparation &amp; Business Advisory</h1>
+          <div class="hero-tagline">Service for Compliance, Satisfaction &amp; Excellence</div>
+          <p class="hero-lead">
+            Independent licensed CPA practice delivering timely business and tax guidance so individuals and small business leaders in Pleasanton and the East Bay can make confident financial decisions year-round.
+          </p>
+          <div class="hero-ctas">
+            <a href="#consultation" class="btn btn-emerald">Schedule Tax / Advisory Consultation</a>
+            <a href="tel:9258030200" class="btn btn-outline-light">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call 925-803-0200
+            </a>
+          </div>
+          <div class="hero-direct-line">
+            <span>Direct Email: <a href="mailto:jenny@jchocpa.com">jenny@jchocpa.com</a></span>
+            <span>Office: 6602 Owens Drive, Suite 200, Pleasanton, CA 94588</span>
+          </div>
+        </div>
+
+        <aside class="practice-card" aria-label="Pleasanton CPA Office Information">
+          <div class="practice-card-head">
+            <div class="practice-role">Independent Licensed CPA Firm</div>
+            <h2>Jenny Cho, CPA</h2>
+            <div class="practice-sub">Tax Compliance, Accounting &amp; Business Consulting</div>
+          </div>
+
+          <div class="office-rows">
+            <div class="office-row">
+              <div class="office-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="office-lbl">Telephone</div>
+                <div class="office-val"><a href="tel:9258030200">925-803-0200</a></div>
+              </div>
+            </div>
+
+            <div class="office-row">
+              <div class="office-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </div>
+              <div>
+                <div class="office-lbl">Direct Email</div>
+                <div class="office-val"><a href="mailto:jenny@jchocpa.com">jenny@jchocpa.com</a></div>
+              </div>
+            </div>
+
+            <div class="office-row">
+              <div class="office-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="office-lbl">Pleasanton Office</div>
+                <div class="office-val">6602 Owens Drive, Suite 200</div>
+                <div class="office-note">Pleasanton, CA 94588</div>
+              </div>
+            </div>
+
+            <div class="office-row">
+              <div class="office-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="office-lbl">Scheduling Flexibility</div>
+                <div class="office-val">Day &amp; Evening Appointments</div>
+                <div class="office-note">No-obligation initial consultations</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#consultation" class="btn btn-navy" style="width: 100%;">Request Initial Consultation</a>
+        </aside>
+      </div>
+    </section>
+
+    <div class="region-strip">
+      <div class="container">
+        <strong>Serving Tri-Valley &amp; East Bay</strong>
+        Pleasanton <span class="region-sep">&middot;</span> Corporate &amp; Partnership Returns <span class="region-sep">&middot;</span> Individual Tax Planning <span class="region-sep">&middot;</span> Small Business Advisory
+      </div>
+    </div>
+
+    <section class="section" id="practice">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Tax &amp; Business Advisory Practice</div>
+          <h2>Tailored CPA Services for Each Client's Specific Needs</h2>
+          <p>Comprehensive tax compliance, monthly financial clarity, and strategic advisory structured around individuals, entrepreneurs, and established small businesses.</p>
+        </div>
+
+        <div class="practice-grid">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <span class="card-tag">Tax</span>
+            </div>
+            <h3>Income Tax Preparation &amp; Year-Round Planning</h3>
+            <p>Federal, state, and local income tax preparation alongside proactive year-round planning for corporate, partnership, and individual returns.</p>
+            <button type="button" class="card-link" data-service="Federal, State &amp; Local Income Tax Preparation &amp; Planning">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <span class="card-tag">Compliance</span>
+            </div>
+            <h3>Payroll Tax &amp; Sales Tax Compliance</h3>
+            <p>Accurate preparation and timely filing of payroll and sales tax obligations to keep your business compliant without operational bottlenecks.</p>
+            <button type="button" class="card-link" data-service="Payroll Tax &amp; Sales Tax Compliance &amp; Filing">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <span class="card-tag">Reporting</span>
+            </div>
+            <h3>Monthly Profit &amp; Loss &amp; Financial Reporting</h3>
+            <p>Clear monthly profit and loss statements and financial reports giving business management timely visibility to guide strategic decisions.</p>
+            <button type="button" class="card-link" data-service="Monthly Profit &amp; Loss Statements &amp; Financial Reporting">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              </div>
+              <span class="card-tag">Accounting</span>
+            </div>
+            <h3>Small Business Accounting &amp; Consultation</h3>
+            <p>Dedicated ongoing accounting support paired with unlimited phone or in-person consultations for an affordable monthly fee.</p>
+            <button type="button" class="card-link" data-service="Small Business Accounting &amp; Ongoing Consultation">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="card-tag">Advisory</span>
+            </div>
+            <h3>Business Start-Up Consulting &amp; Valuations</h3>
+            <p>Guidance for launching new enterprises cleanly from day one, plus thorough financial analysis for business valuations.</p>
+            <button type="button" class="card-link" data-service="Business Start-Up Consulting &amp; Business Valuations">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              </div>
+              <span class="card-tag">Private</span>
+            </div>
+            <h3>Personal Budgeting &amp; Financial Planning</h3>
+            <p>Individualized financial planning and budgeting support for clients facing personal financial questions beyond standard tax filing.</p>
+            <button type="button" class="card-link" data-service="Personal Budgeting &amp; Financial Planning">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="card-tag">Advisory</span>
+            </div>
+            <h3>Lease Negotiations &amp; Loan Approval Advisory</h3>
+            <p>Financial preparation and advisory support for commercial lease negotiations, loan applications, and lender communication.</p>
+            <button type="button" class="card-link" data-service="Lease Negotiations &amp; Loan Approval Advisory">Inquire &rarr;</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <span class="card-tag">Concierge</span>
+            </div>
+            <h3>On-Site Business Document Pickup &amp; Delivery</h3>
+            <p>Convenient document pickup and delivery directly at your place of business so owners stay focused on running operations.</p>
+            <button type="button" class="card-link" data-service="On-Site Business Document Pickup &amp; Delivery">Inquire &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="advantage">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Client Partnership</div>
+          <h2>Responsive CPA Counsel Built Around Your Business</h2>
+          <p>Running a small business means wearing many hats. Jenny Cho, CPA provides accessible, year-round guidance designed to remove financial guesswork and strengthen your competitive position.</p>
+        </div>
+
+        <div class="advantage-grid" style="margin-bottom: 32px;">
+          <div class="pillar-box">
+            <h3>Accessibility &amp; Concierge Convenience</h3>
+            <ul class="pillar-list">
+              <li>
+                <span class="diamond" aria-hidden="true">&#9670;</span>
+                <span><strong>On-Site Pickup &amp; Delivery:</strong> Financial documents collected from and delivered directly back to your place of business.</span>
+              </li>
+              <li>
+                <span class="diamond" aria-hidden="true">&#9670;</span>
+                <span><strong>Unlimited Consultations:</strong> Ongoing access by phone or in-person visit as financial questions arise throughout the year.</span>
+              </li>
+              <li>
+                <span class="diamond" aria-hidden="true">&#9670;</span>
+                <span><strong>Day &amp; Evening Appointments:</strong> Flexible scheduling options plus no-obligation initial consultations at an affordable monthly fee.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pillar-box">
+            <h3>Year-Round Strategy &amp; Representation</h3>
+            <ul class="pillar-list">
+              <li>
+                <span class="diamond" aria-hidden="true">&#9670;</span>
+                <span><strong>Full-Spectrum Tax Coverage:</strong> Federal, state, and local tax preparation and planning across corporate, partnership, and individual filings.</span>
+              </li>
+              <li>
+                <span class="diamond" aria-hidden="true">&#9670;</span>
+                <span><strong>Stakeholder Communication:</strong> Clear, professional financial coordination with your lending institutions, attorneys, and government agencies.</span>
+              </li>
+              <li>
+                <span class="diamond" aria-hidden="true">&#9670;</span>
+                <span><strong>Decision-Ready Insight:</strong> Timely monthly reporting built to help business leadership act proactively in a competitive marketplace.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div>
+            <div class="callout-kicker">No-Obligation Initial Consultation</div>
+            <h3>Start Tax Season &amp; Strategic Planning With Clarity</h3>
+            <p>Whether you need corporate, partnership, or individual tax preparation or ongoing small business advisory in Pleasanton and the Tri-Valley, connect directly with Jenny Cho, CPA.</p>
+          </div>
+          <div class="callout-card">
+            <h4>Direct Access — Day or Evening</h4>
+            <p>Call <a href="tel:9258030200" style="color:#6EE7B7;font-weight:700;text-decoration:underline;">925-803-0200</a> or email <a href="mailto:jenny@jchocpa.com" style="color:#6EE7B7;font-weight:700;text-decoration:underline;">jenny@jchocpa.com</a> to arrange a day or evening consultation tailored to your schedule.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consultation">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Pleasanton Office</div>
+          <h2>Schedule a Tax or Advisory Consultation</h2>
+          <p>Reach Jenny Cho, CPA directly by telephone, email, or submit an inquiry below to request a no-obligation initial consultation.</p>
+        </div>
+
+        <div class="consult-grid">
+          <div class="direct-box">
+            <h3>Jenny Cho, CPA</h3>
+            <p>Independent licensed CPA practice serving individuals and small businesses across Pleasanton, East Bay, and the Tri-Valley.</p>
+
+            <div class="info-panel">
+              <div class="info-panel-lbl">Direct Phone</div>
+              <div class="info-panel-val"><a href="tel:9258030200">925-803-0200</a></div>
+            </div>
+
+            <div class="info-panel">
+              <div class="info-panel-lbl">Direct Email</div>
+              <div class="info-panel-val"><a href="mailto:jenny@jchocpa.com">jenny@jchocpa.com</a></div>
+            </div>
+
+            <div class="info-panel">
+              <div class="info-panel-lbl">Pleasanton Office</div>
+              <div class="info-panel-val">6602 Owens Drive, Suite 200<br>Pleasanton, CA 94588</div>
+            </div>
+
+            <div class="info-panel">
+              <div class="info-panel-lbl">Appointments</div>
+              <div class="info-panel-val">Day &amp; Evening Availability</div>
+            </div>
+
+            <a href="tel:9258030200" class="btn btn-emerald" style="width: 100%;">Call 925-803-0200</a>
+          </div>
+
+          <div class="form-box">
+            <h3>Schedule Tax / Advisory Consultation</h3>
+            <p>Tell us briefly about your tax or business advisory needs. Please do not enter Social Security numbers or sensitive account details in web forms.</p>
+
+            <form id="cpaForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cpaName">Full Name *</label>
+                  <input id="cpaName" name="name" type="text" required placeholder="Your full name" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="cpaPhone">Phone Number *</label>
+                  <input id="cpaPhone" name="phone" type="tel" required placeholder="(925) 555-0144" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="cpaEmail">Email Address</label>
+                  <input id="cpaEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="cpaType">Client Profile</label>
+                  <select id="cpaType" name="clientType">
+                    <option value="Small Business / Corporate / Partnership">Small Business / Corporate / Partnership</option>
+                    <option value="Individual Tax &amp; Financial Planning">Individual Tax &amp; Financial Planning</option>
+                    <option value="Both Business &amp; Individual">Both Business &amp; Individual</option>
+                    <option value="New Business Start-Up">New Business Start-Up</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="cpaService">Primary Area of Interest</label>
+                  <select id="cpaService" name="service">
+                    <option value="Federal, State &amp; Local Income Tax Preparation &amp; Planning">Federal, State &amp; Local Income Tax Preparation &amp; Planning</option>
+                    <option value="Payroll Tax &amp; Sales Tax Compliance &amp; Filing">Payroll Tax &amp; Sales Tax Compliance &amp; Filing</option>
+                    <option value="Monthly Profit &amp; Loss Statements &amp; Financial Reporting">Monthly Profit &amp; Loss Statements &amp; Financial Reporting</option>
+                    <option value="Small Business Accounting &amp; Ongoing Consultation">Small Business Accounting &amp; Ongoing Consultation</option>
+                    <option value="Business Start-Up Consulting &amp; Business Valuations">Business Start-Up Consulting &amp; Business Valuations</option>
+                    <option value="Personal Budgeting &amp; Financial Planning">Personal Budgeting &amp; Financial Planning</option>
+                    <option value="Lease Negotiations &amp; Loan Approval Advisory">Lease Negotiations &amp; Loan Approval Advisory</option>
+                    <option value="On-Site Business Document Pickup &amp; Delivery">On-Site Business Document Pickup &amp; Delivery</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="cpaWindow">Preferred Appointment Preference</label>
+                  <select id="cpaWindow" name="window">
+                    <option value="Daytime Appointment">Daytime Appointment</option>
+                    <option value="Evening Appointment">Evening Appointment</option>
+                    <option value="Phone Consultation First">Phone Consultation First</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="cpaMessage">Brief Summary (Optional)</label>
+                  <textarea id="cpaMessage" name="message" placeholder="Share general details about your upcoming filing, business structure, or advisory goals."></textarea>
+                </div>
+                <div class="span-2">
+                  <button type="submit" class="btn btn-navy" style="width: 100%;">Schedule Tax / Advisory Consultation</button>
+                  <p class="form-note">Interactive redesign preview: submitting validates your inquiry and prepares a direct email to jenny@jchocpa.com. For direct inquiries, call 925-803-0200.</p>
+                </div>
+              </div>
+            </form>
+
+            <div class="status-box" id="cpaStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-head">Jenny Cho, CPA</div>
+          <p style="font-size: 0.88rem; color: #94A3B8; max-width: 38ch;">
+            Independent licensed CPA practice and consulting firm serving individuals and small businesses from Pleasanton, California. Service for Compliance, Satisfaction &amp; Excellence.
+          </p>
+        </div>
+        <div>
+          <div class="footer-head">Practice Areas</div>
+          <ul class="footer-links">
+            <li><a href="#practice">Income Tax Preparation &amp; Planning</a></li>
+            <li><a href="#practice">Small Business Accounting</a></li>
+            <li><a href="#practice">Start-Up &amp; Valuation Advisory</a></li>
+            <li><a href="#consultation">Request Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-head">Pleasanton Office</div>
+          <ul class="footer-links">
+            <li>6602 Owens Drive, Suite 200, Pleasanton, CA 94588</li>
+            <li><a href="tel:9258030200">Phone: 925-803-0200</a></li>
+            <li><a href="mailto:jenny@jchocpa.com">Direct: jenny@jchocpa.com</a></li>
+            <li><a href="mailto:admin@jchocpa.com">Office: admin@jchocpa.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Jenny Cho, CPA · 6602 Owens Drive, Suite 200, Pleasanton, CA 94588</span>
+        <span>Redesign Preview Concept by NhanNT Studio · Built from publicly listed firm information</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Quick Mobile CPA Actions">
+    <a href="tel:9258030200" class="bar-call">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      925-803-0200
+    </a>
+    <a href="#consultation" class="bar-consult">Consultation</a>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('cpaMenuBtn');
+      const drawer = document.getElementById('cpaDrawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          const isOpen = drawer.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const serviceSelect = document.getElementById('cpaService');
+      document.querySelectorAll('[data-service]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const val = trigger.getAttribute('data-service');
+          if (serviceSelect && val) {
+            for (let i = 0; i < serviceSelect.options.length; i++) {
+              if (serviceSelect.options[i].value === val) {
+                serviceSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          const target = document.getElementById('consultation');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          const input = document.getElementById('cpaName');
+          if (input) setTimeout(function () { input.focus(); }, 450);
+        });
+      });
+
+      const form = document.getElementById('cpaForm');
+      const statusBox = document.getElementById('cpaStatus');
+      if (form && statusBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('cpaName').value.trim();
+          const phone = document.getElementById('cpaPhone').value.trim();
+          const email = document.getElementById('cpaEmail').value.trim();
+          const clientType = document.getElementById('cpaType').value;
+          const service = document.getElementById('cpaService').value;
+          const prefWindow = document.getElementById('cpaWindow').value;
+          const message = document.getElementById('cpaMessage').value.trim() || 'None provided';
+
+          if (!name || !phone) {
+            statusBox.className = 'status-box show';
+            statusBox.innerHTML = '<strong>Missing required details:</strong> Please enter your name and phone number so Jenny Cho, CPA can follow up regarding your consultation.';
+            return;
+          }
+
+          const subject = encodeURIComponent('Consultation Inquiry — ' + name + ' (' + service + ')');
+          const body = encodeURIComponent(
+            'Hello Jenny Cho, CPA,\n\n' +
+            'I would like to schedule an initial consultation:\n' +
+            'Name: ' + name + '\n' +
+            'Phone: ' + phone + '\n' +
+            'Email: ' + (email || 'Not provided') + '\n' +
+            'Client Profile: ' + clientType + '\n' +
+            'Service Area: ' + service + '\n' +
+            'Appointment Preference: ' + prefWindow + '\n' +
+            'Summary: ' + message + '\n'
+          );
+          const mailtoUrl = 'mailto:jenny@jchocpa.com?subject=' + subject + '&body=' + body;
+
+          statusBox.className = 'status-box show';
+          statusBox.innerHTML =
+            '<strong>Consultation Request Prepared for ' + name.replace(/[<>&"]/g, '') + ':</strong> ' +
+            'Your details are ready to send. ' +
+            '<a href="' + mailtoUrl + '" style="color:#047857;font-weight:700;text-decoration:underline;">Open Email to jenny@jchocpa.com</a> ' +
+            'or call <a href="tel:9258030200" style="color:#047857;font-weight:700;text-decoration:underline;">925-803-0200</a> directly.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
