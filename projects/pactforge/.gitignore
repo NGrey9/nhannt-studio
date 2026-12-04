@@ -1,0 +1,29 @@
+# Secrets, keys, mnemonics, and environment files (NEVER commit!)
+*.key
+*.pem
+*.mnemonic
+*mnemonic*
+*key_info*
+*.seed
+.env
+.env.*
+!.env.example
+*.tx
+keys/
+.config/
+
+# Node / Frontend builds
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS / Editor / Temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/
