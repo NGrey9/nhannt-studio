@@ -5,7 +5,8 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Terminal-Open_App-14F195?style=for-the-badge&logo=solana&logoColor=070B12)](https://ngrey9.github.io/nhannt-studio/demos/tailpulse-ai/)
 [![Pitch Deck](https://img.shields.io/badge/Pitch_Deck-6_Slides_PDF-8DC63F?style=for-the-badge)](https://ngrey9.github.io/nhannt-studio/demos/tailpulse-ai/tailpulse_pitch_deck.pdf)
-[![Demo Video](https://img.shields.io/badge/HD_Demo-90s_Walkthrough-38BDF8?style=for-the-badge)](https://ngrey9.github.io/nhannt-studio/demos/tailpulse-ai/tailpulse_demo_90s.mp4)
+[![Demo Video](https://img.shields.io/badge/HD_Demo-YouTube_95s_Walkthrough-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/m4-Dt7Khpik)
+[![Direct MP4](https://img.shields.io/badge/Direct_MP4-1080p_Mirror-38BDF8?style=for-the-badge)](https://ngrey9.github.io/nhannt-studio/demos/tailpulse-ai/tailpulse_demo_90s.mp4)
 
 **TailPulse AI** is a grounded, zero-hallucination autonomous due-diligence agent and live quant terminal for Solana's long-tail DEX ecosystem. Powered natively by the **CoinGecko MCP Server** (`https://mcp.api.coingecko.com/mcp`), **GeckoTerminal Solana On-Chain API**, and **Solana Mainnet RPC**, TailPulse evaluates long-tail pools and full SPL wallets across **6 deterministic microstructure risk & alpha factors** — producing auditable Markdown/JSON risk dossiers with step-by-step tool provenance in under 2 seconds.
 
