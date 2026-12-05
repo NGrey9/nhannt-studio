@@ -6,6 +6,7 @@
 [![Tests](https://img.shields.io/badge/Tests-15%2F15_Passing-10B981?style=flat-square)](./engine/test/engine.test.mjs)
 
 > **Live Interactive Workbench:** https://ngrey9.github.io/nhannt-studio/demos/rangeforge-lp/  
+> **Demo Video (2m02s Walkthrough):** https://youtu.be/sIEPkeEQPpE · [Direct MP4 Mirror](https://ngrey9.github.io/nhannt-studio/demos/rangeforge-lp/rangeforge_demo_90s.mp4)  
 > **Pitch Deck PDF:** [docs/rangeforge_pitch_deck.pdf](./docs/rangeforge_pitch_deck.pdf) · [Live PDF](https://ngrey9.github.io/nhannt-studio/demos/rangeforge-lp/rangeforge_pitch_deck.pdf)  
 > **Data Attribution:** Powered by **Data by CoinGecko API** ([coingecko.com/en/api](https://www.coingecko.com/en/api)) and GeckoTerminal Solana On-Chain API v2.
 
