@@ -6,6 +6,7 @@
 
 [![Live Editorial Studio](https://img.shields.io/badge/Live_Studio-NarrativeAtlas-9F1239?style=for-the-badge)](https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/)
 [![Live Embed Widget](https://img.shields.io/badge/Live_Embed-embed.html-0F766E?style=for-the-badge)](https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/embed.html?chart=survival-curve&theme=sepia)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube_1m58s-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/JQ5i2kfbngo)
 [![Pitch Deck PDF](https://img.shields.io/badge/Pitch_Deck-6_Slides_PDF-B45309?style=for-the-badge)](./docs/narrativeatlas_pitch_deck.pdf)
 [![Data by CoinGecko API](https://img.shields.io/badge/Data_by-CoinGecko_API-18181B?style=for-the-badge)](https://www.coingecko.com/en/api)
 
@@ -19,7 +20,7 @@
   - Narrative Rotation Spread (Light): https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/embed.html?chart=narrative-bars&theme=light
   - Solana Pool 30D OHLCV (Dark): https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/embed.html?chart=pool-ohlcv&theme=dark
 - **6-Slide Editorial Pitch Deck (PDF):** [`docs/narrativeatlas_pitch_deck.pdf`](./docs/narrativeatlas_pitch_deck.pdf) (Live mirror: https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/narrativeatlas_pitch_deck.pdf)
-- **90-Second Narrated HD Demo Video:** https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/narrativeatlas_demo_90s.mp4
+- **Narrated HD Demo Video (1m58s):** https://youtu.be/JQ5i2kfbngo (Direct MP4 mirror: https://ngrey9.github.io/nhannt-studio/demos/narrative-atlas/narrativeatlas_demo_90s.mp4)
 
 ---
 
