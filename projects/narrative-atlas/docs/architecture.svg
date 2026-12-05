@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="NarrativeAtlas System Architecture — Data by CoinGecko API">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9F1239"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Editorial Parchment Canvas -->
+  <rect x="0" y="0" width="1200" height="640" fill="#FBF8F3"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#9F1239"/>
+
+  <!-- Masthead -->
+  <text x="44" y="42" font-family="'Inter', -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#9F1239">SYSTEM ARCHITECTURE · SOLANA LONG-TAIL OBSERVATORY</text>
+  <text x="1156" y="42" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="11" fill="#57534E">ZERO-DEPENDENCY ESM · 100% KEYLESS</text>
+  <text x="44" y="76" font-family="'Newsreader', Georgia, serif" font-size="30" font-weight="700" fill="#18181B">NarrativeAtlas — End-to-End Data-Journalism &amp; Live Embed Pipeline</text>
+  <line x1="44" y1="92" x2="1156" y2="92" stroke="#18181B" stroke-width="2"/>
+  <line x1="44" y1="96" x2="1156" y2="96" stroke="#18181B" stroke-width="1"/>
+
+  <!-- Column 1 Header -->
+  <text x="44" y="128" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#57534E">01 · LIVE KEYLESS DATA INGESTION</text>
+
+  <!-- Box 1A: CoinGecko Public API v3 -->
+  <rect x="44" y="142" width="318" height="170" rx="6" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="1.2"/>
+  <rect x="44" y="142" width="318" height="4" rx="2" fill="#0F766E"/>
+  <text x="64" y="172" font-family="'Newsreader', Georgia, serif" font-size="18" font-weight="700" fill="#18181B">CoinGecko Public API v3</text>
+  <text x="64" y="191" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">Macro Narratives &amp; Solana Ecosystem Tape</text>
+  <line x1="64" y1="203" x2="342" y2="203" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="64" y="224" font-family="'JetBrains Mono', monospace" font-size="11" fill="#0F766E">GET /api/v3/coins/categories</text>
+  <text x="64" y="242" font-family="'Inter', sans-serif" font-size="11" fill="#57534E">RWA, DeFi, DEX, AI Agents, DePIN, Sol Memes</text>
+  <text x="64" y="266" font-family="'JetBrains Mono', monospace" font-size="11" fill="#0F766E">GET /api/v3/coins/markets</text>
+  <text x="64" y="284" font-family="'Inter', sans-serif" font-size="11" fill="#57534E">category=solana-ecosystem (SOL &amp; leaders)</text>
+  <text x="64" y="302" font-family="'JetBrains Mono', monospace" font-size="10" fill="#B45309">Keyless default · Optional in-memory BYOK</text>
+
+  <!-- Box 1B: GeckoTerminal Solana On-Chain API v2 -->
+  <rect x="44" y="334" width="318" height="196" rx="6" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="1.2"/>
+  <rect x="44" y="334" width="318" height="4" rx="2" fill="#9F1239"/>
+  <text x="64" y="364" font-family="'Newsreader', Georgia, serif" font-size="18" font-weight="700" fill="#18181B">GeckoTerminal Solana API v2</text>
+  <text x="64" y="383" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">On-Chain Pool Forensics &amp; 30D OHLCV</text>
+  <line x1="64" y1="395" x2="342" y2="395" stroke="#EFE9DF" stroke-width="1"/>
+  <text x="64" y="416" font-family="'JetBrains Mono', monospace" font-size="11" fill="#9F1239">/networks/solana/new_pools (p1–p3)</text>
+  <text x="64" y="436" font-family="'JetBrains Mono', monospace" font-size="11" fill="#9F1239">/networks/solana/trending_pools</text>
+  <text x="64" y="456" font-family="'JetBrains Mono', monospace" font-size="11" fill="#9F1239">/dexes/{pumpswap|raydium|meteora|orca}</text>
+  <text x="64" y="476" font-family="'JetBrains Mono', monospace" font-size="11" fill="#9F1239">/pools/{address}/ohlcv/day?limit=30</text>
+  <text x="64" y="502" font-family="'Inter', sans-serif" font-size="11" fill="#57534E">Exact pool_created_at, reserve_in_usd, volume,</text>
+  <text x="64" y="517" font-family="'Inter', sans-serif" font-size="11" fill="#57534E">unique_traders &amp; 30D daily candles</text>
+
+  <!-- Column 2 Header -->
+  <text x="424" y="128" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#57534E">02 · SHARED ZERO-DEPENDENCY ESM ENGINE</text>
+
+  <!-- Container for analytics/ -->
+  <rect x="424" y="142" width="348" height="388" rx="6" fill="#F4EFE6" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="444" y="168" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#18181B">analytics/  (Node ≥20 + Browser ESM)</text>
+
+  <!-- Module 2A -->
+  <rect x="440" y="182" width="316" height="96" rx="5" fill="#FFFFFF" stroke="#DDD5C7"/>
+  <text x="454" y="206" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#9F1239">survival-study.mjs</text>
+  <text x="454" y="226" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Buckets pools (&lt;24h, 1-7d, 7-30d, 30d+) across DEXs</text>
+  <text x="454" y="244" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Computes $10K/$25K/$100K retention &amp; median depth</text>
+  <text x="454" y="262" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Empirical venue turnover &amp; survivorship gap insights</text>
+
+  <!-- Module 2B -->
+  <rect x="440" y="292" width="316" height="96" rx="5" fill="#FFFFFF" stroke="#DDD5C7"/>
+  <text x="454" y="316" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#0F766E">narrative-rotation.mjs</text>
+  <text x="454" y="336" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Normalizes tracked sector shares strictly to 100.0%</text>
+  <text x="454" y="354" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• 24h Relative Strength Spread (bps) &amp; Rotation Score</text>
+  <text x="454" y="372" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Auto-synthesizes 4-para Weekly Markdown Briefing</text>
+
+  <!-- Module 2C -->
+  <rect x="440" y="402" width="316" height="110" rx="5" fill="#FFFFFF" stroke="#DDD5C7"/>
+  <text x="454" y="426" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#B45309">embed-builder.mjs + snapshot_data.json</text>
+  <text x="454" y="446" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Pure SVG renderer for 3 live charts × 3 print themes</text>
+  <text x="454" y="464" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• URL/iframe serializer + resilient snapshot-first boot</text>
+  <text x="454" y="482" font-family="'Inter', sans-serif" font-size="10.5" fill="#3F3F46">• Verified by 10/10 Node unit + live API test suite</text>
+  <text x="454" y="500" font-family="'JetBrains Mono', monospace" font-size="10" fill="#0F766E">npm test · RUN_LIVE_API_TESTS=1 npm test</text>
+
+  <!-- Column 3 Header -->
+  <text x="834" y="128" font-family="'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#57534E">03 · EDITORIAL PUBLISHING SURFACES</text>
+
+  <!-- Surface 3A -->
+  <rect x="834" y="142" width="322" height="116" rx="6" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="1.2"/>
+  <rect x="834" y="142" width="6" height="116" rx="2" fill="#9F1239"/>
+  <text x="856" y="170" font-family="'Newsreader', Georgia, serif" font-size="18" font-weight="700" fill="#18181B">01 · Launchpad Survival Study</text>
+  <text x="856" y="191" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">Interactive $10K/$25K/$100K retention curves,</text>
+  <text x="856" y="208" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">venue matrix &amp; auditable 160+ Solana pool ledger.</text>
+  <text x="856" y="236" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#9F1239">index.html → Section 01</text>
+
+  <!-- Surface 3B -->
+  <rect x="834" y="276" width="322" height="116" rx="6" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="1.2"/>
+  <rect x="856" y="276" width="0" height="0"/>
+  <rect x="834" y="276" width="6" height="116" rx="2" fill="#0F766E"/>
+  <text x="856" y="304" font-family="'Newsreader', Georgia, serif" font-size="18" font-weight="700" fill="#18181B">02 · Rotation &amp; Substack Note</text>
+  <text x="856" y="325" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">Flight-to-Quality dial, sector dispersion chart,</text>
+  <text x="856" y="342" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">1-click Copy Markdown &amp; .md Weekly Dispatch.</text>
+  <text x="856" y="370" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#0F766E">index.html → Section 02</text>
+
+  <!-- Surface 3C -->
+  <rect x="834" y="410" width="322" height="120" rx="6" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="1.2"/>
+  <rect x="834" y="410" width="6" height="120" rx="2" fill="#B45309"/>
+  <text x="856" y="438" font-family="'Newsreader', Georgia, serif" font-size="18" font-weight="700" fill="#18181B">03 · Live Chart Embed Studio</text>
+  <text x="856" y="459" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">Self-updating iframe embeds for Substack/Ghost,</text>
+  <text x="856" y="476" font-family="'Inter', sans-serif" font-size="11.5" fill="#57534E">Sepia/Light/Dark themes + 2× PNG &amp; SVG export.</text>
+  <text x="856" y="504" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#B45309">embed.html?chart=...&amp;theme=...&amp;pool=...</text>
+
+  <!-- Arrows Column 1 -> Column 2 -->
+  <path d="M 362 225 C 394 225, 394 340, 422 340" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <path d="M 362 425 C 394 425, 394 230, 422 230" fill="none" stroke="#9F1239" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 362 475 L 422 475" fill="none" stroke="#9F1239" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Arrows Column 2 -> Column 3 -->
+  <path d="M 772 230 C 804 230, 804 200, 832 200" fill="none" stroke="#9F1239" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 772 340 L 832 340" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <path d="M 772 465 L 832 465" fill="none" stroke="#9F1239" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Footer Attribution Rule -->
+  <line x1="44" y1="572" x2="1156" y2="572" stroke="#DDD5C7" stroke-width="1"/>
+  <text x="44" y="602" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#57534E">NarrativeAtlas · CoinGecko × Superteam — Long Tail: Analytics, Data &amp; Media Track</text>
+  <text x="1156" y="602" text-anchor="end" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#9F1239">Data by CoinGecko API · https://www.coingecko.com/en/api</text>
+</svg>
