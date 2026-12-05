@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RxLogix — 16-Year Corporate Tribute Video (2010–2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy-0: #060f18;
+    --navy-1: #0c1b28;
+    --navy-2: #142838;
+    --teal: #00a99d;
+    --teal-b: #14d4c6;
+    --gold: #e6b84c;
+    --gold-b: #f8dd8c;
+    --white: #f8fafc;
+    --muted: #9eb3c4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 18% 12%, #13283a 0%, #08131e 50%, #050b12 100%);
+    color: var(--white);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding: 32px 20px 64px;
+  }
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 22px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid rgba(20, 212, 198, 0.22);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .brand img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .brand .sep {
+    width: 1px;
+    height: 32px;
+    background: rgba(230, 184, 76, 0.42);
+  }
+  .brand .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold-b);
+    text-transform: uppercase;
+  }
+  .brand h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid rgba(20, 212, 198, 0.36);
+    background: rgba(14, 31, 46, 0.8);
+    color: var(--white);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--teal-b);
+    background: rgba(20, 212, 198, 0.14);
+  }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--teal) 0%, #0e8b82 100%);
+    border-color: rgba(90, 240, 228, 0.55);
+    color: #ffffff;
+  }
+
+  .player-card {
+    border-radius: 22px;
+    overflow: hidden;
+    background: rgba(12, 26, 39, 0.82);
+    border: 1px solid rgba(130, 200, 210, 0.24);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  }
+  .li-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    background: rgba(10, 21, 32, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .li-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .li-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #0d1f2e;
+    border: 1px solid rgba(230, 184, 76, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  .li-avatar img { width: 100%; height: auto; }
+  .li-meta .name { font-size: 15px; font-weight: 700; }
+  .li-meta .sub { font-size: 12.5px; color: var(--muted); }
+  .spec-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(0, 169, 157, 0.14);
+    border: 1px solid rgba(20, 212, 198, 0.32);
+    color: #9bf7ef;
+  }
+  .tag.gold {
+    background: rgba(230, 184, 76, 0.14);
+    border-color: rgba(230, 184, 76, 0.45);
+    color: var(--gold-b);
+  }
+
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050c14;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #050c14;
+  }
+
+  .chapters-bar {
+    padding: 20px 22px 24px;
+    background: rgba(9, 20, 31, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .chapters-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold-b);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .ch-btn {
+    text-align: left;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: rgba(18, 37, 53, 0.72);
+    border: 1px solid rgba(130, 200, 210, 0.2);
+    color: var(--white);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    font-family: inherit;
+  }
+  .ch-btn:hover {
+    border-color: var(--teal-b);
+    background: rgba(0, 169, 157, 0.18);
+    transform: translateY(-1px);
+  }
+  .ch-btn.active {
+    border-color: var(--gold-b);
+    background: rgba(230, 184, 76, 0.16);
+  }
+  .ch-btn .t {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal-b);
+  }
+  .ch-btn.active .t { color: var(--gold-b); }
+  .ch-btn .l {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 3px;
+    line-height: 1.25;
+  }
+
+  .details {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .info-card {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: rgba(13, 28, 41, 0.72);
+    border: 1px solid rgba(130, 200, 210, 0.18);
+  }
+  .info-card h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold-b);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .info-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .storyboard-preview {
+    margin-top: 26px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(130, 200, 210, 0.22);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  .storyboard-preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <img src="./logo_color_hq.png" alt="RxLogix Corporation" />
+      <div class="sep"></div>
+      <div>
+        <div class="kicker">16th Anniversary LinkedIn Master · 2010–2026</div>
+        <h1>RxLogix 16-Year Corporate Tribute Video</h1>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="./rxlogix_16yr_tribute_1080p.mp4" download>Download 1080p MP4</a>
+      <button class="btn" id="btnReplay" type="button">Replay from Start</button>
+    </div>
+  </header>
+
+  <section class="player-card">
+    <div class="li-header">
+      <div class="li-author">
+        <div class="li-avatar"><img src="./logo_color_hq.png" alt="RxLogix" /></div>
+        <div class="li-meta">
+          <div class="name">RxLogix Corporation</div>
+          <div class="sub">LinkedIn Preview · 16 Years of Advancing Global Patient Safety (2010–2026)</div>
+        </div>
+      </div>
+      <div class="spec-tags">
+        <span class="tag">1920×1080 · 30 FPS</span>
+        <span class="tag">1:40 · -14 LUFS STEREO</span>
+        <span class="tag gold">FCPXML v1.9 EDITABLE PACKAGE</span>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <video id="vid" controls playsinline preload="metadata" poster="./poster.png">
+        <source src="./rxlogix_16yr_tribute_1080p.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="chapters-bar">
+      <div class="chapters-title">Interactive Chapter Jump — Click Any Chapter to Preview</div>
+      <div class="chapter-grid" id="chGrid"></div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="info-card">
+      <h3>Broadcast Audio Mastering</h3>
+      <p>Executive narration paired with a 100% original, LinkedIn copyright-safe stereo underscore featuring felt piano, warm string pads, and dynamic rhythmic momentum—sidechain ducked and mastered to -14 LUFS.</p>
+    </div>
+    <div class="info-card">
+      <h3>Verified RxLogix Identity</h3>
+      <p>Built around RxLogix’s official brand mark, all 8 PV Platform domains, landmark FDA, EMA &amp; PMDA founding ICH milestones, 5-country global footprint, and animated KPI counters.</p>
+    </div>
+    <div class="info-card">
+      <h3>Editable Resolve / Premiere Project</h3>
+      <p>Includes a validated FCPXML v1.9 timeline with modular chapter clips and separated voiceover &amp; music stems—ready to seamlessly splice in your internal team clip in 1 revision round.</p>
+    </div>
+  </section>
+
+  <section class="storyboard-preview">
+    <img src="./slide_01_hero_reel_preview.png" alt="RxLogix 16-Year Tribute Storyboard Showcase" />
+  </section>
+</div>
+
+<script>
+const CHAPTERS = [
+  { num: '00', time: 0.00, label: 'Opening Hook' },
+  { num: '01', time: 8.51, label: 'The Journey' },
+  { num: '02', time: 22.50, label: 'Innovation & AI' },
+  { num: '03', time: 40.12, label: 'Unified Platform' },
+  { num: '04', time: 55.44, label: 'Global Validation' },
+  { num: '05', time: 69.83, label: 'Global Expansion' },
+  { num: '06', time: 84.01, label: 'Future & Finale' },
+];
+const vid = document.getElementById('vid');
+const grid = document.getElementById('chGrid');
+
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const btns = CHAPTERS.map((c, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'ch-btn' + (idx === 0 ? ' active' : '');
+  b.innerHTML = `<div class="t">${c.num} · ${fmt(c.time)}</div><div class="l">${c.label}</div>`;
+  b.addEventListener('click', () => {
+    vid.currentTime = c.time;
+    vid.play();
+  });
+  grid.appendChild(b);
+  return b;
+});
+
+vid.addEventListener('timeupdate', () => {
+  const t = vid.currentTime;
+  let active = 0;
+  for (let i = 0; i < CHAPTERS.length; i++) {
+    if (t >= CHAPTERS[i].time - 0.1) active = i;
+  }
+  btns.forEach((b, i) => b.classList.toggle('active', i === active));
+});
+
+document.getElementById('btnReplay').addEventListener('click', () => {
+  vid.currentTime = 0;
+  vid.play();
+});
+</script>
+</body>
+</html>
