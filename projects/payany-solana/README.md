@@ -5,6 +5,7 @@
 
 [![Data by CoinGecko API](https://img.shields.io/badge/Data_by-CoinGecko_API-059669?style=for-the-badge)](https://www.coingecko.com/en/api)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-PayAny_Web_App-0F172A?style=for-the-badge)](https://ngrey9.github.io/nhannt-studio/demos/payany-solana/)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-YouTube_2m05s-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/wD1m8B473-w)
 [![Pitch Deck](https://img.shields.io/badge/Pitch_Deck-6--Slide_PDF-D97706?style=for-the-badge)](./docs/payany_pitch_deck.pdf)
 
 ---
