@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="RangeForge LP Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#0F1B31"/>
+    </linearGradient>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0EA5E9"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="520" rx="14" fill="url(#bgGrad)" stroke="#1F304D" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="44" fill="#F1F5F9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800">RangeForge LP — System &amp; Quantitative Data Pipeline Architecture</text>
+  <text x="36" y="66" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="13">100% Keyless Client-Side &amp; Node.js Shared Pure ESM Math Engine · Data by CoinGecko API</text>
+  <rect x="900" y="24" width="184" height="30" rx="15" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)"/>
+  <text x="992" y="43" text-anchor="middle" fill="#6EE7B7" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700">● Data by CoinGecko API</text>
+
+  <!-- Column 1: External Data Sources -->
+  <text x="36" y="108" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">01 · EXTERNAL MARKET &amp; ON-CHAIN APIS</text>
+
+  <rect x="36" y="122" width="278" height="148" rx="10" fill="#111B2E" stroke="#0EA5E9" stroke-width="1.5"/>
+  <text x="52" y="148" fill="#38BDF8" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700">GeckoTerminal Solana API v2</text>
+  <text x="52" y="168" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5">api.geckoterminal.com/api/v2</text>
+  <text x="52" y="192" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5">• /networks/solana/tokens/{mint}/pools</text>
+  <text x="52" y="210" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5">• /networks/solana/pools/{addr}/ohlcv</text>
+  <text x="52" y="228" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5">• /networks/solana/trending_pools</text>
+  <text x="52" y="252" fill="#64748B" font-family="Inter, Segoe UI, sans-serif" font-size="11">Raydium CLMM · Orca Whirlpool · Meteora</text>
+
+  <rect x="36" y="288" width="278" height="122" rx="10" fill="#111B2E" stroke="#10B981" stroke-width="1.5"/>
+  <text x="52" y="314" fill="#34D399" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700">CoinGecko Public API v3</text>
+  <text x="52" y="334" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5">api.coingecko.com/api/v3 (Optional BYOK)</text>
+  <text x="52" y="358" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5">• /coins/{id}/market_chart?days=30</text>
+  <text x="52" y="376" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5">• /simple/price (24h telemetry)</text>
+  <text x="52" y="396" fill="#64748B" font-family="Inter, Segoe UI, sans-serif" font-size="11">SOL · JUP · RAY · BONK × PAXG · XAUT · USDY</text>
+
+  <rect x="36" y="426" width="278" height="64" rx="10" fill="#080E1A" stroke="#2D446B" stroke-dasharray="4 3"/>
+  <text x="52" y="450" fill="#F59E0B" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="700">Resilient Data Client + Verified Snapshot</text>
+  <text x="52" y="470" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="11">TTL cache · 429 backoff · Instant boot fallback</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="314" y1="196" x2="380" y2="196" stroke="#0EA5E9" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="314" y1="348" x2="380" y2="348" stroke="#10B981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <line x1="314" y1="458" x2="380" y2="412" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowAmber)"/>
+
+  <!-- Column 2: Pure Quantitative Engine -->
+  <text x="386" y="108" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">02 · SHARED ZERO-DEP PURE ESM ENGINE (engine/)</text>
+
+  <rect x="386" y="122" width="334" height="368" rx="12" fill="#111B2E" stroke="#F59E0B" stroke-width="1.5"/>
+
+  <rect x="404" y="140" width="298" height="96" rx="8" fill="#080E1A" stroke="#1F304D"/>
+  <text x="418" y="162" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">clmm-math.mjs</text>
+  <text x="418" y="182" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Exact virtual liquidity L, split (x0, y0)</text>
+  <text x="418" y="199" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Capital efficiency multiplier M vs full-range</text>
+  <text x="418" y="216" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Exact IL(P) &amp; active-tick pool share (K_pool)</text>
+
+  <rect x="404" y="248" width="298" height="112" rx="8" fill="#080E1A" stroke="#1F304D"/>
+  <text x="418" y="270" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">backtester.mjs</text>
+  <text x="418" y="290" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Bar-by-bar OHLCV CLMM replay &amp; overlap frac</text>
+  <text x="418" y="307" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Auto-rebalance swap fee + AMM slippage churn</text>
+  <text x="418" y="324" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• EMA / RSI / Breakout Gross-vs-Net Backtester</text>
+  <text x="418" y="341" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Annualized Sharpe, Max DD, IL Breakeven Days</text>
+
+  <rect x="404" y="372" width="298" height="102" rx="8" fill="#080E1A" stroke="#1F304D"/>
+  <text x="418" y="394" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">cross-asset.mjs</text>
+  <text x="418" y="414" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Spoof-TVL &amp; dust-pool anomaly quarantine</text>
+  <text x="418" y="431" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• Same-token Raydium vs Orca vs Meteora rank</text>
+  <text x="418" y="448" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">• 30D Pearson correlation &amp; RWA VaR hedge sim</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <line x1="720" y1="186" x2="782" y2="170" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="720" y1="274" x2="782" y2="262" stroke="#0EA5E9" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="720" y1="342" x2="782" y2="354" stroke="#0EA5E9" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="720" y1="422" x2="782" y2="442" stroke="#10B981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Column 3: Interactive Workbench Views -->
+  <text x="788" y="108" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">03 · 4 INTERACTIVE WORKBENCH VIEWS (web/)</text>
+
+  <rect x="788" y="122" width="296" height="82" rx="10" fill="#16233B" stroke="#F59E0B"/>
+  <text x="804" y="146" fill="#F59E0B" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700">01 · CLMM Position Planner</text>
+  <text x="804" y="166" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Interactive [Pa, Pb] sliders, Payoff/IL SVG,</text>
+  <text x="804" y="182" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">OHLCV replay &amp; rebalance churn comparison</text>
+
+  <rect x="788" y="216" width="296" height="82" rx="10" fill="#16233B" stroke="#0EA5E9"/>
+  <text x="804" y="240" fill="#38BDF8" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700">02 · Cross-DEX Pool Comparator</text>
+  <text x="804" y="260" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Raydium CLMM vs Orca vs Meteora venue</text>
+  <text x="804" y="276" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">ranking, hygiene filter &amp; 7D net alpha</text>
+
+  <rect x="788" y="310" width="296" height="82" rx="10" fill="#16233B" stroke="#EF4444"/>
+  <text x="804" y="334" fill="#F87171" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700">03 · Slippage-Honest Backtester</text>
+  <text x="804" y="354" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">Gross vs Net equity wedge, friction waterfall,</text>
+  <text x="804" y="370" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">CSV trade log &amp; Markdown tearsheet export</text>
+
+  <rect x="788" y="404" width="296" height="86" rx="10" fill="#16233B" stroke="#10B981"/>
+  <text x="804" y="428" fill="#34D399" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700">04 · Crypto × RWA Hedge Matrix</text>
+  <text x="804" y="448" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">7×7 correlation heatmap (PAXG/XAUT/USDY)</text>
+  <text x="804" y="464" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="11">&amp; interactive vol / drawdown / VaR allocator</text>
+</svg>
