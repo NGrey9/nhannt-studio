@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TailPulse AI — Solana Long-Tail Microstructure & Due-Diligence Agent</title>
+  <meta name="description" content="Autonomous Solana long-tail due-diligence & microstructure risk agent powered by CoinGecko MCP Server, GeckoTerminal On-Chain DEX API, and Solana SPL telemetry. Data by CoinGecko API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP INSTITUTIONAL HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0B1320" stroke="#1E2D45" stroke-width="1.5"/>
+          <path d="M7 22.5H12.5L15.8 11.5L19.8 25.5L23.2 16.5L25.5 20.5H29" stroke="#14F195" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="29" cy="20.5" r="2.2" fill="#8DC63F"/>
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-title">TailPulse <span class="accent-emerald">AI</span></div>
+          <div class="brand-sub">SOLANA LONG-TAIL MICROSTRUCTURE AGENT</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Terminal Views">
+        <button class="nav-tab active" data-view="radar" role="tab" aria-selected="true">
+          <span class="nav-dot"></span>Long-Tail Radar
+        </button>
+        <button class="nav-tab" data-view="inspector" role="tab" aria-selected="false">
+          <span class="nav-dot"></span>Agent Inspector
+        </button>
+        <button class="nav-tab" data-view="wallet" role="tab" aria-selected="false">
+          <span class="nav-dot"></span>Wallet Risk Scanner
+        </button>
+        <button class="nav-tab" data-view="mcp" role="tab" aria-selected="false">
+          <span class="nav-dot"></span>CoinGecko MCP Lab
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div id="liveStatusPill" class="status-pill status-snapshot" title="Live CoinGecko API & MCP connection status">
+          <span class="pulse-dot"></span>
+          <span id="liveStatusText">LOADING…</span>
+        </div>
+        <button id="refreshLiveBtn" class="btn btn-ghost btn-sm" title="Fetch fresh live Solana pool & MCP regime data">
+          ↻ Refresh
+        </button>
+        <button id="openSettingsBtn" class="btn btn-ghost btn-sm" title="Optional BYOK CoinGecko API Key & Solana RPC">
+          ⚙ BYOK
+        </button>
+        <a class="cg-badge" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" title="Powered by CoinGecko API">
+          <svg class="cg-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" fill="#8DC63F"/>
+            <circle cx="12.5" cy="7.5" r="2.2" fill="#070B12"/>
+            <path d="M5.5 12.2C6.8 14.3 10.6 15.1 13.8 13.2" stroke="#070B12" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Data by CoinGecko API</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CROSS-ASSET LONG-TAIL MACRO REGIME STRIP -->
+  <section class="regime-strip" aria-label="Cross-Asset Market Regime">
+    <div class="regime-inner">
+      <div class="regime-badge-wrap">
+        <span class="regime-kicker">CROSS-ASSET REGIME</span>
+        <span id="regimeLabelPill" class="regime-pill">—</span>
+      </div>
+      <div id="macroTickers" class="macro-tickers"></div>
+      <div class="regime-meta">
+        <span id="regimeSourceTag" class="mono-muted">MCP · —</span>
+        <span class="cg-inline-tag">Data by CoinGecko API</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- ============================================================ -->
+    <!-- VIEW 1: LONG-TAIL RADAR                                      -->
+    <!-- ============================================================ -->
+    <section id="view-radar" class="view-panel active">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">SOLANA POOLS TRACKED</div>
+          <div id="kpiPools" class="kpi-value">—</div>
+          <div id="kpiPoolsSub" class="kpi-sub">Trending + Newly Launched DEX Pools</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">AVG SAFETY SCORE</div>
+          <div id="kpiAvgScore" class="kpi-value">—</div>
+          <div id="kpiAvgScoreSub" class="kpi-sub">6-Factor Deterministic Composite (0–100)</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">WASH-TRADE / CHURN ALERTS</div>
+          <div id="kpiWashAlerts" class="kpi-value text-amber">—</div>
+          <div class="kpi-sub">Abnormal Vol/Liq or Bot Swaps/Wallet</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">THIN-BOOK TRAPS (&lt;$15K LIQ)</div>
+          <div id="kpiThinBooks" class="kpi-value text-rose">—</div>
+          <div class="kpi-sub">Acute AMM Slippage &amp; Exit-Risk Pools</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">SOL vs TOKENIZED RWA SPREAD</div>
+          <div id="kpiMacroSpread" class="kpi-value">—</div>
+          <div id="kpiMacroSpreadSub" class="kpi-sub">Solana DeFi Basket vs PAXG / USDY</div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Solana Long-Tail Microstructure Radar</h1>
+            <p class="panel-desc">Real-time 6-factor wash-trading, thin-book slippage, order-flow divergence, and cross-asset regime screening across Raydium, Orca, Meteora &amp; PumpSwap.</p>
+          </div>
+          <span class="panel-attribution">Data by CoinGecko API · GeckoTerminal On-Chain</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-group" id="feedFilters">
+            <button class="chip active" data-feed="all">All Pools</button>
+            <button class="chip" data-feed="trending">Trending</button>
+            <button class="chip" data-feed="new">Newly Launched</button>
+            <button class="chip" data-feed="alerts">High-Risk Alerts</button>
+            <button class="chip" data-feed="alpha">Alpha Watchlist</button>
+          </div>
+          <div class="filter-controls">
+            <input id="radarSearch" class="input input-sm" type="search" placeholder="Search symbol, name, or address…" aria-label="Search Solana pools" />
+            <select id="dexFilter" class="select select-sm" aria-label="Filter by Solana DEX">
+              <option value="all">All DEXes</option>
+            </select>
+            <select id="minLiqFilter" class="select select-sm" aria-label="Minimum liquidity filter">
+              <option value="0">Any Liquidity</option>
+              <option value="15000">Liq &ge; $15k</option>
+              <option value="50000">Liq &ge; $50k</option>
+              <option value="150000">Liq &ge; $150k</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="radarTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">Pool / DEX / Age</th>
+                <th class="num sortable" data-sort="price">Price / 24h</th>
+                <th class="num sortable" data-sort="reserve">Liquidity / Liq:FDV</th>
+                <th class="num sortable" data-sort="volume">24h Vol / Turnover</th>
+                <th class="num sortable" data-sort="churn">Wash Churn (Tx/Wallet)</th>
+                <th>24h Buy/Sell Flow</th>
+                <th class="num sortable" data-sort="score">Safety Score</th>
+                <th class="num">Action</th>
+              </tr>
+            </thead>
+            <tbody id="radarTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <span id="radarFooterCount" class="mono-muted">Showing 0 pools</span>
+          <span class="mono-muted">Click any row or <strong>Inspect →</strong> to run a live 6-step CoinGecko MCP + On-Chain Autonomous Audit · <strong>Data by CoinGecko API</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: AUTONOMOUS AGENT DUE-DILIGENCE INSPECTOR             -->
+    <!-- ============================================================ -->
+    <section id="view-inspector" class="view-panel">
+      <div class="panel inspector-control-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Autonomous Long-Tail Due-Diligence Agent</h2>
+            <p class="panel-desc">Executes a grounded 6-step reasoning pipeline combining CoinGecko MCP Server, SPL authority verification, top-10 holder concentration, multi-DEX spread, and 24h hourly OHLCV volatility.</p>
+          </div>
+          <span class="panel-attribution">Data by CoinGecko API · CoinGecko MCP</span>
+        </div>
+        <div class="inspector-toolbar">
+          <select id="inspectorPoolSelect" class="select" aria-label="Select a monitored Solana pool"></select>
+          <input id="inspectorAddressInput" class="input mono" type="text" placeholder="Or paste any Solana pool address or SPL token mint…" aria-label="Solana pool or token mint address" />
+          <button id="runAuditBtn" class="btn btn-primary">▶ Run Live 6-Step Audit</button>
+        </div>
+      </div>
+
+      <div class="inspector-grid">
+        <!-- LEFT COLUMN: VERDICT + 6-FACTOR MATRIX + OHLCV + HOLDERS -->
+        <div class="inspector-main">
+          <!-- Executive Verdict Banner -->
+          <div class="panel verdict-panel">
+            <div class="verdict-left">
+              <div class="score-ring-wrap" id="inspectorScoreRing"></div>
+              <div class="verdict-identity">
+                <div class="verdict-title-row">
+                  <h3 id="insPoolName" class="verdict-title">Select a Pool</h3>
+                  <span id="insDexBadge" class="tag-pill">—</span>
+                  <span id="insVerdictBadge" class="verdict-pill">—</span>
+                  <span id="insAlphaBadge" class="alpha-pill">—</span>
+                </div>
+                <div class="verdict-addrs mono-muted">
+                  <span>Pool: <code id="insPoolAddr">—</code></span>
+                  <span>Mint: <code id="insMintAddr">—</code></span>
+                </div>
+                <div id="insKeyMetrics" class="verdict-metrics"></div>
+              </div>
+            </div>
+            <div class="verdict-actions">
+              <button id="downloadMdBtn" class="btn btn-secondary btn-sm">⬇ Markdown Dossier</button>
+              <button id="copyJsonBtn" class="btn btn-ghost btn-sm">⧉ Copy JSON</button>
+            </div>
+          </div>
+
+          <!-- 6-Factor Quantitative Breakdown -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">6-Factor Microstructure Risk Breakdown</h3>
+              <span class="panel-attribution">Deterministic · Zero Hallucination · Data by CoinGecko API</span>
+            </div>
+            <div id="factorGrid" class="factor-grid"></div>
+          </div>
+
+          <!-- OHLCV Volatility Chart + Authority & Holders -->
+          <div class="two-col-sub">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">24h Hourly OHLCV &amp; Drawdown</h3>
+                <span id="ohlcvStatsBadge" class="mono-muted">—</span>
+              </div>
+              <div id="ohlcvChartWrap" class="chart-wrap"></div>
+              <div class="panel-footer compact">
+                <span class="mono-muted">Source: /networks/solana/pools/{address}/ohlcv/hour</span>
+                <span class="cg-inline-tag">Data by CoinGecko API</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">On-Chain Safety &amp; Holder Distribution</h3>
+                <span id="gtScoreBadge" class="mono-muted">GT Score: —</span>
+              </div>
+              <div id="authorityPills" class="authority-grid"></div>
+              <div id="holderBarWrap" class="holder-wrap"></div>
+              <div id="siblingPoolsWrap" class="sibling-wrap"></div>
+              <div class="panel-footer compact">
+                <span class="mono-muted">Source: /tokens/{mint}/info &amp; /pools</span>
+                <span class="cg-inline-tag">Data by CoinGecko API</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Red Flags & Constructive Signals -->
+          <div class="two-col-sub">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title text-rose">Detected Microstructure Red Flags</h3>
+                <span id="redFlagCount" class="tag-pill tag-rose">0</span>
+              </div>
+              <ul id="redFlagsList" class="signal-list"></ul>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title text-emerald">Constructive Signals</h3>
+                <span id="constructiveCount" class="tag-pill tag-emerald">0</span>
+              </div>
+              <ul id="constructiveList" class="signal-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: AUTONOMOUS AGENT REASONING & MCP TRACE -->
+        <aside class="inspector-side">
+          <div class="panel trace-panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Agent Execution Trace</h3>
+                <p class="panel-desc">Verifiable MCP &amp; on-chain tool calls grounding every score.</p>
+              </div>
+              <span id="traceTotalLatency" class="tag-pill mono">—</span>
+            </div>
+            <ol id="agentTraceList" class="trace-list"></ol>
+            <div class="panel-footer compact">
+              <span class="mono-muted">Protocol: MCP 2024-11-05 + REST</span>
+              <span class="cg-inline-tag">Data by CoinGecko API</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: SOLANA WALLET LONG-TAIL RISK SCANNER                 -->
+    <!-- ============================================================ -->
+    <section id="view-wallet" class="view-panel">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Solana Wallet Long-Tail Exposure Scanner</h2>
+            <p class="panel-desc">Cross-references SPL token holdings against live CoinGecko / GeckoTerminal Solana pool liquidity and computes portfolio-weighted thin-book &amp; rug-risk exposure.</p>
+          </div>
+          <span class="panel-attribution">Solana SPL + Data by CoinGecko API</span>
+        </div>
+
+        <div class="wallet-toolbar">
+          <input id="walletAddressInput" class="input mono" type="text" placeholder="Paste Solana public key (base58) or pick a verified mainnet wallet below…" aria-label="Solana wallet address" />
+          <button id="scanWalletBtn" class="btn btn-primary">Scan Wallet</button>
+          <button id="connectPhantomBtn" class="btn btn-secondary">◎ Connect Phantom / Solflare</button>
+        </div>
+
+        <div id="walletPresetCards" class="preset-wallet-grid"></div>
+
+        <details class="custom-spl-box">
+          <summary>Live Custom SPL Portfolio Stress-Tester (Enrich any Solana token mints live via CoinGecko / GeckoTerminal — no RPC key needed)</summary>
+          <div class="custom-spl-inner">
+            <textarea id="customSplInput" class="textarea mono" rows="3" placeholder="mintAddress,balance (one per line)">So11111111111111111111111111111111111111112,18.5
+EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,2500
+JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,4200
+DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,45000000</textarea>
+            <div class="custom-spl-actions">
+              <button id="runCustomSplBtn" class="btn btn-primary btn-sm">▶ Live Enrich &amp; Score Mints</button>
+              <span class="mono-muted">Calls GeckoTerminal /tokens/multi live and computes weighted tail risk</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div id="walletStatusBanner" class="info-banner hidden"></div>
+
+      <div class="wallet-kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">PORTFOLIO VALUE (PRICED)</div>
+          <div id="wKpiValue" class="kpi-value">—</div>
+          <div id="wKpiTokens" class="kpi-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">WEIGHTED SAFETY SCORE</div>
+          <div id="wKpiSafety" class="kpi-value">—</div>
+          <div id="wKpiTier" class="kpi-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">LONG-TAIL EXPOSURE</div>
+          <div id="wKpiLongTail" class="kpi-value">—</div>
+          <div class="kpi-sub">Non-Bluechip SPL Allocation</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">THIN-BOOK (&lt;$50K LIQ)</div>
+          <div id="wKpiThin" class="kpi-value text-amber">—</div>
+          <div class="kpi-sub">High-Slippage Exit Exposure</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">CRITICAL / ELEVATED RISK</div>
+          <div id="wKpiCritical" class="kpi-value text-rose">—</div>
+          <div class="kpi-sub">Holdings Scored Below 54/100</div>
+        </article>
+      </div>
+
+      <div class="wallet-content-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Risk Tier Allocation</h3>
+            <span class="cg-inline-tag">Data by CoinGecko API</span>
+          </div>
+          <div id="walletDonutWrap" class="donut-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">SPL Holdings Microstructure Breakdown</h3>
+            <span id="walletMetaTag" class="mono-muted">—</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Token / Mint</th>
+                  <th class="num">Balance</th>
+                  <th class="num">Value (USD)</th>
+                  <th class="num">Pool Liquidity</th>
+                  <th class="num">Safety Score</th>
+                  <th>Risk Tier</th>
+                  <th class="num">Audit</th>
+                </tr>
+              </thead>
+              <tbody id="walletHoldingsBody"></tbody>
+            </table>
+          </div>
+          <div class="panel-footer">
+            <span class="mono-muted">Click <strong>Audit →</strong> on any SPL token to trigger a full 6-step autonomous inspection</span>
+            <span class="cg-inline-tag">Data by CoinGecko API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 4: COINGECKO MCP LIVE LAB & ARCHITECTURE                -->
+    <!-- ============================================================ -->
+    <section id="view-mcp" class="view-panel">
+      <div class="mcp-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Live CoinGecko MCP Server Playground</h2>
+              <p class="panel-desc">Execute real JSON-RPC 2.0 Streamable HTTP calls directly against CoinGecko's official hosted MCP server (<code>https://mcp.api.coingecko.com/mcp</code>) right from this browser.</p>
+            </div>
+            <span class="panel-attribution">Data by CoinGecko API · MCP 2024-11-05</span>
+          </div>
+
+          <div class="mcp-presets">
+            <button class="btn btn-primary btn-sm mcp-action" data-mcp="handshake">1. Handshake &amp; tools/list</button>
+            <button class="btn btn-secondary btn-sm mcp-action" data-mcp="macro">2. Execute: SOL + RWA Regime</button>
+            <button class="btn btn-secondary btn-sm mcp-action" data-mcp="trending">3. Execute: Solana Trending Pools</button>
+            <button class="btn btn-ghost btn-sm mcp-action" data-mcp="docs">4. search_docs: Onchain Solana</button>
+          </div>
+
+          <div class="mcp-editor-block">
+            <div class="mcp-editor-header">
+              <span class="mono-muted">MCP Code-Mode TypeScript Payload (<code>tools/call → execute</code>)</span>
+              <button id="runCustomMcpBtn" class="btn btn-primary btn-sm">▶ Run Live on mcp.api.coingecko.com</button>
+            </div>
+            <textarea id="mcpCodeEditor" class="textarea mono code-editor" rows="9">async function run(client) {
+  const prices = await client.simple.price.get({
+    vs_currencies: 'usd',
+    ids: 'solana,raydium,jupiter-exchange-solana,orca,pax-gold,ondo-us-dollar-yield',
+    include_24hr_change: true
+  });
+  return prices;
+}</textarea>
+          </div>
+
+          <div class="mcp-io-grid">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>JSON-RPC REQUEST</span>
+                <span id="mcpSessionBadge" class="mono-muted">Session: Not initialized</span>
+              </div>
+              <pre id="mcpRequestOut" class="code-pre">Click any preset above to send a live MCP JSON-RPC call…</pre>
+            </div>
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>LIVE MCP RESPONSE</span>
+                <span id="mcpLatencyBadge" class="mono-muted">—</span>
+              </div>
+              <pre id="mcpResponseOut" class="code-pre">Waiting for live CoinGecko MCP execution…</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Grounded Agent System Architecture</h2>
+              <p class="panel-desc">End-to-end deterministic data provenance from CoinGecko MCP + Solana On-Chain APIs to auditable risk dossiers.</p>
+            </div>
+            <span class="panel-attribution">Zero Hardcoded Keys · Open Source</span>
+          </div>
+          <div class="arch-svg-wrap">
+            <svg viewBox="0 0 820 420" class="arch-svg" role="img" aria-label="TailPulse AI System Architecture Diagram">
+              <defs>
+                <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#14F195"/>
+                </marker>
+                <marker id="arrowLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8DC63F"/>
+                </marker>
+              </defs>
+              <!-- Background Grid Frame -->
+              <rect x="6" y="6" width="808" height="408" rx="14" fill="#080E18" stroke="#1A2639" stroke-width="1.5"/>
+
+              <!-- Column 1: Data Sources -->
+              <text x="32" y="38" fill="#8EA3BF" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">1. GROUNDED LIVE DATA SOURCES</text>
+              <rect x="30" y="54" width="220" height="96" rx="10" fill="#0E1726" stroke="#8DC63F" stroke-width="1.5"/>
+              <text x="46" y="80" fill="#8DC63F" font-size="13" font-family="Inter, sans-serif" font-weight="700">CoinGecko MCP Server</text>
+              <text x="46" y="100" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">mcp.api.coingecko.com/mcp</text>
+              <text x="46" y="120" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Streamable HTTP · Code Mode</text>
+              <text x="46" y="137" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">SOL + DeFi + Tokenized RWA</text>
+
+              <rect x="30" y="168" width="220" height="104" rx="10" fill="#0E1726" stroke="#14F195" stroke-width="1.5"/>
+              <text x="46" y="194" fill="#14F195" font-size="13" font-family="Inter, sans-serif" font-weight="700">GeckoTerminal Solana API</text>
+              <text x="46" y="214" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">api.geckoterminal.com/api/v2</text>
+              <text x="46" y="234" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Trending/New Pools · OHLCV</text>
+              <text x="46" y="251" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Mint/Freeze Auth · Top-10 Holders</text>
+
+              <rect x="30" y="290" width="220" height="96" rx="10" fill="#0E1726" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="46" y="316" fill="#38BDF8" font-size="13" font-family="Inter, sans-serif" font-weight="700">Solana Mainnet RPC</text>
+              <text x="46" y="336" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">getTokenAccountsByOwner</text>
+              <text x="46" y="356" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">SPL Token Accounts + Native SOL</text>
+              <text x="46" y="373" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Phantom / Solflare / BYOK RPC</text>
+
+              <!-- Arrows Col 1 -> Col 2 -->
+              <line x1="250" y1="102" x2="305" y2="165" stroke="#8DC63F" stroke-width="1.8" marker-end="url(#arrowLime)"/>
+              <line x1="250" y1="220" x2="305" y2="215" stroke="#14F195" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+              <line x1="250" y1="338" x2="305" y2="275" stroke="#14F195" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+
+              <!-- Column 2: Autonomous Agent & 6-Factor Engine -->
+              <text x="310" y="38" fill="#8EA3BF" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">2. TAILPULSE AGENT ENGINE</text>
+              <rect x="310" y="54" width="244" height="332" rx="12" fill="#0D1624" stroke="#243550" stroke-width="1.5"/>
+              <text x="328" y="82" fill="#F1F5F9" font-size="14" font-family="Inter, sans-serif" font-weight="700">6-Step Grounded Pipeline</text>
+              <text x="328" y="101" fill="#14F195" font-size="10.5" font-family="JetBrains Mono, monospace">Shared Node ESM &amp; Browser Core</text>
+
+              <rect x="326" y="116" width="212" height="36" rx="6" fill="#131F33" stroke="#1F304A"/>
+              <text x="336" y="138" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif">1. Liq-to-FDV &amp; $10k Slippage (22%)</text>
+
+              <rect x="326" y="159" width="212" height="36" rx="6" fill="#131F33" stroke="#1F304A"/>
+              <text x="336" y="181" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif">2. Wash-Trade Bot Churn (20%)</text>
+
+              <rect x="326" y="202" width="212" height="36" rx="6" fill="#131F33" stroke="#1F304A"/>
+              <text x="336" y="224" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif">3. Order-Flow Divergence (18%)</text>
+
+              <rect x="326" y="245" width="212" height="36" rx="6" fill="#131F33" stroke="#1F304A"/>
+              <text x="336" y="267" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif">4. Maturity &amp; Multi-DEX Spread (14%)</text>
+
+              <rect x="326" y="288" width="212" height="36" rx="6" fill="#131F33" stroke="#1F304A"/>
+              <text x="336" y="310" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif">5. Authorities &amp; Top-10 Whales (16%)</text>
+
+              <rect x="326" y="331" width="212" height="36" rx="6" fill="#131F33" stroke="#1F304A"/>
+              <text x="336" y="353" fill="#E2E8F0" font-size="11" font-family="Inter, sans-serif">6. SOL vs RWA Regime Alpha (10%)</text>
+
+              <!-- Arrows Col 2 -> Col 3 -->
+              <line x1="554" y1="125" x2="600" y2="108" stroke="#14F195" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+              <line x1="554" y1="220" x2="600" y2="220" stroke="#14F195" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+              <line x1="554" y1="315" x2="600" y2="332" stroke="#8DC63F" stroke-width="1.8" marker-end="url(#arrowLime)"/>
+
+              <!-- Column 3: Outputs -->
+              <text x="605" y="38" fill="#8EA3BF" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">3. VERIFIABLE OUTPUTS</text>
+              <rect x="605" y="54" width="185" height="96" rx="10" fill="#0E1726" stroke="#1E2D45" stroke-width="1.5"/>
+              <text x="620" y="80" fill="#14F195" font-size="12.5" font-family="Inter, sans-serif" font-weight="700">Live Quant Terminal</text>
+              <text x="620" y="100" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Radar · Agent Trace</text>
+              <text x="620" y="118" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">OHLCV · Wallet Scanner</text>
+              <text x="620" y="136" fill="#8DC63F" font-size="10" font-family="JetBrains Mono, monospace">Data by CoinGecko API</text>
+
+              <rect x="605" y="168" width="185" height="104" rx="10" fill="#0E1726" stroke="#1E2D45" stroke-width="1.5"/>
+              <text x="620" y="194" fill="#F1F5F9" font-size="12.5" font-family="Inter, sans-serif" font-weight="700">Auditable Dossiers</text>
+              <text x="620" y="214" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Markdown Risk Memo</text>
+              <text x="620" y="232" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Structured JSON Schema</text>
+              <text x="620" y="250" fill="#94A3B8" font-size="10.5" font-family="Inter, sans-serif">Step-by-Step Provenance</text>
+
+              <rect x="605" y="290" width="185" height="96" rx="10" fill="#0E1726" stroke="#1E2D45" stroke-width="1.5"/>
+              <text x="620" y="316" fill="#F59E0B" font-size="12.5" font-family="Inter, sans-serif" font-weight="700">CLI &amp; Automation</text>
+              <text x="620" y="336" fill="#CBD5E1" font-size="10" font-family="JetBrains Mono, monospace">npm run radar / inspect</text>
+              <text x="620" y="354" fill="#CBD5E1" font-size="10" font-family="JetBrains Mono, monospace">npm run wallet / test</text>
+              <text x="620" y="372" fill="#94A3B8" font-size="10" font-family="Inter, sans-serif">Zero Dependencies</text>
+            </svg>
+          </div>
+
+          <div class="mcp-cli-snippet">
+            <div class="code-box-head">
+              <span>CLAUDE CODE / CURSOR MCP CONFIGURATION</span>
+              <span class="mono-muted">Zero API Key Required</span>
+            </div>
+            <pre class="code-pre">{
+  "mcpServers": {
+    "coingecko": {
+      "transport": "http",
+      "url": "https://mcp.api.coingecko.com/mcp"
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BYOK SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsTitle">BYOK API &amp; Solana RPC Settings (Session Only)</h3>
+        <button id="closeSettingsBtn" class="btn btn-ghost btn-sm" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-desc">TailPulse AI runs completely keyless out of the box using CoinGecko's public MCP server and GeckoTerminal Solana API. Optionally add your own CoinGecko key or Solana RPC endpoint for higher rate limits — stored strictly in browser <code>sessionStorage</code> and never persisted to code or servers.</p>
+        <label class="field-label">
+          <span>CoinGecko API Key (Optional — Demo or Pro)</span>
+          <input id="byokCgKey" class="input mono" type="password" placeholder="CG-..." autocomplete="off" />
+        </label>
+        <label class="checkbox-row">
+          <input id="byokIsPro" type="checkbox" />
+          <span>Use CoinGecko Pro endpoint (<code>pro-api.coingecko.com</code> &amp; <code>mcp.pro-api.coingecko.com</code>)</span>
+        </label>
+        <label class="field-label">
+          <span>Custom Solana Mainnet RPC URL (Optional, for live browser wallet scans)</span>
+          <input id="byokRpcUrl" class="input mono" type="url" placeholder="https://mainnet.helius-rpc.com/?api-key=..." autocomplete="off" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button id="clearSettingsBtn" class="btn btn-ghost btn-sm">Clear Keys</button>
+        <button id="saveSettingsBtn" class="btn btn-primary btn-sm">Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>TailPulse AI</strong> · Built for <em>Long Tail: a CoinGecko API Hackathon on Solana</em> (AI Agents Track)
+      </div>
+      <div class="footer-links">
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" class="cg-footer-link">Data by CoinGecko API</a>
+        <a href="https://github.com/NGrey9/nhannt-studio/tree/main/projects/tailpulse-ai" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="tailpulse_pitch_deck.pdf" target="_blank" rel="noopener noreferrer">Pitch Deck (PDF)</a>
+        <a href="tailpulse_demo_90s.mp4" target="_blank" rel="noopener noreferrer">Demo Video (90s)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

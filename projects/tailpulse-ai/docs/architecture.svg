@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+  <defs>
+    <marker id="arrowEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14F195"/>
+    </marker>
+    <marker id="arrowLm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8DC63F"/>
+    </marker>
+  </defs>
+  <rect width="920" height="440" rx="16" fill="#070B12"/>
+  <rect x="8" y="8" width="904" height="424" rx="14" fill="#09101C" stroke="#1C2A40" stroke-width="1.5"/>
+
+  <text x="28" y="38" fill="#14F195" font-size="14" font-family="Inter, Segoe UI, sans-serif" font-weight="800">TailPulse AI — Grounded Solana Long-Tail Microstructure Agent Architecture</text>
+  <text x="720" y="38" fill="#8DC63F" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="600">Data by CoinGecko API</text>
+
+  <!-- Col 1 -->
+  <text x="28" y="68" fill="#7D93B0" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">1. LIVE GROUNDED DATA SOURCES</text>
+
+  <rect x="28" y="82" width="250" height="96" rx="10" fill="#0E1726" stroke="#8DC63F" stroke-width="1.5"/>
+  <text x="44" y="108" fill="#8DC63F" font-size="13.5" font-family="Inter, sans-serif" font-weight="700">CoinGecko MCP Server</text>
+  <text x="44" y="128" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">https://mcp.api.coingecko.com/mcp</text>
+  <text x="44" y="148" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Streamable HTTP · search_docs + execute</text>
+  <text x="44" y="166" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">SOL + DeFi + Tokenized RWA (PAXG/USDY)</text>
+
+  <rect x="28" y="196" width="250" height="104" rx="10" fill="#0E1726" stroke="#14F195" stroke-width="1.5"/>
+  <text x="44" y="222" fill="#14F195" font-size="13.5" font-family="Inter, sans-serif" font-weight="700">GeckoTerminal Solana API</text>
+  <text x="44" y="242" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">api.geckoterminal.com/api/v2</text>
+  <text x="44" y="262" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Trending/New Pools · 24h Hourly OHLCV</text>
+  <text x="44" y="280" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Mint/Freeze Auth · Top-10 Holders · /multi</text>
+
+  <rect x="28" y="318" width="250" height="92" rx="10" fill="#0E1726" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="44" y="344" fill="#38BDF8" font-size="13.5" font-family="Inter, sans-serif" font-weight="700">Solana Mainnet RPC</text>
+  <text x="44" y="364" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">getTokenAccountsByOwner + getBalance</text>
+  <text x="44" y="384" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">SPL Token Portfolio + Phantom / Solflare</text>
+  <text x="44" y="400" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Zero Hardcoded Keys · Optional BYOK</text>
+
+  <!-- Arrows 1->2 -->
+  <line x1="278" y1="130" x2="334" y2="180" stroke="#8DC63F" stroke-width="2" marker-end="url(#arrowLm)"/>
+  <line x1="278" y1="248" x2="334" y2="248" stroke="#14F195" stroke-width="2" marker-end="url(#arrowEm)"/>
+  <line x1="278" y1="364" x2="334" y2="310" stroke="#14F195" stroke-width="2" marker-end="url(#arrowEm)"/>
+
+  <!-- Col 2 -->
+  <text x="340" y="68" fill="#7D93B0" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">2. AUTONOMOUS QUANT ENGINE (SHARED ESM)</text>
+  <rect x="340" y="82" width="286" height="328" rx="12" fill="#0D1624" stroke="#253957" stroke-width="1.5"/>
+  <text x="358" y="108" fill="#EEF3FA" font-size="14" font-family="Inter, sans-serif" font-weight="700">6-Factor Risk &amp; Alpha Engine (0–100)</text>
+  <text x="358" y="126" fill="#14F195" font-size="10.5" font-family="JetBrains Mono, monospace">Identical core in Node.js CLI &amp; Web Terminal</text>
+
+  <rect x="356" y="140" width="254" height="36" rx="7" fill="#131F33" stroke="#1F324E"/>
+  <text x="368" y="162" fill="#E2E8F0" font-size="11.5" font-family="Inter, sans-serif">1. Liquidity-to-FDV &amp; $10k Slippage (22%)</text>
+
+  <rect x="356" y="182" width="254" height="36" rx="7" fill="#131F33" stroke="#1F324E"/>
+  <text x="368" y="204" fill="#E2E8F0" font-size="11.5" font-family="Inter, sans-serif">2. Wash-Trade Bot Churn &amp; Vol/Liq (20%)</text>
+
+  <rect x="356" y="224" width="254" height="36" rx="7" fill="#131F33" stroke="#1F324E"/>
+  <text x="368" y="246" fill="#E2E8F0" font-size="11.5" font-family="Inter, sans-serif">3. Order-Flow Stealth Divergence (18%)</text>
+
+  <rect x="356" y="266" width="254" height="36" rx="7" fill="#131F33" stroke="#1F324E"/>
+  <text x="368" y="288" fill="#E2E8F0" font-size="11.5" font-family="Inter, sans-serif">4. Pool Maturity &amp; Multi-DEX Spread (14%)</text>
+
+  <rect x="356" y="308" width="254" height="36" rx="7" fill="#131F33" stroke="#1F324E"/>
+  <text x="368" y="330" fill="#E2E8F0" font-size="11.5" font-family="Inter, sans-serif">5. SPL Authorities &amp; Top-10 Whales (16%)</text>
+
+  <rect x="356" y="350" width="254" height="36" rx="7" fill="#131F33" stroke="#1F324E"/>
+  <text x="368" y="372" fill="#E2E8F0" font-size="11.5" font-family="Inter, sans-serif">6. SOL vs Tokenized RWA Regime (10%)</text>
+
+  <!-- Arrows 2->3 -->
+  <line x1="626" y1="150" x2="674" y2="130" stroke="#14F195" stroke-width="2" marker-end="url(#arrowEm)"/>
+  <line x1="626" y1="248" x2="674" y2="248" stroke="#14F195" stroke-width="2" marker-end="url(#arrowEm)"/>
+  <line x1="626" y1="340" x2="674" y2="360" stroke="#8DC63F" stroke-width="2" marker-end="url(#arrowLm)"/>
+
+  <!-- Col 3 -->
+  <text x="680" y="68" fill="#7D93B0" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">3. VERIFIABLE OUTPUTS</text>
+
+  <rect x="680" y="82" width="212" height="96" rx="10" fill="#0E1726" stroke="#1E2F4A" stroke-width="1.5"/>
+  <text x="696" y="108" fill="#14F195" font-size="13" font-family="Inter, sans-serif" font-weight="700">Live Web Quant Terminal</text>
+  <text x="696" y="128" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Long-Tail Radar · 6-Step Trace</text>
+  <text x="696" y="146" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">OHLCV Chart · Wallet Risk Donut</text>
+  <text x="696" y="164" fill="#8DC63F" font-size="10.5" font-family="JetBrains Mono, monospace">Data by CoinGecko API</text>
+
+  <rect x="680" y="196" width="212" height="104" rx="10" fill="#0E1726" stroke="#1E2F4A" stroke-width="1.5"/>
+  <text x="696" y="222" fill="#EEF3FA" font-size="13" font-family="Inter, sans-serif" font-weight="700">Auditable Risk Dossiers</text>
+  <text x="696" y="242" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Markdown Institutional Memo</text>
+  <text x="696" y="260" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Structured JSON Schema v1.0</text>
+  <text x="696" y="278" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Tool Latency &amp; Provenance Log</text>
+
+  <rect x="680" y="318" width="212" height="92" rx="10" fill="#0E1726" stroke="#1E2F4A" stroke-width="1.5"/>
+  <text x="696" y="344" fill="#F59E0B" font-size="13" font-family="Inter, sans-serif" font-weight="700">Zero-Dep CLI &amp; Tests</text>
+  <text x="696" y="364" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">npm test (12/12 passing)</text>
+  <text x="696" y="382" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">npm run radar | inspect</text>
+  <text x="696" y="400" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono, monospace">npm run wallet &lt;pubkey&gt;</text>
+</svg>

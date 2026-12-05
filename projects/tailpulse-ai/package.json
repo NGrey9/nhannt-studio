@@ -1,0 +1,27 @@
+{
+  "name": "tailpulse-ai",
+  "version": "1.0.0",
+  "description": "TailPulse AI — Autonomous Solana Long-Tail Microstructure & Due-Diligence Agent powered by CoinGecko MCP + GeckoTerminal On-Chain API.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test agent/test/agent.test.mjs",
+    "radar": "node agent/cli.mjs radar",
+    "inspect": "node agent/cli.mjs inspect",
+    "wallet": "node agent/cli.mjs wallet",
+    "snapshot": "node agent/cli.mjs snapshot"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "mcp",
+    "ai-agent",
+    "geckoterminal",
+    "defi",
+    "microstructure",
+    "due-diligence"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
