@@ -22,6 +22,30 @@ Solana's long tail moves faster than manual research:
 
 ---
 
+## How CoinGecko API is Used
+
+**Data by CoinGecko API** ([coingecko.com/en/api](https://www.coingecko.com/en/api)). CoinGecko data is the core sensory & grounding layer for every autonomous reasoning step in `TailPulse AI`:
+- **CoinGecko Hosted MCP Server (`https://mcp.api.coingecko.com/mcp`, `agent/mcp-client.mjs`):** Executes real Streamable HTTP JSON-RPC 2.0 (`initialize`, `tools/list`, `search_docs`, Code-Mode `execute`) to benchmark Solana (`SOL`), Solana DeFi (`JUP`, `RAY`, `ORCA`, `JTO`), and Tokenized RWA/Gold (`PAXG`, `XAUT`, `USDY`) for live cross-asset regime calibration (`Factor 6`) and Solana trending pool telemetry.
+- **CoinGecko On-Chain / GeckoTerminal Solana API (`https://api.geckoterminal.com/api/v2/networks/solana/...`, `agent/onchain-client.mjs`):** Powers live ingestion of `trending_pools`, `new_pools`, pool microstructure snapshots, `/tokens/{mint}/info` (SPL mint/freeze authorities, Top-10 holder %, `gt_score`), `/tokens/{mint}/pools` (multi-DEX arbitrage spread across Raydium/Orca/Meteora/PumpSwap), `/pools/{address}/ohlcv/hour` (24h realized volatility & max drawdown), and `/tokens/multi/{mints}` (live SPL wallet portfolio enrichment).
+- **CoinGecko REST API v3 (`/api/v3/simple/price`, `/api/v3/coins/markets`):** Provides resilient browser fallback and optional BYOK Demo/Pro key headers (`x-cg-demo-api-key` / `x-cg-pro-api-key` configured via `.env.example` or session-only UI modal).
+
+## How Solana is Used
+
+- **Solana Mainnet RPC Telemetry (`https://api.mainnet-beta.solana.com`):** Queries `getBalance` and `getTokenAccountsByOwner` (SPL Token Program `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`) to read real mainnet SPL holdings for any pasted Solana address or connected Phantom/Solflare wallet.
+- **Solana SPL Safety Circuit Breakers:** Audits every scanned Solana token mint for active `mint_authority` and `freeze_authority` (applying an automatic hard risk cap `≤ 38/100` if either authority remains active) alongside Top-10 holder concentration and constant-product AMM slippage across Solana DEXes (Raydium, Raydium CLMM, Orca, Meteora, PumpSwap).
+
+## Screenshots
+
+| Long-Tail Microstructure Radar (40 Live Solana Pools) | Autonomous 6-Step Agent Inspector |
+| :---: | :---: |
+| ![Long-Tail Radar](docs/screenshots/01_radar.png) | ![Agent Inspector](docs/screenshots/02_inspector.png) |
+
+| Solana Wallet Long-Tail Exposure Scanner | CoinGecko MCP Lab & System Architecture |
+| :---: | :---: |
+| ![Wallet Risk Scanner](docs/screenshots/03_wallet.png) | ![CoinGecko MCP Lab](docs/screenshots/04_mcp.png) |
+
+---
+
 ## System Architecture
 
 ![TailPulse AI Grounded Agent Architecture](docs/architecture.svg)
@@ -122,7 +146,10 @@ tailpulse-ai/
 │   ├── js/                     # Shared ESM core modules + interactive app controller
 │   └── data/snapshot_data.json # Resilient live-verified fallback snapshot (never renders blank)
 ├── docs/
-│   └── architecture.svg        # System architecture diagram
+│   ├── architecture.svg        # System architecture diagram
+│   ├── tailpulse_pitch_deck.pdf # 6-slide widescreen pitch deck
+│   └── screenshots/            # 4 verified UI screenshots (Radar, Inspector, Wallet, MCP Lab)
+├── .env.example                # Optional keyless-by-default env template (zero secrets)
 └── package.json
 ```
 
