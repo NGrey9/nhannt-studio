@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "pathPattern": "/pay/**",
+      "apiPath": "/api/actions/pay/**"
+    },
+    {
+      "pathPattern": "/demos/payany-solana/**",
+      "apiPath": "/demos/payany-solana/blink-preview.json"
+    }
+  ]
+}

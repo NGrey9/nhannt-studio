@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PayAny — Pay With Any Solana Token in 10 Local Currencies</title>
+  <meta name="description" content="Charge in EUR, GBP, PHP, VND, MYR, NGN, CAD, AUD, JPY, or USD. Let customers pay with any Solana token via scannable Solana Pay QR — plus a plain-English coin safety check." />
+  <meta name="theme-color" content="#059669" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Daylight Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-icon" src="./icon.svg" alt="PayAny logo" />
+        <span>
+          <span class="brand-name">PayAny</span>
+          <span class="brand-sub">Solana Pay · 10 Local Currencies</span>
+        </span>
+      </a>
+
+      <!-- Clean 2-Mode Switcher (NOT a 10-tab dashboard) -->
+      <nav class="mode-switch" aria-label="App Modes">
+        <button id="modePayBtn" class="mode-btn active" type="button" data-mode="pay">
+          <span class="mode-dot"></span>
+          Pay With Any Token
+        </button>
+        <button id="modeSafetyBtn" class="mode-btn" type="button" data-mode="safety">
+          Is This Coin Safe?
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <button id="refreshRatesBtn" class="status-pill" type="button" title="Refresh live CoinGecko FX & Solana pool data">
+          <span class="live-dot"></span>
+          <span id="rateStatusText">Live Rates</span>
+        </button>
+        <button id="openByokBtn" class="byok-trigger" type="button" title="Optional session-only CoinGecko API key">
+          API Key
+        </button>
+        <a
+          class="cg-badge"
+          href="https://www.coingecko.com/en/api"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Data by CoinGecko API
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Optional Shared Link Notification Banner -->
+    <div id="sharedBanner" class="shared-banner hidden">
+      <div id="sharedBannerText" class="shared-banner-text"></div>
+      <button id="dismissSharedBtn" class="btn btn-soft btn-sm" type="button">Edit Request</button>
+    </div>
+
+    <!-- ==========================================
+         MODE 1: PAY WITH ANY SOLANA TOKEN
+         ========================================== -->
+    <section id="payView">
+      <div class="hero-strip">
+        <div class="hero-eyebrow">Apple-Pay simple · Instant Solana Pay QR · Zero jargon</div>
+        <h1 class="hero-title">Charge in your local currency.<br />Pay with any Solana token.</h1>
+        <p class="hero-sub">
+          Set a bill in EUR, GBP, PHP, VND, MYR, NGN, CAD, AUD, JPY, or USD — customers scan once and pay from any coin they already hold.
+        </p>
+
+        <div id="presetsRow" class="presets-row" aria-label="Real-world merchant presets"></div>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- LEFT CARD: MERCHANT REQUEST (POS) -->
+        <article class="card" aria-label="Merchant Request">
+          <div class="card-head">
+            <div class="step-badge">
+              <span class="step-num">1</span>
+              Merchant Request
+            </div>
+            <span class="cg-badge" style="border-style: dashed; font-size: 0.72rem;">10 Local Currencies</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="billAmountInput">
+              <span>Bill Amount &amp; Local Currency</span>
+              <span id="usdApproxLabel" class="tabular"></span>
+            </label>
+            <div class="amount-box">
+              <input
+                id="billAmountInput"
+                class="amount-input tabular"
+                type="number"
+                min="0.01"
+                step="any"
+                value="185000"
+                inputmode="decimal"
+              />
+              <select id="currencySelect" class="currency-select" aria-label="Local Currency"></select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="merchantNameInput">Shop or Merchant Name</label>
+            <input id="merchantNameInput" class="text-input" type="text" maxlength="60" value="Saigon Specialty Coffee" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="memoInput">Order Note / Receipt Memo</label>
+            <input id="memoInput" class="text-input" type="text" maxlength="100" value="2x Phin Sua Da & Croissant · Table 4" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="recipientInput">
+              <span>Merchant Solana Wallet</span>
+              <span id="recipientStatus" class="valid-tag">✓ Valid Solana address</span>
+            </label>
+            <input
+              id="recipientInput"
+              class="text-input mono"
+              type="text"
+              value="H6ARHf6YXhGYeQfUzQNGk6rDNnLBQKrenN712K4AQJEG"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="settlement-box">
+            <div class="settlement-title">Merchant Protection Summary</div>
+            <p id="settlementSentence" class="settlement-copy tabular"></p>
+          </div>
+
+          <div class="btn-row">
+            <button id="copyShareLinkBtn" class="btn btn-dark" type="button">
+              Copy 1-Tap Checkout Link
+            </button>
+            <button id="toggleBlinkBtn" class="btn btn-soft" type="button">
+              Solana Blink
+            </button>
+          </div>
+
+          <!-- Interactive Solana Blink / Actions Preview -->
+          <div id="blinkDrawer" class="blink-drawer hidden">
+            <div class="field-label" style="margin-bottom: 8px;">
+              <span>Solana Actions / Blink Preview</span>
+              <a href="./actions.json" target="_blank" rel="noopener noreferrer" class="inline-link-btn">View actions.json ↗</a>
+            </div>
+            <div class="blink-card-mock">
+              <div class="blink-header">
+                <img src="./icon.svg" alt="PayAny Blink icon" />
+                <div>
+                  <div id="blinkTitle" class="blink-title"></div>
+                  <div style="font-size: 0.72rem; color: var(--ink-muted); font-weight: 700;">payany · solana actions blink</div>
+                </div>
+              </div>
+              <p id="blinkDesc" class="blink-desc"></p>
+              <div id="blinkActionsRow" class="blink-actions"></div>
+            </div>
+            <details class="blink-json-toggle">
+              <summary style="cursor: pointer; font-weight: 700;">Inspect Action GET JSON</summary>
+              <pre id="blinkJsonPre" class="blink-json-pre"></pre>
+            </details>
+          </div>
+        </article>
+
+        <!-- RIGHT CARD: CUSTOMER CHECKOUT (APPLE-PAY FEEL) -->
+        <article class="card" aria-label="Customer Checkout">
+          <div class="card-head">
+            <div class="step-badge">
+              <span class="step-num">2</span>
+              Customer Checkout
+            </div>
+            <a
+              class="cg-badge"
+              href="https://www.coingecko.com/en/api"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Data by CoinGecko API
+            </a>
+          </div>
+
+          <div class="bill-banner">
+            <div>
+              <div id="checkoutMerchant" class="bill-merchant">Saigon Specialty Coffee</div>
+              <div id="checkoutLocalAmount" class="bill-local tabular">185,000 ₫</div>
+              <div id="checkoutMemo" class="bill-memo">2x Phin Sua Da &amp; Croissant · Table 4</div>
+            </div>
+            <div id="checkoutUsdPill" class="bill-usd-pill tabular">≈ $7.09 USD</div>
+          </div>
+
+          <div class="field-label" style="margin-bottom: 8px;">
+            <span>Choose any Solana token you hold</span>
+            <span id="priceSourceTag" style="color: var(--emerald); font-size: 0.74rem;">CoinGecko API v3</span>
+          </div>
+
+          <div id="tokenGrid" class="token-grid" role="radiogroup" aria-label="Solana Payment Token"></div>
+
+          <!-- Any Custom SPL Mint Input -->
+          <div class="custom-mint-row">
+            <input
+              id="customMintInput"
+              class="text-input mono"
+              type="text"
+              placeholder="Or paste ANY Solana SPL token mint address..."
+              spellcheck="false"
+            />
+            <button id="loadCustomMintBtn" class="btn btn-soft btn-sm" type="button">Price Token</button>
+          </div>
+
+          <!-- Live Plain-English Quote + Real Scannable Solana Pay QR -->
+          <div class="quote-stage">
+            <div>
+              <div class="quote-label">You Pay Exactly</div>
+              <div id="quoteTotalToken" class="quote-amount tabular">37.42 JUP</div>
+
+              <div id="quoteHealthPill" class="health-pill green">
+                <span>●</span>
+                <span id="quoteHealthText">Smooth checkout</span>
+              </div>
+
+              <div class="quote-meta-list tabular">
+                <div class="quote-meta-row">
+                  <span>Live Rate</span>
+                  <strong id="quoteRateLine">1 JUP = 4,957 ₫</strong>
+                </div>
+                <div class="quote-meta-row">
+                  <span>Slippage Cushion</span>
+                  <strong id="quoteCushionLine">+0.2% swap cushion</strong>
+                </div>
+                <div class="quote-meta-row">
+                  <span>24h Movement</span>
+                  <strong id="quoteVolBadge">Steady today</strong>
+                </div>
+                <div class="quote-meta-row">
+                  <span>Network Fee</span>
+                  <strong>&lt; $0.001 Solana fee</strong>
+                </div>
+              </div>
+
+              <button id="checkSelectedSafetyBtn" class="inline-link-btn" type="button">
+                Check full coin safety in plain English →
+              </button>
+            </div>
+
+            <div class="qr-frame">
+              <div id="qrSvgWrap" class="qr-svg-wrap" aria-label="Scannable Solana Pay QR Code"></div>
+              <div id="qrCaption" class="qr-caption">Scan with Phantom or Solflare</div>
+            </div>
+          </div>
+
+          <div class="qr-tools">
+            <div id="solanaPayUriPreview" class="uri-preview" title="Solana Pay Transfer Request URI"></div>
+            <button id="copyUriBtn" class="btn btn-soft btn-sm" type="button">Copy URI</button>
+            <a id="openWalletUriLink" class="btn btn-soft btn-sm" href="#">Open Wallet</a>
+          </div>
+
+          <div class="btn-row">
+            <button id="connectWalletBtn" class="btn btn-primary" type="button">
+              Connect Phantom / Solflare
+            </button>
+            <button id="simulateReceiptBtn" class="btn btn-soft" type="button">
+              Simulate Instant Receipt
+            </button>
+          </div>
+
+          <div id="walletNote" class="wallet-note">
+            Scan the QR on mobile or simulate a completed checkout to preview the customer receipt.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MODE 2: PLAIN-ENGLISH COIN SAFETY CHECK
+         ========================================== -->
+    <section id="safetyView" class="safety-shell hidden">
+      <div class="hero-strip">
+        <div class="hero-eyebrow">Plain-English Pre-Swap Check · Zero DeFi Jargon</div>
+        <h1 class="hero-title">Before you buy — is this coin safe?</h1>
+        <p class="hero-sub">
+          Paste any Solana coin address or pick a coin below. We check live Solana liquidity, pool age, creator keys, and trading activity to give you one clear answer.
+        </p>
+      </div>
+
+      <div class="safety-search-card">
+        <div class="search-bar">
+          <input
+            id="safetySearchInput"
+            class="text-input"
+            type="text"
+            placeholder="Paste a Solana mint address or type a coin name (e.g. JUP, BONK, WIF)..."
+          />
+          <button id="runSafetyCheckBtn" class="btn btn-primary" type="button" style="flex: 0 0 auto;">
+            Check Coin
+          </button>
+        </div>
+
+        <div id="safetySearchMatches" class="sample-coins-row hidden"></div>
+
+        <div class="field-label" style="margin-top: 14px; margin-bottom: 6px;">
+          <span>One-tap live checked Solana coins</span>
+          <a
+            href="https://www.coingecko.com/en/api"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color: var(--emerald);"
+          >
+            Data by CoinGecko API
+          </a>
+        </div>
+        <div id="sampleCoinsRow" class="sample-coins-row"></div>
+      </div>
+
+      <!-- Verdict Traffic Light Card -->
+      <article id="verdictCard" class="verdict-card green" aria-live="polite">
+        <div class="verdict-top">
+          <div>
+            <div id="verdictLight" class="verdict-light green">GREEN · Looks Good</div>
+            <h2 id="verdictCoinTitle" class="verdict-coin-title">USD Coin (USDC)</h2>
+            <p id="verdictSummary" class="verdict-summary"></p>
+          </div>
+          <div class="verdict-price-box tabular">
+            <div id="verdictPrice" class="verdict-price">$1.00</div>
+            <div id="verdictReserve" class="verdict-sub">Liquidity: $290M</div>
+            <div style="margin-top: 8px;">
+              <a
+                class="cg-badge"
+                href="https://www.coingecko.com/en/api"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="font-size: 0.7rem; padding: 4px 9px;"
+              >
+                Data by CoinGecko API
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Plain-English Human Question Cards -->
+      <div id="qaGrid" class="qa-grid"></div>
+
+      <!-- Plain-English Takeaways + PayAny CTA -->
+      <div class="bullets-card">
+        <div class="bullets-title">
+          <span>Bottom Line in Plain English</span>
+          <button id="useCoinInCheckoutBtn" class="btn btn-dark btn-sm" type="button">
+            Use this coin in PayAny Checkout →
+          </button>
+        </div>
+        <ul id="verdictBullets" class="bullets-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Daylight Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>PayAny</strong> — Everyday Solana consumer payments &amp; plain-English coin safety. 100% keyless &amp; open source.
+      </div>
+      <div class="footer-links">
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Data by CoinGecko API</a>
+        <a href="./actions.json" target="_blank" rel="noopener noreferrer">Solana Actions Spec</a>
+        <a href="https://github.com/ngrey9/nhannt-studio/tree/main/projects/payany-solana" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Instant Customer Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receiptHeading">
+    <div class="modal-card">
+      <div class="receipt-check">✓</div>
+      <div class="receipt-head">
+        <h3 id="receiptHeading">Payment Confirmed</h3>
+        <p id="receiptSubhead">Instant Solana Pay settlement complete</p>
+      </div>
+
+      <div id="receiptRows" class="receipt-rows tabular"></div>
+
+      <div style="text-align: center; margin-bottom: 14px;">
+        <a
+          class="cg-badge"
+          href="https://www.coingecko.com/en/api"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Data by CoinGecko API
+        </a>
+      </div>
+
+      <div class="btn-row no-print">
+        <button id="downloadReceiptPngBtn" class="btn btn-primary btn-sm" type="button">Download PNG</button>
+        <button id="printReceiptBtn" class="btn btn-soft btn-sm" type="button">Print</button>
+        <button id="closeReceiptBtn" class="btn btn-soft btn-sm" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Session-Only BYOK CoinGecko API Key Modal -->
+  <div id="byokModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="byokHeading">
+    <div class="modal-card">
+      <div class="receipt-head" style="text-align: left;">
+        <h3 id="byokHeading">Optional CoinGecko API Key</h3>
+        <p>PayAny works 100% keyless by default. Add your own CoinGecko Demo or Pro key for higher personal rate limits — kept in memory only for this browser tab.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="byokKeyInput">CoinGecko API Key (Optional)</label>
+        <input id="byokKeyInput" class="text-input mono" type="password" placeholder="CG-..." autocomplete="off" />
+      </div>
+
+      <div class="field-group" style="display: flex; align-items: center; gap: 8px;">
+        <input id="byokProCheck" type="checkbox" />
+        <label for="byokProCheck" style="font-size: 0.86rem; font-weight: 600; color: var(--ink-secondary);">This is a CoinGecko Pro key (pro-api.coingecko.com)</label>
+      </div>
+
+      <div class="btn-row">
+        <button id="saveByokBtn" class="btn btn-primary btn-sm" type="button">Apply &amp; Refresh Live Rates</button>
+        <button id="clearByokBtn" class="btn btn-soft btn-sm" type="button">Use Keyless</button>
+        <button id="closeByokBtn" class="btn btn-soft btn-sm" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

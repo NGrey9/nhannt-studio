@@ -1,0 +1,26 @@
+{
+  "name": "payany-solana",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PayAny — Pay With Any Solana Token in 10 Local Currencies + Plain-English Pre-Swap Safety Check, powered by CoinGecko & GeckoTerminal APIs.",
+  "scripts": {
+    "test": "node --test core/test/core.test.mjs",
+    "test:live": "node -e \"process.env.RUN_LIVE_API_TESTS='1'; import('node:child_process').then(cp => cp.execFileSync(process.execPath, ['--test', 'core/test/core.test.mjs'], { stdio: 'inherit' }))\"",
+    "sync:core": "node scripts/sync-web-core.mjs",
+    "snapshot": "node scripts/build-snapshot.mjs",
+    "serve": "npx --yes serve web -l 4173"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "solana",
+    "solana-pay",
+    "coingecko",
+    "geckoterminal",
+    "consumer-payments",
+    "blinks",
+    "qr-code"
+  ],
+  "license": "MIT"
+}

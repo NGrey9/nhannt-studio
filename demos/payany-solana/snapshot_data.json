@@ -1,0 +1,904 @@
+{
+  "generatedAt": "2026-12-05T03:26:54.277Z",
+  "attribution": {
+    "label": "Data by CoinGecko API",
+    "url": "https://www.coingecko.com/en/api"
+  },
+  "pricesByCoinId": {
+    "usd-coin": {
+      "eur": 0.922665,
+      "eur_24h_change": -0.12890163273496752,
+      "gbp": 0.769399,
+      "gbp_24h_change": -0.17911624466808393,
+      "cad": 1.42,
+      "cad_24h_change": -0.16899770829747776,
+      "aud": 1.52,
+      "aud_24h_change": 0.39101099466310046,
+      "myr": 4.19,
+      "myr_24h_change": -0.0412571889201191,
+      "ngn": 1356.54,
+      "ngn_24h_change": 0.1129844056939146,
+      "php": 64.01,
+      "php_24h_change": 0.062194418538880115,
+      "vnd": 26071,
+      "vnd_24h_change": -0.37062064775710013,
+      "jpy": 160.61,
+      "jpy_24h_change": -0.02125337113220903,
+      "usd": 0.999293,
+      "usd_24h_change": 0.020799337180381718
+    },
+    "solana": {
+      "eur": 52.52,
+      "eur_24h_change": -17.03895218795722,
+      "gbp": 43.8,
+      "gbp_24h_change": -17.080664524053958,
+      "cad": 81,
+      "cad_24h_change": -17.072259245716644,
+      "aud": 86.4,
+      "aud_24h_change": -16.607070522041813,
+      "myr": 238.23,
+      "myr_24h_change": -16.96614759270739,
+      "ngn": 77221,
+      "ngn_24h_change": -16.838021993664487,
+      "php": 3644.01,
+      "php_24h_change": -16.880212283163907,
+      "vnd": 1484080,
+      "vnd_24h_change": -17.23974363903937,
+      "jpy": 9142.81,
+      "jpy_24h_change": -16.9495307965466,
+      "usd": 56.88,
+      "usd_24h_change": -16.914598400668478
+    },
+    "jupiter-exchange-solana": {
+      "eur": 0.175504,
+      "eur_24h_change": -19.137537759178834,
+      "gbp": 0.146351,
+      "gbp_24h_change": -19.178194938560665,
+      "cad": 0.270645,
+      "cad_24h_change": -19.17000228043858,
+      "aud": 0.288699,
+      "aud_24h_change": -18.71658098701139,
+      "myr": 0.796053,
+      "myr_24h_change": -19.066574831520473,
+      "ngn": 258.03,
+      "ngn_24h_change": -18.94169030211864,
+      "php": 12.18,
+      "php_24h_change": -18.982813344577163,
+      "vnd": 4959.03,
+      "vnd_24h_change": -19.333249982681547,
+      "jpy": 30.55,
+      "jpy_24h_change": -19.05037837441737,
+      "usd": 0.190079,
+      "usd_24h_change": -19.016329629648922
+    },
+    "bonk": {
+      "eur": 0.00000159,
+      "eur_24h_change": -15.929965777451688,
+      "gbp": 0.00000132,
+      "gbp_24h_change": -15.972235705515994,
+      "cad": 0.00000245,
+      "cad_24h_change": -15.963718069154067,
+      "aud": 0.00000261,
+      "aud_24h_change": -15.492310909400118,
+      "myr": 0.0000072,
+      "myr_24h_change": -15.85618796273459,
+      "ngn": 0.00233386,
+      "ngn_24h_change": -15.726349637636217,
+      "php": 0.00011013,
+      "php_24h_change": -15.769103908171875,
+      "vnd": 0.04485354,
+      "vnd_24h_change": -16.13344131939898,
+      "jpy": 0.00027632,
+      "jpy_24h_change": -15.839349040628981,
+      "usd": 0.00000172,
+      "usd_24h_change": -15.803949684010407
+    },
+    "raydium": {
+      "eur": 0.993851,
+      "eur_24h_change": -16.276558756753985,
+      "gbp": 0.828761,
+      "gbp_24h_change": -16.318654419868402,
+      "cad": 1.53,
+      "cad_24h_change": -16.310171898907473,
+      "aud": 1.63,
+      "aud_24h_change": -15.840708195147968,
+      "myr": 4.51,
+      "myr_24h_change": -16.203085103595146,
+      "ngn": 1461.2,
+      "ngn_24h_change": -16.073782059020186,
+      "php": 68.95,
+      "php_24h_change": -16.11636006782192,
+      "vnd": 28082,
+      "vnd_24h_change": -16.479195436258205,
+      "jpy": 173,
+      "jpy_24h_change": -16.186315602802768,
+      "usd": 1.076,
+      "usd_24h_change": -16.15106218603767
+    },
+    "dogwifcoin": {
+      "eur": 0.104241,
+      "eur_24h_change": -17.236821362706237,
+      "gbp": 0.086926,
+      "gbp_24h_change": -17.278434211323752,
+      "cad": 0.160751,
+      "cad_24h_change": -17.270048980292152,
+      "aud": 0.171474,
+      "aud_24h_change": -16.80596977139906,
+      "myr": 0.472819,
+      "myr_24h_change": -17.16419041262554,
+      "ngn": 153.26,
+      "ngn_24h_change": -17.03637040406414,
+      "php": 7.23,
+      "php_24h_change": -17.07846006612471,
+      "vnd": 2945.44,
+      "vnd_24h_change": -17.437133909052115,
+      "jpy": 18.15,
+      "jpy_24h_change": -17.147613248940832,
+      "usd": 0.112899,
+      "usd_24h_change": -17.112764169806255
+    },
+    "jito-governance-token": {
+      "eur": 0.146752,
+      "eur_24h_change": -22.620893682304988,
+      "gbp": 0.122374,
+      "gbp_24h_change": -22.659799450430064,
+      "cad": 0.226306,
+      "cad_24h_change": -22.651959711863036,
+      "aud": 0.241402,
+      "aud_24h_change": -22.218070692180213,
+      "myr": 0.665638,
+      "myr_24h_change": -22.552987662976278,
+      "ngn": 215.76,
+      "ngn_24h_change": -22.433482851841056,
+      "php": 10.18,
+      "php_24h_change": -22.472834414807654,
+      "vnd": 4146.6,
+      "vnd_24h_change": -22.808175104740368,
+      "jpy": 25.55,
+      "jpy_24h_change": -22.53748890939619,
+      "usd": 0.158939,
+      "usd_24h_change": -22.504906900780423
+    },
+    "orca": {
+      "eur": 0.965394,
+      "eur_24h_change": -13.193061235204897,
+      "gbp": 0.805031,
+      "gbp_24h_change": -13.236707263079214,
+      "cad": 1.49,
+      "cad_24h_change": -13.227912334601685,
+      "aud": 1.59,
+      "aud_24h_change": -12.741158489090914,
+      "myr": 4.38,
+      "myr_24h_change": -13.116881579712059,
+      "ngn": 1419.36,
+      "ngn_24h_change": -12.982816360869599,
+      "php": 66.98,
+      "php_24h_change": -13.026962499010757,
+      "vnd": 27278,
+      "vnd_24h_change": -13.403160934500802,
+      "jpy": 168.05,
+      "jpy_24h_change": -13.0994944655803,
+      "usd": 1.046,
+      "usd_24h_change": -13.062942680979297
+    },
+    "pax-gold": {
+      "eur": 3471.37,
+      "eur_24h_change": 2.183594155088154,
+      "gbp": 2894.74,
+      "gbp_24h_change": 2.1322168336176412,
+      "cad": 5353.21,
+      "cad_24h_change": 2.1425696627227606,
+      "aud": 5710.32,
+      "aud_24h_change": 2.715545257886491,
+      "myr": 15745.51,
+      "myr_24h_change": 2.273267988891329,
+      "ngn": 5103757,
+      "ngn_24h_change": 2.431081017520607,
+      "php": 240843,
+      "php_24h_change": 2.3791149981272417,
+      "vnd": 98087001,
+      "vnd_24h_change": 1.9362781834568132,
+      "jpy": 604274,
+      "jpy_24h_change": 2.2937349911753406,
+      "usd": 3759.67,
+      "usd_24h_change": 2.336761421740209
+    },
+    "ondo-us-dollar-yield": {
+      "eur": 1.067,
+      "eur_24h_change": -0.07141764241492239,
+      "gbp": 0.889738,
+      "gbp_24h_change": -0.12166115696665487,
+      "cad": 1.65,
+      "cad_24h_change": -0.1115367965502934,
+      "aud": 1.76,
+      "aud_24h_change": 0.4487942372485833,
+      "myr": 4.84,
+      "myr_24h_change": 0.01627724794995895,
+      "ngn": 1568.71,
+      "ngn_24h_change": 0.1706076212244408,
+      "php": 74.03,
+      "php_24h_change": 0.11978840027525893,
+      "vnd": 30148,
+      "vnd_24h_change": -0.3132757865119111,
+      "jpy": 185.73,
+      "jpy_24h_change": 0.03629257957203256,
+      "usd": 1.16,
+      "usd_24h_change": 0.07836949265976487
+    }
+  },
+  "poolMetricsByMint": {
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "decimals": 6,
+      "coingeckoId": "usd-coin",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+      "priceUsd": 1.0023242184,
+      "reserveUsd": 290525861.9239771,
+      "volume24hUsd": 1161827457.2696,
+      "priceChange24h": 0.48,
+      "poolCreatedAt": "2026-12-01T16:07:24Z",
+      "buys24h": 64,
+      "sells24h": 66
+    },
+    "So11111111111111111111111111111111111111112": {
+      "address": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Wrapped SOL",
+      "decimals": 9,
+      "coingeckoId": "wrapped-solana",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+      "priceUsd": 55.337730583,
+      "reserveUsd": 16036402866.643427,
+      "volume24hUsd": 2857415605.44781,
+      "priceChange24h": -18.87,
+      "poolCreatedAt": "2026-12-03T14:30:19Z",
+      "buys24h": 68,
+      "sells24h": 66
+    },
+    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": {
+      "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "decimals": 6,
+      "coingeckoId": "jupiter-exchange-solana",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+      "priceUsd": 0.1897058766,
+      "reserveUsd": 3028759.394433283,
+      "volume24hUsd": 10917019.3882834,
+      "priceChange24h": -18.978,
+      "poolCreatedAt": "2024-03-19T03:11:43Z",
+      "buys24h": 1611,
+      "sells24h": 1485
+    },
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "name": "Bonk",
+      "decimals": 5,
+      "coingeckoId": "bonk",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+      "priceUsd": 0.00000171514716,
+      "reserveUsd": 1245535.0511163576,
+      "volume24hUsd": 1315342.07080346,
+      "priceChange24h": -15.836,
+      "poolCreatedAt": "2026-05-01T00:00:04Z",
+      "buys24h": 9972,
+      "sells24h": 11349
+    },
+    "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+      "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "symbol": "RAY",
+      "name": "Raydium",
+      "decimals": 6,
+      "coingeckoId": "raydium",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668",
+      "priceUsd": 1.0790092202,
+      "reserveUsd": 6456194.145377936,
+      "volume24hUsd": 11593331.8773076,
+      "priceChange24h": -16.266,
+      "poolCreatedAt": "2026-05-01T00:00:01Z",
+      "buys24h": 5593,
+      "sells24h": 5834
+    },
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": {
+      "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "symbol": "$WIF",
+      "name": "dogwifhat",
+      "decimals": 6,
+      "coingeckoId": "dogwifcoin",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
+      "priceUsd": 0.1127564215,
+      "reserveUsd": 2287000.828232603,
+      "volume24hUsd": 1105328.75331091,
+      "priceChange24h": -17.233,
+      "poolCreatedAt": "2023-11-20T20:10:04Z",
+      "buys24h": 3094,
+      "sells24h": 2822
+    },
+    "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": {
+      "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "symbol": "JTO",
+      "name": "JITO",
+      "decimals": 9,
+      "coingeckoId": "jito-governance-token",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/33228/large/jto.png?1701137022",
+      "priceUsd": 0.1587265413,
+      "reserveUsd": 606837.4077394117,
+      "volume24hUsd": 440993.178183446,
+      "priceChange24h": -22.641,
+      "poolCreatedAt": "2026-05-01T00:03:22Z",
+      "buys24h": 1642,
+      "sells24h": 1266
+    },
+    "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE": {
+      "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "symbol": "ORCA",
+      "name": "Orca",
+      "decimals": 6,
+      "coingeckoId": "orca",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/17547/large/Orca_Logo.png?1696517083",
+      "priceUsd": 1.0416393529,
+      "reserveUsd": 1202711.302843922,
+      "volume24hUsd": 1433588.2310099,
+      "priceChange24h": -13.483,
+      "poolCreatedAt": "2024-01-04T20:53:02Z",
+      "buys24h": 4094,
+      "sells24h": 3583
+    },
+    "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW": {
+      "address": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "decimals": 6,
+      "coingeckoId": "pax-gold",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/9519/large/asset-paxg.png?1785284785",
+      "priceUsd": 3767.8440389689,
+      "reserveUsd": 103224.4331474888,
+      "volume24hUsd": 434730.14463529,
+      "priceChange24h": 2.824,
+      "poolCreatedAt": "2026-06-25T13:27:33Z",
+      "buys24h": 569,
+      "sells24h": 657
+    },
+    "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6": {
+      "address": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+      "symbol": "USDY",
+      "name": "Ondo US Dollar Yield",
+      "decimals": 6,
+      "coingeckoId": "ondo-us-dollar-yield",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
+      "priceUsd": 1.152427989,
+      "reserveUsd": 897876.1634169398,
+      "volume24hUsd": 40905.4655501847,
+      "priceChange24h": 0.02,
+      "poolCreatedAt": "2026-03-28T05:23:14Z",
+      "buys24h": 72,
+      "sells24h": 317
+    }
+  },
+  "precheckedCoins": [
+    {
+      "tag": "Digital Dollar",
+      "raw": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "decimals": 6,
+        "coingeckoId": "usd-coin",
+        "imageUrl": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+        "priceUsd": 1.0023242184,
+        "reserveUsd": 290525861.9239771,
+        "volume24hUsd": 1161827457.2696,
+        "priceChange24h": 0.48,
+        "poolCreatedAt": "2026-05-01T00:00:06Z",
+        "mintAuthority": "yes",
+        "freezeAuthority": "yes",
+        "isHoneypot": "unknown",
+        "holdersCount": 9687806,
+        "top10HolderPct": 38.5527,
+        "buys24h": 114348,
+        "sells24h": 101245,
+        "gtScore": 79.22077922077922,
+        "gtVerified": true
+      },
+      "report": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "priceUsd": 1.0023242184,
+        "reserveUsd": 290525861.9239771,
+        "volume24hUsd": 1161827457.2696,
+        "priceChange24h": 0.48,
+        "ageDays": 218.1,
+        "ageLabel": "7 months old",
+        "gtScore": 79,
+        "holdersCount": 9687806,
+        "top10HolderPct": 38.5527,
+        "verdict": {
+          "color": "green",
+          "badge": "GREEN · Looks Good",
+          "shortTitle": "Looks Good",
+          "summary": "USD Coin (USDC) has deep liquidity, a solid Solana track record, and clean on-chain safety checks."
+        },
+        "cards": [
+          {
+            "id": "cashout",
+            "question": "Can you cash out easily?",
+            "status": "green",
+            "headline": "Yes — very easy to buy or sell",
+            "detail": "Over $290.5M sits ready for instant trades, so everyday amounts go through smoothly."
+          },
+          {
+            "id": "age",
+            "question": "How old is this coin?",
+            "status": "green",
+            "headline": "Established (7 months old)",
+            "detail": "Actively traded on Solana for 7 months, well past the risky launch window."
+          },
+          {
+            "id": "control",
+            "question": "Can the creator print or freeze it?",
+            "status": "green",
+            "headline": "Managed by regulated issuer",
+            "detail": "USD Coin is backed by real-world reserves, so its regulated issuer retains standard minting and compliance controls."
+          },
+          {
+            "id": "mood",
+            "question": "Are people mostly buying or selling today?",
+            "status": "green",
+            "headline": "Steady price · normal everyday flow",
+            "detail": "114,348 buys and 101,245 sells in the last 24 hours ($1.2B traded)."
+          }
+        ],
+        "bullets": [
+          "Easy to exit: $290.5M in active trading liquidity means smooth swaps.",
+          "Proven track record: actively trading on Solana for 7 months.",
+          "Standard for USDC: regulated issuer controls minting to keep 1:1 asset backing.",
+          "Healthy daily activity: 114,348 buys and 101,245 sells in the past 24 hours."
+        ],
+        "flags": {
+          "red": [],
+          "yellow": []
+        }
+      }
+    },
+    {
+      "tag": "Yield Dollar",
+      "raw": {
+        "address": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+        "symbol": "USDY",
+        "name": "Ondo US Dollar Yield",
+        "decimals": 6,
+        "coingeckoId": "ondo-us-dollar-yield",
+        "imageUrl": "https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524",
+        "priceUsd": 1.152427989,
+        "reserveUsd": 897876.1634169398,
+        "volume24hUsd": 40905.4655501847,
+        "priceChange24h": 0.02,
+        "poolCreatedAt": "2024-12-21T00:00:05Z",
+        "mintAuthority": "yes",
+        "freezeAuthority": "yes",
+        "isHoneypot": "unknown",
+        "holdersCount": 8829,
+        "top10HolderPct": 70.2383,
+        "buys24h": 163,
+        "sells24h": 321,
+        "gtScore": 65.5064935064935,
+        "gtVerified": true
+      },
+      "report": {
+        "address": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+        "symbol": "USDY",
+        "name": "Ondo US Dollar Yield",
+        "priceUsd": 1.152427989,
+        "reserveUsd": 897876.1634169398,
+        "volume24hUsd": 40905.4655501847,
+        "priceChange24h": 0.02,
+        "ageDays": 714.1,
+        "ageLabel": "2 years old",
+        "gtScore": 66,
+        "holdersCount": 8829,
+        "top10HolderPct": 70.2383,
+        "verdict": {
+          "color": "green",
+          "badge": "GREEN · Looks Good",
+          "shortTitle": "Looks Good",
+          "summary": "Ondo US Dollar Yield (USDY) has deep liquidity, a solid Solana track record, and clean on-chain safety checks."
+        },
+        "cards": [
+          {
+            "id": "cashout",
+            "question": "Can you cash out easily?",
+            "status": "green",
+            "headline": "Yes — very easy to buy or sell",
+            "detail": "Over $898K sits ready for instant trades, so everyday amounts go through smoothly."
+          },
+          {
+            "id": "age",
+            "question": "How old is this coin?",
+            "status": "green",
+            "headline": "Established (2 years old)",
+            "detail": "Actively traded on Solana for 2 years, well past the risky launch window."
+          },
+          {
+            "id": "control",
+            "question": "Can the creator print or freeze it?",
+            "status": "green",
+            "headline": "Managed by regulated issuer",
+            "detail": "Ondo US Dollar Yield is backed by real-world reserves, so its regulated issuer retains standard minting and compliance controls."
+          },
+          {
+            "id": "mood",
+            "question": "Are people mostly buying or selling today?",
+            "status": "green",
+            "headline": "Steady price · normal everyday flow",
+            "detail": "163 buys and 321 sells in the last 24 hours ($41K traded)."
+          }
+        ],
+        "bullets": [
+          "Easy to exit: $898K in active trading liquidity means smooth swaps.",
+          "Proven track record: actively trading on Solana for 2 years.",
+          "Standard for USDY: regulated issuer controls minting to keep 1:1 asset backing.",
+          "Healthy daily activity: 163 buys and 321 sells in the past 24 hours."
+        ],
+        "flags": {
+          "red": [],
+          "yellow": []
+        }
+      }
+    },
+    {
+      "tag": "Popular Ecosystem",
+      "raw": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "symbol": "JUP",
+        "name": "Jupiter",
+        "decimals": 6,
+        "coingeckoId": "jupiter-exchange-solana",
+        "imageUrl": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+        "priceUsd": 0.1911573927,
+        "reserveUsd": 3028759.394433283,
+        "volume24hUsd": 10917019.3882834,
+        "priceChange24h": -18.36,
+        "poolCreatedAt": "2024-03-19T03:11:43Z",
+        "mintAuthority": "no",
+        "freezeAuthority": "no",
+        "isHoneypot": "unknown",
+        "holdersCount": 825142,
+        "top10HolderPct": 64.6619,
+        "buys24h": 20301,
+        "sells24h": 20622,
+        "gtScore": 89.6103896103896,
+        "gtVerified": true
+      },
+      "report": {
+        "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "symbol": "JUP",
+        "name": "Jupiter",
+        "priceUsd": 0.1911573927,
+        "reserveUsd": 3028759.394433283,
+        "volume24hUsd": 10917019.3882834,
+        "priceChange24h": -18.36,
+        "ageDays": 991,
+        "ageLabel": "2.7 years old",
+        "gtScore": 90,
+        "holdersCount": 825142,
+        "top10HolderPct": 64.6619,
+        "verdict": {
+          "color": "yellow",
+          "badge": "YELLOW · Heads Up",
+          "shortTitle": "Heads Up",
+          "summary": "Jupiter (JUP) looks tradeable for small amounts, but has 1 thing worth noticing first."
+        },
+        "cards": [
+          {
+            "id": "cashout",
+            "question": "Can you cash out easily?",
+            "status": "green",
+            "headline": "Yes — very easy to buy or sell",
+            "detail": "Over $3.0M sits ready for instant trades, so everyday amounts go through smoothly."
+          },
+          {
+            "id": "age",
+            "question": "How old is this coin?",
+            "status": "green",
+            "headline": "Established (2.7 years old)",
+            "detail": "Actively traded on Solana for 2.7 years, well past the risky launch window."
+          },
+          {
+            "id": "control",
+            "question": "Can the creator print or freeze it?",
+            "status": "green",
+            "headline": "No — supply & wallets are locked",
+            "detail": "The creator gave up both printing and freezing keys, so nobody can secretly print extra coins or lock your wallet."
+          },
+          {
+            "id": "mood",
+            "question": "Are people mostly buying or selling today?",
+            "status": "yellow",
+            "headline": "Bumpy — moving fast today",
+            "detail": "20,301 buys vs 20,622 sells today (-18.4% over 24h)."
+          }
+        ],
+        "bullets": [
+          "Easy to exit: $3.0M in active trading liquidity means smooth swaps.",
+          "Proven track record: actively trading on Solana for 2.7 years.",
+          "Creator keys are permanently turned off — no surprise coin printing or wallet freezes.",
+          "Active swings today (-18.4% in 24h) — don't spend more than you're comfortable seeing fluctuate."
+        ],
+        "flags": {
+          "red": [],
+          "yellow": [
+            "choppy_mood"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "Tokenized Gold",
+      "raw": {
+        "address": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+        "symbol": "PAXG",
+        "name": "PAX Gold",
+        "decimals": 6,
+        "coingeckoId": "pax-gold",
+        "imageUrl": "https://coin-images.coingecko.com/coins/images/9519/large/asset-paxg.png?1785284785",
+        "priceUsd": 3767.8440389689,
+        "reserveUsd": 103224.4331474888,
+        "volume24hUsd": 434730.14463529,
+        "priceChange24h": 2.82,
+        "poolCreatedAt": "2026-06-25T13:27:33Z",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "isHoneypot": "unknown",
+        "holdersCount": 1709,
+        "top10HolderPct": 93.4247,
+        "buys24h": 1074,
+        "sells24h": 2029,
+        "gtScore": 59.064935064935064,
+        "gtVerified": true
+      },
+      "report": {
+        "address": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+        "symbol": "PAXG",
+        "name": "PAX Gold",
+        "priceUsd": 3767.8440389689,
+        "reserveUsd": 103224.4331474888,
+        "volume24hUsd": 434730.14463529,
+        "priceChange24h": 2.82,
+        "ageDays": 162.6,
+        "ageLabel": "5 months old",
+        "gtScore": 59,
+        "holdersCount": 1709,
+        "top10HolderPct": 93.4247,
+        "verdict": {
+          "color": "yellow",
+          "badge": "YELLOW · Heads Up",
+          "shortTitle": "Heads Up",
+          "summary": "PAX Gold (PAXG) looks tradeable for small amounts, but has 1 thing worth noticing first."
+        },
+        "cards": [
+          {
+            "id": "cashout",
+            "question": "Can you cash out easily?",
+            "status": "yellow",
+            "headline": "Fine for small amounts",
+            "detail": "About $103K is available to trade. Stick to smaller everyday amounts to avoid price slippage."
+          },
+          {
+            "id": "age",
+            "question": "How old is this coin?",
+            "status": "green",
+            "headline": "Established (5 months old)",
+            "detail": "Actively traded on Solana for 5 months, well past the risky launch window."
+          },
+          {
+            "id": "control",
+            "question": "Can the creator print or freeze it?",
+            "status": "green",
+            "headline": "Managed by regulated issuer",
+            "detail": "PAX Gold is backed by real-world reserves, so its regulated issuer retains standard minting and compliance controls."
+          },
+          {
+            "id": "mood",
+            "question": "Are people mostly buying or selling today?",
+            "status": "green",
+            "headline": "Steady price · normal everyday flow",
+            "detail": "1,074 buys and 2,029 sells in the last 24 hours ($435K traded)."
+          }
+        ],
+        "bullets": [
+          "Medium trading pool ($103K) — fine for small purchases, risky for large orders.",
+          "Proven track record: actively trading on Solana for 5 months.",
+          "Standard for PAXG: regulated issuer controls minting to keep 1:1 asset backing.",
+          "Healthy daily activity: 1,074 buys and 2,029 sells in the past 24 hours."
+        ],
+        "flags": {
+          "red": [],
+          "yellow": [
+            "moderate_liquidity"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "Community Meme",
+      "raw": {
+        "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "symbol": "Bonk",
+        "name": "Bonk",
+        "decimals": 5,
+        "coingeckoId": "bonk",
+        "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+        "priceUsd": 0.000001717643834,
+        "reserveUsd": 1245535.0511163576,
+        "volume24hUsd": 1315342.07080346,
+        "priceChange24h": -16.09,
+        "poolCreatedAt": "2026-05-01T00:00:04Z",
+        "mintAuthority": "no",
+        "freezeAuthority": "no",
+        "isHoneypot": "unknown",
+        "holdersCount": 1015155,
+        "top10HolderPct": 40.7394,
+        "buys24h": 12046,
+        "sells24h": 13766,
+        "gtScore": 59.55863636363637,
+        "gtVerified": true
+      },
+      "report": {
+        "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "symbol": "BONK",
+        "name": "Bonk",
+        "priceUsd": 0.000001717643834,
+        "reserveUsd": 1245535.0511163576,
+        "volume24hUsd": 1315342.07080346,
+        "priceChange24h": -16.09,
+        "ageDays": 218.1,
+        "ageLabel": "7 months old",
+        "gtScore": 60,
+        "holdersCount": 1015155,
+        "top10HolderPct": 40.7394,
+        "verdict": {
+          "color": "yellow",
+          "badge": "YELLOW · Heads Up",
+          "shortTitle": "Heads Up",
+          "summary": "Bonk (BONK) looks tradeable for small amounts, but has 1 thing worth noticing first."
+        },
+        "cards": [
+          {
+            "id": "cashout",
+            "question": "Can you cash out easily?",
+            "status": "green",
+            "headline": "Yes — very easy to buy or sell",
+            "detail": "Over $1.2M sits ready for instant trades, so everyday amounts go through smoothly."
+          },
+          {
+            "id": "age",
+            "question": "How old is this coin?",
+            "status": "green",
+            "headline": "Established (7 months old)",
+            "detail": "Actively traded on Solana for 7 months, well past the risky launch window."
+          },
+          {
+            "id": "control",
+            "question": "Can the creator print or freeze it?",
+            "status": "green",
+            "headline": "No — supply & wallets are locked",
+            "detail": "The creator gave up both printing and freezing keys, so nobody can secretly print extra coins or lock your wallet."
+          },
+          {
+            "id": "mood",
+            "question": "Are people mostly buying or selling today?",
+            "status": "yellow",
+            "headline": "Bumpy — moving fast today",
+            "detail": "12,046 buys vs 13,766 sells today (-16.1% over 24h)."
+          }
+        ],
+        "bullets": [
+          "Easy to exit: $1.2M in active trading liquidity means smooth swaps.",
+          "Proven track record: actively trading on Solana for 7 months.",
+          "Creator keys are permanently turned off — no surprise coin printing or wallet freezes.",
+          "Active swings today (-16.1% in 24h) — don't spend more than you're comfortable seeing fluctuate."
+        ],
+        "flags": {
+          "red": [],
+          "yellow": [
+            "choppy_mood"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "Brand-New Launch",
+      "raw": {
+        "address": "5CgjAx96EV5FXTTQST3LxmPV2ZFyPmxH4h1zHSmvFnHK",
+        "symbol": "bro",
+        "name": "brohowtheFUCKDOBITCOINSWORK",
+        "decimals": 6,
+        "coingeckoId": null,
+        "imageUrl": null,
+        "priceUsd": 0.00001969584972,
+        "reserveUsd": 5522.316950346972,
+        "volume24hUsd": 9632.4899323198,
+        "priceChange24h": -80.82,
+        "poolCreatedAt": "2026-12-05T03:11:26Z",
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "isHoneypot": "unknown",
+        "holdersCount": null,
+        "top10HolderPct": null,
+        "buys24h": 306,
+        "sells24h": 355,
+        "gtScore": null,
+        "gtVerified": false
+      },
+      "report": {
+        "address": "5CgjAx96EV5FXTTQST3LxmPV2ZFyPmxH4h1zHSmvFnHK",
+        "symbol": "BRO",
+        "name": "brohowtheFUCKDOBITCOINSWORK",
+        "priceUsd": 0.00001969584972,
+        "reserveUsd": 5522.316950346972,
+        "volume24hUsd": 9632.4899323198,
+        "priceChange24h": -80.82,
+        "ageDays": 0,
+        "ageLabel": "1 hour old",
+        "gtScore": null,
+        "holdersCount": null,
+        "top10HolderPct": null,
+        "verdict": {
+          "color": "red",
+          "badge": "RED · Risky — Think Twice",
+          "shortTitle": "Risky — Think Twice",
+          "summary": "brohowtheFUCKDOBITCOINSWORK (BRO) triggered 3 major warnings. Be extra careful before swapping real money into it."
+        },
+        "cards": [
+          {
+            "id": "cashout",
+            "question": "Can you cash out easily?",
+            "status": "red",
+            "headline": "Hard to sell cleanly",
+            "detail": "Only $6K sits in the main trading pool. Trying to cash out could lose a big chunk of value."
+          },
+          {
+            "id": "age",
+            "question": "How old is this coin?",
+            "status": "red",
+            "headline": "Brand new (1 hour old)",
+            "detail": "Launched just 1 hour ago. Brand-new coins carry the highest risk of sudden drops or rug pulls."
+          },
+          {
+            "id": "control",
+            "question": "Can the creator print or freeze it?",
+            "status": "yellow",
+            "headline": "Permissions not fully verified",
+            "detail": "On-chain authority metadata wasn't reported yet. Stick to tiny amounts until verified."
+          },
+          {
+            "id": "mood",
+            "question": "Are people mostly buying or selling today?",
+            "status": "red",
+            "headline": "Heavy selling pressure today",
+            "detail": "54% of recent trades (355 sells vs 306 buys) are exits, with price -80.8% in 24h."
+          }
+        ],
+        "bullets": [
+          "Very shallow trading pool ($6K). You could lose value just trying to sell.",
+          "Brand-new launch (1 hour ago) — most newly launched coins drop sharply within days.",
+          "Heavy selling right now (54% sells) — prices can fall further quickly."
+        ],
+        "flags": {
+          "red": [
+            "thin_liquidity",
+            "brand_new",
+            "heavy_selling"
+          ],
+          "yellow": [
+            "unknown_control"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "action",
+  "icon": "https://ngrey9.github.io/nhannt-studio/demos/payany-solana/icon.svg",
+  "title": "Pay Saigon Specialty Coffee · 185,000 ₫",
+  "description": "2x Phin Sua Da & Croissant · Table 4 — Settle in any Solana token at live CoinGecko API rates.",
+  "label": "Pay with JUP",
+  "links": {
+    "actions": [
+      {
+        "type": "transaction",
+        "label": "Pay with JUP",
+        "href": "/api/actions/pay?currency=VND&amount=185000&mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      },
+      {
+        "type": "transaction",
+        "label": "Pay with USDC",
+        "href": "/api/actions/pay?currency=VND&amount=185000&mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+    ]
+  }
+}

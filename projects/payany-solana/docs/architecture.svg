@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="45%" stop-color="#FAF9F6"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Daylight Cream Canvas -->
+  <rect width="1200" height="680" rx="24" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <rect x="40" y="28" width="44" height="44" rx="13" fill="#059669"/>
+  <path d="M53 46C53 42.1 56.1 39 60 39H68C71.9 39 75 42.1 75 46C75 49.9 71.9 53 68 53H60V61C60 62.7 58.7 64 57 64H55.5C54.1 64 53 62.9 53 61.5V46Z" fill="#FFFFFF"/>
+  <circle cx="71" cy="59" r="6" fill="#ECFDF5"/>
+  <path d="M68.2 59.1L70.1 61L73.9 57.1" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <text x="98" y="49" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.6">PayAny Architecture</text>
+  <text x="98" y="70" font-size="13.5" font-weight="600" fill="#475569">Local-Currency Solana Pay Checkout + Plain-English Pre-Swap Safety Engine (100% Keyless ESM)</text>
+
+  <!-- Attribution Pill -->
+  <rect x="944" y="34" width="216" height="34" rx="17" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <circle cx="964" cy="51" r="4.5" fill="#059669"/>
+  <text x="977" y="55.5" font-size="13" font-weight="700" fill="#065F46">Data by CoinGecko API</text>
+
+  <!-- COLUMN 1: CONSUMER & MERCHANT INPUTS -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="108" width="262" height="236" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  </g>
+  <rect x="58" y="126" width="118" height="24" rx="12" fill="#ECFDF5"/>
+  <text x="70" y="142" font-size="11.5" font-weight="800" fill="#059669">1 · MERCHANT POS</text>
+  <text x="58" y="176" font-size="17" font-weight="800" fill="#0F172A">Local Bill Request</text>
+  <text x="58" y="200" font-size="12.5" font-weight="600" fill="#475569">10 Real Global Currencies:</text>
+  <text x="58" y="220" font-size="12.5" font-weight="700" fill="#0F172A">EUR · GBP · CAD · AUD · MYR</text>
+  <text x="58" y="238" font-size="12.5" font-weight="700" fill="#0F172A">NGN · PHP · VND · JPY · USD</text>
+  <rect x="58" y="256" width="226" height="68" rx="12" fill="#FAF9F6" stroke="#E2E8F0"/>
+  <text x="70" y="278" font-size="12" font-weight="700" fill="#0F172A">Saigon Coffee · 185,000 ₫</text>
+  <text x="70" y="297" font-size="11.5" font-weight="600" fill="#64748B">Wallet + Memo + Reference Key</text>
+  <text x="70" y="314" font-size="11.5" font-weight="700" fill="#059669">1-Tap #pay= Checkout Link</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="370" width="262" height="246" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  </g>
+  <rect x="58" y="388" width="142" height="24" rx="12" fill="#FFFBEB"/>
+  <text x="70" y="404" font-size="11.5" font-weight="800" fill="#D97706">2 · LIVE DATA APIS</text>
+  <text x="58" y="438" font-size="16" font-weight="800" fill="#0F172A">CoinGecko Public v3</text>
+  <text x="58" y="458" font-size="11.5" font-weight="600" fill="#475569">/simple/price · 10 tokens × 10 FX</text>
+  <text x="58" y="475" font-size="11.5" font-weight="600" fill="#475569">+ 24h local-currency volatility</text>
+  <line x1="58" y1="492" x2="284" y2="492" stroke="#E2E8F0"/>
+  <text x="58" y="514" font-size="16" font-weight="800" fill="#0F172A">GeckoTerminal Solana v2</text>
+  <text x="58" y="534" font-size="11.5" font-weight="600" fill="#475569">/tokens/multi + /tokens/{mint}/info</text>
+  <text x="58" y="551" font-size="11.5" font-weight="600" fill="#475569">DEX reserves, pool age, buys/sells,</text>
+  <text x="58" y="568" font-size="11.5" font-weight="600" fill="#475569">mint &amp; freeze authority, honeypot</text>
+  <text x="58" y="596" font-size="11" font-weight="700" fill="#059669">Keyless default · Optional session BYOK</text>
+
+  <!-- COLUMN 2: ZERO-DEPENDENCY CORE ENGINE -->
+  <g filter="url(#shadow)">
+    <rect x="358" y="108" width="448" height="508" rx="22" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  </g>
+  <rect x="380" y="128" width="234" height="26" rx="13" fill="#059669"/>
+  <text x="394" y="145.5" font-size="12" font-weight="800" fill="#FFFFFF">SHARED ZERO-DEP core/ ENGINE (ESM)</text>
+  <text x="380" y="176" font-size="13" font-weight="600" fill="#475569">Identical modules run in Node >=20 tests &amp; browser UI</text>
+
+  <!-- Module 1 -->
+  <rect x="380" y="194" width="404" height="90" rx="14" fill="#FAF9F6" stroke="#E2E8F0"/>
+  <text x="396" y="218" font-size="14.5" font-weight="800" fill="#0F172A">quote-engine.mjs — Multi-Currency FX &amp; Cushion</text>
+  <text x="396" y="239" font-size="12" font-weight="600" fill="#475569">• 10 canonical Solana tokens + ANY custom SPL mint address</text>
+  <text x="396" y="257" font-size="12" font-weight="600" fill="#475569">• Dynamic DEX liquidity slippage cushion (0% SOL/USDC → tiered)</text>
+  <text x="396" y="275" font-size="12" font-weight="600" fill="#059669">• Guarantees merchant receives 100% of local-currency value</text>
+
+  <!-- Module 2 -->
+  <rect x="380" y="298" width="404" height="90" rx="14" fill="#FAF9F6" stroke="#E2E8F0"/>
+  <text x="396" y="322" font-size="14.5" font-weight="800" fill="#0F172A">solana-pay.mjs — Transfer URIs, Links &amp; Blinks</text>
+  <text x="396" y="343" font-size="12" font-weight="600" fill="#475569">• Spec-compliant solana:&lt;recipient&gt;?amount=&amp;spl-token=&amp;reference=</text>
+  <text x="396" y="361" font-size="12" font-weight="600" fill="#475569">• Base58 32-byte key validation &amp; deterministic receipt reference</text>
+  <text x="396" y="379" font-size="12" font-weight="600" fill="#059669">• #pay=&lt;base64url&gt; 1-tap checkout link + Solana Actions JSON</text>
+
+  <!-- Module 3 -->
+  <rect x="380" y="402" width="404" height="90" rx="14" fill="#FAF9F6" stroke="#E2E8F0"/>
+  <text x="396" y="426" font-size="14.5" font-weight="800" fill="#0F172A">qr-svg.mjs — Pure ISO/IEC 18004 QR SVG Encoder</text>
+  <text x="396" y="447" font-size="12" font-weight="600" fill="#475569">• Versions 1–14, Byte mode, GF(256) Reed-Solomon, 8-mask scoring</text>
+  <text x="396" y="465" font-size="12" font-weight="600" fill="#475569">• Crisp inline vector SVG — zero external image API or dependencies</text>
+  <text x="396" y="483" font-size="12" font-weight="600" fill="#059669">• Verified bit-for-bit decodable via OpenCV QRCodeDetector</text>
+
+  <!-- Module 4 -->
+  <rect x="380" y="506" width="404" height="92" rx="14" fill="#FAF9F6" stroke="#E2E8F0"/>
+  <text x="396" y="530" font-size="14.5" font-weight="800" fill="#0F172A">plain-check.mjs — "Is This Coin Safe?" Translator</text>
+  <text x="396" y="551" font-size="12" font-weight="600" fill="#475569">• Converts reserves, pool age, mint/freeze keys &amp; 24h flow into</text>
+  <text x="396" y="569" font-size="12" font-weight="700" fill="#059669">  GREEN · Looks Good</text>
+  <text x="526" y="569" font-size="12" font-weight="700" fill="#D97706">YELLOW · Heads Up</text>
+  <text x="652" y="569" font-size="12" font-weight="700" fill="#DC2626">RED · Think Twice</text>
+  <text x="396" y="587" font-size="12" font-weight="600" fill="#475569">• 4 human-readable Q&amp;A cards — zero DeFi jargon</text>
+
+  <!-- COLUMN 3: CONSUMER SURFACES -->
+  <g filter="url(#shadow)">
+    <rect x="862" y="108" width="298" height="242" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  </g>
+  <rect x="880" y="126" width="166" height="24" rx="12" fill="#0F172A"/>
+  <text x="893" y="142" font-size="11.5" font-weight="800" fill="#FFFFFF">3 · CUSTOMER CHECKOUT</text>
+  <text x="880" y="176" font-size="17" font-weight="800" fill="#0F172A">Apple-Pay Simple UX</text>
+  <text x="880" y="201" font-size="12.5" font-weight="600" fill="#475569">• Scan SVG QR in Phantom / Solflare</text>
+  <text x="880" y="222" font-size="12.5" font-weight="600" fill="#475569">• Open shared 1-tap WhatsApp link</text>
+  <text x="880" y="243" font-size="12.5" font-weight="600" fill="#475569">• Solana Blink card (actions.json)</text>
+  <text x="880" y="264" font-size="12.5" font-weight="600" fill="#475569">• Downloadable PNG / Print Receipt</text>
+  <rect x="880" y="282" width="262" height="50" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="894" y="303" font-size="12" font-weight="800" fill="#065F46">&lt; 50ms Snapshot First Paint</text>
+  <text x="894" y="320" font-size="11.5" font-weight="600" fill="#047857">+ Auto Live Refresh + Installable PWA</text>
+
+  <g filter="url(#shadow)">
+    <rect x="862" y="374" width="298" height="242" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  </g>
+  <rect x="880" y="392" width="176" height="24" rx="12" fill="#ECFDF5"/>
+  <text x="893" y="408" font-size="11.5" font-weight="800" fill="#059669">4 · PRE-SWAP GUARDRAIL</text>
+  <text x="880" y="442" font-size="17" font-weight="800" fill="#0F172A">Plain-English Coin Check</text>
+  <text x="880" y="468" font-size="12.5" font-weight="600" fill="#475569">• Can you cash out easily?</text>
+  <text x="880" y="489" font-size="12.5" font-weight="600" fill="#475569">• How old is this coin?</text>
+  <text x="880" y="510" font-size="12.5" font-weight="600" fill="#475569">• Can the creator print or freeze it?</text>
+  <text x="880" y="531" font-size="12.5" font-weight="600" fill="#475569">• Are people buying or selling today?</text>
+  <rect x="880" y="550" width="262" height="48" rx="12" fill="#FAF9F6" stroke="#E2E8F0"/>
+  <text x="894" y="571" font-size="12" font-weight="800" fill="#0F172A">1-Tap Handoff to Checkout →</text>
+  <text x="894" y="587" font-size="11.5" font-weight="600" fill="#64748B">Inspect any token, then pay with it</text>
+
+  <!-- FLOW ARROWS -->
+  <path d="M 302 226 L 354 226" stroke="#059669" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 302 492 L 354 492" stroke="#059669" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 806 286 L 858 242" stroke="#059669" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 806 544 L 858 510" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arrowSlate)"/>
+
+  <!-- Footer Strip -->
+  <text x="40" y="652" font-size="12" font-weight="600" fill="#64748B">PayAny · Built for Long Tail: Consumer Apps with CoinGecko Data · 100% Keyless · Open Source</text>
+  <text x="1160" y="652" text-anchor="end" font-size="12" font-weight="700" fill="#059669">coingecko.com/en/api</text>
+</svg>
