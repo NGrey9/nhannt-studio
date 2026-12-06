@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Lumière — Interactive 3D Sculptural Alabaster &amp; Brass Chandelier Configurator</title>
+  <meta name="description" content="Bespoke Three.js r170 3D interactive luminaire configurator for European architectural lighting ateliers — real-time dimmer, Kelvin warmth, finish swatches, exploded trade spec view, and daylight/evening gallery lighting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #110F0D;
+      --surface: rgba(20, 17, 14, 0.72);
+      --surface-solid: #171411;
+      --ink: #F5EFE6;
+      --muted: rgba(245, 239, 230, 0.68);
+      --faint: rgba(245, 239, 230, 0.42);
+      --line: rgba(214, 178, 114, 0.22);
+      --line-soft: rgba(245, 239, 230, 0.12);
+      --accent: #D6B272;
+      --accent-warm: #F4C98B;
+      --btn-bg: rgba(255, 248, 236, 0.06);
+      --btn-hover: rgba(214, 178, 114, 0.18);
+      --scrim: linear-gradient(90deg, rgba(14,12,10,0.82) 0%, rgba(14,12,10,0.34) 36%, rgba(14,12,10,0.0) 64%);
+    }
+
+    body.daylight {
+      --bg: #EAE3D7;
+      --surface: rgba(246, 241, 233, 0.80);
+      --surface-solid: #F3EDE3;
+      --ink: #1D1915;
+      --muted: rgba(29, 25, 21, 0.68);
+      --faint: rgba(29, 25, 21, 0.48);
+      --line: rgba(138, 104, 52, 0.28);
+      --line-soft: rgba(29, 25, 21, 0.12);
+      --accent: #8A6430;
+      --accent-warm: #B28542;
+      --btn-bg: rgba(29, 25, 21, 0.05);
+      --btn-hover: rgba(138, 100, 48, 0.14);
+      --scrim: linear-gradient(90deg, rgba(234,227,215,0.86) 0%, rgba(234,227,215,0.35) 35%, rgba(234,227,215,0.0) 62%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    #stage-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: var(--scrim);
+      transition: background 0.55s ease;
+    }
+
+    /* Top Minimal Architectural Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      pointer-events: none;
+    }
+    .brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent);
+      background: var(--btn-hover);
+    }
+    .pill-btn.primary {
+      background: var(--accent);
+      color: #15120E;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+    body.daylight .pill-btn.primary { color: #FAF6EE; }
+    .pill-btn.primary:hover { filter: brightness(1.08); }
+
+    /* Left Architectural Editorial Column */
+    .left-rail {
+      position: fixed;
+      top: 90px;
+      left: 32px;
+      bottom: 28px;
+      width: min(360px, calc(100vw - 48px));
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      pointer-events: auto;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kicker::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 3.8vw, 50px);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent-warm);
+    }
+    body.daylight h1 em { color: var(--accent); }
+    .lead {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 330px;
+    }
+
+    /* Architectural Spec Readout Strip */
+    .spec-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 340px;
+    }
+    .spec-cell {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .spec-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Bottom Left Camera Presets */
+    .cam-presets {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .cam-btn {
+      appearance: none;
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      white-space: nowrap;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: var(--btn-hover);
+    }
+
+    /* Right Floating Architectural Configurator Dock */
+    .config-dock {
+      position: fixed;
+      top: 86px;
+      right: 32px;
+      width: 318px;
+      max-height: calc(100vh - 116px);
+      overflow-y: auto;
+      z-index: 10;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+    body.daylight .config-dock {
+      box-shadow: 0 20px 50px rgba(45, 34, 20, 0.12);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .section-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    /* Segmented Tabs */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--btn-bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--line-soft);
+    }
+    .seg-group.three { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: var(--btn-hover);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    /* Finish Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .swatch-card {
+      appearance: none;
+      border: 1px solid var(--line-soft);
+      background: var(--btn-bg);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .swatch-card:hover { border-color: var(--line); }
+    .swatch-card.active {
+      border-color: var(--accent);
+      background: var(--btn-hover);
+    }
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .swatch-name {
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .swatch-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--faint);
+      display: block;
+    }
+
+    /* Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--line-soft);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface-solid);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.14); }
+
+    .divider {
+      height: 1px;
+      background: var(--line-soft);
+    }
+
+    /* Studio Credit Footnote */
+    .dock-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .dock-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .dock-footer a:hover { text-decoration: underline; }
+
+    /* Spec Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 7, 6, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(500px, 100%);
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      color: var(--ink);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+    .modal-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+    }
+    .spec-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .spec-table td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+    }
+    .spec-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 12px 14px; gap: 8px; }
+      .brand-mark { font-size: 15px; letter-spacing: 0.1em; white-space: nowrap; }
+      .brand-sub { display: none; }
+      .pill-btn { padding: 6px 10px; font-size: 9px; letter-spacing: 0.06em; white-space: nowrap; }
+      .left-rail {
+        top: 56px;
+        left: 14px;
+        bottom: auto;
+        width: calc(100vw - 28px);
+      }
+      .kicker, .lead, .spec-grid { display: none; }
+      h1 { font-size: 26px; margin-bottom: 8px; }
+      .cam-presets { flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+      .cam-btn { font-size: 8.5px; padding: 5px 8px; }
+      .config-dock {
+        top: auto;
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 37vh;
+        padding: 14px;
+        gap: 11px;
+      }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .brand-mark { font-size: 13.5px; letter-spacing: 0.08em; }
+      .top-actions { gap: 6px; }
+      .pill-btn { padding: 6px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Atelier Lumière</div>
+      <div class="brand-sub">Bespoke Architectural Lighting · 3D Trade Studio</div>
+    </div>
+    <div class="top-actions">
+      <button id="room-mode-btn" class="pill-btn" type="button" title="Toggle Gallery Evening and Natural Daylight">
+        <span id="room-mode-dot">☾</span> <span id="room-mode-label">Evening<span class="hide-sm"> Gallery</span></span>
+      </button>
+      <button id="spec-open-btn" class="pill-btn primary" type="button"><span class="hide-sm">Trade </span>Spec<span class="hide-sm"> Sheet</span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker">Sculptural Alabaster &amp; Cast Metalwork</div>
+      <h1>Facet <em>Alabaster</em><br>Chandelier N° 08</h1>
+      <p class="lead">
+        Hand-carved veined Spanish alabaster blades suspended in precision cast metalwork. Orbit 360°, test real architectural finishes, dim from gallery daylight to 2200K candlelight, or inspect the exploded assembly.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <span class="spec-label">Diameter</span>
+          <span class="spec-val" id="readout-dia">Ø 1180 mm</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Luminous</span>
+          <span class="spec-val" id="readout-lumen">2,880 lm</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Drop Height</span>
+          <span class="spec-val" id="readout-drop">920 mm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="hero" type="button">3/4 Gallery</button>
+      <button class="cam-btn" data-cam="under" type="button">Under Canopy</button>
+      <button class="cam-btn" data-cam="macro" type="button">Alabaster Macro</button>
+      <button class="cam-btn" data-cam="profile" type="button">Elevation</button>
+    </div>
+  </aside>
+
+  <section class="config-dock" aria-label="Luminaire 3D Configurator">
+    <div>
+      <div class="section-head">
+        <span class="section-title">Architectural Tier</span>
+        <span class="section-val" id="tier-readout">Single · 12 Blades</span>
+      </div>
+      <div class="seg-group" id="tier-group">
+        <button class="seg-btn active" data-tier="single" type="button">12-Arm Ring</button>
+        <button class="seg-btn" data-tier="double" type="button">18-Arm 2-Tier</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Studio Finish</span>
+        <span class="section-val" id="finish-readout">Satin Brass</span>
+      </div>
+      <div class="swatch-grid" id="finish-grid">
+        <button class="swatch-card active" data-finish="brass" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#F0D69A,#A67E3B)"></span>
+          <span><span class="swatch-name">Satin Brass</span><span class="swatch-sub">Brushed Cast</span></span>
+        </button>
+        <button class="swatch-card" data-finish="bronze" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#665547,#211A15)"></span>
+          <span><span class="swatch-name">Dark Bronze</span><span class="swatch-sub">Hand Patinated</span></span>
+        </button>
+        <button class="swatch-card" data-finish="silver" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#F1EFEA,#98948D)"></span>
+          <span><span class="swatch-name">Silver Leaf</span><span class="swatch-sub">Antique Gilded</span></span>
+        </button>
+        <button class="swatch-card" data-finish="plaster" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#F7F3EA,#CBC3B6)"></span>
+          <span><span class="swatch-name">Chalk Plaster</span><span class="swatch-sub">Hand-Cast Mineral</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Architectural Dimmer</span>
+        <span class="section-val" id="dimmer-readout">82%</span>
+      </div>
+      <input id="dimmer-slider" type="range" min="0" max="100" value="82" aria-label="Dimmer intensity">
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Color Temperature</span>
+        <span class="section-val" id="kelvin-readout">2700K Warm</span>
+      </div>
+      <div class="seg-group three" id="kelvin-group">
+        <button class="seg-btn" data-kelvin="2200" type="button">2200K</button>
+        <button class="seg-btn active" data-kelvin="2700" type="button">2700K</button>
+        <button class="seg-btn" data-kelvin="3000" type="button">3000K</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Suspension Drop</span>
+        <span class="section-val" id="drop-slider-readout">920 mm</span>
+      </div>
+      <input id="drop-slider" type="range" min="600" max="1400" step="20" value="920" aria-label="Suspension rod drop">
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Exploded Trade Assembly</span>
+        <span class="section-val" id="explode-readout">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="Exploded assembly">
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Three.js r170 · PBR Alabaster</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">By NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <!-- Live Architectural Trade Specification Sheet Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-modal-title">
+    <div class="modal-card">
+      <h2 id="spec-modal-title">Architectural Trade Specification</h2>
+      <p class="modal-sub">Live configuration exported directly from the 3D WebGL stage for interior designers &amp; hospitality specifiers.</p>
+      <table class="spec-table">
+        <tr><td>Fixture Model</td><td id="m-model">Facet Alabaster Ring (12-Arm)</td></tr>
+        <tr><td>Metalwork / Body Finish</td><td id="m-finish">Satin Brushed Brass</td></tr>
+        <tr><td>Diffuser Material</td><td>Hand-Honed Veined Spanish Alabaster</td></tr>
+        <tr><td>Dimensions</td><td id="m-dims">Ø 1180 mm × Drop 920 mm</td></tr>
+        <tr><td>Light Engine</td><td id="m-light">12 × 4W LED · 2700K · CRI 97 · DALI/0–10V</td></tr>
+        <tr><td>Dimmer Preview</td><td id="m-dim">82% (2,360 lm active)</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button id="spec-close-btn" class="pill-btn" type="button">Close</button>
+        <a id="spec-enquire-btn" class="pill-btn primary" href="mailto:nguyennhanqng123@gmail.com?subject=Bespoke%203D%20Luminaire%20Configurator%20Enquiry">Request Custom 3D Studio</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // PROCEDURAL STUDIO PBR TEXTURES (SPANISH ALABASTER, BRUSHED METAL, PLASTER)
+    // =========================================================================
+    function createAlabasterTextures() {
+      const size = 512;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+
+      // Warm milky honey-ivory alabaster base
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#FAF3E4');
+      grad.addColorStop(0.45, '#F0E3CA');
+      grad.addColorStop(1, '#E6D4B6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Soft cloudy mineral pockets
+      for (let i = 0; i < 48; i++) {
+        const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * size;
+        const y = (Math.sin(i * 78.233) * 43758.5453 % 1 + 1) % 1 * size;
+        const r = 35 + (i % 7) * 18;
+        const rg = ctx.createRadialGradient(x, y, 2, x, y, r);
+        rg.addColorStop(0, i % 2 === 0 ? 'rgba(255,250,240,0.34)' : 'rgba(205,176,138,0.22)');
+        rg.addColorStop(1, 'rgba(240,226,202,0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Delicate translucent caramel/taupe mineral veins
+      ctx.lineCap = 'round';
+      for (let v = 0; v < 16; v++) {
+        ctx.beginPath();
+        let x = (v / 16) * size;
+        let y = 0;
+        ctx.moveTo(x, y);
+        for (let step = 0; step <= 24; step++) {
+          y = (step / 24) * size;
+          x += Math.sin(step * 0.45 + v * 1.7) * 14 + Math.cos(step * 0.9 - v) * 6;
+          ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = v % 3 === 0 ? 'rgba(176, 141, 98, 0.28)' : 'rgba(255, 252, 245, 0.42)';
+        ctx.lineWidth = v % 3 === 0 ? 1.8 : 3.2;
+        ctx.stroke();
+      }
+
+      const map = new THREE.CanvasTexture(c);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+
+      // Subtle honed stone roughness variation
+      const rc = document.createElement('canvas');
+      rc.width = 256; rc.height = 256;
+      const rctx = rc.getContext('2d');
+      rctx.fillStyle = '#5c5c5c';
+      rctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 600; i++) {
+        const x = (i * 53) % 256;
+        const y = (i * 97) % 256;
+        const g = 70 + (i % 55);
+        rctx.fillStyle = `rgb(${g},${g},${g})`;
+        rctx.fillRect(x, y, 4, 4);
+      }
+      const roughMap = new THREE.CanvasTexture(rc);
+      roughMap.wrapS = roughMap.wrapT = THREE.RepeatWrapping;
+      return { map, roughMap };
+    }
+
+    function createBrushedMetalTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y++) {
+        const v = 112 + Math.floor(Math.sin(y * 1.37) * 14 + ((y * 17) % 20));
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(0, y, 512, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 4);
+      return tex;
+    }
+
+    function createPlasterTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#EAE3D6';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 4200; i++) {
+        const x = (Math.sin(i * 19.19) * 10000 % 1 + 1) % 1 * 512;
+        const y = (Math.cos(i * 41.73) * 10000 % 1 + 1) % 1 * 512;
+        const tone = 216 + (i % 28);
+        ctx.fillStyle = `rgba(${tone},${tone - 5},${tone - 14},0.35)`;
+        ctx.fillRect(x, y, 2 + (i % 3), 2 + (i % 3));
+      }
+      const map = new THREE.CanvasTexture(c);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(3, 3);
+      return map;
+    }
+
+    function createCeilingHaloTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(256, 256, 12, 256, 256, 256);
+      g.addColorStop(0.0, 'rgba(255, 224, 174, 0.72)');
+      g.addColorStop(0.28, 'rgba(248, 198, 132, 0.36)');
+      g.addColorStop(0.62, 'rgba(218, 162, 96, 0.10)');
+      g.addColorStop(1.0, 'rgba(218, 162, 96, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      // Subtle radial petal shadow spokes from the 12 arms
+      ctx.translate(256, 256);
+      for (let i = 0; i < 12; i++) {
+        ctx.save();
+        ctx.rotate((i / 12) * Math.PI * 2);
+        const lg = ctx.createLinearGradient(0, 0, 230, 0);
+        lg.addColorStop(0, 'rgba(255,240,210,0.0)');
+        lg.addColorStop(0.45, 'rgba(255,220,165,0.22)');
+        lg.addColorStop(1, 'rgba(255,220,165,0.0)');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.moveTo(22, -6);
+        ctx.lineTo(235, -24);
+        ctx.lineTo(235, 24);
+        ctx.lineTo(22, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // SCENE, RENDERER, PMREM & CALIBRATED BLOOM
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const bgCur = new THREE.Color('#110F0D');
+    const bgGoal = new THREE.Color('#110F0D');
+    scene.background = bgCur;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+    scene.environmentIntensity = 0.72;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    const isMobInit = window.innerWidth < 768;
+    camera.position.set(0.18, isMobInit ? 0.55 : 0.62, isMobInit ? 11.4 : 8.25);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 12.5;
+    controls.target.set(0.0, 0.15, 0.0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.26,
+      0.58,
+      0.86
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // =========================================================================
+    // ARCHITECTURAL GALLERY CYCLORAMA & CEILING MEDALLION
+    // =========================================================================
+    const roomUniforms = {
+      uTop: { value: new THREE.Color('#1C1814') },
+      uMid: { value: new THREE.Color('#13100E') },
+      uBot: { value: new THREE.Color('#0B0908') },
+      uGlowCol: { value: new THREE.Color('#F3BE78') },
+      uGlowAmt: { value: 0.26 },
+    };
+    const roomDome = new THREE.Mesh(
+      new THREE.SphereGeometry(28, 36, 24),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: roomUniforms,
+        vertexShader: `
+          varying vec3 vPos;
+          void main() {
+            vPos = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vPos;
+          uniform vec3 uTop;
+          uniform vec3 uMid;
+          uniform vec3 uBot;
+          uniform vec3 uGlowCol;
+          uniform float uGlowAmt;
+          void main() {
+            float y = vPos.y;
+            vec3 base = y > 0.0 ? mix(uMid, uTop, smoothstep(0.0, 0.85, y)) : mix(uMid, uBot, smoothstep(0.0, 0.85, -y));
+            float radialGlow = pow(max(0.0, 1.0 - abs(y - 0.15) * 1.45), 2.8);
+            vec3 col = base + uGlowCol * radialGlow * uGlowAmt;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    );
+    scene.add(roomDome);
+
+    // Architectural Recessed Plaster Ceiling Coffer & Light Halo
+    const ceilingGroup = new THREE.Group();
+    ceilingGroup.position.y = 3.05;
+    scene.add(ceilingGroup);
+
+    const plasterTex = createPlasterTexture();
+    const ceilingMat = new THREE.MeshStandardMaterial({
+      color: 0x241F1B,
+      map: plasterTex,
+      roughness: 0.92,
+      metalness: 0.02,
+    });
+    const ceilingDisc = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 0.08, 64), ceilingMat);
+    ceilingDisc.position.y = 0.04;
+    ceilingGroup.add(ceilingDisc);
+
+    // Architectural stepped ceiling molding ring
+    const moldingRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.045, 16, 84),
+      ceilingMat
+    );
+    moldingRing.rotation.x = Math.PI / 2;
+    moldingRing.position.y = -0.01;
+    ceilingGroup.add(moldingRing);
+
+    const haloMat = new THREE.MeshBasicMaterial({
+      map: createCeilingHaloTexture(),
+      color: 0xffd295,
+      transparent: true,
+      opacity: 0.65,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const ceilingHalo = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 7.2), haloMat);
+    ceilingHalo.rotation.x = Math.PI / 2;
+    ceilingHalo.position.y = -0.02;
+    ceilingGroup.add(ceilingHalo);
+
+    // Subtle Architectural Reference Floor Ring below (spatial scale anchor)
+    const floorRingMat = new THREE.MeshBasicMaterial({
+      color: 0xd6b272,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.DoubleSide,
+    });
+    const floorRing = new THREE.Mesh(new THREE.RingGeometry(1.78, 1.81, 96), floorRingMat);
+    floorRing.rotation.x = -Math.PI / 2;
+    floorRing.position.y = -2.25;
+    scene.add(floorRing);
+
+    // =========================================================================
+    // LIGHTING RIG
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0xf6ead5, 0x1a1510, 0.45);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.55);
+    keyLight.position.set(5.2, 4.5, 5.8);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd9c29e, 1.15);
+    rimLight.position.set(-5.8, 2.2, -4.5);
+    scene.add(rimLight);
+
+    const fixtureCoreLight = new THREE.PointLight(0xffcb88, 7.5, 14, 1.6);
+    fixtureCoreLight.position.set(0, 0.15, 0);
+    scene.add(fixtureCoreLight);
+
+    const lowerTierLight = new THREE.PointLight(0xffcb88, 0.0, 12, 1.6);
+    lowerTierLight.position.set(0, -0.78, 0);
+    scene.add(lowerTierLight);
+
+    // =========================================================================
+    // MATERIALS (METALWORK FINISHES + TRANSLUCENT VEINED ALABASTER + LED CORE)
+    // =========================================================================
+    const brushedTex = createBrushedMetalTexture();
+    const alabasterTex = createAlabasterTextures();
+
+    const FINISHES = {
+      brass: {
+        label: 'Satin Brass',
+        fullLabel: 'Satin Brushed Brass',
+        color: 0xd8b470,
+        roughness: 0.27,
+        metalness: 0.92,
+        bumpScale: 0.008,
+        usePlaster: false,
+      },
+      bronze: {
+        label: 'Dark Bronze',
+        fullLabel: 'Hand-Patinated Dark Bronze',
+        color: 0x3b2f26,
+        roughness: 0.36,
+        metalness: 0.86,
+        bumpScale: 0.012,
+        usePlaster: false,
+      },
+      silver: {
+        label: 'Silver Leaf',
+        fullLabel: 'Antique Gilded Silver Leaf',
+        color: 0xd6d3cc,
+        roughness: 0.24,
+        metalness: 0.90,
+        bumpScale: 0.015,
+        usePlaster: false,
+      },
+      plaster: {
+        label: 'Chalk Plaster',
+        fullLabel: 'Hand-Cast Chalk Mineral Plaster',
+        color: 0xeee7da,
+        roughness: 0.86,
+        metalness: 0.03,
+        bumpScale: 0.022,
+        usePlaster: true,
+      },
+    };
+
+    const KELVINS = {
+      2200: { label: '2200K Candle', color: new THREE.Color('#FF9F47'), emissive: new THREE.Color('#FF9234'), bulb: new THREE.Color('#FFD299') },
+      2700: { label: '2700K Warm',   color: new THREE.Color('#FFCA86'), emissive: new THREE.Color('#FFBD6B'), bulb: new THREE.Color('#FFF0D4') },
+      3000: { label: '3000K Gallery',color: new THREE.Color('#FFE4BE'), emissive: new THREE.Color('#FFDCAC'), bulb: new THREE.Color('#FFFBF0') },
+    };
+
+    const metalMat = new THREE.MeshStandardMaterial({
+      color: FINISHES.brass.color,
+      roughness: FINISHES.brass.roughness,
+      metalness: FINISHES.brass.metalness,
+      bumpMap: brushedTex,
+      bumpScale: 0.008,
+    });
+
+    const accentTrimMat = new THREE.MeshStandardMaterial({
+      color: 0xe3c283,
+      roughness: 0.22,
+      metalness: 0.94,
+      bumpMap: brushedTex,
+      bumpScale: 0.004,
+    });
+
+    const alabasterMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf7efe0,
+      map: alabasterTex.map,
+      roughnessMap: alabasterTex.roughMap,
+      roughness: 0.34,
+      metalness: 0.0,
+      transmission: 0.28,
+      thickness: 0.42,
+      ior: 1.53,
+      clearcoat: 0.25,
+      clearcoatRoughness: 0.38,
+      emissive: new THREE.Color('#FFBD6B'),
+      emissiveMap: alabasterTex.map,
+      emissiveIntensity: 0.92,
+    });
+
+    const filamentMat = new THREE.MeshStandardMaterial({
+      color: 0xfff3de,
+      emissive: new THREE.Color('#FFE2B3'),
+      emissiveIntensity: 2.35,
+      roughness: 0.2,
+    });
+
+    // =========================================================================
+    // PROCEDURAL SCULPTURAL FACETED ALABASTER CHANDELIER ASSEMBLY
+    // =========================================================================
+    const chandelierRoot = new THREE.Group();
+    scene.add(chandelierRoot);
+
+    // Track explodable architectural subassemblies
+    const explodeParts = [];
+    function regExplode(obj, dx, dy, dz) {
+      explodeParts.push({ obj, base: obj.position.clone(), delta: new THREE.Vector3(dx, dy, dz) });
+    }
+
+    // 1) Stepped Ceiling Rose Canopy (at y = 3.05)
+    const canopyGroup = new THREE.Group();
+    canopyGroup.position.y = 3.01;
+    chandelierRoot.add(canopyGroup);
+    const canopyPts = [
+      new THREE.Vector2(0.0, 0.04),
+      new THREE.Vector2(0.36, 0.04),
+      new THREE.Vector2(0.36, 0.0),
+      new THREE.Vector2(0.30, -0.025),
+      new THREE.Vector2(0.28, -0.075),
+      new THREE.Vector2(0.14, -0.105),
+      new THREE.Vector2(0.07, -0.155),
+      new THREE.Vector2(0.036, -0.18),
+    ];
+    const canopyMesh = new THREE.Mesh(new THREE.LatheGeometry(canopyPts, 48), metalMat);
+    canopyGroup.add(canopyMesh);
+    const canopyKnurl = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.055, 24), accentTrimMat);
+    canopyKnurl.position.y = -0.18;
+    canopyGroup.add(canopyKnurl);
+    regExplode(canopyGroup, 0, 0.22, 0);
+
+    // 2) Telescopic Architectural Brass Suspension Rod (dynamically stretches with Drop Slider!)
+    const rodGroup = new THREE.Group();
+    chandelierRoot.add(rodGroup);
+    const upperRod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.0, 24), metalMat);
+    rodGroup.add(upperRod);
+    const rodCollarMid = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.07, 24), accentTrimMat);
+    rodGroup.add(rodCollarMid);
+
+    // 3) Main Sculptural Fixture Body (shifts vertically with Drop Slider!)
+    const fixtureBody = new THREE.Group();
+    chandelierRoot.add(fixtureBody);
+
+    // Helper: Build sculpted faceted alabaster lantern blade + machined brass cradle
+    function createAlabasterLantern(scale = 1.0) {
+      const unit = new THREE.Group();
+
+      // Faceted hexagonal architectural alabaster shade (outer tapered hexagonal prism + chamfered crowns)
+      const bladePts = [
+        new THREE.Vector2(0.045 * scale, -0.34 * scale),
+        new THREE.Vector2(0.115 * scale, -0.29 * scale),
+        new THREE.Vector2(0.155 * scale, -0.11 * scale),
+        new THREE.Vector2(0.165 * scale,  0.14 * scale),
+        new THREE.Vector2(0.132 * scale,  0.30 * scale),
+        new THREE.Vector2(0.068 * scale,  0.34 * scale),
+      ];
+      // 8 radial segments = crisp architectural facets like hand-carved Facet Alabaster!
+      const shadeGeo = new THREE.LatheGeometry(bladePts, 8);
+      shadeGeo.computeVertexNormals();
+      const shade = new THREE.Mesh(shadeGeo, alabasterMat);
+      unit.add(shade);
+
+      // Precision brass top & bottom retaining crowns with architectural vertical ribs
+      const crownGeo = new THREE.CylinderGeometry(0.088 * scale, 0.115 * scale, 0.048 * scale, 8);
+      const topCrown = new THREE.Mesh(crownGeo, accentTrimMat);
+      topCrown.position.y = 0.345 * scale;
+      unit.add(topCrown);
+
+      const botCrown = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.105 * scale, 0.056 * scale, 0.062 * scale, 8),
+        accentTrimMat
+      );
+      botCrown.position.y = -0.35 * scale;
+      unit.add(botCrown);
+
+      // Machined brass finial tear-drop below lantern
+      const finial = new THREE.Mesh(
+        new THREE.ConeGeometry(0.028 * scale, 0.095 * scale, 16),
+        accentTrimMat
+      );
+      finial.rotation.x = Math.PI;
+      finial.position.y = -0.425 * scale;
+      unit.add(finial);
+
+      // 4 slender vertical brass cradle spines framing the alabaster stone
+      for (let s = 0; s < 4; s++) {
+        const ang = (s / 4) * Math.PI * 2 + Math.PI / 8;
+        const spineCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(Math.cos(ang) * 0.09 * scale, 0.34 * scale, Math.sin(ang) * 0.09 * scale),
+          new THREE.Vector3(Math.cos(ang) * 0.168 * scale, 0.10 * scale, Math.sin(ang) * 0.168 * scale),
+          new THREE.Vector3(Math.cos(ang) * 0.155 * scale, -0.14 * scale, Math.sin(ang) * 0.155 * scale),
+          new THREE.Vector3(Math.cos(ang) * 0.085 * scale, -0.35 * scale, Math.sin(ang) * 0.085 * scale),
+        ]);
+        const spine = new THREE.Mesh(new THREE.TubeGeometry(spineCurve, 14, 0.0065 * scale, 8, false), metalMat);
+        unit.add(spine);
+      }
+
+      // Internal warm LED frosted quartz tube (visible cleanly in Exploded View!)
+      const coreBulb = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.032 * scale, 0.28 * scale, 8, 16),
+        filamentMat
+      );
+      unit.add(coreBulb);
+
+      return { unit, shade, topCrown, botCrown, coreBulb };
+    }
+
+    // Build Tier 1 (Primary 12-Arm Sculptural Halo)
+    const tier1Group = new THREE.Group();
+    fixtureBody.add(tier1Group);
+
+    // Fluted Central Architectural Column Hub
+    const hubPts = [
+      new THREE.Vector2(0.036, 0.42),
+      new THREE.Vector2(0.088, 0.36),
+      new THREE.Vector2(0.072, 0.24),
+      new THREE.Vector2(0.185, 0.14),
+      new THREE.Vector2(0.215, 0.04),
+      new THREE.Vector2(0.215, -0.07),
+      new THREE.Vector2(0.165, -0.18),
+      new THREE.Vector2(0.085, -0.28),
+      new THREE.Vector2(0.042, -0.38),
+      new THREE.Vector2(0.0, -0.44),
+    ];
+    const hubMesh = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 32), metalMat);
+    tier1Group.add(hubMesh);
+
+    // Machined double brass equator rings on hub
+    for (const ry of [0.09, -0.09]) {
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.216, 0.014, 14, 48), accentTrimMat);
+      r.rotation.x = Math.PI / 2;
+      r.position.y = ry;
+      tier1Group.add(r);
+    }
+
+    // Primary Outer Architectural Collector Ring (Ø 1180 mm visual scale -> radius 1.52)
+    const outerRingRadius = 1.52;
+    const outerRingGroup = new THREE.Group();
+    tier1Group.add(outerRingGroup);
+
+    const mainTorus = new THREE.Mesh(new THREE.TorusGeometry(outerRingRadius, 0.024, 18, 96), metalMat);
+    mainTorus.rotation.x = Math.PI / 2;
+    outerRingGroup.add(mainTorus);
+
+    const accentTorus = new THREE.Mesh(new THREE.TorusGeometry(outerRingRadius - 0.055, 0.009, 12, 96), accentTrimMat);
+    accentTorus.rotation.x = Math.PI / 2;
+    accentTorus.position.y = 0.022;
+    outerRingGroup.add(accentTorus);
+
+    regExplode(outerRingGroup, 0, 0.16, 0);
+
+    // 12 Cantilevered Sculptural Arms + Faceted Alabaster Lanterns
+    const armCount1 = 12;
+    for (let i = 0; i < armCount1; i++) {
+      const ang = (i / armCount1) * Math.PI * 2;
+      const cos = Math.cos(ang);
+      const sin = Math.sin(ang);
+
+      const armSub = new THREE.Group();
+      tier1Group.add(armSub);
+
+      // Graceful curved architectural sweep from hub to outer ring + cantilever
+      const armCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(cos * 0.20, 0.02, sin * 0.20),
+        new THREE.Vector3(cos * 0.62, -0.14, sin * 0.62),
+        new THREE.Vector3(cos * 1.15, -0.12, sin * 1.15),
+        new THREE.Vector3(cos * outerRingRadius, 0.0, sin * outerRingRadius),
+        new THREE.Vector3(cos * (outerRingRadius + 0.24), 0.05, sin * (outerRingRadius + 0.24)),
+      ]);
+      const armMesh = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 26, 0.0155, 12, false), metalMat);
+      armSub.add(armMesh);
+
+      // Upper tension stay strut (gives authentic architectural engineering detail)
+      const stayCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(cos * 0.085, 0.34, sin * 0.085),
+        new THREE.Vector3(cos * 0.85, 0.15, sin * 0.85),
+        new THREE.Vector3(cos * outerRingRadius, 0.01, sin * outerRingRadius),
+      ]);
+      const stayMesh = new THREE.Mesh(new THREE.TubeGeometry(stayCurve, 16, 0.0075, 8, false), accentTrimMat);
+      armSub.add(stayMesh);
+
+      // Precision knuckle collar where arm intersects ring
+      const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.038, 16, 16), accentTrimMat);
+      knuckle.position.set(cos * outerRingRadius, 0.0, sin * outerRingRadius);
+      armSub.add(knuckle);
+
+      // Lantern cradle mounted at outer tip
+      const lantern = createAlabasterLantern(1.0);
+      const lx = cos * (outerRingRadius + 0.24);
+      const lz = sin * (outerRingRadius + 0.24);
+      lantern.unit.position.set(lx, 0.14, lz);
+      lantern.unit.rotation.y = -ang;
+      tier1Group.add(lantern.unit);
+
+      // Exploded view spreads radial arms, separates alabaster shades outward, reveals quartz LED cores!
+      regExplode(armSub, cos * 0.26, 0.0, sin * 0.26);
+      regExplode(lantern.unit, cos * 0.68, 0.08, sin * 0.68);
+      regExplode(lantern.shade, 0, 0.42, 0);
+      regExplode(lantern.topCrown, 0, 0.62, 0);
+      regExplode(lantern.botCrown, 0, -0.24, 0);
+    }
+
+    // Build Tier 2 (Optional Lower Cascading 6-Arm Tier for Double-Height 18-Arm Mode!)
+    const tier2Group = new THREE.Group();
+    tier2Group.position.y = -0.96;
+    tier2Group.visible = false;
+    fixtureBody.add(tier2Group);
+
+    const t2Rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.72, 20), metalMat);
+    t2Rod.position.y = 0.42;
+    tier2Group.add(t2Rod);
+
+    const t2Hub = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 28), metalMat);
+    t2Hub.scale.set(0.76, 0.76, 0.76);
+    tier2Group.add(t2Hub);
+
+    const t2Radius = 0.96;
+    const t2Ring = new THREE.Mesh(new THREE.TorusGeometry(t2Radius, 0.020, 16, 72), metalMat);
+    t2Ring.rotation.x = Math.PI / 2;
+    tier2Group.add(t2Ring);
+
+    for (let j = 0; j < 6; j++) {
+      const ang = (j / 6) * Math.PI * 2 + Math.PI / 6;
+      const cos = Math.cos(ang);
+      const sin = Math.sin(ang);
+
+      const armCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(cos * 0.15, 0.0, sin * 0.15),
+        new THREE.Vector3(cos * 0.56, -0.10, sin * 0.56),
+        new THREE.Vector3(cos * t2Radius, 0.0, sin * t2Radius),
+        new THREE.Vector3(cos * (t2Radius + 0.18), 0.04, sin * (t2Radius + 0.18)),
+      ]);
+      const armMesh = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 20, 0.013, 10, false), metalMat);
+      tier2Group.add(armMesh);
+
+      const lantern = createAlabasterLantern(0.86);
+      lantern.unit.position.set(cos * (t2Radius + 0.18), 0.11, sin * (t2Radius + 0.18));
+      lantern.unit.rotation.y = -ang;
+      tier2Group.add(lantern.unit);
+
+      regExplode(lantern.unit, cos * 0.52, -0.18, sin * 0.52);
+      regExplode(lantern.shade, 0, 0.34, 0);
+    }
+    regExplode(tier2Group, 0, -0.45, 0);
+
+    // Subtle floating architectural dust motes in warm light beam
+    const moteCount = 90;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      const r = 0.4 + Math.random() * 2.6;
+      const th = Math.random() * Math.PI * 2;
+      motePos[i * 3] = Math.cos(th) * r;
+      motePos[i * 3 + 1] = -1.6 + Math.random() * 4.2;
+      motePos[i * 3 + 2] = Math.sin(th) * r;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+    const moteMat = new THREE.PointsMaterial({
+      color: 0xf4cf94,
+      size: 0.022,
+      transparent: true,
+      opacity: 0.32,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const dustMotes = new THREE.Points(moteGeo, moteMat);
+    scene.add(dustMotes);
+
+    // =========================================================================
+    // INTERACTIVE STATE & TELEMETRY SYNC
+    // =========================================================================
+    const state = {
+      tier: 'single',
+      finish: 'brass',
+      dimmer: 0.82,
+      kelvin: 2700,
+      dropMm: 920,
+      explode: 0.0,
+      explodeTarget: 0.0,
+      daylight: false,
+      camGoalPos: new THREE.Vector3(0.35, 0.55, 6.9),
+      camGoalTarget: new THREE.Vector3(0.0, 0.25, 0.0),
+      camLerp: false,
+    };
+
+    const CAM_PRESETS = {
+      hero:    { pos: new THREE.Vector3(0.18, 0.62, 8.25),  target: new THREE.Vector3(0.0, 0.15, 0.0) },
+      under:   { pos: new THREE.Vector3(0.15, -2.95, 3.85), target: new THREE.Vector3(0.0, 0.25, 0.0) },
+      macro:   { pos: new THREE.Vector3(2.35, 0.52, 2.25),  target: new THREE.Vector3(1.55, 0.22, 0.25) },
+      profile: { pos: new THREE.Vector3(0.0, 0.24, 8.65),   target: new THREE.Vector3(0.0, 0.12, 0.0) },
+    };
+
+    function applyDropHeight() {
+      // Map 600mm..1400mm to fixture center y = 0.72 .. -0.35
+      const t = (state.dropMm - 600) / 800;
+      const bodyY = 0.72 - t * 1.07;
+      fixtureBody.position.y = bodyY;
+
+      const rodTop = 2.86;
+      const rodBot = bodyY + 0.36;
+      const rodLen = Math.max(0.2, rodTop - rodBot);
+      upperRod.scale.y = rodLen;
+      upperRod.position.y = rodBot + rodLen / 2;
+      rodCollarMid.position.y = rodBot + rodLen * 0.52;
+
+      fixtureCoreLight.position.y = bodyY + 0.10;
+      lowerTierLight.position.y = bodyY - 0.85;
+    }
+
+    function applyFinish(key) {
+      state.finish = key;
+      const f = FINISHES[key];
+      metalMat.color.setHex(f.color);
+      metalMat.roughness = f.roughness;
+      metalMat.metalness = f.metalness;
+      metalMat.bumpMap = f.usePlaster ? plasterTex : brushedTex;
+      metalMat.map = f.usePlaster ? plasterTex : null;
+      metalMat.bumpScale = f.bumpScale;
+      metalMat.needsUpdate = true;
+
+      // Secondary machined collars stay subtle warm brass/bronze/pewter contrast even on Chalk Plaster
+      if (key === 'plaster') {
+        accentTrimMat.color.setHex(0xcfb17b);
+        accentTrimMat.roughness = 0.30;
+        accentTrimMat.metalness = 0.86;
+      } else {
+        accentTrimMat.color.setHex(f.color).offsetHSL(0, 0.02, 0.05);
+        accentTrimMat.roughness = Math.max(0.18, f.roughness - 0.06);
+        accentTrimMat.metalness = f.metalness;
+      }
+      document.getElementById('finish-readout').textContent = f.label;
+      syncSpecSheet();
+    }
+
+    function applyLightingAndDimmer() {
+      const k = KELVINS[state.kelvin];
+      const d = state.dimmer;
+      const tierMult = state.tier === 'double' ? 1.32 : 1.0;
+
+      // Alabaster translucency + internal glow driven by Dimmer × Kelvin
+      alabasterMat.emissive.copy(k.emissive);
+      alabasterMat.emissiveIntensity = d * (state.daylight ? 0.58 : 1.15);
+
+      filamentMat.emissive.copy(k.bulb);
+      filamentMat.emissiveIntensity = 0.15 + d * 2.65;
+
+      fixtureCoreLight.color.copy(k.color);
+      fixtureCoreLight.intensity = d * (state.daylight ? 3.2 : 8.5);
+      lowerTierLight.color.copy(k.color);
+      lowerTierLight.intensity = state.tier === 'double' ? d * (state.daylight ? 2.2 : 5.4) : 0.0;
+
+      haloMat.color.copy(k.color);
+      haloMat.opacity = d * (state.daylight ? 0.22 : 0.74);
+
+      roomUniforms.uGlowCol.value.copy(k.emissive);
+      roomUniforms.uGlowAmt.value = d * (state.daylight ? 0.08 : 0.28);
+
+      bloomPass.strength = state.daylight ? 0.08 + d * 0.10 : 0.10 + d * 0.24;
+      moteMat.opacity = state.daylight ? 0.06 : 0.12 + d * 0.26;
+
+      // Update live telemetry
+      const maxLm = Math.round(2880 * tierMult);
+      const activeLm = Math.round(maxLm * d);
+      document.getElementById('dimmer-readout').textContent = `${Math.round(d * 100)}%`;
+      document.getElementById('readout-lumen').textContent = `${activeLm.toLocaleString()} lm`;
+      document.getElementById('kelvin-readout').textContent = k.label;
+      syncSpecSheet();
+    }
+
+    function applyRoomMode(isDay) {
+      state.daylight = isDay;
+      document.body.classList.toggle('daylight', isDay);
+      document.getElementById('room-mode-dot').textContent = isDay ? '☀' : '☾';
+      document.getElementById('room-mode-label').innerHTML = isDay ? 'Daylight<span class="hide-sm"> Room</span>' : 'Evening<span class="hide-sm"> Gallery</span>';
+
+      if (isDay) {
+        bgGoal.set('#EAE3D7');
+        roomUniforms.uTop.value.set('#EFE9DF');
+        roomUniforms.uMid.value.set('#E3DACB');
+        roomUniforms.uBot.value.set('#D2C6B4');
+        ceilingMat.color.setHex(0xd9d0c2);
+        hemiLight.color.setHex(0xfffaf0);
+        hemiLight.groundColor.setHex(0xb8ab97);
+        hemiLight.intensity = 1.25;
+        keyLight.intensity = 2.05;
+        rimLight.intensity = 0.85;
+        scene.environmentIntensity = 1.05;
+        floorRingMat.color.setHex(0x8a6430);
+        floorRingMat.opacity = 0.24;
+      } else {
+        bgGoal.set('#110F0D');
+        roomUniforms.uTop.value.set('#1D1814');
+        roomUniforms.uMid.value.set('#13100E');
+        roomUniforms.uBot.value.set('#0B0908');
+        ceilingMat.color.setHex(0x251F1B);
+        hemiLight.color.setHex(0xf6ead5);
+        hemiLight.groundColor.setHex(0x1a1510);
+        hemiLight.intensity = 0.45;
+        keyLight.intensity = 1.55;
+        rimLight.intensity = 1.15;
+        scene.environmentIntensity = 0.72;
+        floorRingMat.color.setHex(0xd6b272);
+        floorRingMat.opacity = 0.16;
+      }
+      applyLightingAndDimmer();
+    }
+
+    function syncSpecSheet() {
+      const f = FINISHES[state.finish];
+      const lamps = state.tier === 'double' ? 18 : 12;
+      const maxLm = state.tier === 'double' ? 3800 : 2880;
+      const activeLm = Math.round(maxLm * state.dimmer);
+      document.getElementById('m-model').textContent = state.tier === 'double'
+        ? 'Facet Alabaster Cascading 2-Tier (18-Arm)'
+        : 'Facet Alabaster Ring (12-Arm)';
+      document.getElementById('m-finish').textContent = f.fullLabel;
+      document.getElementById('m-dims').textContent = `Ø 1180 mm × Drop ${state.dropMm} mm`;
+      document.getElementById('m-light').textContent = `${lamps} × 4W LED · ${state.kelvin}K · CRI 97 · DALI/0–10V`;
+      document.getElementById('m-dim').textContent = `${Math.round(state.dimmer * 100)}% (${activeLm.toLocaleString()} lm active)`;
+    }
+
+    // =========================================================================
+    // UI EVENT WIRING
+    // =========================================================================
+    document.querySelectorAll('#tier-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tier-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tier = btn.dataset.tier;
+        tier2Group.visible = state.tier === 'double';
+        document.getElementById('tier-readout').textContent = state.tier === 'double' ? '2-Tier · 18 Blades' : 'Single · 12 Blades';
+        applyLightingAndDimmer();
+      });
+    });
+
+    document.querySelectorAll('#finish-grid .swatch-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#finish-grid .swatch-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFinish(btn.dataset.finish);
+      });
+    });
+
+    document.getElementById('dimmer-slider').addEventListener('input', e => {
+      state.dimmer = Number(e.target.value) / 100;
+      applyLightingAndDimmer();
+    });
+
+    document.querySelectorAll('#kelvin-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#kelvin-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.kelvin = Number(btn.dataset.kelvin);
+        applyLightingAndDimmer();
+      });
+    });
+
+    document.getElementById('drop-slider').addEventListener('input', e => {
+      state.dropMm = Number(e.target.value);
+      document.getElementById('drop-slider-readout').textContent = `${state.dropMm} mm`;
+      document.getElementById('readout-drop').textContent = `${state.dropMm} mm`;
+      applyDropHeight();
+      syncSpecSheet();
+    });
+
+    document.getElementById('explode-slider').addEventListener('input', e => {
+      const pct = Number(e.target.value);
+      state.explodeTarget = pct / 100;
+      document.getElementById('explode-readout').textContent = `${pct}%`;
+    });
+
+    document.getElementById('room-mode-btn').addEventListener('click', () => {
+      applyRoomMode(!state.daylight);
+    });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) {
+          state.camGoalPos.copy(p.pos);
+          state.camGoalTarget.copy(p.target);
+          state.camLerp = true;
+        }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    const modal = document.getElementById('spec-modal');
+    document.getElementById('spec-open-btn').addEventListener('click', () => { syncSpecSheet(); modal.classList.add('open'); });
+    document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // URL Parameter Support (?finish=plaster&mode=daylight&tier=double) for bespoke client links!
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('finish') && FINISHES[params.get('finish')]) {
+      const k = params.get('finish');
+      document.querySelectorAll('#finish-grid .swatch-card').forEach(b => b.classList.toggle('active', b.dataset.finish === k));
+      applyFinish(k);
+    }
+    if (params.get('tier') === 'double') {
+      document.querySelector('#tier-group [data-tier="double"]')?.click();
+    }
+    if (params.get('mode') === 'daylight') {
+      applyRoomMode(true);
+    }
+
+    // Initialize stage
+    applyDropHeight();
+    applyLightingAndDimmer();
+
+    // Responsive Resize
+    function onResize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      composer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+
+    // =========================================================================
+    // ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
+
+      // Gentle regal architectural rotation
+      fixtureBody.rotation.y += dt * 0.14;
+      ceilingHalo.rotation.z = -fixtureBody.rotation.y;
+
+      // Smooth Exploded View interpolation
+      state.explode += (state.explodeTarget - state.explode) * Math.min(1, dt * 6.5);
+      for (let i = 0; i < explodeParts.length; i++) {
+        const p = explodeParts[i];
+        p.obj.position.set(
+          p.base.x + p.delta.x * state.explode,
+          p.base.y + p.delta.y * state.explode,
+          p.base.z + p.delta.z * state.explode
+        );
+      }
+
+      // Dust motes gentle drift
+      dustMotes.rotation.y = t * 0.025;
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.03) state.camLerp = false;
+      }
+
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>

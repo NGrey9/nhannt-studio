@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鍛冶 KAJI ATELIER — Interactive 3D Japanese Damascus Gyuto Configurator</title>
+  <meta name="description" content="Bespoke Three.js r170 3D interactive showcase for Japanese artisan chef knives — real-time 67-layer Damascus, hammered Tsuchime, Kurouchi forge steel, octagonal Wa-handle woods, Kanji engraving, and exploded Nakago tang assembly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E0E0D;
+      --surface: rgba(18, 17, 15, 0.78);
+      --surface-solid: #161513;
+      --ink: #F3EFE7;
+      --muted: rgba(243, 239, 231, 0.68);
+      --faint: rgba(243, 239, 231, 0.44);
+      --line: rgba(214, 184, 140, 0.22);
+      --line-soft: rgba(243, 239, 231, 0.12);
+      --accent: #D6B88C;
+      --hanko: #C03C2B;
+      --btn-bg: rgba(255, 250, 240, 0.05);
+      --btn-hover: rgba(214, 184, 140, 0.16);
+      --scrim: linear-gradient(90deg, rgba(12,12,11,0.84) 0%, rgba(12,12,11,0.34) 36%, rgba(12,12,11,0) 64%);
+    }
+
+    body.washi {
+      --bg: #EFEAE0;
+      --surface: rgba(247, 243, 235, 0.84);
+      --surface-solid: #F5F0E6;
+      --ink: #191714;
+      --muted: rgba(25, 23, 20, 0.68);
+      --faint: rgba(25, 23, 20, 0.48);
+      --line: rgba(132, 98, 56, 0.26);
+      --line-soft: rgba(25, 23, 20, 0.12);
+      --accent: #8C6434;
+      --hanko: #B33322;
+      --btn-bg: rgba(25, 23, 20, 0.05);
+      --btn-hover: rgba(140, 100, 52, 0.14);
+      --scrim: linear-gradient(90deg, rgba(239,234,224,0.88) 0%, rgba(239,234,224,0.34) 36%, rgba(239,234,224,0) 62%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    #stage-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: var(--scrim);
+      transition: background 0.55s ease;
+    }
+
+    /* Top Minimal Japanese Atelier Header */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      pointer-events: none;
+    }
+    .brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .hanko-seal {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: var(--hanko);
+      color: #FAF5EC;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 14px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0;
+      box-shadow: 0 4px 12px rgba(192, 60, 43, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .brand-jp {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+    }
+
+    .top-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .pill-btn.primary {
+      background: var(--hanko);
+      color: #FAF6EE;
+      border-color: var(--hanko);
+    }
+    .pill-btn.primary:hover { filter: brightness(1.1); }
+
+    /* Left Craft Editorial Rail */
+    .left-rail {
+      position: fixed;
+      top: 90px;
+      left: 32px;
+      bottom: 28px;
+      width: min(365px, calc(100vw - 48px));
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kicker-jp {
+      font-family: 'Noto Serif JP', serif;
+      color: var(--hanko);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 3.7vw, 50px);
+      font-weight: 500;
+      line-height: 1.03;
+      margin-bottom: 12px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .lead {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 332px;
+    }
+
+    .spec-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 344px;
+    }
+    .spec-cell {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .spec-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .cam-presets {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .cam-btn {
+      appearance: none;
+      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: var(--btn-hover);
+    }
+
+    /* Right Floating Craft Configurator */
+    .config-dock {
+      position: fixed;
+      top: 84px;
+      right: 32px;
+      width: 322px;
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+      z-index: 10;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+    }
+    body.washi .config-dock {
+      box-shadow: 0 20px 50px rgba(45, 34, 20, 0.12);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .section-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--accent);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--btn-bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--line-soft);
+    }
+    .seg-group.four { grid-template-columns: repeat(4, 1fr); }
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .seg-btn .jp-mini {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    .seg-btn.active {
+      background: var(--btn-hover);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .swatch-card {
+      appearance: none;
+      border: 1px solid var(--line-soft);
+      background: var(--btn-bg);
+      border-radius: 11px;
+      padding: 8px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .swatch-card:hover { border-color: var(--line); }
+    .swatch-card.active {
+      border-color: var(--accent);
+      background: var(--btn-hover);
+    }
+    .swatch-dot {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.24);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.28), 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .swatch-name { font-size: 11px; font-weight: 500; line-height: 1.2; }
+    .swatch-sub { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--faint); display: block; margin-top: 1px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--line-soft);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface-solid);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mini-toggle {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--btn-bg);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mini-toggle.active {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .dock-footer a { color: var(--accent); text-decoration: none; }
+    .dock-footer a:hover { text-decoration: underline; }
+
+    /* Bespoke Order Certificate Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 8, 7, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(490px, 100%);
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      color: var(--ink);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+    .modal-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12.5px; }
+    .spec-table td { padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+    .spec-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+    .spec-table td:last-child { text-align: right; font-weight: 500; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 12px 14px; gap: 8px; }
+      .brand-jp { display: none; }
+      .brand-mark { font-size: 15px; letter-spacing: 0.1em; }
+      .pill-btn { padding: 6px 10px; font-size: 9px; }
+      .left-rail {
+        top: 58px; left: 14px; bottom: auto;
+        width: calc(100vw - 28px);
+      }
+      .kicker, .lead, .spec-grid { display: none; }
+      h1 { font-size: 26px; margin-bottom: 8px; }
+      .cam-presets { flex-wrap: wrap; gap: 5px; }
+      .cam-btn { font-size: 8.5px; padding: 5px 8px; }
+      .config-dock {
+        top: auto; left: 12px; right: 12px; bottom: 12px;
+        width: auto; max-height: 37vh; padding: 14px; gap: 11px;
+      }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .hanko-seal { width: 24px; height: 24px; font-size: 12px; }
+      .brand-mark { font-size: 13.5px; }
+      .top-actions { gap: 6px; }
+      .pill-btn { padding: 6px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="hanko-seal">鍛</div>
+      <div class="brand-mark">Kaji Atelier</div>
+      <div class="brand-jp">堺・越前 打刃物 3D工芸スタジオ</div>
+    </div>
+    <div class="top-actions">
+      <button id="room-mode-btn" class="pill-btn" type="button">
+        <span id="room-mode-dot">墨</span> <span id="room-mode-label">Sumi<span class="hide-sm"> Forge</span></span>
+      </button>
+      <button id="spec-open-btn" class="pill-btn primary" type="button"><span class="hide-sm">Craft </span>Spec<span class="hide-sm"> Sheet</span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker"><span class="kicker-jp">手打ちダマスカス牛刀</span> &middot; Hand-Forged Aogami Super</div>
+      <h1>210mm <em>Suminagashi</em><br>Gyuto Chef Knife</h1>
+      <p class="lead">
+        Inspect 67-layer folded Damascus steel, hand-hammered Tsuchime dimples, octagonal Japanese Wa-handle joinery, chisel-cut Kanji engraving, and full Nakago tang geometry in real-time WebGL.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <span class="spec-label">Core Steel</span>
+          <span class="spec-val">Aogami Super</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Hardness</span>
+          <span class="spec-val">HRC 63&ndash;64</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Weight</span>
+          <span class="spec-val" id="readout-weight">168 g</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="hero" type="button">3/4 Forge</button>
+      <button class="cam-btn" data-cam="bevel" type="button">Damascus Edge</button>
+      <button class="cam-btn" data-cam="handle" type="button">Wa-Handle</button>
+      <button class="cam-btn" data-cam="spine" type="button">Spine Taper</button>
+    </div>
+  </aside>
+
+  <section class="config-dock" aria-label="Japanese Knife 3D Configurator">
+    <div>
+      <div class="section-head">
+        <span class="section-title">Blade Forge Finish</span>
+        <span class="section-val" id="blade-readout">67-Layer Damascus</span>
+      </div>
+      <div class="seg-group" id="blade-group">
+        <button class="seg-btn active" data-blade="damascus" type="button"><span class="jp-mini">墨流し</span>Damascus</button>
+        <button class="seg-btn" data-blade="tsuchime" type="button"><span class="jp-mini">槌目</span>Tsuchime</button>
+        <button class="seg-btn" data-blade="kurouchi" type="button"><span class="jp-mini">黒打ち</span>Kurouchi</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Octagonal Wa-Handle</span>
+        <span class="section-val" id="handle-readout">Charred Walnut</span>
+      </div>
+      <div class="swatch-grid" id="handle-grid">
+        <button class="swatch-card active" data-handle="walnut" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#664732,#22160F)"></span>
+          <span><span class="swatch-name">Charred Walnut</span><span class="swatch-sub">Buffalo Horn</span></span>
+        </button>
+        <button class="swatch-card" data-handle="hinoki" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#EBD5B0,#BA9662)"></span>
+          <span><span class="swatch-name">Hinoki Cypress</span><span class="swatch-sub">Satin Brass</span></span>
+        </button>
+        <button class="swatch-card" data-handle="ebony" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#3A3634,#121010)"></span>
+          <span><span class="swatch-name">Kurogaki Ebony</span><span class="swatch-sub">Hammered Copper</span></span>
+        </button>
+        <button class="swatch-card" data-handle="urushi" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#B82E20,#56100A)"></span>
+          <span><span class="swatch-name">Wajima Urushi</span><span class="swatch-sub">Gold Maki-e</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Hand-Chiseled Kanji (銘切り)</span>
+        <span class="section-val" id="kanji-readout">匠 Takumi</span>
+      </div>
+      <div class="seg-group four" id="kanji-group">
+        <button class="seg-btn active" data-kanji="匠" data-label="匠 Takumi" type="button"><span class="jp-mini">匠</span>Master</button>
+        <button class="seg-btn" data-kanji="鍛冶" data-label="鍛冶 Kaji" type="button"><span class="jp-mini">鍛冶</span>Forge</button>
+        <button class="seg-btn" data-kanji="堺打" data-label="堺打 Sakai" type="button"><span class="jp-mini">堺打</span>Sakai</button>
+        <button class="seg-btn" data-kanji="" data-label="Plain Blade" type="button"><span class="jp-mini">無</span>Plain</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Exploded Tang &amp; Saya View</span>
+        <span class="section-val" id="explode-readout">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="Exploded blade tang assembly">
+    </div>
+
+    <div class="toggle-row">
+      <span class="section-title">Magnolia Saya Sheath (鞘)</span>
+      <button id="saya-toggle" class="mini-toggle active" type="button">Visible</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Three.js r170 · PBR Steel</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">By NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <!-- Craft Specification Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+    <div class="modal-card">
+      <h2 id="spec-title">Artisan Forge Specification</h2>
+      <p class="modal-sub">Live 3D product configuration built for Japanese cutlery &amp; craft export brands selling globally.</p>
+      <table class="spec-table">
+        <tr><td>Blade Profile</td><td>210 mm Gyuto (50/50 Double Bevel, 15&deg;)</td></tr>
+        <tr><td>Forge Steel Finish</td><td id="m-blade">67-Layer Suminagashi Damascus (Aogami Super)</td></tr>
+        <tr><td>Wa-Handle Joinery</td><td id="m-handle">Charred Walnut Octagonal + Black Buffalo Horn</td></tr>
+        <tr><td>Blade Engraving (銘切り)</td><td id="m-kanji">匠 Takumi (Hand-Chiseled)</td></tr>
+        <tr><td>Accessories</td><td id="m-saya">Carved Honoki Magnolia Saya + Brass Pin</td></tr>
+        <tr><td>Weight / Balance</td><td id="m-weight">168 g · Pinch-Grip Heel Balance</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button id="spec-close-btn" class="pill-btn" type="button">Close</button>
+        <a class="pill-btn primary" href="mailto:nguyennhanqng123@gmail.com?subject=Bespoke%203D%20Japanese%20Craft%20Configurator%20Inquiry">Commission 3D Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // PROCEDURAL JAPANESE FORGE STEEL & WOOD PBR TEXTURE GENERATORS
+    // =========================================================================
+    function generateBladeMaps(style, kanji) {
+      const W = 1024, H = 512;
+      const colC = document.createElement('canvas');
+      colC.width = W; colC.height = H;
+      const ctx = colC.getContext('2d');
+
+      const bumpC = document.createElement('canvas');
+      bumpC.width = W; bumpC.height = H;
+      const bctx = bumpC.getContext('2d');
+
+      const roughC = document.createElement('canvas');
+      roughC.width = W; roughC.height = H;
+      const rctx = roughC.getContext('2d');
+
+      // Base steel gradient (top = spine y=0, bottom = razor edge y=H)
+      const baseGrad = ctx.createLinearGradient(0, 0, 0, H);
+      if (style === 'kurouchi') {
+        baseGrad.addColorStop(0.0, '#1D1C1B');
+        baseGrad.addColorStop(0.54, '#262422');
+        baseGrad.addColorStop(0.60, '#9B9DA1');
+        baseGrad.addColorStop(0.84, '#CED2D8');
+        baseGrad.addColorStop(1.0, '#F1F4F8');
+      } else if (style === 'tsuchime') {
+        baseGrad.addColorStop(0.0, '#BEC2C8');
+        baseGrad.addColorStop(0.55, '#AEB3BA');
+        baseGrad.addColorStop(0.66, '#D0D4DA');
+        baseGrad.addColorStop(1.0, '#F3F6FA');
+      } else {
+        // Suminagashi 67-layer Damascus
+        baseGrad.addColorStop(0.0, '#C8CDD3');
+        baseGrad.addColorStop(0.68, '#B8BEC6');
+        baseGrad.addColorStop(0.82, '#D7DCE2');
+        baseGrad.addColorStop(1.0, '#F5F7FA');
+      }
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      bctx.fillStyle = '#808080';
+      bctx.fillRect(0, 0, W, H);
+
+      rctx.fillStyle = style === 'kurouchi' ? '#C8C8C8' : '#4E4E4E';
+      rctx.fillRect(0, 0, W, H);
+
+      if (style === 'damascus') {
+        // 67-layer folded Suminagashi flowing organic steel bands
+        const img = ctx.getImageData(0, 0, W, H);
+        const bimg = bctx.getImageData(0, 0, W, H);
+        const rimg = rctx.getImageData(0, 0, W, H);
+        const d = img.data, bd = bimg.data, rd = rimg.data;
+
+        for (let y = 0; y < H; y++) {
+          const ny = y / H;
+          // Edge mirror polish fade near bottom (y > 0.78)
+          const edgeMask = ny > 0.76 ? Math.max(0, 1 - (ny - 0.76) / 0.16) : 1.0;
+          for (let x = 0; x < W; x++) {
+            const nx = x / W;
+            // Multi-octave forged ripple displacement
+            const wave =
+              ny * 26.0 +
+              Math.sin(nx * 14.0 + ny * 4.5) * 1.45 +
+              Math.sin(nx * 29.0 - ny * 8.2) * 0.65 +
+              Math.cos(nx * 54.0 + ny * 11.0) * 0.28 +
+              Math.sin((nx * nx) * 22.0 + ny * 6.0) * 0.55;
+            const band = Math.sin(wave * Math.PI * 1.65);
+            const sharp = Math.tanh(band * 2.2) * 0.5 + 0.5; // crisp folded steel striations
+
+            const idx = (y * W + x) * 4;
+            const shade = (118 + sharp * 108) * edgeMask + 235 * (1 - edgeMask);
+            d[idx] = Math.min(255, shade * 0.98);
+            d[idx + 1] = Math.min(255, shade * 0.99);
+            d[idx + 2] = Math.min(255, shade * 1.02);
+
+            const bv = 128 + (sharp - 0.5) * 85 * edgeMask;
+            bd[idx] = bd[idx + 1] = bd[idx + 2] = bv;
+
+            const rv = (52 + (1 - sharp) * 90) * edgeMask + 26 * (1 - edgeMask);
+            rd[idx] = rd[idx + 1] = rd[idx + 2] = rv;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        bctx.putImageData(bimg, 0, 0);
+        rctx.putImageData(rimg, 0, 0);
+      } else if (style === 'tsuchime') {
+        // Authentic hand-hammered oval/round dimples across upper 58% of blade
+        for (let row = 0; row < 11; row++) {
+          for (let col = 0; col < 34; col++) {
+            const cx = col * 32 + (row % 2) * 15 + Math.sin(row * 7 + col * 3) * 5;
+            const cy = 22 + row * 25 + Math.cos(col * 5 + row) * 4;
+            if (cy > H * 0.58) continue;
+            const rx = 14 + ((row * 13 + col * 7) % 6);
+            const ry = 10 + ((row * 5 + col * 11) % 5);
+
+            // Color dimple shading
+            const g = ctx.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, rx);
+            g.addColorStop(0, 'rgba(72,76,82,0.42)');
+            g.addColorStop(0.65, 'rgba(130,136,144,0.22)');
+            g.addColorStop(0.92, 'rgba(235,240,245,0.45)');
+            g.addColorStop(1, 'rgba(180,185,192,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rx, ry, 0.15, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Bump crater depression
+            const bg = bctx.createRadialGradient(cx, cy, 1, cx, cy, rx);
+            bg.addColorStop(0, 'rgba(30,30,30,0.85)');
+            bg.addColorStop(0.75, 'rgba(115,115,115,0.5)');
+            bg.addColorStop(0.95, 'rgba(225,225,225,0.7)');
+            bg.addColorStop(1, 'rgba(128,128,128,0)');
+            bctx.fillStyle = bg;
+            bctx.beginPath();
+            bctx.ellipse(cx, cy, rx, ry, 0.15, 0, Math.PI * 2);
+            bctx.fill();
+          }
+        }
+        // Subtle misty Kasumi bevel transition + bright edge
+        const rGrad = rctx.createLinearGradient(0, 0, 0, H);
+        rGrad.addColorStop(0, '#5a5a5a');
+        rGrad.addColorStop(0.58, '#686868');
+        rGrad.addColorStop(0.65, '#8c8c8c');
+        rGrad.addColorStop(0.85, '#343434');
+        rGrad.addColorStop(1.0, '#181818');
+        rctx.fillStyle = rGrad;
+        rctx.fillRect(0, 0, W, H);
+      } else {
+        // Kurouchi organic hammered forge-scale texture on upper 57%
+        for (let i = 0; i < 4800; i++) {
+          const x = (Math.sin(i * 17.3) * 43758.5 % 1 + 1) % 1 * W;
+          const y = (Math.cos(i * 31.7) * 43758.5 % 1 + 1) % 1 * (H * 0.58);
+          const v = 22 + (i % 24);
+          ctx.fillStyle = `rgba(${v},${v},${v + 2},0.45)`;
+          ctx.fillRect(x, y, 4 + (i % 7), 3 + (i % 5));
+          bctx.fillStyle = i % 2 === 0 ? 'rgba(65,65,65,0.55)' : 'rgba(180,180,180,0.45)';
+          bctx.fillRect(x, y, 3 + (i % 6), 3 + (i % 6));
+        }
+        // Organic wavy blacksmith transition line (Shinogi)
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.59);
+        for (let x = 0; x <= W; x += 16) {
+          ctx.lineTo(x, H * 0.59 + Math.sin(x * 0.035) * 9 + Math.cos(x * 0.09) * 4);
+        }
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+        const kGrad = ctx.createLinearGradient(0, H * 0.56, 0, H);
+        kGrad.addColorStop(0, '#A8ADB4');
+        kGrad.addColorStop(0.45, '#CFD4DC');
+        kGrad.addColorStop(0.82, '#E9EDF2');
+        kGrad.addColorStop(1.0, '#FAFBFD');
+        ctx.fillStyle = kGrad;
+        ctx.fill();
+
+        const rGrad = rctx.createLinearGradient(0, 0, 0, H);
+        rGrad.addColorStop(0, '#D4D4D4');
+        rGrad.addColorStop(0.57, '#C4C4C4');
+        rGrad.addColorStop(0.61, '#686868');
+        rGrad.addColorStop(0.86, '#262626');
+        rGrad.addColorStop(1.0, '#141414');
+        rctx.fillStyle = rGrad;
+        rctx.fillRect(0, 0, W, H);
+      }
+
+      // Razor polished micro-bevel glint line along very bottom edge
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.fillRect(0, H - 14, W, 14);
+
+      // Hand-Chiseled Kanji Engraving near heel (x ~ 18% of blade length)
+      if (kanji) {
+        const drawKanji = (c2d, fill, ox, oy) => {
+          c2d.save();
+          c2d.font = '600 58px "Noto Serif JP", Georgia, serif';
+          c2d.textAlign = 'center';
+          c2d.textBaseline = 'middle';
+          c2d.fillStyle = fill;
+          const chars = [...kanji];
+          chars.forEach((ch, idx) => {
+            c2d.fillText(ch, W * 0.22 + ox, H * 0.30 + idx * 66 + oy);
+          });
+          c2d.restore();
+        };
+        drawKanji(ctx, style === 'kurouchi' ? 'rgba(235,230,218,0.88)' : 'rgba(26,28,32,0.86)', 0, 0);
+        drawKanji(ctx, 'rgba(255,255,255,0.28)', 1.5, 1.5);
+        drawKanji(bctx, '#141414', 0, 0);
+        drawKanji(bctx, '#EAEAEA', 2, 2);
+      }
+
+      const map = new THREE.CanvasTexture(colC);
+      map.colorSpace = THREE.SRGBColorSpace;
+      const bumpMap = new THREE.CanvasTexture(bumpC);
+      const roughnessMap = new THREE.CanvasTexture(roughC);
+      return { map, bumpMap, roughnessMap };
+    }
+
+    function createWoodTexture(baseHex, grainHex, streakAmt = 0.35, glossy = false) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 160; i++) {
+        const y = (i / 160) * 512;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        for (let x = 0; x <= 512; x += 24) {
+          ctx.lineTo(x, y + Math.sin(x * 0.015 + i * 0.4) * 5 + Math.cos(i * 0.25) * 3);
+        }
+        ctx.strokeStyle = grainHex;
+        ctx.globalAlpha = streakAmt * (0.3 + ((i * 19) % 10) / 14);
+        ctx.lineWidth = 1.2 + (i % 3);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const map = new THREE.CanvasTexture(c);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      return { map, glossy };
+    }
+
+    // =========================================================================
+    // SCENE, RENDERER, PMREM & POSTPROCESSING
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const bgCur = new THREE.Color('#0E0E0D');
+    const bgGoal = new THREE.Color('#0E0E0D');
+    scene.background = bgCur;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.035).texture;
+    scene.environmentIntensity = 1.15;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 80);
+    const isMob = window.innerWidth < 768;
+    camera.position.set(0.35, 1.35, isMob ? 15.2 : 10.8);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.minDistance = 2.8;
+    controls.maxDistance = 18.0;
+    controls.target.set(0.05, -0.05, 0.0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.16,
+      0.45,
+      0.95
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Sumi / Washi Architectural Backdrop Dome
+    const domeUniforms = {
+      uTop: { value: new THREE.Color('#191714') },
+      uMid: { value: new THREE.Color('#100F0E') },
+      uBot: { value: new THREE.Color('#0A0908') },
+      uAccent: { value: new THREE.Color('#C06A3E') },
+      uGlow: { value: 0.16 },
+    };
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(28, 32, 20),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: domeUniforms,
+        vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `
+          varying vec3 vDir;
+          uniform vec3 uTop, uMid, uBot, uAccent;
+          uniform float uGlow;
+          void main() {
+            float y = vDir.y;
+            vec3 c = y > 0.0 ? mix(uMid, uTop, smoothstep(0.0, 0.8, y)) : mix(uMid, uBot, smoothstep(0.0, 0.8, -y));
+            float warm = pow(max(0.0, dot(normalize(vDir), normalize(vec3(0.45, 0.25, -0.8)))), 3.0);
+            gl_FragColor = vec4(c + uAccent * warm * uGlow, 1.0);
+          }
+        `,
+      })
+    );
+    scene.add(skyDome);
+
+    // Raking Forge Key Light (accentuates Damascus waves & Tsuchime hammer dimples!)
+    const hemiLight = new THREE.HemisphereLight(0xf6eedf, 0x161412, 0.52);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff4e4, 2.35);
+    keyLight.position.set(4.5, 5.2, 5.4);
+    scene.add(keyLight);
+
+    const rakeLight = new THREE.DirectionalLight(0xdbe8f8, 1.65);
+    rakeLight.position.set(-5.8, 1.4, 3.2);
+    scene.add(rakeLight);
+
+    const rimLight = new THREE.DirectionalLight(0xebb886, 1.45);
+    rimLight.position.set(1.5, -2.5, -5.2);
+    scene.add(rimLight);
+
+    // =========================================================================
+    // MATERIALS
+    // =========================================================================
+    const bladeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0.90,
+      roughness: 0.28,
+      bumpScale: 0.018,
+      clearcoat: 0.16,
+      clearcoatRoughness: 0.24,
+    });
+
+    const tangMat = new THREE.MeshStandardMaterial({
+      color: 0x3b3835,
+      metalness: 0.78,
+      roughness: 0.66,
+    });
+
+    const handleMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.48,
+      metalness: 0.02,
+      clearcoat: 0.12,
+    });
+
+    const ferruleMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1a1817,
+      roughness: 0.22,
+      metalness: 0.08,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.18,
+    });
+
+    const spacerMat = new THREE.MeshStandardMaterial({
+      color: 0xd6b472,
+      roughness: 0.24,
+      metalness: 0.94,
+    });
+
+    const hinokiWood = createWoodTexture('#DFC7A0', '#B69362', 0.36);
+    const sayaMat = new THREE.MeshStandardMaterial({
+      map: hinokiWood.map,
+      color: 0xf0dec0,
+      roughness: 0.68,
+      metalness: 0.02,
+    });
+
+    const standWood = createWoodTexture('#2B221B', '#140F0B', 0.48);
+    const standMat = new THREE.MeshStandardMaterial({
+      map: standWood.map,
+      color: 0x564638,
+      roughness: 0.62,
+      metalness: 0.05,
+    });
+
+    const HANDLE_PRESETS = {
+      walnut: {
+        label: 'Charred Walnut',
+        fullLabel: 'Charred Walnut Octagonal + Black Buffalo Horn',
+        weight: '168 g',
+        wood: createWoodTexture('#4B3324', '#1F130C', 0.46),
+        rough: 0.52, clearcoat: 0.12,
+        ferruleColor: 0x171615, ferruleMetal: 0.06, ferruleRough: 0.20,
+        spacerColor: 0xd8b572,
+      },
+      hinoki: {
+        label: 'Hinoki Cypress',
+        fullLabel: 'Japanese Hinoki Cypress + Satin Brass Collar',
+        weight: '158 g',
+        wood: createWoodTexture('#E5CFA8', '#BC9866', 0.34),
+        rough: 0.62, clearcoat: 0.06,
+        ferruleColor: 0xd6b270, ferruleMetal: 0.92, ferruleRough: 0.24,
+        spacerColor: 0x24201c,
+      },
+      ebony: {
+        label: 'Kurogaki Ebony',
+        fullLabel: 'Kurogaki Persimmon Ebony + Hammered Copper',
+        weight: '176 g',
+        wood: createWoodTexture('#262220', '#0D0B0A', 0.52),
+        rough: 0.36, clearcoat: 0.28,
+        ferruleColor: 0xb86d46, ferruleMetal: 0.88, ferruleRough: 0.30,
+        spacerColor: 0xe6c88a,
+      },
+      urushi: {
+        label: 'Wajima Urushi',
+        fullLabel: 'Wajima Vermilion Urushi Lacquer + Gold Maki-e',
+        weight: '171 g',
+        wood: createWoodTexture('#9C2418', '#520E08', 0.22),
+        rough: 0.14, clearcoat: 0.95,
+        ferruleColor: 0x151312, ferruleMetal: 0.08, ferruleRough: 0.14,
+        spacerColor: 0xe8c474,
+      },
+    };
+
+    const BLADE_PRESETS = {
+      damascus: { label: '67-Layer Damascus', fullLabel: '67-Layer Suminagashi Damascus (Aogami Super)', metalness: 0.91, bumpScale: 0.018 },
+      tsuchime: { label: 'Hammered Tsuchime', fullLabel: 'Hand-Hammered Tsuchime Kasumi (Aogami Super)', metalness: 0.90, bumpScale: 0.032 },
+      kurouchi: { label: 'Blacksmith Kurouchi', fullLabel: 'Blacksmith Kurouchi Forge-Scale (Aogami Super)', metalness: 0.72, bumpScale: 0.026 },
+    };
+
+    // =========================================================================
+    // PROCEDURAL 210MM JAPANESE GYUTO KNIFE + HIDDEN TANG + SAYA + DISPLAY STAND
+    // =========================================================================
+    const stageGroup = new THREE.Group();
+    stageGroup.scale.setScalar(0.82);
+    stageGroup.rotation.y = -0.18;
+    scene.add(stageGroup);
+
+    const explodeParts = [];
+    function regExplode(obj, dx, dy, dz) {
+      explodeParts.push({ obj, base: obj.position.clone(), delta: new THREE.Vector3(dx, dy, dz) });
+    }
+
+    // Knife Assembly (centered horizontally; blade points right +X, Wa-handle extends left -X)
+    const knifeGroup = new THREE.Group();
+    knifeGroup.position.set(0.15, 0.22, 0.0);
+    knifeGroup.rotation.z = 0.04;
+    stageGroup.add(knifeGroup);
+
+    // 1) Anatomically Accurate 210mm Gyuto Blade Geometry (Custom Distal Taper + Sharp Edge Bevel!)
+    function createGyutoBladeGeometry() {
+      // Blade spans x = -0.60 (heel/machi) to x = +2.85 (tip)
+      // Normalized u along length [0..1], v along height [0=edge .. 1=spine]
+      const segU = 72;
+      const segV = 18;
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      function spineY(u) {
+        // Nearly straight spine with subtle Kiritsuke/Gyuto gentle drop near the tip
+        const drop = u > 0.72 ? Math.pow((u - 0.72) / 0.28, 1.95) * 0.26 : 0;
+        return 0.42 - u * 0.055 - drop;
+      }
+      function edgeY(u) {
+        // Flat heel chopping zone sweeping gracefully upward into tip
+        const sweep = Math.pow(u, 2.35) * 0.56;
+        // Subtle choil notch near heel
+        const choil = u < 0.04 ? (0.04 - u) * 2.2 : 0;
+        return -0.45 + sweep + choil;
+      }
+      function halfThickness(u, v) {
+        // Distal taper from heel (0.036) to fine laser tip (0.004)
+        const maxT = 0.036 * (1 - 0.78 * Math.pow(u, 1.25));
+        // Convex Hamaguri bevel cross-section: razor zero at edge (v=0), full width near spine (v>=0.58)
+        const bevel = Math.pow(Math.min(1, v / 0.62), 0.72);
+        return Math.max(0.0008, maxT * bevel);
+      }
+
+      // Generate Front (+Z) and Back (-Z) blade faces
+      for (const side of [1, -1]) {
+        const baseIdx = positions.length / 3;
+        for (let iu = 0; iu <= segU; iu++) {
+          const u = iu / segU;
+          const x = -0.62 + u * 3.45;
+          const yBot = edgeY(u);
+          const yTop = spineY(u);
+          for (let iv = 0; iv <= segV; iv++) {
+            const v = iv / segV;
+            const y = yBot + (yTop - yBot) * v;
+            const z = side * halfThickness(u, v);
+            positions.push(x, y, z);
+            uvs.push(u, v); // CanvasTexture flipY=true maps v=1 to canvas top (y=0 spine) & v=0 to bottom (edge)
+          }
+        }
+        const stride = segV + 1;
+        for (let iu = 0; iu < segU; iu++) {
+          for (let iv = 0; iv < segV; iv++) {
+            const a = baseIdx + iu * stride + iv;
+            const b = baseIdx + (iu + 1) * stride + iv;
+            const c = baseIdx + (iu + 1) * stride + (iv + 1);
+            const d = baseIdx + iu * stride + (iv + 1);
+            if (side === 1) {
+              indices.push(a, b, c, a, c, d);
+            } else {
+              indices.push(a, c, b, a, d, c);
+            }
+          }
+        }
+      }
+
+      // Close spine top ribbon cleanly
+      const spineBase = positions.length / 3;
+      for (let iu = 0; iu <= segU; iu++) {
+        const u = iu / segU;
+        const x = -0.62 + u * 3.45;
+        const y = spineY(u);
+        const z = halfThickness(u, 1);
+        positions.push(x, y, z, x, y, -z);
+        uvs.push(u, 0, u, 0);
+      }
+      for (let iu = 0; iu < segU; iu++) {
+        const a = spineBase + iu * 2;
+        const b = a + 1;
+        const c = a + 3;
+        const d = a + 2;
+        indices.push(a, d, c, a, c, b);
+      }
+
+      // Close choil/heel back edge
+      const heelBase = positions.length / 3;
+      for (let iv = 0; iv <= segV; iv++) {
+        const v = iv / segV;
+        const y = edgeY(0) + (spineY(0) - edgeY(0)) * v;
+        const z = halfThickness(0, v);
+        positions.push(-0.62, y, z, -0.62, y, -z);
+        uvs.push(0, 1 - v, 0, 1 - v);
+      }
+      for (let iv = 0; iv < segV; iv++) {
+        const a = heelBase + iv * 2;
+        const b = a + 1;
+        const c = a + 3;
+        const d = a + 2;
+        indices.push(a, b, c, a, c, d);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    const bladeGroup = new THREE.Group();
+    knifeGroup.add(bladeGroup);
+
+    const bladeMesh = new THREE.Mesh(createGyutoBladeGeometry(), bladeMat);
+    bladeGroup.add(bladeMesh);
+
+    // Forged Machi neck + Hidden Nakago Tang (revealed dramatically in Exploded View!)
+    const tangShape = new THREE.Shape();
+    tangShape.moveTo(-0.58, 0.36);
+    tangShape.lineTo(-0.98, 0.32);
+    tangShape.lineTo(-2.12, 0.22);
+    tangShape.lineTo(-2.22, 0.14);
+    tangShape.lineTo(-2.12, 0.05);
+    tangShape.lineTo(-0.98, 0.02);
+    tangShape.lineTo(-0.58, 0.04);
+    tangShape.closePath();
+    const tangGeo = new THREE.ExtrudeGeometry(tangShape, { depth: 0.044, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2 });
+    tangGeo.translate(0, 0, -0.022);
+    const tangMesh = new THREE.Mesh(tangGeo, tangMat);
+    bladeGroup.add(tangMesh);
+    regExplode(bladeGroup, 0.58, 0.08, 0);
+
+    // 2) Octagonal Wa-Handle Subassemblies (aligned along Machi axis y = 0.18)
+    const handleAxisY = 0.19;
+
+    // Helper: Octagonal tapered prism along X axis
+    function createOctagonalSection(len, rFrontY, rFrontZ, rBackY, rBackZ) {
+      const geo = new THREE.CylinderGeometry(1, 1, len, 8, 1, false);
+      geo.rotateZ(Math.PI / 2); // align along X axis
+      geo.rotateX(Math.PI / 8); // flat top/bottom/sides like authentic Japanese Hakkaku Wa-handle!
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const t = (x + len / 2) / len; // 0 = back (-X), 1 = front (+X)
+        const ry = rBackY + (rFrontY - rBackY) * t;
+        const rz = rBackZ + (rFrontZ - rBackZ) * t;
+        pos.setY(i, pos.getY(i) * ry);
+        pos.setZ(i, pos.getZ(i) * rz);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // Ferrule (Kuchigane — Black Buffalo Horn / Brass / Copper)
+    const ferruleMesh = new THREE.Mesh(createOctagonalSection(0.42, 0.175, 0.132, 0.186, 0.142), ferruleMat);
+    ferruleMesh.position.set(-1.08, handleAxisY, 0);
+    knifeGroup.add(ferruleMesh);
+    regExplode(ferruleMesh, -0.22, 0.0, 0);
+
+    // Machined Metal Spacer Ring
+    const spacerMesh = new THREE.Mesh(createOctagonalSection(0.055, 0.188, 0.144, 0.190, 0.146), spacerMat);
+    spacerMesh.position.set(-1.32, handleAxisY, 0);
+    knifeGroup.add(spacerMesh);
+    regExplode(spacerMesh, -0.58, 0.0, 0);
+
+    // Main Octagonal Wood Wa-Handle
+    const woodHandleMesh = new THREE.Mesh(createOctagonalSection(1.36, 0.190, 0.146, 0.214, 0.168), handleMat);
+    woodHandleMesh.position.set(-2.03, handleAxisY, 0);
+    knifeGroup.add(woodHandleMesh);
+    regExplode(woodHandleMesh, -1.10, 0.0, 0);
+
+    // Subtle Brass End-Cap Stamp on Butt of Handle
+    const buttCap = new THREE.Mesh(createOctagonalSection(0.035, 0.195, 0.150, 0.185, 0.142), spacerMat);
+    buttCap.position.set(-2.72, handleAxisY, 0);
+    knifeGroup.add(buttCap);
+    regExplode(buttCap, -1.45, 0.0, 0);
+
+    // 3) Carved Honoki Magnolia Saya Scabbard (floats below knife; expands cleanly in Exploded View!)
+    const sayaGroup = new THREE.Group();
+    sayaGroup.position.set(1.12, -0.86, 0.0);
+    knifeGroup.add(sayaGroup);
+
+    const sayaShape = new THREE.Shape();
+    sayaShape.moveTo(-1.72, -0.34);
+    sayaShape.lineTo(1.22, -0.30);
+    sayaShape.quadraticCurveTo(1.86, -0.18, 1.98, 0.24);
+    sayaShape.lineTo(1.75, 0.34);
+    sayaShape.lineTo(-1.72, 0.36);
+    sayaShape.closePath();
+    const sayaGeo = new THREE.ExtrudeGeometry(sayaShape, {
+      depth: 0.13,
+      bevelEnabled: true,
+      bevelThickness: 0.025,
+      bevelSize: 0.025,
+      bevelSegments: 3,
+    });
+    sayaGeo.translate(0, 0, -0.065);
+    const sayaMesh = new THREE.Mesh(sayaGeo, sayaMat);
+    sayaGroup.add(sayaMesh);
+
+    // Brass Saya Locking Pin (Saya-pin) + braided cord eye
+    const pinMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.020, 0.26, 16), spacerMat);
+    pinMesh.rotation.x = Math.PI / 2;
+    pinMesh.position.set(-1.38, -0.16, 0.02);
+    sayaGroup.add(pinMesh);
+    regExplode(sayaGroup, 0.25, -0.45, 0.28);
+    regExplode(pinMesh, 0, 0, 0.42);
+
+    // 4) Minimalist Japanese Architectural Timber Display Plinth (grounded scale below)
+    const plinthGroup = new THREE.Group();
+    plinthGroup.position.set(0.15, -1.68, 0);
+    stageGroup.add(plinthGroup);
+
+    const basePlinth = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.14, 1.28), standMat);
+    plinthGroup.add(basePlinth);
+    const brassInlay = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.015, 0.03), spacerMat);
+    brassInlay.position.set(0, 0.072, 0.48);
+    plinthGroup.add(brassInlay);
+
+    // Two sculptural dark-timber knife cradle uprights
+    for (const px of [-1.25, 1.05]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.54), standMat);
+      post.position.set(px, 0.34, 0);
+      plinthGroup.add(post);
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT & INTERACTIONS
+    // =========================================================================
+    const state = {
+      blade: 'damascus',
+      handle: 'walnut',
+      kanji: '匠',
+      kanjiLabel: '匠 Takumi',
+      sayaVisible: true,
+      explode: 0,
+      explodeTarget: 0,
+      washi: false,
+      camGoalPos: camera.position.clone(),
+      camGoalTarget: controls.target.clone(),
+      camLerp: false,
+    };
+
+    const CAM_PRESETS = {
+      hero:   { pos: new THREE.Vector3(0.35, 1.35, isMob ? 15.2 : 10.8), target: new THREE.Vector3(0.05, -0.05, 0.0) },
+      bevel:  { pos: new THREE.Vector3(1.65, 0.42, 3.85), target: new THREE.Vector3(0.85, 0.12, 0.0) },
+      handle: { pos: new THREE.Vector3(-2.15, 0.65, 3.95), target: new THREE.Vector3(-1.15, 0.18, 0.0) },
+      spine:  { pos: new THREE.Vector3(0.15, 4.45, 2.95), target: new THREE.Vector3(0.10, 0.12, 0.0) },
+    };
+
+    let currentBladeMaps = null;
+    function applyBladeFinish() {
+      const bp = BLADE_PRESETS[state.blade];
+      if (currentBladeMaps) {
+        currentBladeMaps.map.dispose();
+        currentBladeMaps.bumpMap.dispose();
+        currentBladeMaps.roughnessMap.dispose();
+      }
+      currentBladeMaps = generateBladeMaps(state.blade, state.kanji);
+      bladeMat.map = currentBladeMaps.map;
+      bladeMat.bumpMap = currentBladeMaps.bumpMap;
+      bladeMat.roughnessMap = currentBladeMaps.roughnessMap;
+      bladeMat.metalness = bp.metalness;
+      bladeMat.bumpScale = bp.bumpScale;
+      bladeMat.needsUpdate = true;
+
+      document.getElementById('blade-readout').textContent = bp.label;
+      document.getElementById('kanji-readout').textContent = state.kanjiLabel;
+      syncModal();
+    }
+
+    function applyHandle(key) {
+      state.handle = key;
+      const hp = HANDLE_PRESETS[key];
+      handleMat.map = hp.wood.map;
+      handleMat.roughness = hp.rough;
+      handleMat.clearcoat = hp.clearcoat;
+      handleMat.needsUpdate = true;
+
+      ferruleMat.color.setHex(hp.ferruleColor);
+      ferruleMat.metalness = hp.ferruleMetal;
+      ferruleMat.roughness = hp.ferruleRough;
+      spacerMat.color.setHex(hp.spacerColor);
+
+      document.getElementById('handle-readout').textContent = hp.label;
+      document.getElementById('readout-weight').textContent = hp.weight;
+      syncModal();
+    }
+
+    function applyRoomMode(isWashi) {
+      state.washi = isWashi;
+      document.body.classList.toggle('washi', isWashi);
+      document.getElementById('room-mode-dot').textContent = isWashi ? '和' : '墨';
+      document.getElementById('room-mode-label').innerHTML = isWashi
+        ? 'Washi<span class="hide-sm"> Daylight</span>'
+        : 'Sumi<span class="hide-sm"> Forge</span>';
+
+      if (isWashi) {
+        bgGoal.set('#EFEAE0');
+        domeUniforms.uTop.value.set('#F5F0E6');
+        domeUniforms.uMid.value.set('#E9E2D4');
+        domeUniforms.uBot.value.set('#DBD1BF');
+        domeUniforms.uGlow.value = 0.06;
+        hemiLight.intensity = 1.25;
+        keyLight.intensity = 2.45;
+        scene.environmentIntensity = 1.35;
+        bloomPass.strength = 0.08;
+      } else {
+        bgGoal.set('#0E0E0D');
+        domeUniforms.uTop.value.set('#191714');
+        domeUniforms.uMid.value.set('#100F0E');
+        domeUniforms.uBot.value.set('#0A0908');
+        domeUniforms.uGlow.value = 0.16;
+        hemiLight.intensity = 0.52;
+        keyLight.intensity = 2.35;
+        scene.environmentIntensity = 1.15;
+        bloomPass.strength = 0.16;
+      }
+    }
+
+    function syncModal() {
+      const bp = BLADE_PRESETS[state.blade];
+      const hp = HANDLE_PRESETS[state.handle];
+      document.getElementById('m-blade').textContent = bp.fullLabel;
+      document.getElementById('m-handle').textContent = hp.fullLabel;
+      document.getElementById('m-kanji').textContent = state.kanji ? `${state.kanjiLabel} (Hand-Chiseled)` : 'Unmarked Clean Blade';
+      document.getElementById('m-saya').textContent = state.sayaVisible ? 'Carved Honoki Magnolia Saya + Brass Pin' : 'Knife Only (No Saya)';
+      document.getElementById('m-weight').textContent = `${hp.weight.split(' · ')[0]} · Pinch-Grip Heel Balance`;
+    }
+
+    // Wire UI Controls
+    document.querySelectorAll('#blade-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#blade-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.blade = btn.dataset.blade;
+        applyBladeFinish();
+      });
+    });
+
+    document.querySelectorAll('#handle-grid .swatch-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#handle-grid .swatch-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyHandle(btn.dataset.handle);
+      });
+    });
+
+    document.querySelectorAll('#kanji-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#kanji-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.kanji = btn.dataset.kanji;
+        state.kanjiLabel = btn.dataset.label;
+        applyBladeFinish();
+      });
+    });
+
+    document.getElementById('explode-slider').addEventListener('input', e => {
+      const pct = Number(e.target.value);
+      state.explodeTarget = pct / 100;
+      document.getElementById('explode-readout').textContent = `${pct}%`;
+    });
+
+    const sayaBtn = document.getElementById('saya-toggle');
+    sayaBtn.addEventListener('click', () => {
+      state.sayaVisible = !state.sayaVisible;
+      sayaGroup.visible = state.sayaVisible;
+      sayaBtn.classList.toggle('active', state.sayaVisible);
+      sayaBtn.textContent = state.sayaVisible ? 'Visible' : 'Hidden';
+      syncModal();
+    });
+
+    document.getElementById('room-mode-btn').addEventListener('click', () => applyRoomMode(!state.washi));
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) {
+          state.camGoalPos.copy(p.pos);
+          state.camGoalTarget.copy(p.target);
+          state.camLerp = true;
+        }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    const modal = document.getElementById('spec-modal');
+    document.getElementById('spec-open-btn').addEventListener('click', () => { syncModal(); modal.classList.add('open'); });
+    document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // Query params support (?blade=tsuchime&handle=urushi&mode=washi)
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('blade') && BLADE_PRESETS[q.get('blade')]) {
+      state.blade = q.get('blade');
+      document.querySelectorAll('#blade-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.blade === state.blade));
+    }
+    if (q.get('handle') && HANDLE_PRESETS[q.get('handle')]) {
+      state.handle = q.get('handle');
+      document.querySelectorAll('#handle-grid .swatch-card').forEach(b => b.classList.toggle('active', b.dataset.handle === state.handle));
+    }
+    if (q.get('mode') === 'washi') applyRoomMode(true);
+
+    // Wait briefly for Noto Serif JP webfont if available, then render initial maps cleanly
+    applyHandle(state.handle);
+    applyBladeFinish();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => applyBladeFinish());
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
+
+      // Subtle floating forged-blade showcase oscillation (shows off raking Damascus glint!)
+      knifeGroup.position.y = 0.22 + Math.sin(t * 1.1) * 0.045;
+      knifeGroup.rotation.y = Math.sin(t * 0.42) * 0.28;
+
+      state.explode += (state.explodeTarget - state.explode) * Math.min(1, dt * 6.5);
+      for (let i = 0; i < explodeParts.length; i++) {
+        const p = explodeParts[i];
+        p.obj.position.set(
+          p.base.x + p.delta.x * state.explode,
+          p.base.y + p.delta.y * state.explode,
+          p.base.z + p.delta.z * state.explode
+        );
+      }
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.03) state.camLerp = false;
+      }
+
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>
