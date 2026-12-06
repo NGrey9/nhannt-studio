@@ -822,10 +822,18 @@
       .container { padding: 0 18px; }
       .nav-links { display: none; }
       .hero { padding: 78px 0 20px; min-height: auto; }
-      .hero-top-row { flex-direction: column; padding-top: 230px; }
-      .stage-telemetry { position: absolute; top: 10px; right: 0; }
-      .hero-editorial { max-width: 100%; padding-top: 0; }
-      .hero-title { font-size: 38px; }
+      .hero-top-row { flex-direction: column; padding-top: 332px; }
+      .stage-telemetry { position: absolute; top: 8px; right: 0; }
+      .hero-editorial {
+        max-width: 100%;
+        padding: 18px 16px 20px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(7, 10, 12, 0.72), rgba(7, 10, 12, 0.88));
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .hero-title { font-size: 34px; }
       .world-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2 { grid-template-columns: 1fr; }
       section.showcase { padding: 62px 0; }

@@ -210,10 +210,12 @@ const fillGoal = new THREE.Color();
 
 function syncCameraGoal(world, immediate = false) {
   const g = world.cameraGoal;
+  const isMobile = window.innerWidth < 780;
   const dist = g.dist * getViewportDistScale(window.innerWidth);
   const offX = getViewportOffsetX(window.innerWidth);
+  const offY = g.targetY + (isMobile ? -1.45 : 0.0);
   if (immediate) {
-    controls.target.set(offX, g.targetY, 0);
+    controls.target.set(offX, offY, 0);
     const sph = new THREE.Spherical(dist, g.phi, g.theta);
     camera.position.setFromSpherical(sph).add(controls.target);
     controls.update();
@@ -222,7 +224,7 @@ function syncCameraGoal(world, immediate = false) {
       dist,
       phi: g.phi,
       theta: g.theta,
-      target: new THREE.Vector3(offX, g.targetY, 0),
+      target: new THREE.Vector3(offX, offY, 0),
     };
   }
 }
