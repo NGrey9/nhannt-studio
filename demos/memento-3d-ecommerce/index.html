@@ -239,12 +239,12 @@
     roomEnv.dispose(); pmrem.dispose();
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
-    camera.position.set(0.4, 2.55, 6.4);
+    camera.position.set(0.2, 2.55, 7.2);
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(-0.3, 0.9, -0.4);
+    controls.target.set(0.45, 0.9, -0.4);
     controls.maxPolarAngle = Math.PI * 0.49;
     controls.minDistance = 2.4;
     controls.maxDistance = 10.5;
@@ -316,7 +316,7 @@
     // 1. Kyoto Lounge Chair (Left: x = -2.1, z = -0.3)
     {
       const g = new THREE.Group();
-      g.position.set(-2.1, 0, -0.3);
+      g.position.set(-2.55, 0, -0.25);
       g.rotation.y = 0.42;
       const woodMat = new THREE.MeshStandardMaterial({ color: 0x6f4a2d, roughness: 0.58 });
       const cushionMat = new THREE.MeshStandardMaterial({ color: CATALOG.chair.colors[0].hex, roughness: 0.82 });
@@ -341,7 +341,7 @@
     // 2. Aurelia Brass Arc Lamp (Center-Right: x = 0.0, z = -0.8)
     {
       const g = new THREE.Group();
-      g.position.set(0.0, 0, -0.85);
+      g.position.set(-0.65, 0, -0.85);
       const marbleMat = new THREE.MeshStandardMaterial({ color: 0xd8cfc2, roughness: 0.45 });
       const shadeMat = new THREE.MeshStandardMaterial({ color: CATALOG.lamp.colors[0].hex, metalness: 0.82, roughness: 0.24 });
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.34, 32), marbleMat);
@@ -370,7 +370,7 @@
     // 3. Fluted Architectural Vessel on Pedestal (Right: x = 1.95, z = -0.2)
     {
       const g = new THREE.Group();
-      g.position.set(1.95, 0, -0.2);
+      g.position.set(1.15, 0, -0.2);
       const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 0.92, 32), new THREE.MeshStandardMaterial({ color: 0x2c251f, roughness: 0.72 }));
       ped.position.y = 0.46; ped.castShadow = true; ped.receiveShadow = true;
       const vaseMat = new THREE.MeshPhysicalMaterial({ color: CATALOG.vase.colors[0].hex, roughness: 0.22, clearcoat: 0.85 });
