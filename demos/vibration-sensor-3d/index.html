@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireless Industrial Vibration Sensor — 3D Industrial Design Explorer (35×68 mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/",
+      "three/jsm/": "./vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #E9EDF1;
+      --panel: rgba(255, 255, 255, 0.86);
+      --text: #151B23;
+      --muted: #526071;
+      --line: rgba(21, 27, 35, 0.12);
+      --blue: #1B77BC;
+    }
+    body.dark-studio {
+      --bg: #0D1219;
+      --panel: rgba(16, 22, 31, 0.84);
+      --text: #F0F4F8;
+      --muted: #93A1B3;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+    #stage:active { cursor: grabbing; }
+
+    .topbar {
+      position: fixed; top: 18px; left: 22px; right: 22px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      pointer-events: none;
+    }
+    .brand-card, .view-bar {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px -18px rgba(0,0,0,0.35);
+    }
+    .brand-card {
+      padding: 11px 16px;
+      display: flex; align-items: center; gap: 13px;
+    }
+    .sym-mini { display: flex; align-items: center; gap: 3px; height: 22px; }
+    .sym-mini i { display: block; width: 4px; border-radius: 99px; background: var(--blue); }
+    .sym-mini i.g { background: #6E7681; }
+    .brand-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+
+    .view-bar { padding: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px; font-weight: 600;
+      padding: 7px 12px; border-radius: 9px; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: rgba(27, 119, 188, 0.1); color: var(--text); }
+    .btn.active { background: var(--blue); color: #fff; }
+    .btn.outline { border-color: var(--line); color: var(--text); }
+
+    .spec-drawer {
+      position: fixed; left: 22px; bottom: 96px; z-index: 20;
+      width: 286px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 16px 36px -18px rgba(0,0,0,0.3);
+    }
+    .spec-drawer h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 8px;
+    }
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-bottom: 10px; }
+    .spec-item span { display: block; font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .spec-item strong { font-size: 12.5px; font-weight: 700; }
+    .spec-note {
+      font-size: 11px; line-height: 1.48; color: var(--muted);
+      border-top: 1px solid var(--line); padding-top: 8px;
+    }
+
+    .bottom-dock {
+      position: fixed; left: 22px; right: 22px; bottom: 18px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 18px 44px -20px rgba(0,0,0,0.35);
+    }
+    .dock-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dock-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    input[type="range"] { accent-color: var(--blue); width: 120px; }
+
+    @media (max-width: 820px) {
+      .spec-drawer { display: none; }
+      .topbar { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div class="topbar">
+    <div class="brand-card">
+      <div class="sym-mini" aria-hidden="true">
+        <i class="g" style="height:8px;align-self:flex-start"></i>
+        <i style="height:18px"></i>
+        <i style="height:15px"></i>
+        <i style="height:19px"></i>
+        <i style="height:13px"></i>
+      </div>
+      <div>
+        <div class="brand-title">Industrial Wireless Vibration Sensor — Concept AX-35</div>
+        <div class="brand-sub">Ø35 mm × 68 mm · 10 mm AISI-316L Machined Base · Molded #1B77BC Symbol · Zero Stickers</div>
+      </div>
+    </div>
+
+    <div class="view-bar" id="cam-bar">
+      <button class="btn active" data-cam="hero">3/4 Hero</button>
+      <button class="btn" data-cam="front">Front</button>
+      <button class="btn" data-cam="side">Side Profile</button>
+      <button class="btn" data-cam="top">Top View</button>
+      <button class="btn outline" id="btn-export-obj">Export 3D .OBJ</button>
+    </div>
+  </div>
+
+  <aside class="spec-drawer">
+    <h4>Materials &amp; Colours (DFM Spec)</h4>
+    <div class="spec-grid">
+      <div class="spec-item"><span>ENVELOPE</span><strong>35 mm × 68 mm</strong></div>
+      <div class="spec-item"><span>METAL BASE</span><strong>10 mm AISI-316L</strong></div>
+      <div class="spec-item"><span>UPPER SHELL</span><strong>GF30 PC-ABS Graphite</strong></div>
+      <div class="spec-item"><span>BRAND ACCENT</span><strong>#1B77BC (Molded)</strong></div>
+    </div>
+    <div class="spec-note">
+      <strong>Materials &amp; Colours:</strong> Machined brushed 316L stainless steel base (10 mm) with clean parting chamfer, matte glass-filled graphite PC-ABS faceted housing, sparing #1B77BC molded accent collar &amp; integrated 5-column pill symbol — zero stickers or printed labels.
+    </div>
+  </aside>
+
+  <div class="bottom-dock">
+    <div class="dock-group">
+      <span class="dock-label">EDIT2 Crown:</span>
+      <button class="btn active" id="crown-led">With Centered Flat LED</button>
+      <button class="btn outline" id="crown-noled">No-LED Angled Crest</button>
+    </div>
+
+    <div class="dock-group">
+      <span class="dock-label">Stage:</span>
+      <button class="btn active" id="stage-neutral">Neutral Studio</button>
+      <button class="btn outline" id="stage-dark">Dark Showcase</button>
+      <button class="btn outline" id="stage-motor">Motor Mount</button>
+    </div>
+
+    <div class="dock-group">
+      <span class="dock-label">Explode: <strong id="exp-val">0%</strong></span>
+      <input type="range" id="exp-slider" min="0" max="100" value="0">
+      <button class="btn outline" id="btn-xray">X-Ray</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
+
+    const canvas = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const bgNeutral = new THREE.Color('#E9EDF1');
+    const bgDark = new THREE.Color('#0E131B');
+    scene.background = bgNeutral.clone();
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+    scene.environmentIntensity = 0.88;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(4.1, 3.1, 5.2);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 1.55, 0);
+    controls.minDistance = 2.6;
+    controls.maxDistance = 12;
+    controls.autoRotate = false;
+    controls.update();
+
+    // --- Studio Lighting ---
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x9aa4b2, 0.72);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.85);
+    keyLight.position.set(5.5, 8.5, 6.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xd9e8f7, 0.95);
+    fillLight.position.set(-6.0, 4.5, 3.5);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x8ec5f5, 1.15);
+    rimLight.position.set(-3.5, 6.0, -6.5);
+    scene.add(rimLight);
+
+    // --- Procedural Brushed Steel & Matte Polymer Grain Textures ---
+    function makeBrushedTex() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y++) {
+        const v = 104 + Math.floor(Math.random() * 48);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(0, y, 512, 1);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(3, 2);
+      return t;
+    }
+    function makePolymerGrain() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 9000; i++) {
+        const v = 114 + Math.floor(Math.random() * 28);
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(6, 6);
+      return t;
+    }
+
+    const brushedTex = makeBrushedTex();
+    const grainTex = makePolymerGrain();
+
+    // --- Calibrated Industrial Materials (Exact Brief Colors: Brushed Steel, Matte Graphite, #1B77BC) ---
+    const matSteel = new THREE.MeshStandardMaterial({
+      color: 0xd0d7df,
+      metalness: 0.94,
+      roughness: 0.23,
+      bumpMap: brushedTex,
+      bumpScale: 0.012,
+      envMapIntensity: 1.4,
+    });
+    const matSteelDark = new THREE.MeshStandardMaterial({
+      color: 0x7b8490,
+      metalness: 0.92,
+      roughness: 0.30,
+      bumpMap: brushedTex,
+      bumpScale: 0.01,
+    });
+    const matGraphite = new THREE.MeshPhysicalMaterial({
+      color: 0x2d333c,
+      metalness: 0.10,
+      roughness: 0.50,
+      bumpMap: grainTex,
+      bumpScale: 0.008,
+      clearcoat: 0.14,
+      clearcoatRoughness: 0.55,
+      transparent: true,
+      opacity: 1.0,
+    });
+    const matGraphiteDeep = new THREE.MeshPhysicalMaterial({
+      color: 0x1e232a,
+      metalness: 0.12,
+      roughness: 0.58,
+      bumpMap: grainTex,
+      bumpScale: 0.01,
+      transparent: true,
+      opacity: 1.0,
+    });
+    const matBlue = new THREE.MeshStandardMaterial({
+      color: 0x1b77bc,
+      metalness: 0.28,
+      roughness: 0.30,
+      emissive: 0x0c3d66,
+      emissiveIntensity: 0.18,
+    });
+    const matSymbolGrey = new THREE.MeshStandardMaterial({
+      color: 0x7c838c,
+      metalness: 0.25,
+      roughness: 0.38,
+    });
+    const matLed = new THREE.MeshStandardMaterial({
+      color: 0x67c8ff,
+      emissive: 0x1b77bc,
+      emissiveIntensity: 2.8,
+      roughness: 0.08,
+    });
+
+    // Studio Shadow-Catcher Floor
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(9, 64),
+      new THREE.ShadowMaterial({ opacity: 0.22 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = 0;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Subtle Measurement Scale Ring (Ø35 mm footprint reference)
+    const scaleRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.94, 0.96, 64),
+      new THREE.MeshBasicMaterial({ color: 0x1b77bc, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+    );
+    scaleRing.rotation.x = -Math.PI / 2;
+    scaleRing.position.y = 0.004;
+    scene.add(scaleRing);
+
+    // ========================================================================
+    // SENSOR SCALE: 1.0 THREE UNIT = 20 mm (So 35mm width = 1.75u, 68mm height = 3.40u)
+    // Bottom 10mm stainless steel base = y: 0.00 to 0.50
+    // Upper 58mm faceted graphite polymer body = y: 0.50 to 3.40
+    // ========================================================================
+    const sensorRoot = new THREE.Group();
+    scene.add(sensorRoot);
+
+    // --- 1. MACHINED 10mm AISI-316L STAINLESS STEEL BASE (y = 0.00 .. 0.50) ---
+    const baseGroup = new THREE.Group();
+    sensorRoot.add(baseGroup);
+
+    // M8 threaded mounting stud underneath (y = -0.30 .. 0.00)
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.30, 24), matSteelDark);
+    stud.position.y = -0.15;
+    baseGroup.add(stud);
+
+    // Lower circular seating skirt (2mm)
+    const baseSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.80, 0.10, 48), matSteel);
+    baseSkirt.position.y = 0.05;
+    baseSkirt.castShadow = true;
+    baseGroup.add(baseSkirt);
+
+    // Precision machined 6-flat wrench hex collar (5.5mm)
+    const hexBase = new THREE.Mesh(new THREE.CylinderGeometry(0.89, 0.89, 0.275, 6), matSteel);
+    hexBase.position.y = 0.237;
+    hexBase.castShadow = true;
+    baseGroup.add(hexBase);
+
+    // Upper machined bevel shoulder + crisp parting groove at y = 0.50 (10mm exact!)
+    const baseShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.80, 0.87, 0.11, 48), matSteel);
+    baseShoulder.position.y = 0.43;
+    baseShoulder.castShadow = true;
+    baseGroup.add(baseShoulder);
+
+    // Distinct shadow parting groove where metal meets plastic (brief requirement!)
+    const partingGroove = new THREE.Mesh(new THREE.CylinderGeometry(0.755, 0.755, 0.045, 48), matGraphiteDeep);
+    partingGroove.position.y = 0.505;
+    baseGroup.add(partingGroove);
+
+    // --- 2. INTERNAL BLE 5.4 / PIEZO ELECTRONICS (Visible on Explode / X-Ray) ---
+    const internalsGroup = new THREE.Group();
+    sensorRoot.add(internalsGroup);
+
+    const piezo = new THREE.Mesh(
+      new RoundedBoxGeometry(0.56, 0.32, 0.56, 2, 0.03),
+      new THREE.MeshStandardMaterial({ color: 0xd9a84e, metalness: 0.88, roughness: 0.22 })
+    );
+    piezo.position.y = 0.72;
+    internalsGroup.add(piezo);
+
+    const pcb = new THREE.Mesh(
+      new THREE.BoxGeometry(0.66, 1.56, 0.06),
+      new THREE.MeshStandardMaterial({ color: 0x0e4435, roughness: 0.35, metalness: 0.25 })
+    );
+    pcb.position.set(0, 1.68, 0.10);
+    internalsGroup.add(pcb);
+
+    const batt = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.24, 0.24, 1.48, 24),
+      new THREE.MeshStandardMaterial({ color: 0x1b77bc, roughness: 0.35, metalness: 0.45 })
+    );
+    batt.position.set(0, 1.66, -0.22);
+    internalsGroup.add(batt);
+
+    const oRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.72, 0.03, 12, 48),
+      new THREE.MeshStandardMaterial({ color: 0x111418, roughness: 0.75 })
+    );
+    oRing.rotation.x = Math.PI / 2;
+    oRing.position.y = 0.54;
+    internalsGroup.add(oRing);
+
+    // --- 3. SCULPTED FACETED GRAPHITE POLYMER BODY (y = 0.52 .. 3.40) ---
+    const bodyGroup = new THREE.Group();
+    sensorRoot.add(bodyGroup);
+
+    // Sparing #1B77BC precision inlaid lower collar accent right above stainless parting line
+    const blueCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.795, 0.815, 0.095, 8), matBlue);
+    blueCollar.rotateY(Math.PI / 8);
+    blueCollar.position.y = 0.575;
+    blueCollar.castShadow = true;
+    bodyGroup.add(blueCollar);
+
+    // Sculpted asymmetric faceted architectural polymer chassis (tapered chamfered hull — front vs back identity!)
+    // Custom 8-sided asymmetric cross-section extruded & tapered via Lathe/Hull geometry
+    const mainHull = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, 2.38, 8), matGraphite);
+    mainHull.rotateY(Math.PI / 8);
+    mainHull.position.y = 1.80;
+    mainHull.castShadow = true;
+    mainHull.receiveShadow = true;
+    bodyGroup.add(mainHull);
+
+    // Forward architectural armor facet plate (gives bold front directionality!)
+    const frontArmor = new THREE.Mesh(new RoundedBoxGeometry(0.86, 2.02, 0.26, 3, 0.045), matGraphite);
+    frontArmor.position.set(0, 1.80, 0.64);
+    frontArmor.rotation.x = -0.048;
+    frontArmor.castShadow = true;
+    bodyGroup.add(frontArmor);
+
+    // Recessed matte dark pocket on front facet for integrated molded Symbol (ZERO stickers!)
+    const symPocket = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.82, 0.06, 2, 0.025), matGraphiteDeep);
+    symPocket.position.set(0, 1.98, 0.748);
+    symPocket.rotation.x = -0.048;
+    bodyGroup.add(symPocket);
+
+    // --- EXACT 3D MOLDED CLIENT SYMBOL (100% faithful to Symbol (1).png!) ---
+    // 5 vertical stadium-capsule columns:
+    // Col 1 (x=-0.20): Top grey short pill + Lower blue medium pill
+    // Col 2 (x=-0.10): Tall upper-mid blue pill + Bottom grey short pill
+    // Col 3 (x= 0.00): Center tall blue pill
+    // Col 4 (x=+0.10): Top grey short pill + Lower tall blue pill
+    // Col 5 (x=+0.20): Mid blue pill + Bottom grey short pill
+    const symGroup = new THREE.Group();
+    symGroup.position.set(0, 1.98, 0.782);
+    symGroup.rotation.x = -0.048;
+    bodyGroup.add(symGroup);
+
+    const pills = [
+      // [colX, centerY, height, isBlue]
+      [-0.20,  0.225, 0.14, false],
+      [-0.20, -0.040, 0.25, true],
+
+      [-0.10,  0.040, 0.36, true],
+      [-0.10, -0.245, 0.13, false],
+
+      [ 0.00, -0.015, 0.35, true],
+
+      [ 0.10,  0.205, 0.14, false],
+      [ 0.10, -0.095, 0.36, true],
+
+      [ 0.20, -0.035, 0.25, true],
+      [ 0.20, -0.250, 0.13, false],
+    ];
+    for (const [px, py, ph, isBlue] of pills) {
+      const r = 0.034;
+      const cylH = Math.max(0.02, ph - r * 2);
+      const capGeo = new THREE.CapsuleGeometry(r, cylH, 8, 16);
+      const cap = new THREE.Mesh(capGeo, isBlue ? matBlue : matSymbolGrey);
+      cap.scale.set(1.0, 1.0, 0.55); // sculpted low-relief molded extrusion
+      cap.position.set(px, py, 0);
+      symGroup.add(cap);
+    }
+
+    // Rear tapered spine ridge (gives unmistakable back silhouette!)
+    const rearSpine = new THREE.Mesh(new RoundedBoxGeometry(0.42, 2.08, 0.24, 3, 0.04), matGraphiteDeep);
+    rearSpine.position.set(0, 1.80, -0.68);
+    rearSpine.rotation.x = 0.045;
+    bodyGroup.add(rearSpine);
+
+    // Side structural chamfer ribs (left & right ergonomic plant grip ribs)
+    for (const side of [-1, 1]) {
+      const sideRibFrame = new THREE.Mesh(new RoundedBoxGeometry(0.14, 1.65, 0.54, 2, 0.03), matGraphiteDeep);
+      sideRibFrame.position.set(side * 0.71, 1.72, -0.02);
+      bodyGroup.add(sideRibFrame);
+
+      for (let i = 0; i < 4; i++) {
+        const fin = new THREE.Mesh(new RoundedBoxGeometry(0.10, 0.10, 0.42, 2, 0.02), matGraphite);
+        fin.position.set(side * 0.77, 1.24 + i * 0.30, -0.02);
+        bodyGroup.add(fin);
+      }
+    }
+
+    // --- 4A. CROWN VARIANT A: EDIT2-COMPLIANT FLAT TOP + CENTERED STATUS LED (y = 2.98 .. 3.40) ---
+    const crownLedGroup = new THREE.Group();
+    bodyGroup.add(crownLedGroup);
+
+    const flatShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.68, 0.30, 8), matGraphite);
+    flatShoulder.rotateY(Math.PI / 8);
+    flatShoulder.position.y = 3.13;
+    flatShoulder.castShadow = true;
+    crownLedGroup.add(flatShoulder);
+
+    // Flat top plateau surrounding centered LED (exact EDIT2 manufacturing rule!)
+    const flatTopCap = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.56, 0.11, 8), matGraphiteDeep);
+    flatTopCap.rotateY(Math.PI / 8);
+    flatTopCap.position.y = 3.33;
+    crownLedGroup.add(flatTopCap);
+
+    // Stainless micro-bezel ring + Centered circular translucent #1B77BC LED lens
+    const ledRing = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.020, 14, 36), matSteel);
+    ledRing.rotation.x = Math.PI / 2;
+    ledRing.position.y = 3.39;
+    crownLedGroup.add(ledRing);
+
+    const ledLens = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.115, 0.04, 28), matLed);
+    ledLens.position.y = 3.392;
+    crownLedGroup.add(ledLens);
+
+    // --- 4B. CROWN VARIANT B: OPTIONAL NO-LED DYNAMIC ANGLED STEALTH CREST ---
+    const crownNoLedGroup = new THREE.Group();
+    crownNoLedGroup.visible = false;
+    bodyGroup.add(crownNoLedGroup);
+
+    const angledGeo = new THREE.CylinderGeometry(0.56, 0.68, 0.44, 8);
+    angledGeo.rotateY(Math.PI / 8);
+    // Shear top vertices downward toward front for bold dynamic angled crown!
+    const apos = angledGeo.attributes.position;
+    for (let i = 0; i < apos.count; i++) {
+      if (apos.getY(i) > 0.05) {
+        const z = apos.getZ(i);
+        apos.setY(i, apos.getY(i) - z * 0.24);
+      }
+    }
+    angledGeo.computeVertexNormals();
+    const angledCrest = new THREE.Mesh(angledGeo, matGraphite);
+    angledCrest.position.y = 3.20;
+    angledCrest.castShadow = true;
+    crownNoLedGroup.add(angledCrest);
+
+    const crestInlay = new THREE.Mesh(new RoundedBoxGeometry(0.08, 0.05, 0.72, 2, 0.015), matBlue);
+    crestInlay.position.set(0, 3.42, -0.02);
+    crestInlay.rotation.x = 0.24;
+    crownNoLedGroup.add(crestInlay);
+
+    // --- 5. OPTIONAL CAST-IRON INDUSTRIAL ELECTRIC MOTOR HOUSING MOUNT ---
+    const motorGroup = new THREE.Group();
+    motorGroup.visible = false;
+    scene.add(motorGroup);
+
+    const castMat = new THREE.MeshStandardMaterial({ color: 0x303740, metalness: 0.72, roughness: 0.56, bumpMap: brushedTex, bumpScale: 0.018 });
+    const motorCyl = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 3.2, 40), castMat);
+    motorCyl.rotation.z = Math.PI / 2;
+    motorCyl.position.y = -1.78;
+    motorGroup.add(motorCyl);
+    for (let i = -7; i <= 7; i++) {
+      const fin = new THREE.Mesh(new THREE.CylinderGeometry(1.74, 1.74, 0.07, 40), castMat);
+      fin.rotation.z = Math.PI / 2;
+      fin.position.set(i * 0.21, -1.78, 0);
+      motorGroup.add(fin);
+    }
+    const mountBoss = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.12, 0.28, 32), matSteelDark);
+    mountBoss.position.y = -0.14;
+    motorGroup.add(mountBoss);
+
+    // --- Camera Presets (Exact 3 Contest Deliverables: 3/4 Hero, Side, Top + Front) ---
+    const CAM_PRESETS = {
+      hero:  { pos: new THREE.Vector3(4.1, 3.0, 5.1), target: new THREE.Vector3(0, 1.62, 0) },
+      front: { pos: new THREE.Vector3(0.0, 1.75, 6.4), target: new THREE.Vector3(0, 1.68, 0) },
+      side:  { pos: new THREE.Vector3(6.4, 1.75, 0.0), target: new THREE.Vector3(0, 1.68, 0) },
+      top:   { pos: new THREE.Vector3(0.0, 7.6, 0.35), target: new THREE.Vector3(0, 1.70, 0) },
+    };
+    let camLerp = null;
+
+    function goCam(name, instant = false) {
+      const p = CAM_PRESETS[name] || CAM_PRESETS.hero;
+      document.querySelectorAll('#cam-bar [data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
+      if (instant) {
+        camera.position.copy(p.pos);
+        controls.target.copy(p.target);
+        controls.update();
+        camLerp = null;
+      } else {
+        camLerp = { pos: p.pos.clone(), target: p.target.clone() };
+      }
+    }
+
+    document.querySelectorAll('#cam-bar [data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => goCam(btn.dataset.cam, false));
+    });
+
+    // Crown Variant Toggle (EDIT2)
+    const btnLed = document.getElementById('crown-led');
+    const btnNoLed = document.getElementById('crown-noled');
+    function setCrown(withLed) {
+      crownLedGroup.visible = withLed;
+      crownNoLedGroup.visible = !withLed;
+      btnLed.className = withLed ? 'btn active' : 'btn outline';
+      btnNoLed.className = !withLed ? 'btn active' : 'btn outline';
+    }
+    btnLed.addEventListener('click', () => setCrown(true));
+    btnNoLed.addEventListener('click', () => setCrown(false));
+
+    // Stage Mode Toggle
+    const stNeutral = document.getElementById('stage-neutral');
+    const stDark = document.getElementById('stage-dark');
+    const stMotor = document.getElementById('stage-motor');
+    function setStage(mode) {
+      stNeutral.className = mode === 'neutral' ? 'btn active' : 'btn outline';
+      stDark.className = mode === 'dark' ? 'btn active' : 'btn outline';
+      stMotor.className = mode === 'motor' ? 'btn active' : 'btn outline';
+      const dark = mode !== 'neutral';
+      document.body.classList.toggle('dark-studio', dark);
+      scene.background = (dark ? bgDark : bgNeutral).clone();
+      motorGroup.visible = mode === 'motor';
+      floor.visible = mode !== 'motor';
+      scaleRing.visible = mode !== 'motor';
+    }
+    stNeutral.addEventListener('click', () => setStage('neutral'));
+    stDark.addEventListener('click', () => setStage('dark'));
+    stMotor.addEventListener('click', () => setStage('motor'));
+
+    // Explode & X-Ray
+    let expTarget = 0, expCur = 0, xrayOn = false;
+    const expSlider = document.getElementById('exp-slider');
+    const expVal = document.getElementById('exp-val');
+    const btnXray = document.getElementById('btn-xray');
+    expSlider.addEventListener('input', () => {
+      expTarget = Number(expSlider.value) / 100;
+      expVal.textContent = `${expSlider.value}%`;
+    });
+    btnXray.addEventListener('click', () => {
+      xrayOn = !xrayOn;
+      btnXray.className = xrayOn ? 'btn active' : 'btn outline';
+      matGraphite.opacity = xrayOn ? 0.28 : 1.0;
+      matGraphite.depthWrite = !xrayOn;
+      matGraphiteDeep.opacity = xrayOn ? 0.34 : 1.0;
+      matGraphiteDeep.depthWrite = !xrayOn;
+    });
+
+    // Built-in Client-Side .OBJ CAD Mesh Exporter (Zero external dependency!)
+    document.getElementById('btn-export-obj').addEventListener('click', () => {
+      let obj = '# Industrial Wireless Vibration Sensor AX-35 (35mm x 68mm, 1 unit = 20mm)\n';
+      let vOffset = 1;
+      const v = new THREE.Vector3();
+      sensorRoot.updateMatrixWorld(true);
+      sensorRoot.traverse((child) => {
+        if (!child.isMesh || !child.visible) return;
+        let cur = child;
+        while (cur) { if (!cur.visible) return; cur = cur.parent; }
+        const geo = child.geometry;
+        const pos = geo.attributes.position;
+        if (!pos) return;
+        obj += `o mesh_${vOffset}\n`;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
+          // Export directly in real millimeters (scale * 20)
+          obj += `v ${(v.x * 20).toFixed(3)} ${(v.y * 20).toFixed(3)} ${(v.z * 20).toFixed(3)}\n`;
+        }
+        const idx = geo.index;
+        if (idx) {
+          for (let i = 0; i < idx.count; i += 3) {
+            obj += `f ${idx.getX(i) + vOffset} ${idx.getX(i + 1) + vOffset} ${idx.getX(i + 2) + vOffset}\n`;
+          }
+        } else {
+          for (let i = 0; i < pos.count; i += 3) {
+            obj += `f ${i + vOffset} ${i + 1 + vOffset} ${i + 2 + vOffset}\n`;
+          }
+        }
+        vOffset += pos.count;
+      });
+      const blob = new Blob([obj], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'industrial-vibration-sensor-AX35-35x68mm.obj';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    // Clean API for automated studio sheet capture
+    window.__SENSOR_STUDIO__ = {
+      goCam,
+      setCrown,
+      setStage,
+      setExplode: (v) => { expTarget = expCur = v; bodyGroup.position.y = v * 1.65; internalsGroup.position.y = v * 0.62; },
+      hideUI: (hide) => {
+        document.querySelectorAll('.topbar, .spec-drawer, .bottom-dock').forEach((el) => {
+          el.style.display = hide ? 'none' : '';
+        });
+      },
+    };
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      expCur += (expTarget - expCur) * Math.min(1, dt * 7);
+      bodyGroup.position.y = expCur * 1.65;
+      internalsGroup.position.y = expCur * 0.62;
+      matLed.emissiveIntensity = 2.4 + Math.sin(t * 3.8) * 0.9;
+
+      if (camLerp) {
+        camera.position.lerp(camLerp.pos, Math.min(1, dt * 7));
+        controls.target.lerp(camLerp.target, Math.min(1, dt * 7));
+        if (camera.position.distanceTo(camLerp.pos) < 0.02) camLerp = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    tick();
+  </script>
+</body>
+</html>
