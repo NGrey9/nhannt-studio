@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SNOWGLOBE.LIVE — Multiplayer 3D Crystal Snowglobe Gift Studio & Holiday Arcade</title>
+  <meta name="description" content="Craft & share bespoke 3D crystal snowglobe gifts and compete live in the Ornament Catch & Shake Rush arcade — powered by Three.js r170 and Netlify Server." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='28' r='22' fill='%231c3a5e' stroke='%23ebc572' stroke-width='4'/><rect x='14' y='46' width='36' height='12' rx='4' fill='%23ebc572'/></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Self-Contained Local Three.js r170 Import Map (ZERO external CDNs) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.min.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Full-bleed WebGL Stage -->
+  <canvas id="stage-canvas" aria-label="Interactive 3D Crystal Snowglobe"></canvas>
+  <div class="stage-vignette"></div>
+  <div id="fx-layer"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <div class="brand-mark">
+        <div class="brand-orb" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-title">SNOWGLOBE<span>.LIVE</span></span>
+          <span class="brand-sub">Netlify Server · 3D Winter Atelier</span>
+        </div>
+      </div>
+
+      <button id="room-pill" class="live-pill" type="button" title="Copy live multiplayer room link">
+        <span id="live-dot" class="pulse-dot"></span>
+        <span id="live-status-text">Connecting...</span>
+      </button>
+    </div>
+
+    <nav class="mode-switch" aria-label="Experience Mode">
+      <button id="btn-mode-studio" class="mode-btn active" type="button">
+        <span>&#10022;</span> Gift Studio
+      </button>
+      <button id="btn-mode-arcade" class="mode-btn" type="button">
+        <span>&#9733;</span> Ornament Arcade
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="btn-unwrap-demo" class="icon-pill" type="button" title="Preview 3D Gift Box Unwrap">
+        <span>&#127873;</span> <span class="btn-label-desktop">Unwrap Gift</span>
+      </button>
+      <button id="btn-audio-toggle" class="icon-pill" type="button" title="Toggle Crystal Chimes">
+        <span id="audio-icon">&#128266;</span> <span class="btn-label-desktop">Chimes</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Arcade HUD (shown during active 45s rush) -->
+  <section id="arcade-hud" class="arcade-hud hidden" aria-live="polite">
+    <div class="arcade-hud-bar">
+      <div class="hud-stat">
+        <span class="hud-label">Score</span>
+        <span id="hud-score" class="hud-val gold">0</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span class="hud-label">Combo</span>
+        <span id="hud-combo" class="hud-val combo">&times;1</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span class="hud-label">Time</span>
+        <span id="hud-time" class="hud-val">45.0s</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-stat">
+        <span class="hud-label">Caught</span>
+        <span id="hud-caught" class="hud-val">0</span>
+      </div>
+      <button id="btn-frenzy" class="frenzy-btn" type="button">
+        &#10052; Shake Frenzy
+      </button>
+    </div>
+  </section>
+
+  <!-- Bottom-Left Desktop Stage Controls & Live SSE Feed -->
+  <div class="stage-dock">
+    <div class="stage-action-row">
+      <button id="btn-shake" class="btn-shake" type="button">
+        &#10052; Shake Globe <span class="kbd-hint">SPACE</span>
+      </button>
+      <div class="emote-group" aria-label="Live Room Reactions">
+        <button class="emote-btn" type="button" data-emote="sparkle" title="Send Sparkle Burst">&#10024;</button>
+        <button class="emote-btn" type="button" data-emote="snow" title="Send Snow Flurry">&#10052;</button>
+        <button class="emote-btn" type="button" data-emote="bell" title="Ring Crystal Bell">&#128276;</button>
+      </div>
+    </div>
+    <div class="sse-ticker" aria-live="polite">
+      <span class="sse-badge">LIVE FEED</span>
+      <span id="sse-ticker-text">Connected to Netlify Server — shake or craft a bespoke 3D gift.</span>
+    </div>
+  </div>
+
+  <!-- Mobile Compact Bottom Dock -->
+  <div id="mobile-dock" class="mobile-drawer-bar">
+    <div class="mobile-world-strip" id="mobile-world-strip"></div>
+    <div class="mobile-action-row">
+      <button id="btn-mobile-shake" class="btn-shake" type="button" style="justify-content:center; padding:10px 14px;">
+        &#10052; Shake Globe
+      </button>
+      <button id="btn-mobile-customize" class="icon-pill" type="button" style="justify-content:center; padding:10px 14px; border-color:rgba(235,197,114,0.5);">
+        &#10022; Studio &amp; Mint
+      </button>
+    </div>
+  </div>
+
+  <!-- Right-Hand Luxury Atelier Drawer (Studio + Arcade Views) -->
+  <aside id="atelier-panel" class="atelier-panel">
+    <div class="panel-scroll">
+
+      <!-- STUDIO & GIFTING VIEW -->
+      <div id="studio-view" class="view-pane">
+        <div class="panel-section">
+          <div class="section-header">
+            <span class="section-title">01 · Miniature World</span>
+            <span class="section-meta" id="world-counter">4 Worlds</span>
+          </div>
+          <div id="world-grid" class="world-grid"></div>
+        </div>
+
+        <div class="panel-section" style="margin-top: 14px;">
+          <div class="swatch-pair">
+            <div class="panel-section">
+              <span class="section-title">02 · Pedestal Finish</span>
+              <div id="finish-swatches" class="swatch-row"></div>
+            </div>
+            <div class="panel-section">
+              <span class="section-title">03 · Aurora Mood</span>
+              <div id="mood-swatches" class="swatch-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section" style="margin-top: 14px;">
+          <div class="section-header">
+            <span class="section-title">04 · Brass Engraving &amp; Note</span>
+            <span class="section-meta">Live 3D Plaque</span>
+          </div>
+          <div class="field-stack">
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="input-recipient">Engraved For</label>
+                <input id="input-recipient" class="atelier-input" type="text" maxlength="32" value="Elena Vance" placeholder="Recipient name..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-sender">From</label>
+                <input id="input-sender" class="atelier-input" type="text" maxlength="28" value="Winter Atelier" placeholder="Your name..." />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-note">Secret Holiday Note</label>
+              <textarea id="input-note" class="atelier-textarea" maxlength="160" placeholder="Write a warm holiday wish...">May your winter shimmer with wonder, warmth, and starlight.</textarea>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Gift Wrap Ribbon</span>
+              <div id="ribbon-swatches" class="swatch-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section" style="margin-top: 14px;">
+          <button id="btn-mint-gift" class="btn-primary-gold" type="button">
+            &#127873; Mint Shareable 3D Gift
+          </button>
+
+          <div id="mint-result" class="mint-result hidden">
+            <div class="mint-code-line">
+              <span style="font-size:0.72rem; color:var(--aurora); font-weight:700;">GIFT MINTED ON NETLIFY SERVER</span>
+              <span id="mint-code-badge" class="mint-code-pill">NOEL26</span>
+            </div>
+            <div id="mint-url-box" class="mint-url-box"></div>
+            <div class="mint-btn-row">
+              <button id="btn-copy-gift" class="btn-secondary-glass" type="button">Copy Gift Link</button>
+              <button id="btn-preview-minted" class="btn-secondary-glass" type="button" style="border-color:rgba(72,245,210,0.5);">Preview Unwrap</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTIPLAYER ARCADE VIEW -->
+      <div id="arcade-view" class="view-pane hidden">
+        <div class="arcade-intro-card">
+          <h2 class="arcade-headline">Ornament Catch &amp; Shake Rush</h2>
+          <p class="arcade-copy">
+            Click or tap falling 3D holiday ornaments inside the crystal dome for 45 seconds. Chain catches quickly to reach <strong>&times;8 Combo</strong> and shake for bonus waves!
+          </p>
+          <div class="ornament-legend">
+            <div class="legend-chip"><span class="legend-dot" style="background:#ffd166"></span> Gold Bauble +100</div>
+            <div class="legend-chip"><span class="legend-dot" style="background:#ff4d6d"></span> Ruby Gift +150</div>
+            <div class="legend-chip"><span class="legend-dot" style="background:#72d6ff"></span> Frost Slow +200</div>
+            <div class="legend-chip"><span class="legend-dot" style="background:#48f5d2"></span> Aurora Star +300</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-player-name">Player Name (Zero Login)</label>
+            <input id="input-player-name" class="atelier-input" type="text" maxlength="22" value="StarCatcher" />
+          </div>
+
+          <button id="btn-start-arcade" class="btn-primary-gold" type="button">
+            &#9733; Start 45s Ornament Rush
+          </button>
+        </div>
+
+        <div id="round-summary" class="round-summary hidden" style="margin-top: 12px;">
+          <span class="section-title">Round Complete</span>
+          <div id="summary-score" class="summary-score">0 pts</div>
+          <div id="summary-detail" style="font-size:0.78rem; color:var(--ivory);"></div>
+        </div>
+
+        <div class="panel-section" style="margin-top: 14px;">
+          <div class="section-header">
+            <span class="section-title">Global Top-10 Leaderboard</span>
+            <span class="section-meta" id="lb-status">Live SSE</span>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </div>
+
+        <div class="panel-section" style="margin-top: 14px;">
+          <div class="section-header">
+            <span class="section-title">Live WebSocket Room</span>
+            <span class="section-meta" id="room-code-meta">LOBBY</span>
+          </div>
+          <div id="peers-list" class="peers-list"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Close Drawer Button -->
+      <button id="btn-mobile-close-drawer" class="btn-secondary-glass" type="button" style="display:none; margin-top: 6px;">
+        Back to Fullscreen Globe
+      </button>
+    </div>
+  </aside>
+
+  <!-- 3D Gift Unwrap Invitation / Revealed Card Overlay -->
+  <section id="unwrap-overlay" class="unwrap-overlay hidden" aria-live="polite">
+    <span id="unwrap-kicker" class="unwrap-kicker">BESPOKE 3D CRYSTAL GIFT · CODE AURA26</span>
+    <h1 id="unwrap-recipient" class="unwrap-recipient">For Soren Lindqvist</h1>
+    <p id="unwrap-meta" class="unwrap-meta">Handcrafted by Tromso Observatory</p>
+    <p id="unwrap-note" class="unwrap-note hidden"></p>
+    <div id="unwrap-actions-wrapped" class="unwrap-actions">
+      <button id="btn-do-unwrap" class="btn-primary-gold" type="button">
+        &#10024; Unwrap Your 3D Gift
+      </button>
+    </div>
+    <div id="unwrap-actions-revealed" class="unwrap-actions hidden">
+      <button id="btn-unwrap-shake" class="btn-primary-gold" type="button">
+        &#10052; Shake Snowglobe
+      </button>
+      <button id="btn-unwrap-studio" class="btn-secondary-glass" type="button">
+        Craft Your Own
+      </button>
+    </div>
+  </section>
+
+  <!-- Ephemeral Toast -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
