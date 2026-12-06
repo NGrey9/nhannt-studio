@@ -1,0 +1,3699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PressCraft Studio — Dynamic Banner Configurator & No-Code Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-drafting: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+      --ink-400: #94A3B8;
+      --cobalt-600: #2563EB;
+      --cobalt-700: #1D4ED8;
+      --cobalt-50: #EFF6FF;
+      --cobalt-200: #BFDBFE;
+      --emerald-600: #059669;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --amber-600: #D97706;
+      --amber-50: #FFFBEB;
+      --amber-200: #FDE68A;
+      --crimson-600: #DC2626;
+      --crimson-50: #FEF2F2;
+      --crimson-200: #FECACA;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.07);
+      --shadow-elevated: 0 12px 32px -8px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-900);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============ Top Sticky Navigation ============ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+      display: grid;
+      place-items: center;
+      color: #FFF;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.42);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: -0.025em;
+      color: var(--ink-900);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-500);
+      letter-spacing: 0.01em;
+    }
+
+    /* Segmented View Tabs */
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-drafting);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-500);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover {
+      color: var(--ink-900);
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--ink-900);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .mode-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: var(--cobalt-50);
+      color: var(--cobalt-600);
+      border: 1px solid var(--cobalt-200);
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--emerald-600);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      padding: 5px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--cobalt-600);
+      color: var(--cobalt-600);
+    }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--cobalt-600);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ============ Main Containers ============ */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* ============ Customer Grid Layout ============ */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .studio-left {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .studio-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ============ Generic Elevated Card ============ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--ink-900);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-900);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin: 0;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    /* ============ Scaled Print Studio Preview ============ */
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-700);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--ink-400);
+      color: var(--ink-900);
+    }
+
+    .chip-btn.active {
+      background: var(--cobalt-50);
+      border-color: var(--cobalt-200);
+      color: var(--cobalt-700);
+    }
+
+    .chip-btn.accent {
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: #FFF;
+    }
+
+    .chip-btn.accent:hover {
+      background: #1E293B;
+    }
+
+    .drafting-stage {
+      position: relative;
+      height: 360px;
+      background-color: var(--bg-drafting);
+      background-image:
+        radial-gradient(#CBD5E1 1px, transparent 1px),
+        linear-gradient(to right, rgba(203, 213, 225, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.22) 1px, transparent 1px);
+      background-size: 18px 18px, 90px 90px, 90px 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .drafting-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px 22px 46px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .banner-assembly {
+      position: relative;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Architectural Rulers */
+    .ruler-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -28px;
+      height: 22px;
+      pointer-events: none;
+    }
+
+    .ruler-left {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -38px;
+      width: 32px;
+      pointer-events: none;
+    }
+
+    /* Banner Physical Substrate */
+    .banner-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: 2px;
+      box-shadow:
+        0 20px 38px -12px rgba(15, 23, 42, 0.26),
+        0 6px 14px -4px rgba(15, 23, 42, 0.14),
+        0 0 0 1px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+    }
+
+    .banner-canvas.invalid-state {
+      box-shadow:
+        0 18px 34px -12px rgba(220, 38, 38, 0.28),
+        0 0 0 2px var(--crimson-600);
+    }
+
+    /* Material Surface Textures */
+    .banner-texture {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .texture-vinyl {
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 42%, rgba(15,23,42,0.03) 100%);
+    }
+
+    .texture-matte {
+      background: linear-gradient(180deg, rgba(15,23,42,0.025), rgba(15,23,42,0.045));
+    }
+
+    .texture-mesh {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.17) 0.85px, transparent 0.85px);
+      background-size: 4px 4px;
+    }
+
+    .texture-fabric {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(15,23,42,0.04) 0 1px, transparent 1px 3px);
+    }
+
+    /* Artwork Layer */
+    .banner-art-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+    }
+
+    .banner-art-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .banner-art-img.fit-cover { object-fit: cover; }
+    .banner-art-img.fit-contain { object-fit: contain; background: #F8FAFC; }
+
+    .banner-blueprint {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      background:
+        linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      position: relative;
+    }
+
+    .blueprint-crosshair {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background:
+        linear-gradient(to right, transparent calc(50% - 0.5px), #CBD5E1 calc(50% - 0.5px), #CBD5E1 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), #CBD5E1 calc(50% - 0.5px), #CBD5E1 calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+
+    .blueprint-badge {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 16px;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .blueprint-dims {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-900);
+      letter-spacing: -0.02em;
+    }
+
+    .blueprint-meta {
+      font-size: 11px;
+      color: var(--ink-500);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    /* Print Guides: Bleed & Safe Zone */
+    .overlay-guides {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .guide-bleed {
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed rgba(220, 38, 38, 0.65);
+    }
+
+    .guide-safe {
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(37, 99, 235, 0.65);
+    }
+
+    .guide-label {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 1px 4px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .guide-label.bleed {
+      top: 4px;
+      right: 5px;
+      background: rgba(220, 38, 38, 0.88);
+      color: #FFF;
+    }
+
+    .guide-label.safe {
+      bottom: 16px;
+      right: 17px;
+      background: rgba(37, 99, 235, 0.88);
+      color: #FFF;
+    }
+
+    /* Finishing Overlays */
+    .overlay-hem {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 8px rgba(15, 23, 42, 0.09);
+    }
+
+    .overlay-hem::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.42);
+    }
+
+    .overlay-pole-pockets {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .pole-sleeve {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.34), rgba(15, 23, 42, 0.16));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pole-sleeve.top {
+      top: 0;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.88);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+
+    .pole-sleeve.bottom {
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(15, 23, 42, 0.34), rgba(15, 23, 42, 0.16));
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.88);
+      box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.22);
+    }
+
+    .pole-sleeve-tag {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFF;
+      background: rgba(15, 23, 42, 0.68);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .overlay-eyelets {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .eyelet-ring {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FEF08A 0%, #D97706 55%, #78350F 100%);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.55), inset 0 0 0 1px rgba(255,255,255,0.45);
+      display: grid;
+      place-items: center;
+    }
+
+    .eyelet-ring::after {
+      content: '';
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.65);
+    }
+
+    .preview-footer {
+      padding: 12px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .spec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-drafting);
+      color: var(--ink-700);
+      border: 1px solid var(--border);
+    }
+
+    .spec-chip.ok { background: var(--emerald-50); color: var(--emerald-600); border-color: var(--emerald-200); }
+    .spec-chip.err { background: var(--crimson-50); color: var(--crimson-600); border-color: var(--crimson-200); }
+    .spec-chip.amber { background: var(--amber-50); color: var(--amber-600); border-color: var(--amber-200); }
+    .spec-chip.cobalt { background: var(--cobalt-50); color: var(--cobalt-700); border-color: var(--cobalt-200); }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ============ Quote Breakdown Card ============ */
+    .quote-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quote-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .quote-label {
+      color: var(--ink-700);
+      font-weight: 500;
+    }
+
+    .quote-formula {
+      color: var(--ink-500);
+      font-size: 11.5px;
+      margin-left: 5px;
+    }
+
+    .quote-value {
+      font-weight: 600;
+      color: var(--ink-900);
+      white-space: nowrap;
+    }
+
+    .quote-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .quote-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-900);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .qty-btn:hover { background: var(--bg-drafting); }
+
+    .qty-input {
+      width: 48px;
+      height: 36px;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-900);
+      outline: none;
+    }
+
+    .total-display {
+      text-align: right;
+    }
+
+    .total-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .total-amount {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-900);
+      line-height: 1.1;
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      background: var(--cobalt-600);
+      color: #FFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--cobalt-700);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: var(--ink-400);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: var(--surface);
+      color: var(--ink-700);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-900);
+      color: var(--ink-900);
+    }
+
+    /* ============ Right Column: Form Controls ============ */
+    .unit-toggle {
+      display: inline-flex;
+      background: var(--bg-drafting);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-500);
+      cursor: pointer;
+    }
+
+    .unit-btn.active {
+      background: var(--surface);
+      color: var(--cobalt-600);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+
+    .dim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+
+    .field-range {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-500);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .num-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 42px 0 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-900);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+
+    .num-input:focus {
+      border-color: var(--cobalt-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .num-input.invalid {
+      border-color: var(--crimson-600);
+      background: var(--crimson-50);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-500);
+      pointer-events: none;
+    }
+
+    .presets-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .preset-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-500);
+      margin-right: 2px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-700);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--cobalt-600);
+      color: var(--cobalt-600);
+      background: var(--cobalt-50);
+    }
+
+    .preset-chip.active {
+      border-color: var(--cobalt-600);
+      background: var(--cobalt-50);
+      color: var(--cobalt-700);
+    }
+
+    /* Inline Alerts */
+    .alert-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .alert-box.error {
+      background: var(--crimson-50);
+      border: 1px solid var(--crimson-200);
+      color: #991B1B;
+    }
+
+    .alert-box.success {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      color: #065F46;
+    }
+
+    .alert-box strong { font-weight: 700; }
+
+    /* Selectable Cards (Materials & Finishings) */
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .select-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .select-card:hover {
+      border-color: var(--border-strong);
+      background: #FAFCFF;
+    }
+
+    .select-card.selected {
+      border-color: var(--cobalt-600);
+      background: var(--cobalt-50);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.18);
+    }
+
+    .select-card-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .radio-indicator, .check-indicator {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFF;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: all 0.14s;
+    }
+
+    .radio-indicator { border-radius: 50%; }
+    .check-indicator { border-radius: 5px; }
+
+    .select-card.selected .radio-indicator {
+      border-color: var(--cobalt-600);
+      border-width: 5px;
+    }
+
+    .select-card.selected .check-indicator {
+      border-color: var(--cobalt-600);
+      background: var(--cobalt-600);
+      color: #FFF;
+    }
+
+    .option-title-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .option-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .option-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-drafting);
+      color: var(--ink-700);
+      border: 1px solid var(--border);
+    }
+
+    .select-card.selected .option-chip {
+      background: #FFFFFF;
+      border-color: var(--cobalt-200);
+      color: var(--cobalt-700);
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 3px;
+      line-height: 1.38;
+    }
+
+    .option-price-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .option-price {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      white-space: nowrap;
+    }
+
+    .option-price-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-500);
+      white-space: nowrap;
+    }
+
+    /* Artwork Upload Zone */
+    .guidelines-drawer {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .guideline-item {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .guideline-k {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-500);
+    }
+
+    .guideline-v {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-900);
+      margin-top: 2px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--cobalt-600);
+      background: var(--cobalt-50);
+    }
+
+    .dropzone-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      border-radius: 10px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--cobalt-600);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .dropzone-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--ink-500);
+      margin-top: 3px;
+    }
+
+    .uploaded-card {
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--emerald-200);
+      background: var(--emerald-50);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .uploaded-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .uploaded-thumb {
+      width: 44px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      background: #FFF;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cobalt-700);
+    }
+
+    .uploaded-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+
+    .uploaded-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #065F46;
+    }
+
+    .uploaded-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      color: var(--ink-700);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { border-color: var(--ink-900); color: var(--ink-900); }
+    .mini-btn.danger:hover { border-color: var(--crimson-600); color: var(--crimson-600); }
+
+    .notes-toggle {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      margin-top: 8px;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 12.5px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-textarea:focus {
+      border-color: var(--cobalt-600);
+    }
+
+    /* ============ ADMIN PANEL STYLES ============ */
+    .admin-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .admin-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .admin-subtitle {
+      font-size: 13px;
+      color: var(--ink-500);
+      margin: 3px 0 0;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-top: 5px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--ink-500);
+      margin-top: 3px;
+    }
+
+    .admin-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .admin-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    table.admin-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--ink-500);
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.admin-table tr:last-child td { border-bottom: none; }
+
+    .cell-input, .cell-select {
+      width: 100%;
+      height: 35px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--ink-900);
+      background: #FFF;
+      outline: none;
+    }
+
+    .cell-input:focus, .cell-select:focus {
+      border-color: var(--cobalt-600);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+
+    .cell-input.mono-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      width: 96px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #CBD5E1;
+      transition: 0.18s;
+      border-radius: 99px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: '';
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #FFF;
+      transition: 0.18s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--cobalt-600);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .add-row-form {
+      display: grid;
+      grid-template-columns: 1.5fr 1.1fr 1fr 110px auto;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .add-row-form.finishing-form {
+      grid-template-columns: 1.3fr 1.4fr 1.1fr 100px 1fr auto;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ext-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .ext-chip {
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      color: var(--ink-500);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .ext-chip.active {
+      background: var(--cobalt-50);
+      border-color: var(--cobalt-600);
+      color: var(--cobalt-700);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .arch-card {
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .arch-method {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .arch-method.get { background: var(--emerald-50); color: var(--emerald-600); border: 1px solid var(--emerald-200); }
+    .arch-method.post { background: var(--cobalt-50); color: var(--cobalt-700); border: 1px solid var(--cobalt-200); }
+
+    .arch-path {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .arch-desc {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    /* ============ Modal Drawer (Cart / Order JSON) ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px -12px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 150;
+      background: var(--ink-900);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-elevated);
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ============ Responsive Breakpoints ============ */
+    @media (max-width: 1080px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .studio-left, .studio-right {
+        position: static;
+        min-width: 0;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .settings-grid, .arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .add-row-form, .add-row-form.finishing-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { height: auto; padding: 10px 0; }
+      .topbar-inner {
+        padding: 0 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand-sub { display: none; }
+      .sync-badge { display: none; }
+      .mode-switcher {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .mode-tab {
+        flex: 1;
+        min-width: 0;
+        justify-content: center;
+        padding: 7px 6px;
+        font-size: 11.5px;
+        gap: 5px;
+      }
+      .mode-pill { display: none; }
+      .container {
+        padding: 14px 12px 36px;
+      }
+      .drafting-stage {
+        height: 230px;
+      }
+      .drafting-inner {
+        padding: 32px 12px 14px 38px;
+      }
+      .card-header, .card-body {
+        padding: 13px 14px;
+      }
+      .dim-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .guidelines-grid, .kpi-grid, .settings-grid, .arch-grid {
+        grid-template-columns: 1fr;
+      }
+      .add-row-form, .add-row-form.finishing-form {
+        grid-template-columns: 1fr;
+      }
+      .cta-row {
+        grid-template-columns: 1fr;
+      }
+      .total-amount {
+        font-size: 24px;
+      }
+      .uploaded-name {
+        max-width: 165px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP STICKY BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="6" width="16" height="12" rx="1.5"></rect>
+            <path d="M2 6h2M2 18h2M20 6h2M20 18h2M6 2v2M18 2v2M6 20v2M18 20v2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PressCraft Studio</span>
+          <span class="brand-sub">Large-Format Banner Configurator</span>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" role="tablist" aria-label="Workspace View">
+        <button class="mode-tab active" id="tab-customer" data-testid="tab-customer" role="tab" aria-selected="true" onclick="switchView('customer')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+          Customer Order Page
+        </button>
+        <button class="mode-tab" id="tab-admin" data-testid="tab-admin" role="tab" aria-selected="false" onclick="switchView('admin')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          Admin Panel
+          <span class="mode-pill">PHP / MySQL Ready</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="sync-badge" title="Admin changes synchronize instantaneously">
+          <span class="sync-dot"></span>
+          <span id="sync-mode-label">Live Sync</span>
+        </div>
+        <button class="cart-btn" data-testid="btn-open-cart" onclick="openOrderModal('cart')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Cart
+          <span class="cart-count mono" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= TAB 1: CUSTOMER ORDER PAGE ================= -->
+    <section id="view-customer" class="view-panel active">
+      <div class="studio-grid">
+
+        <!-- LEFT COLUMN: SCALED PRINT PREVIEW + REAL-TIME QUOTE -->
+        <div class="studio-left">
+
+          <!-- Live Scaled Print Preview Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div>
+                  <h2 class="card-title">Live Scaled Print Preview</h2>
+                  <p class="card-subtitle mono" id="preview-meta-line">300 × 120 cm · 3.60 m² · Ratio 2.50:1</p>
+                </div>
+              </div>
+              <div class="preview-toolbar">
+                <button class="chip-btn active" id="btn-toggle-guides" data-testid="btn-toggle-guides" onclick="toggleGuides()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3h18v18H3z"/><path d="M7 7h10v10H7z" stroke-dasharray="2 2"/></svg>
+                  Bleed &amp; Safe Zone
+                </button>
+                <button class="chip-btn accent" id="btn-preview-sample" data-testid="btn-preview-sample" onclick="loadSampleArtwork()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <span id="sample-btn-label">Load Sample Artwork</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="drafting-stage" id="drafting-stage">
+              <div class="drafting-inner">
+                <div class="banner-assembly" id="banner-assembly" style="width: 240px; height: 96px;">
+                  <svg class="ruler-top" id="ruler-top" aria-hidden="true"></svg>
+                  <svg class="ruler-left" id="ruler-left" aria-hidden="true"></svg>
+
+                  <div class="banner-canvas" id="banner-canvas" data-testid="banner-canvas">
+                    <div class="banner-art-layer" id="banner-art-layer"></div>
+                    <div class="banner-texture texture-vinyl" id="banner-texture"></div>
+                    <div class="overlay-guides" id="overlay-guides">
+                      <div class="guide-bleed"></div>
+                      <div class="guide-safe"></div>
+                      <span class="guide-label bleed">30mm Bleed</span>
+                      <span class="guide-label safe">Safe Zone</span>
+                    </div>
+                    <div class="overlay-hem" id="overlay-hem" style="display:none;"></div>
+                    <div class="overlay-pole-pockets" id="overlay-pole-pockets" style="display:none;">
+                      <div class="pole-sleeve top"><span class="pole-sleeve-tag">TOP POLE POCKET · 8 CM</span></div>
+                      <div class="pole-sleeve bottom"><span class="pole-sleeve-tag">BOTTOM POLE POCKET · 8 CM</span></div>
+                    </div>
+                    <div class="overlay-eyelets" id="overlay-eyelets" style="display:none;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <div class="legend-chips" id="preview-legend-chips"></div>
+              <div id="preview-status-chip"></div>
+            </div>
+          </div>
+
+          <!-- Real-Time Price Breakdown & Checkout Card -->
+          <div class="card" data-testid="quote-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h2 class="card-title">Real-Time Quote Breakdown</h2>
+              </div>
+              <span class="spec-chip cobalt mono">Zero-Latency Pricing</span>
+            </div>
+            <div class="card-body">
+              <div class="quote-rows" id="quote-rows"></div>
+
+              <div class="quote-divider"></div>
+
+              <div class="quote-total-row">
+                <div>
+                  <div class="total-caption" style="margin-bottom:5px;">Quantity</div>
+                  <div class="qty-stepper">
+                    <button class="qty-btn" data-testid="qty-dec" onclick="adjustQuantity(-1)" aria-label="Decrease quantity">−</button>
+                    <input class="qty-input" id="qty-input" data-testid="qty-input" type="number" min="1" max="500" value="1" oninput="setQuantity(this.value)" />
+                    <button class="qty-btn" data-testid="qty-inc" onclick="adjustQuantity(1)" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="total-display">
+                  <div class="total-caption" id="total-unit-note">Total Estimate (1 Banner)</div>
+                  <div class="total-amount mono" id="grand-total" data-testid="grand-total">$0.00</div>
+                </div>
+              </div>
+
+              <div id="checkout-blocker-alert" style="display:none;"></div>
+
+              <div class="cta-row">
+                <button class="btn-primary" id="btn-add-to-cart" data-testid="btn-add-to-cart" onclick="addCurrentBannerToCart()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  Add Banner to Cart
+                </button>
+                <button class="btn-secondary" data-testid="btn-order-json" onclick="openOrderModal('json')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Order JSON
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: STEPPED BANNER CONFIGURATOR -->
+        <div class="studio-right">
+
+          <!-- Step 1: Custom Dimensions -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="step-badge">1</span>
+                <h2 class="card-title">Custom Dimensions</h2>
+              </div>
+              <div class="unit-toggle" role="group" aria-label="Measurement unit">
+                <button class="unit-btn active" id="unit-cm" data-testid="unit-cm" onclick="setUnit('cm')">cm</button>
+                <button class="unit-btn" id="unit-m" data-testid="unit-m" onclick="setUnit('m')">m</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="dim-grid">
+                <div>
+                  <div class="field-label-row">
+                    <label class="field-label" for="input-width">Width</label>
+                    <span class="field-range" id="width-range-hint">30–500 cm</span>
+                  </div>
+                  <div class="input-wrap">
+                    <input class="num-input" id="input-width" data-testid="input-width" type="number" step="1" value="300" oninput="handleDimensionInput('width', this.value)" />
+                    <span class="input-suffix" id="suffix-width">cm</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="field-label-row">
+                    <label class="field-label" for="input-height">Height</label>
+                    <span class="field-range" id="height-range-hint">30–300 cm</span>
+                  </div>
+                  <div class="input-wrap">
+                    <input class="num-input" id="input-height" data-testid="input-height" type="number" step="1" value="120" oninput="handleDimensionInput('height', this.value)" />
+                    <span class="input-suffix" id="suffix-height">cm</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="presets-row" id="presets-row"></div>
+
+              <div id="dimension-error" data-testid="dimension-error" class="alert-box error" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- Step 2: Material Selector -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="step-badge">2</span>
+                <h2 class="card-title">Banner Material</h2>
+              </div>
+              <span class="card-subtitle">Synced with Admin Table</span>
+            </div>
+            <div class="card-body">
+              <div class="option-stack" id="materials-list" data-testid="materials-list"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Finishing Options -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="step-badge">3</span>
+                <h2 class="card-title">Finishing Options</h2>
+              </div>
+              <span class="card-subtitle">Multi-select · Live Preview</span>
+            </div>
+            <div class="card-body">
+              <div class="option-stack" id="finishings-list" data-testid="finishings-list"></div>
+            </div>
+          </div>
+
+          <!-- Step 4: Artwork Upload & Guidelines -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="step-badge">4</span>
+                <h2 class="card-title">Print Artwork &amp; Guidelines</h2>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="chip-btn" id="btn-toggle-guidelines" data-testid="btn-toggle-guidelines" onclick="toggleGuidelinesDrawer()">
+                  Guidelines
+                </button>
+                <button class="chip-btn" data-testid="btn-load-sample" onclick="loadSampleArtwork()">
+                  1-Click Sample
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="guidelines-drawer" id="guidelines-drawer" style="display:none;">
+                <div class="guidelines-grid" id="guidelines-grid"></div>
+              </div>
+
+              <div class="dropzone" id="upload-dropzone" data-testid="upload-dropzone" onclick="document.getElementById('artwork-file-input').click()">
+                <input type="file" id="artwork-file-input" data-testid="artwork-file-input" style="display:none;" onchange="handleFileSelect(this.files)" />
+                <div class="dropzone-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="dropzone-title">Drop print-ready artwork or click to browse</div>
+                <div class="dropzone-sub mono" id="upload-rules-hint">PNG, JPG, PDF, SVG, AI, EPS · Max 25 MB</div>
+              </div>
+
+              <div id="upload-error" data-testid="upload-error" class="alert-box error" style="display:none;"></div>
+              <div id="upload-success" data-testid="upload-success" style="display:none;"></div>
+
+              <label class="notes-toggle">
+                <input type="checkbox" id="toggle-notes" onchange="toggleArtworkNotes(this.checked)" />
+                Include Artwork Guidelines / Production Notes
+              </label>
+              <textarea class="notes-textarea" id="artwork-notes" style="display:none;" placeholder="e.g. Match Pantone 286C on logo, place grommets 3 cm from edge, send digital proof before printing..." oninput="state.order.artworkNotes = this.value"></textarea>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: NO-CODE ADMIN PANEL ================= -->
+    <section id="view-admin" class="view-panel">
+      <div class="admin-hero">
+        <div>
+          <h1 class="admin-title">No-Code Print Shop Admin Panel</h1>
+          <p class="admin-subtitle">Every change below updates the Customer Banner Configurator in real time — ready to sync directly to PHP 8 / MySQL.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-secondary" data-testid="admin-export-json" onclick="exportConfigJson()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export JSON
+          </button>
+          <button class="btn-secondary" data-testid="admin-export-sql" onclick="exportMysqlSeed()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+            Export SQL Seed
+          </button>
+          <button class="btn-secondary" data-testid="admin-reset" onclick="resetAdminDefaults()">
+            Reset Defaults
+          </button>
+          <button class="btn-primary" onclick="switchView('customer')" style="padding:9px 14px; font-size:13px;">
+            Preview Live Customer Page →
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid" id="admin-kpi-grid"></div>
+
+      <div class="admin-stack">
+
+        <!-- 1. Materials CRUD Table -->
+        <div class="card" data-testid="admin-materials-section">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">A</span>
+              <div>
+                <h2 class="card-title">Banner Materials &amp; Square-Meter Pricing</h2>
+                <p class="card-subtitle">Edit $/m² rates, toggle availability, or add new vinyl/fabric substrates</p>
+              </div>
+            </div>
+            <span class="spec-chip ok mono">table: banner_materials</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:68px;">Active</th>
+                  <th>Material Name</th>
+                  <th>Spec Badge</th>
+                  <th style="width:130px;">Surface Finish</th>
+                  <th style="width:120px;">Rate ($/m²)</th>
+                  <th style="width:76px; text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-materials-tbody"></tbody>
+            </table>
+          </div>
+          <form class="add-row-form" data-testid="admin-add-material-form" onsubmit="handleAddMaterial(event)">
+            <input class="cell-input" id="new-mat-name" data-testid="new-mat-name" placeholder="New material name (e.g. 610gsm Double-Sided Blockout)" required />
+            <input class="cell-input" id="new-mat-spec" data-testid="new-mat-spec" placeholder="Spec chip (e.g. 610gsm · Dual Print)" />
+            <select class="cell-select" id="new-mat-texture" data-testid="new-mat-texture">
+              <option value="vinyl">Vinyl Satin</option>
+              <option value="matte">Heavy Matte</option>
+              <option value="mesh">Wind Mesh</option>
+              <option value="fabric">Woven Fabric</option>
+            </select>
+            <input class="cell-input mono-num" id="new-mat-price" data-testid="new-mat-price" type="number" step="0.50" min="0" placeholder="$/m²" required />
+            <button type="submit" class="btn-primary" data-testid="btn-add-material" style="padding:8px 14px; font-size:12.5px;">+ Add Material</button>
+          </form>
+        </div>
+
+        <!-- 2. Finishing Options Manager -->
+        <div class="card" data-testid="admin-finishings-section">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">B</span>
+              <div>
+                <h2 class="card-title">Finishing Options &amp; Surcharges</h2>
+                <p class="card-subtitle">Toggle pre-built options like Brass Eyelets / Grommets ON or OFF with one click, or configure flat vs linear-meter pricing</p>
+              </div>
+            </div>
+            <span class="spec-chip amber mono">table: banner_finishings</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width:68px;">Enabled</th>
+                  <th>Finishing Name</th>
+                  <th>Customer Description</th>
+                  <th style="width:165px;">Pricing Formula</th>
+                  <th style="width:110px;">Rate ($)</th>
+                  <th style="width:135px;">Preview Visual</th>
+                  <th style="width:76px; text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-finishings-tbody"></tbody>
+            </table>
+          </div>
+          <form class="add-row-form finishing-form" data-testid="admin-add-finishing-form" onsubmit="handleAddFinishing(event)">
+            <input class="cell-input" id="new-fin-name" data-testid="new-fin-name" placeholder="Option name (e.g. Wind Slits)" required />
+            <input class="cell-input" id="new-fin-desc" data-testid="new-fin-desc" placeholder="Short description for customer" />
+            <select class="cell-select" id="new-fin-pricing" data-testid="new-fin-pricing">
+              <option value="flat">Flat Fee ($)</option>
+              <option value="per_perimeter_m">Per Perimeter m ($/lm)</option>
+              <option value="per_width_m">Per Width m (Top+Bottom)</option>
+            </select>
+            <input class="cell-input mono-num" id="new-fin-price" data-testid="new-fin-price" type="number" step="0.25" min="0" placeholder="$ Rate" required />
+            <select class="cell-select" id="new-fin-overlay" data-testid="new-fin-overlay">
+              <option value="none">Spec Badge Only</option>
+              <option value="hem">Hem Stitch Border</option>
+              <option value="pole_pockets">Pole Pocket Sleeves</option>
+              <option value="eyelets">Brass Eyelets Ring</option>
+            </select>
+            <button type="submit" class="btn-primary" data-testid="btn-add-finishing" style="padding:8px 14px; font-size:12.5px;">+ Add Finishing</button>
+          </form>
+        </div>
+
+        <!-- 3. Dimension Guardrails & Upload Constraints -->
+        <div class="card" data-testid="admin-settings-section">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">C</span>
+              <div>
+                <h2 class="card-title">Dimension Guardrails &amp; Artwork Upload Limits</h2>
+                <p class="card-subtitle">Out-of-range sizes and oversized/unsupported files are blocked instantaneously in both UI and PHP API</p>
+              </div>
+            </div>
+            <span class="spec-chip cobalt mono">table: banner_settings</span>
+          </div>
+          <div class="card-body">
+            <div class="settings-grid">
+              <div>
+                <label class="field-label" for="admin-min-width">Min Width (cm)</label>
+                <input class="cell-input mono-num" style="width:100%; margin-top:5px;" id="admin-min-width" data-testid="admin-min-width" type="number" min="1" oninput="updateSetting('minWidthCm', this.value)" />
+              </div>
+              <div>
+                <label class="field-label" for="admin-max-width">Max Width (cm)</label>
+                <input class="cell-input mono-num" style="width:100%; margin-top:5px;" id="admin-max-width" data-testid="admin-max-width" type="number" min="1" oninput="updateSetting('maxWidthCm', this.value)" />
+              </div>
+              <div>
+                <label class="field-label" for="admin-max-upload">Max Upload Size (MB)</label>
+                <input class="cell-input mono-num" style="width:100%; margin-top:5px;" id="admin-max-upload" data-testid="admin-max-upload" type="number" min="1" max="500" oninput="updateSetting('maxUploadMb', this.value)" />
+              </div>
+              <div>
+                <label class="field-label" for="admin-min-height">Min Height (cm)</label>
+                <input class="cell-input mono-num" style="width:100%; margin-top:5px;" id="admin-min-height" data-testid="admin-min-height" type="number" min="1" oninput="updateSetting('minHeightCm', this.value)" />
+              </div>
+              <div>
+                <label class="field-label" for="admin-max-height">Max Height (cm)</label>
+                <input class="cell-input mono-num" style="width:100%; margin-top:5px;" id="admin-max-height" data-testid="admin-max-height" type="number" min="1" oninput="updateSetting('maxHeightCm', this.value)" />
+              </div>
+              <div>
+                <label class="field-label" for="admin-eyelet-spacing">Eyelet Spacing (cm)</label>
+                <input class="cell-input mono-num" style="width:100%; margin-top:5px;" id="admin-eyelet-spacing" data-testid="admin-eyelet-spacing" type="number" min="15" max="200" oninput="updateSetting('eyeletsSpacingCm', this.value)" />
+              </div>
+            </div>
+
+            <div id="admin-settings-error" class="alert-box error" style="display:none;"></div>
+
+            <div style="margin-top:16px;">
+              <div class="field-label">Accepted Artwork File Formats (click to toggle)</div>
+              <div class="ext-chips" id="admin-ext-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Production PHP 8 / MySQL 8 Backend Architecture -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-badge">D</span>
+              <div>
+                <h2 class="card-title">PHP 8 / MySQL 8 Production Backend Architecture</h2>
+                <p class="card-subtitle">Prepared PDO statements, server-side authoritative price recalculation, and MIME inspection (`finfo`)</p>
+              </div>
+            </div>
+            <span class="spec-chip ok mono">Zero Trust Client Pricing</span>
+          </div>
+          <div class="card-body">
+            <div class="arch-grid">
+              <div class="arch-card">
+                <span class="arch-method get">GET</span>
+                <div class="arch-path">/backend/api.php?route=config</div>
+                <p class="arch-desc">Hydrates storefront dimensions, active materials, and finishings straight from MySQL (`banner_settings`, `banner_materials`, `banner_finishings`).</p>
+              </div>
+              <div class="arch-card">
+                <span class="arch-method post">POST</span>
+                <div class="arch-path">/backend/api.php?route=admin/config</div>
+                <p class="arch-desc">Authenticated via `X-Admin-Key` (`hash_equals`). Wraps material/finishing upserts and bound checks in an atomic PDO transaction.</p>
+              </div>
+              <div class="arch-card">
+                <span class="arch-method post">POST</span>
+                <div class="arch-path">/backend/api.php?route=orders</div>
+                <p class="arch-desc">Re-validates dimensions &amp; file MIME/size server-side, recalculates exact area &amp; price from MySQL, and persists immutable snapshots to `banner_orders`.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CART / ORDER JSON MODAL ================= -->
+  <div class="modal-backdrop" id="order-modal" onclick="if(event.target === this) closeOrderModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title" id="modal-title" style="font-size:16px;">Order Summary &amp; API Payload</h3>
+          <p class="card-subtitle" id="modal-subtitle">Server recalculates all pricing authoritatively from MySQL on submission.</p>
+        </div>
+        <button class="mini-btn" onclick="closeOrderModal()">Close ✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // PressCraft Studio — Reactive Banner Configurator & No-Code Admin Engine
+    // Set window.BANNER_API_BASE = './backend/api.php' when deployed on PHP/MySQL
+    // =========================================================================
+    window.BANNER_API_BASE = window.BANNER_API_BASE || '';
+
+    const STORAGE_KEY = 'presscraft_banner_config_v1';
+
+    const ALL_SUPPORTED_EXTS = ['png', 'jpg', 'jpeg', 'pdf', 'svg', 'ai', 'eps'];
+
+    function createDefaultConfig() {
+      return {
+        settings: {
+          storeName: 'PressCraft Print Studio',
+          currencyCode: 'USD',
+          currencySymbol: '$',
+          minWidthCm: 30,
+          maxWidthCm: 500,
+          minHeightCm: 30,
+          maxHeightCm: 300,
+          maxUploadMb: 25,
+          allowedExtensions: ['png', 'jpg', 'jpeg', 'pdf', 'svg', 'ai', 'eps'],
+          eyeletsSpacingCm: 50,
+          bleedMm: 30,
+          safeZoneMm: 50
+        },
+        materials: [
+          {
+            slug: 'pvc-440-frontlit',
+            name: '440gsm PVC Frontlit Vinyl',
+            specBadge: '440gsm · Outdoor Standard',
+            description: 'Weather-resistant satin vinyl for storefronts, events, and outdoor signage.',
+            textureType: 'vinyl',
+            pricePerSqm: 18.00,
+            active: true
+          },
+          {
+            slug: 'pvc-510-matte',
+            name: '510gsm Heavy-Duty Matte PVC',
+            specBadge: '510gsm · Blockout Matte',
+            description: 'Anti-glare blockout PVC for bright trade-show lighting and long-term installs.',
+            textureType: 'matte',
+            pricePerSqm: 24.00,
+            active: true
+          },
+          {
+            slug: 'mesh-340-wind',
+            name: '340gsm Wind-Resistant Mesh',
+            specBadge: '340gsm · Micro-Perforated',
+            description: 'Air-permeable perforated vinyl built for fencing, scaffolding, and windy sites.',
+            textureType: 'mesh',
+            pricePerSqm: 26.50,
+            active: true
+          },
+          {
+            slug: 'fabric-260-tension',
+            name: '260gsm Fabric Tension Display',
+            specBadge: '260gsm · Wrinkle-Free Indoor',
+            description: 'Dye-sublimated soft-knit polyester fabric for interior displays & backdrops.',
+            textureType: 'fabric',
+            pricePerSqm: 32.00,
+            active: true
+          }
+        ],
+        finishings: [
+          {
+            slug: 'hemmed-edges',
+            name: 'Hemmed Edges',
+            description: 'Heat-welded reinforced 2.5 cm perimeter hem for tear resistance.',
+            pricingType: 'per_perimeter_m',
+            price: 1.50,
+            previewOverlay: 'hem',
+            active: true,
+            defaultSelected: true
+          },
+          {
+            slug: 'pole-pockets',
+            name: 'Pole Pockets',
+            description: 'Top & bottom 8 cm sleeves stitched for display rods and hanging rails.',
+            pricingType: 'flat',
+            price: 15.00,
+            previewOverlay: 'pole_pockets',
+            active: true,
+            defaultSelected: false
+          },
+          {
+            slug: 'brass-eyelets',
+            name: 'Brass Eyelets / Grommets',
+            description: 'Rust-proof 12 mm brass rings spaced around the perimeter (Toggleable in Admin).',
+            pricingType: 'per_perimeter_m',
+            price: 1.25,
+            previewOverlay: 'eyelets',
+            active: true,
+            defaultSelected: false
+          }
+        ]
+      };
+    }
+
+    function loadInitialConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && Array.isArray(parsed.materials) && Array.isArray(parsed.finishings)) {
+            return parsed;
+          }
+        }
+      } catch (e) { /* fallback to defaults */ }
+      return createDefaultConfig();
+    }
+
+    function persistConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.config));
+      } catch (e) { /* ignore storage quota errors */ }
+    }
+
+    const state = {
+      activeView: 'customer',
+      config: loadInitialConfig(),
+      order: {
+        unit: 'cm',
+        widthCm: 300,
+        heightCm: 120,
+        materialSlug: 'pvc-440-frontlit',
+        selectedFinishings: new Set(['hemmed-edges']),
+        quantity: 1,
+        showGuides: true,
+        showGuidelinesDrawer: false,
+        artworkFit: 'cover',
+        artwork: null,        // { name, ext, sizeBytes, isImage, dataUrl, naturalWidth, naturalHeight, isSample }
+        artworkError: null,
+        artworkNotes: ''
+      },
+      cart: []
+    };
+
+    // Ensure initial selected material & finishings match persisted active items
+    function reconcileSelectionWithConfig() {
+      const activeMats = state.config.materials.filter(m => m.active);
+      if (activeMats.length && !activeMats.some(m => m.slug === state.order.materialSlug)) {
+        state.order.materialSlug = activeMats[0].slug;
+      }
+      const activeFinSlugs = new Set(state.config.finishings.filter(f => f.active).map(f => f.slug));
+      for (const slug of Array.from(state.order.selectedFinishings)) {
+        if (!activeFinSlugs.has(slug)) {
+          state.order.selectedFinishings.delete(slug);
+        }
+      }
+    }
+
+    // =========================================================================
+    // Pure Authoritative Pricing & Validation Math
+    // =========================================================================
+    function round2(n) {
+      return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+    }
+
+    function computeValidation() {
+      const s = state.config.settings;
+      const w = Number(state.order.widthCm);
+      const h = Number(state.order.heightCm);
+      const errors = [];
+
+      const widthValid = Number.isFinite(w) && w >= s.minWidthCm && w <= s.maxWidthCm;
+      const heightValid = Number.isFinite(h) && h >= s.minHeightCm && h <= s.maxHeightCm;
+
+      if (!widthValid) {
+        errors.push(`Width (${formatDimValue(w, state.order.unit)}) is outside allowed bounds: ${formatDimValue(s.minWidthCm, state.order.unit)} – ${formatDimValue(s.maxWidthCm, state.order.unit)}.`);
+      }
+      if (!heightValid) {
+        errors.push(`Height (${formatDimValue(h, state.order.unit)}) is outside allowed bounds: ${formatDimValue(s.minHeightCm, state.order.unit)} – ${formatDimValue(s.maxHeightCm, state.order.unit)}.`);
+      }
+
+      const hasUploadError = Boolean(state.order.artworkError);
+      return {
+        widthValid,
+        heightValid,
+        dimensionsValid: widthValid && heightValid,
+        hasUploadError,
+        canCheckout: widthValid && heightValid && !hasUploadError,
+        errors
+      };
+    }
+
+    function computePricing() {
+      const wCm = Math.max(0, Number(state.order.widthCm) || 0);
+      const hCm = Math.max(0, Number(state.order.heightCm) || 0);
+      const wM = wCm / 100;
+      const hM = hCm / 100;
+      const areaSqm = wM * hM;
+      const perimeterM = 2 * (wM + hM);
+      const doubleWidthM = 2 * wM;
+
+      const material = state.config.materials.find(m => m.active && m.slug === state.order.materialSlug)
+        || state.config.materials.find(m => m.active)
+        || state.config.materials[0];
+
+      const materialCost = round2(areaSqm * (material ? material.pricePerSqm : 0));
+
+      const spacingCm = Math.max(15, Number(state.config.settings.eyeletsSpacingCm) || 50);
+      const eyeletCount = computeEyeletPositions(wCm, hCm, spacingCm).length;
+
+      const activeFinishings = state.config.finishings.filter(f => f.active);
+      const finishingLines = [];
+      let finishingTotal = 0;
+
+      for (const fin of activeFinishings) {
+        const cost = calculateFinishingCost(fin, perimeterM, doubleWidthM);
+        const selected = state.order.selectedFinishings.has(fin.slug);
+        if (selected) {
+          finishingTotal = round2(finishingTotal + cost);
+          finishingLines.push({
+            ...fin,
+            cost,
+            formulaNote: formatFinishingFormula(fin, perimeterM, doubleWidthM, eyeletCount)
+          });
+        }
+      }
+
+      const unitTotal = round2(materialCost + finishingTotal);
+      const qty = Math.max(1, Math.min(500, parseInt(state.order.quantity, 10) || 1));
+      const grandTotal = round2(unitTotal * qty);
+
+      return {
+        widthCm: wCm,
+        heightCm: hCm,
+        widthM: wM,
+        heightM: hM,
+        areaSqm,
+        perimeterM,
+        doubleWidthM,
+        eyeletCount,
+        material,
+        materialCost,
+        finishingLines,
+        finishingTotal,
+        unitTotal,
+        quantity: qty,
+        grandTotal
+      };
+    }
+
+    function calculateFinishingCost(fin, perimeterM, doubleWidthM) {
+      const rate = Number(fin.price) || 0;
+      if (fin.pricingType === 'per_perimeter_m') return round2(perimeterM * rate);
+      if (fin.pricingType === 'per_width_m') return round2(doubleWidthM * rate);
+      return round2(rate);
+    }
+
+    function formatFinishingFormula(fin, perimeterM, doubleWidthM, eyeletCount) {
+      const sym = state.config.settings.currencySymbol || '$';
+      if (fin.pricingType === 'per_perimeter_m') {
+        const extra = fin.previewOverlay === 'eyelets' ? ` · ${eyeletCount} rings` : '';
+        return `${perimeterM.toFixed(2)} lm × ${sym}${Number(fin.price).toFixed(2)}/lm${extra}`;
+      }
+      if (fin.pricingType === 'per_width_m') {
+        return `${doubleWidthM.toFixed(2)} m × ${sym}${Number(fin.price).toFixed(2)}/m`;
+      }
+      return 'Flat fee';
+    }
+
+    function formatMoney(val) {
+      const sym = state.config.settings.currencySymbol || '$';
+      return `${sym}${Number(val).toFixed(2)}`;
+    }
+
+    function formatDimValue(cmVal, unit) {
+      if (!Number.isFinite(cmVal)) return `0 ${unit}`;
+      if (unit === 'm') return `${(cmVal / 100).toFixed(2)} m`;
+      return `${Number.isInteger(cmVal) ? cmVal : cmVal.toFixed(1)} cm`;
+    }
+
+    // Compute realistic perimeter grommet coordinates in % (0..100)
+    function computeEyeletPositions(wCm, hCm, spacingCm) {
+      const safeW = Math.max(20, wCm || 100);
+      const safeH = Math.max(20, hCm || 100);
+      const cols = Math.max(2, Math.round(safeW / spacingCm) + 1);
+      const rows = Math.max(2, Math.round(safeH / spacingCm) + 1);
+      const padX = Math.min(7, Math.max(2.6, (3.5 / safeW) * 100));
+      const padY = Math.min(11, Math.max(4.5, (3.5 / safeH) * 100));
+      const pts = [];
+
+      // Top & bottom edges
+      for (let i = 0; i < cols; i++) {
+        const x = padX + ((100 - 2 * padX) * i) / (cols - 1);
+        pts.push({ x, y: padY });
+        pts.push({ x, y: 100 - padY });
+      }
+      // Left & right intermediate edges (skip corners already placed)
+      for (let j = 1; j < rows - 1; j++) {
+        const y = padY + ((100 - 2 * padY) * j) / (rows - 1);
+        pts.push({ x: padX, y });
+        pts.push({ x: 100 - padX, y });
+      }
+      return pts;
+    }
+
+    // =========================================================================
+    // Bespoke Architectural Sample Banner SVG (Zero external assets, 100% crisp)
+    // =========================================================================
+    function generateSampleBannerDataUrl() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0B132B"/>
+              <stop offset="55%" stop-color="#14213D"/>
+              <stop offset="100%" stop-color="#1E3A5F"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#FBBF24"/>
+            </linearGradient>
+          </defs>
+          <rect width="1500" height="600" fill="url(#bg)"/>
+          <!-- Subtle Architectural Grid Accent -->
+          <g opacity="0.12" stroke="#93C5FD" stroke-width="1">
+            <line x1="120" y1="0" x2="120" y2="600"/>
+            <line x1="420" y1="0" x2="420" y2="600"/>
+            <line x1="1080" y1="0" x2="1080" y2="600"/>
+            <line x1="0" y1="150" x2="1500" y2="150"/>
+            <line x1="0" y1="450" x2="1500" y2="450"/>
+          </g>
+          <!-- Decorative Architectural Arcs Right -->
+          <circle cx="1310" cy="300" r="240" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="2"/>
+          <circle cx="1310" cy="300" r="170" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="2"/>
+          <circle cx="1310" cy="300" r="95" fill="url(#gold)"/>
+          <text x="1310" y="294" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="44" fill="#0B132B">20%</text>
+          <text x="1310" y="330" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="18" letter-spacing="3" fill="#0B132B">LAUNCH OFF</text>
+
+          <!-- Left Emblem -->
+          <rect x="115" y="135" width="84" height="84" rx="18" fill="url(#gold)"/>
+          <path d="M137 195V159L157 177L177 159V195" fill="none" stroke="#0B132B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Eyebrow -->
+          <rect x="225" y="142" width="290" height="32" rx="16" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45"/>
+          <text x="370" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" letter-spacing="2.2" fill="#38BDF8">AUTUMN EXHIBITION 2026</text>
+
+          <!-- Main Headline -->
+          <text x="225" y="246" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="78" letter-spacing="-2" fill="#FFFFFF">ATELIER NORDIC</text>
+          <text x="225" y="328" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-1.5" fill="url(#gold)">GRAND OPENING</text>
+
+          <!-- Subcopy -->
+          <text x="227" y="394" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="500" font-size="25" fill="#CBD5E1" letter-spacing="0.4">Architectural Ceramics · Specialty Espresso · Design Gallery</text>
+
+          <!-- Bottom Strip -->
+          <line x1="115" y1="452" x2="1050" y2="452" stroke="#334155" stroke-width="1.5"/>
+          <text x="115" y="498" font-family="JetBrains Mono, monospace" font-weight="600" font-size="20" fill="#E2E8F0">OCT 18 – NOV 02  ·  42 HARBOUR WALK, STUDIO 4B  ·  ATELIERNORDIC.CO</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // Rendering: Scaled Print Preview + Rulers + Overlays
+    // =========================================================================
+    function renderPreview(pricing, validation) {
+      const stage = document.getElementById('drafting-stage');
+      const assembly = document.getElementById('banner-assembly');
+      const canvas = document.getElementById('banner-canvas');
+      const artLayer = document.getElementById('banner-art-layer');
+      const textureEl = document.getElementById('banner-texture');
+
+      const stageRect = stage.getBoundingClientRect();
+      const padH = window.innerWidth <= 680 ? 64 : 96;
+      const padV = window.innerWidth <= 680 ? 58 : 78;
+      const maxW = Math.max(160, (stageRect.width || 640) - padH);
+      const maxH = Math.max(110, (stageRect.height || 360) - padV);
+
+      const safeW = Math.max(10, pricing.widthCm || 100);
+      const safeH = Math.max(10, pricing.heightCm || 100);
+      const ratio = Math.min(6, Math.max(0.2, safeW / safeH));
+
+      let pxW = maxW;
+      let pxH = pxW / ratio;
+      if (pxH > maxH) {
+        pxH = maxH;
+        pxW = pxH * ratio;
+      }
+      pxW = Math.round(Math.max(100, pxW));
+      pxH = Math.round(Math.max(64, pxH));
+
+      assembly.style.width = `${pxW}px`;
+      assembly.style.height = `${pxH}px`;
+      canvas.classList.toggle('invalid-state', !validation.dimensionsValid);
+
+      // Update architectural rulers
+      renderRulers(pxW, pxH, pricing.widthCm, pricing.heightCm, state.order.unit);
+
+      // Update header metadata
+      const displayW = formatDimValue(pricing.widthCm, state.order.unit);
+      const displayH = formatDimValue(pricing.heightCm, state.order.unit);
+      const ratioText = (safeW / safeH).toFixed(2);
+      document.getElementById('preview-meta-line').textContent =
+        `${displayW} × ${displayH} · ${pricing.areaSqm.toFixed(2)} m² · Ratio ${ratioText}:1`;
+
+      // Material texture sheen
+      const texClass = pricing.material ? `texture-${pricing.material.textureType}` : 'texture-vinyl';
+      textureEl.className = `banner-texture ${texClass}`;
+
+      // Artwork layer
+      const art = state.order.artwork;
+      if (art && art.isImage && art.dataUrl) {
+        artLayer.innerHTML = `<img class="banner-art-img fit-${state.order.artworkFit}" src="${art.dataUrl}" alt="Uploaded banner artwork preview" />`;
+      } else if (art && !art.isImage) {
+        artLayer.innerHTML = `
+          <div class="banner-blueprint">
+            <div class="blueprint-crosshair"></div>
+            <div class="blueprint-badge">
+              <div style="font-size:10.5px; font-weight:700; color:#059669; text-transform:uppercase; letter-spacing:0.06em;">Vector Print File Attached</div>
+              <div class="blueprint-dims mono" style="font-size:15px; margin-top:2px;">${escapeHtml(art.name)}</div>
+              <div class="blueprint-meta mono">${displayW} × ${displayH} · ${formatFileSize(art.sizeBytes)} · Infinite Vector Scale</div>
+            </div>
+          </div>`;
+      } else {
+        artLayer.innerHTML = `
+          <div class="banner-blueprint">
+            <div class="blueprint-crosshair"></div>
+            <div class="blueprint-badge">
+              <div class="blueprint-dims mono">${displayW} × ${displayH}</div>
+              <div class="blueprint-meta">${pricing.areaSqm.toFixed(2)} m² · ${escapeHtml(pricing.material ? pricing.material.specBadge : '')}</div>
+            </div>
+          </div>`;
+      }
+
+      // Sample button label
+      document.getElementById('sample-btn-label').textContent =
+        (art && art.isSample) ? 'Clear Sample' : 'Load Sample Artwork';
+
+      // Bleed & Safe Zone toggle
+      document.getElementById('overlay-guides').style.display = state.order.showGuides ? 'block' : 'none';
+      document.getElementById('btn-toggle-guides').classList.toggle('active', state.order.showGuides);
+
+      // Visual finishing overlays
+      const activeOverlays = new Set(pricing.finishingLines.map(f => f.previewOverlay));
+      document.getElementById('overlay-hem').style.display = activeOverlays.has('hem') ? 'block' : 'none';
+      document.getElementById('overlay-pole-pockets').style.display = activeOverlays.has('pole_pockets') ? 'block' : 'none';
+
+      const eyeletsEl = document.getElementById('overlay-eyelets');
+      if (activeOverlays.has('eyelets')) {
+        const spacing = Math.max(15, Number(state.config.settings.eyeletsSpacingCm) || 50);
+        const pts = computeEyeletPositions(pricing.widthCm, pricing.heightCm, spacing);
+        eyeletsEl.innerHTML = pts.map(p => `<span class="eyelet-ring" style="left:${p.x.toFixed(2)}%; top:${p.y.toFixed(2)}%;"></span>`).join('');
+        eyeletsEl.style.display = 'block';
+      } else {
+        eyeletsEl.style.display = 'none';
+      }
+
+      // Legend Footer Chips
+      const chips = [];
+      if (pricing.material) {
+        chips.push(`<span class="spec-chip">${escapeHtml(pricing.material.specBadge || pricing.material.name)}</span>`);
+      }
+      for (const f of pricing.finishingLines) {
+        const dotColor = f.previewOverlay === 'eyelets' ? '#D97706'
+          : f.previewOverlay === 'pole_pockets' ? '#4F46E5'
+          : f.previewOverlay === 'hem' ? '#2563EB' : '#059669';
+        const extra = f.previewOverlay === 'eyelets' ? ` (${pricing.eyeletCount})` : '';
+        chips.push(`<span class="spec-chip"><span class="dot" style="background:${dotColor};"></span>${escapeHtml(f.name)}${extra}</span>`);
+      }
+      if (art) {
+        chips.push(`<span class="spec-chip cobalt">Artwork: ${escapeHtml(art.isSample ? 'Sample Proof' : art.ext.toUpperCase())}</span>`);
+      }
+      document.getElementById('preview-legend-chips').innerHTML = chips.join('');
+
+      document.getElementById('preview-status-chip').innerHTML = validation.canCheckout
+        ? `<span class="spec-chip ok">✓ Print Specs Valid</span>`
+        : `<span class="spec-chip err">! Action Required</span>`;
+    }
+
+    function renderRulers(pxW, pxH, widthCm, heightCm, unit) {
+      const topSvg = document.getElementById('ruler-top');
+      const leftSvg = document.getElementById('ruler-left');
+      const wVal = unit === 'm' ? (widthCm / 100) : widthCm;
+      const hVal = unit === 'm' ? (heightCm / 100) : heightCm;
+
+      // Top horizontal ruler
+      const hTicks = pxW < 220 ? 3 : pxW < 360 ? 5 : 6;
+      let topParts = [`<line x1="0" y1="21" x2="${pxW}" y2="21" stroke="#94A3B8" stroke-width="1"/>`];
+      for (let i = 0; i <= hTicks * 2; i++) {
+        const frac = i / (hTicks * 2);
+        const x = (frac * pxW).toFixed(1);
+        const isMajor = i % 2 === 0;
+        const y1 = isMajor ? 11 : 16;
+        topParts.push(`<line x1="${x}" y1="${y1}" x2="${x}" y2="21" stroke="${isMajor ? '#475569' : '#94A3B8'}" stroke-width="1"/>`);
+        if (isMajor) {
+          const num = frac * wVal;
+          const label = unit === 'm' ? num.toFixed(1) : Math.round(num);
+          const anchor = i === 0 ? 'start' : i === hTicks * 2 ? 'end' : 'middle';
+          const suffix = i === hTicks * 2 ? ` ${unit}` : '';
+          topParts.push(`<text x="${x}" y="9" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#475569">${label}${suffix}</text>`);
+        }
+      }
+      topSvg.setAttribute('viewBox', `0 0 ${pxW} 22`);
+      topSvg.innerHTML = topParts.join('');
+
+      // Left vertical ruler
+      const vTicks = pxH < 120 ? 2 : pxH < 200 ? 3 : 4;
+      let leftParts = [`<line x1="31" y1="0" x2="31" y2="${pxH}" stroke="#94A3B8" stroke-width="1"/>`];
+      for (let i = 0; i <= vTicks * 2; i++) {
+        const frac = i / (vTicks * 2);
+        const y = (frac * pxH).toFixed(1);
+        const isMajor = i % 2 === 0;
+        const x1 = isMajor ? 22 : 26;
+        leftParts.push(`<line x1="${x1}" y1="${y}" x2="31" y2="${y}" stroke="${isMajor ? '#475569' : '#94A3B8'}" stroke-width="1"/>`);
+        if (isMajor) {
+          const num = frac * hVal;
+          const label = unit === 'm' ? num.toFixed(1) : Math.round(num);
+          const dy = i === 0 ? 7 : i === vTicks * 2 ? -2 : 3;
+          leftParts.push(`<text x="19" y="${(Number(y) + dy).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#475569">${label}</text>`);
+        }
+      }
+      leftSvg.setAttribute('viewBox', `0 0 32 ${pxH}`);
+      leftSvg.innerHTML = leftParts.join('');
+    }
+
+    // =========================================================================
+    // Rendering: Customer Configurator Panels & Live Quote
+    // =========================================================================
+    function renderCustomerView() {
+      reconcileSelectionWithConfig();
+      const pricing = computePricing();
+      const validation = computeValidation();
+      const s = state.config.settings;
+      const unit = state.order.unit;
+
+      // 1. Dimensions controls & hints
+      document.getElementById('unit-cm').classList.toggle('active', unit === 'cm');
+      document.getElementById('unit-m').classList.toggle('active', unit === 'm');
+      document.getElementById('suffix-width').textContent = unit;
+      document.getElementById('suffix-height').textContent = unit;
+      document.getElementById('width-range-hint').textContent =
+        `${formatDimValue(s.minWidthCm, unit)} – ${formatDimValue(s.maxWidthCm, unit)}`;
+      document.getElementById('height-range-hint').textContent =
+        `${formatDimValue(s.minHeightCm, unit)} – ${formatDimValue(s.maxHeightCm, unit)}`;
+
+      const wInput = document.getElementById('input-width');
+      const hInput = document.getElementById('input-height');
+      wInput.step = unit === 'm' ? '0.1' : '1';
+      hInput.step = unit === 'm' ? '0.1' : '1';
+      if (document.activeElement !== wInput) {
+        wInput.value = unit === 'm' ? (state.order.widthCm / 100).toFixed(2) : state.order.widthCm;
+      }
+      if (document.activeElement !== hInput) {
+        hInput.value = unit === 'm' ? (state.order.heightCm / 100).toFixed(2) : state.order.heightCm;
+      }
+      wInput.classList.toggle('invalid', !validation.widthValid);
+      hInput.classList.toggle('invalid', !validation.heightValid);
+
+      // Quick Presets
+      const presets = [
+        { w: 200, h: 100 },
+        { w: 300, h: 120 },
+        { w: 400, h: 150 },
+        { w: 100, h: 200 }
+      ];
+      document.getElementById('presets-row').innerHTML =
+        `<span class="preset-label">Popular:</span>` +
+        presets.map(p => {
+          const isCurrent = Math.abs(state.order.widthCm - p.w) < 0.01 && Math.abs(state.order.heightCm - p.h) < 0.01;
+          const label = unit === 'm' ? `${(p.w/100).toFixed(1)}×${(p.h/100).toFixed(1)} m` : `${p.w}×${p.h} cm`;
+          return `<button type="button" class="preset-chip ${isCurrent ? 'active' : ''}" onclick="applyPreset(${p.w}, ${p.h})">${label}</button>`;
+        }).join('');
+
+      // Dimension validation alert
+      const dimErrEl = document.getElementById('dimension-error');
+      if (!validation.dimensionsValid) {
+        dimErrEl.style.display = 'flex';
+        dimErrEl.innerHTML = `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div><strong>Out-of-Range Dimensions Blocked:</strong> ${validation.errors.map(escapeHtml).join(' ')}</div>`;
+      } else {
+        dimErrEl.style.display = 'none';
+      }
+
+      // 2. Materials list
+      const activeMats = state.config.materials.filter(m => m.active);
+      document.getElementById('materials-list').innerHTML = activeMats.map(mat => {
+        const selected = mat.slug === state.order.materialSlug;
+        return `
+          <div class="select-card ${selected ? 'selected' : ''}" data-testid="material-card-${escapeAttr(mat.slug)}" onclick="selectMaterial('${escapeAttr(mat.slug)}')">
+            <div class="select-card-left">
+              <span class="radio-indicator"></span>
+              <div>
+                <div class="option-title-line">
+                  <span class="option-name">${escapeHtml(mat.name)}</span>
+                  ${mat.specBadge ? `<span class="option-chip">${escapeHtml(mat.specBadge)}</span>` : ''}
+                </div>
+                ${mat.description ? `<div class="option-desc">${escapeHtml(mat.description)}</div>` : ''}
+              </div>
+            </div>
+            <div class="option-price-col">
+              <div class="option-price">${formatMoney(mat.pricePerSqm)}</div>
+              <div class="option-price-sub">per m²</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // 3. Finishings list
+      const activeFins = state.config.finishings.filter(f => f.active);
+      const finContainer = document.getElementById('finishings-list');
+      if (activeFins.length === 0) {
+        finContainer.innerHTML = `<div class="card-subtitle">No finishing options currently enabled in Admin Panel.</div>`;
+      } else {
+        finContainer.innerHTML = activeFins.map(fin => {
+          const selected = state.order.selectedFinishings.has(fin.slug);
+          const cost = calculateFinishingCost(fin, pricing.perimeterM, pricing.doubleWidthM);
+          const rateChip = fin.pricingType === 'per_perimeter_m'
+            ? `${formatMoney(fin.price)}/lm perimeter`
+            : fin.pricingType === 'per_width_m'
+              ? `${formatMoney(fin.price)}/m top+bottom`
+              : `${formatMoney(fin.price)} flat`;
+          return `
+            <div class="select-card ${selected ? 'selected' : ''}" data-testid="finishing-card-${escapeAttr(fin.slug)}" onclick="toggleFinishing('${escapeAttr(fin.slug)}')">
+              <div class="select-card-left">
+                <span class="check-indicator">${selected ? '✓' : ''}</span>
+                <div>
+                  <div class="option-title-line">
+                    <span class="option-name">${escapeHtml(fin.name)}</span>
+                    <span class="option-chip mono">${rateChip}</span>
+                  </div>
+                  ${fin.description ? `<div class="option-desc">${escapeHtml(fin.description)}</div>` : ''}
+                </div>
+              </div>
+              <div class="option-price-col">
+                <div class="option-price">+${formatMoney(cost)}</div>
+                <div class="option-price-sub">${fin.previewOverlay === 'eyelets' ? `~${pricing.eyeletCount} rings` : 'per banner'}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // 4. Artwork upload rules & status
+      const allowedUpper = s.allowedExtensions.map(e => e.toUpperCase()).join(', ');
+      document.getElementById('upload-rules-hint').textContent = `${allowedUpper} · Max ${s.maxUploadMb} MB`;
+      document.getElementById('guidelines-grid').innerHTML = `
+        <div class="guideline-item"><div class="guideline-k">Bleed Margin</div><div class="guideline-v">+${s.bleedMm} mm all edges</div></div>
+        <div class="guideline-item"><div class="guideline-k">Safe Text Zone</div><div class="guideline-v">${s.safeZoneMm} mm inside trim</div></div>
+        <div class="guideline-item"><div class="guideline-k">Recommended DPI</div><div class="guideline-v">≥ 100 DPI at 1:1 scale</div></div>
+        <div class="guideline-item"><div class="guideline-k">Allowed Formats</div><div class="guideline-v">${allowedUpper} (≤${s.maxUploadMb}MB)</div></div>
+      `;
+
+      renderUploadStatus(pricing);
+
+      // 5. Quote breakdown card
+      const qRows = [];
+      qRows.push(`
+        <div class="quote-row">
+          <div class="quote-label">Exact Print Area <span class="quote-formula mono">(${pricing.widthM.toFixed(2)} m × ${pricing.heightM.toFixed(2)} m)</span></div>
+          <div class="quote-value mono" data-testid="quote-area">${pricing.areaSqm.toFixed(2)} m²</div>
+        </div>`);
+      qRows.push(`
+        <div class="quote-row">
+          <div class="quote-label">${escapeHtml(pricing.material ? pricing.material.name : 'Material')} <span class="quote-formula mono">(${pricing.areaSqm.toFixed(2)} m² × ${formatMoney(pricing.material ? pricing.material.pricePerSqm : 0)})</span></div>
+          <div class="quote-value mono" data-testid="quote-material-cost">${formatMoney(pricing.materialCost)}</div>
+        </div>`);
+
+      if (pricing.finishingLines.length === 0) {
+        qRows.push(`
+          <div class="quote-row">
+            <div class="quote-label">Finishings <span class="quote-formula">(Trimmed to exact size)</span></div>
+            <div class="quote-value mono">${formatMoney(0)}</div>
+          </div>`);
+      } else {
+        for (const f of pricing.finishingLines) {
+          qRows.push(`
+            <div class="quote-row">
+              <div class="quote-label">${escapeHtml(f.name)} <span class="quote-formula mono">(${escapeHtml(f.formulaNote)})</span></div>
+              <div class="quote-value mono">+${formatMoney(f.cost)}</div>
+            </div>`);
+        }
+      }
+
+      if (pricing.quantity > 1) {
+        qRows.push(`
+          <div class="quote-row" style="padding-top:4px; border-top:1px dashed var(--border);">
+            <div class="quote-label"><strong>Unit Banner Subtotal</strong></div>
+            <div class="quote-value mono">${formatMoney(pricing.unitTotal)} × ${pricing.quantity}</div>
+          </div>`);
+      }
+
+      document.getElementById('quote-rows').innerHTML = qRows.join('');
+      document.getElementById('qty-input').value = pricing.quantity;
+      document.getElementById('total-unit-note').textContent =
+        `Total Estimate (${pricing.quantity} ${pricing.quantity === 1 ? 'Banner' : 'Banners'})`;
+      document.getElementById('grand-total').textContent = formatMoney(pricing.grandTotal);
+
+      const blockerEl = document.getElementById('checkout-blocker-alert');
+      const addBtn = document.getElementById('btn-add-to-cart');
+      addBtn.disabled = !validation.canCheckout;
+      if (!validation.canCheckout) {
+        blockerEl.style.display = 'flex';
+        blockerEl.className = 'alert-box error';
+        const reason = !validation.dimensionsValid
+          ? 'Enter dimensions within the allowed range to enable checkout.'
+          : 'Resolve or clear the invalid artwork upload error to continue.';
+        blockerEl.innerHTML = `<strong>Checkout Paused:</strong>&nbsp;${reason}`;
+      } else {
+        blockerEl.style.display = 'none';
+      }
+
+      // 6. Preview canvas & rulers
+      renderPreview(pricing, validation);
+      document.getElementById('cart-count').textContent = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function renderUploadStatus(pricing) {
+      const errEl = document.getElementById('upload-error');
+      const okEl = document.getElementById('upload-success');
+
+      if (state.order.artworkError) {
+        errEl.style.display = 'flex';
+        errEl.innerHTML = `
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <div style="flex:1;"><strong>Upload Rejected:</strong> ${escapeHtml(state.order.artworkError)}</div>
+          <button type="button" class="mini-btn" onclick="clearArtwork()">Dismiss</button>`;
+      } else {
+        errEl.style.display = 'none';
+      }
+
+      const art = state.order.artwork;
+      if (art) {
+        let qualityText = 'Vector · Print Ready';
+        if (art.isImage && art.naturalWidth && art.naturalHeight && !art.isSample) {
+          const widthIn = Math.max(1, pricing.widthCm / 2.54);
+          const heightIn = Math.max(1, pricing.heightCm / 2.54);
+          const effDpi = Math.round(Math.min(art.naturalWidth / widthIn, art.naturalHeight / heightIn));
+          qualityText = `${art.naturalWidth}×${art.naturalHeight}px · ~${effDpi} DPI${effDpi >= 90 ? ' ✓' : ' (Low Res)'}`;
+        } else if (art.isSample) {
+          qualityText = 'Vector SVG Proof · 300 DPI Equivalent ✓';
+        }
+
+        const thumbHtml = art.isImage && art.dataUrl
+          ? `<img class="uploaded-thumb" src="${art.dataUrl}" alt="Artwork thumbnail" />`
+          : `<div class="uploaded-thumb">${escapeHtml(art.ext.toUpperCase())}</div>`;
+
+        okEl.style.display = 'block';
+        okEl.innerHTML = `
+          <div class="uploaded-card">
+            <div class="uploaded-left">
+              ${thumbHtml}
+              <div style="min-width:0;">
+                <div class="uploaded-name" title="${escapeAttr(art.name)}">${escapeHtml(art.name)}</div>
+                <div class="uploaded-meta">${formatFileSize(art.sizeBytes)} · ${escapeHtml(qualityText)}</div>
+              </div>
+            </div>
+            <div class="uploaded-actions">
+              ${art.isImage ? `<button type="button" class="mini-btn" onclick="toggleArtworkFit()">Fit: ${state.order.artworkFit === 'cover' ? 'Fill' : 'Contain'}</button>` : ''}
+              <button type="button" class="mini-btn danger" onclick="clearArtwork()">Remove</button>
+            </div>
+          </div>`;
+      } else {
+        okEl.style.display = 'none';
+      }
+    }
+
+    // =========================================================================
+    // Rendering: Live No-Code Admin Panel
+    // =========================================================================
+    function renderAdminKpis() {
+      const s = state.config.settings;
+      const activeMats = state.config.materials.filter(m => m.active).length;
+      const activeFins = state.config.finishings.filter(f => f.active).length;
+
+      document.getElementById('admin-kpi-grid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Active Materials</div>
+          <div class="kpi-value">${activeMats} / ${state.config.materials.length}</div>
+          <div class="kpi-sub">Synced to Step 2 selector</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Enabled Finishings</div>
+          <div class="kpi-value">${activeFins} / ${state.config.finishings.length}</div>
+          <div class="kpi-sub">Includes toggleable Brass Eyelets</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Dimension Bounds</div>
+          <div class="kpi-value">${s.minWidthCm}–${s.maxWidthCm} × ${s.minHeightCm}–${s.maxHeightCm}</div>
+          <div class="kpi-sub">Width × Height limits (cm)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Upload Guardrail</div>
+          <div class="kpi-value">${s.maxUploadMb} MB</div>
+          <div class="kpi-sub">${s.allowedExtensions.length} allowed artwork formats</div>
+        </div>`;
+    }
+
+    function renderAdminView() {
+      const s = state.config.settings;
+      renderAdminKpis();
+
+      // Materials table
+      const matBody = document.getElementById('admin-materials-tbody');
+      matBody.innerHTML = state.config.materials.map((m, idx) => `
+        <tr data-testid="admin-material-row-${escapeAttr(m.slug)}">
+          <td>
+            <label class="switch" aria-label="Toggle ${escapeAttr(m.name)}">
+              <input type="checkbox" ${m.active ? 'checked' : ''} onchange="updateMaterial(${idx}, 'active', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </td>
+          <td>
+            <input class="cell-input" value="${escapeAttr(m.name)}" oninput="updateMaterial(${idx}, 'name', this.value)" />
+          </td>
+          <td>
+            <input class="cell-input" value="${escapeAttr(m.specBadge)}" oninput="updateMaterial(${idx}, 'specBadge', this.value)" />
+          </td>
+          <td>
+            <select class="cell-select" onchange="updateMaterial(${idx}, 'textureType', this.value)">
+              <option value="vinyl" ${m.textureType === 'vinyl' ? 'selected' : ''}>Vinyl Satin</option>
+              <option value="matte" ${m.textureType === 'matte' ? 'selected' : ''}>Heavy Matte</option>
+              <option value="mesh" ${m.textureType === 'mesh' ? 'selected' : ''}>Wind Mesh</option>
+              <option value="fabric" ${m.textureType === 'fabric' ? 'selected' : ''}>Woven Fabric</option>
+            </select>
+          </td>
+          <td>
+            <input class="cell-input mono-num" data-testid="admin-mat-price-${escapeAttr(m.slug)}" type="number" step="0.50" min="0" value="${Number(m.pricePerSqm).toFixed(2)}" oninput="updateMaterial(${idx}, 'pricePerSqm', this.value)" />
+          </td>
+          <td style="text-align:right;">
+            <button type="button" class="mini-btn danger" onclick="deleteMaterial(${idx})" ${state.config.materials.length <= 1 ? 'disabled' : ''}>Delete</button>
+          </td>
+        </tr>`).join('');
+
+      // Finishings table
+      const finBody = document.getElementById('admin-finishings-tbody');
+      finBody.innerHTML = state.config.finishings.map((f, idx) => `
+        <tr data-testid="admin-finishing-row-${escapeAttr(f.slug)}">
+          <td>
+            <label class="switch" aria-label="Toggle ${escapeAttr(f.name)}">
+              <input type="checkbox" data-testid="toggle-finishing-${escapeAttr(f.slug)}" ${f.active ? 'checked' : ''} onchange="updateFinishing(${idx}, 'active', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </td>
+          <td>
+            <input class="cell-input" value="${escapeAttr(f.name)}" oninput="updateFinishing(${idx}, 'name', this.value)" />
+          </td>
+          <td>
+            <input class="cell-input" value="${escapeAttr(f.description)}" oninput="updateFinishing(${idx}, 'description', this.value)" />
+          </td>
+          <td>
+            <select class="cell-select" onchange="updateFinishing(${idx}, 'pricingType', this.value)">
+              <option value="flat" ${f.pricingType === 'flat' ? 'selected' : ''}>Flat Fee ($)</option>
+              <option value="per_perimeter_m" ${f.pricingType === 'per_perimeter_m' ? 'selected' : ''}>Per Perimeter m ($/lm)</option>
+              <option value="per_width_m" ${f.pricingType === 'per_width_m' ? 'selected' : ''}>Per Width m ($/m)</option>
+            </select>
+          </td>
+          <td>
+            <input class="cell-input mono-num" data-testid="admin-fin-price-${escapeAttr(f.slug)}" type="number" step="0.25" min="0" value="${Number(f.price).toFixed(2)}" oninput="updateFinishing(${idx}, 'price', this.value)" />
+          </td>
+          <td>
+            <select class="cell-select" onchange="updateFinishing(${idx}, 'previewOverlay', this.value)">
+              <option value="hem" ${f.previewOverlay === 'hem' ? 'selected' : ''}>Hem Stitch</option>
+              <option value="pole_pockets" ${f.previewOverlay === 'pole_pockets' ? 'selected' : ''}>Pole Pockets</option>
+              <option value="eyelets" ${f.previewOverlay === 'eyelets' ? 'selected' : ''}>Brass Eyelets</option>
+              <option value="none" ${f.previewOverlay === 'none' ? 'selected' : ''}>Badge Only</option>
+            </select>
+          </td>
+          <td style="text-align:right;">
+            <button type="button" class="mini-btn danger" onclick="deleteFinishing(${idx})">Delete</button>
+          </td>
+        </tr>`).join('');
+
+      // Settings values
+      setInputValueIfUnfocused('admin-min-width', s.minWidthCm);
+      setInputValueIfUnfocused('admin-max-width', s.maxWidthCm);
+      setInputValueIfUnfocused('admin-min-height', s.minHeightCm);
+      setInputValueIfUnfocused('admin-max-height', s.maxHeightCm);
+      setInputValueIfUnfocused('admin-max-upload', s.maxUploadMb);
+      setInputValueIfUnfocused('admin-eyelet-spacing', s.eyeletsSpacingCm);
+
+      // Allowed extension chips
+      document.getElementById('admin-ext-chips').innerHTML = ALL_SUPPORTED_EXTS.map(ext => {
+        const active = s.allowedExtensions.includes(ext);
+        return `<button type="button" class="ext-chip ${active ? 'active' : ''}" onclick="toggleAllowedExt('${ext}')">.${ext}</button>`;
+      }).join('');
+    }
+
+    function setInputValueIfUnfocused(id, value) {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el) el.value = value;
+    }
+
+    // =========================================================================
+    // Customer Actions
+    // =========================================================================
+    function switchView(view) {
+      state.activeView = view;
+      document.getElementById('view-customer').classList.toggle('active', view === 'customer');
+      document.getElementById('view-admin').classList.toggle('active', view === 'admin');
+      document.getElementById('tab-customer').classList.toggle('active', view === 'customer');
+      document.getElementById('tab-admin').classList.toggle('active', view === 'admin');
+      document.getElementById('tab-customer').setAttribute('aria-selected', String(view === 'customer'));
+      document.getElementById('tab-admin').setAttribute('aria-selected', String(view === 'admin'));
+
+      if (view === 'customer') renderCustomerView();
+      else renderAdminView();
+    }
+
+    function setUnit(unit) {
+      state.order.unit = unit;
+      renderCustomerView();
+    }
+
+    function handleDimensionInput(axis, rawVal) {
+      const num = parseFloat(rawVal);
+      const cmVal = Number.isFinite(num)
+        ? (state.order.unit === 'm' ? Math.round(num * 1000) / 10 : Math.round(num * 10) / 10)
+        : NaN;
+      if (axis === 'width') state.order.widthCm = cmVal;
+      else state.order.heightCm = cmVal;
+      renderCustomerView();
+    }
+
+    function applyPreset(wCm, hCm) {
+      state.order.widthCm = wCm;
+      state.order.heightCm = hCm;
+      renderCustomerView();
+    }
+
+    function selectMaterial(slug) {
+      state.order.materialSlug = slug;
+      renderCustomerView();
+    }
+
+    function toggleFinishing(slug) {
+      if (state.order.selectedFinishings.has(slug)) {
+        state.order.selectedFinishings.delete(slug);
+      } else {
+        state.order.selectedFinishings.add(slug);
+      }
+      renderCustomerView();
+    }
+
+    function adjustQuantity(delta) {
+      const next = Math.max(1, Math.min(500, (parseInt(state.order.quantity, 10) || 1) + delta));
+      state.order.quantity = next;
+      renderCustomerView();
+    }
+
+    function setQuantity(val) {
+      const parsed = parseInt(val, 10);
+      state.order.quantity = Number.isFinite(parsed) ? Math.max(1, Math.min(500, parsed)) : 1;
+      renderCustomerView();
+    }
+
+    function toggleGuides() {
+      state.order.showGuides = !state.order.showGuides;
+      renderCustomerView();
+    }
+
+    function toggleGuidelinesDrawer() {
+      state.order.showGuidelinesDrawer = !state.order.showGuidelinesDrawer;
+      document.getElementById('guidelines-drawer').style.display = state.order.showGuidelinesDrawer ? 'block' : 'none';
+      document.getElementById('btn-toggle-guidelines').classList.toggle('active', state.order.showGuidelinesDrawer);
+    }
+
+    function toggleArtworkNotes(checked) {
+      document.getElementById('artwork-notes').style.display = checked ? 'block' : 'none';
+    }
+
+    function toggleArtworkFit() {
+      state.order.artworkFit = state.order.artworkFit === 'cover' ? 'contain' : 'cover';
+      renderCustomerView();
+    }
+
+    function loadSampleArtwork() {
+      if (state.order.artwork && state.order.artwork.isSample) {
+        clearArtwork();
+        showToast('Sample artwork cleared');
+        return;
+      }
+      state.order.artworkError = null;
+      state.order.artwork = {
+        name: 'atelier-nordic-grand-opening-300x120.svg',
+        ext: 'svg',
+        sizeBytes: 184200,
+        isImage: true,
+        dataUrl: generateSampleBannerDataUrl(),
+        naturalWidth: 1500,
+        naturalHeight: 600,
+        isSample: true
+      };
+      renderCustomerView();
+      showToast('Sample banner artwork loaded onto scaled preview');
+    }
+
+    function clearArtwork() {
+      state.order.artwork = null;
+      state.order.artworkError = null;
+      const input = document.getElementById('artwork-file-input');
+      if (input) input.value = '';
+      renderCustomerView();
+    }
+
+    function handleFileSelect(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+      const s = state.config.settings;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const maxBytes = s.maxUploadMb * 1024 * 1024;
+
+      if (!s.allowedExtensions.includes(ext)) {
+        state.order.artwork = null;
+        state.order.artworkError = `Unsupported format ".${ext || 'unknown'}". Allowed formats: ${s.allowedExtensions.map(e => e.toUpperCase()).join(', ')}.`;
+        renderCustomerView();
+        return;
+      }
+
+      if (file.size > maxBytes) {
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+        state.order.artwork = null;
+        state.order.artworkError = `File "${file.name}" (${sizeMb} MB) exceeds the maximum allowed upload size of ${s.maxUploadMb} MB.`;
+        renderCustomerView();
+        return;
+      }
+
+      const isImage = ['png', 'jpg', 'jpeg', 'svg'].includes(ext);
+      state.order.artworkError = null;
+
+      if (isImage) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          const img = new Image();
+          img.onload = () => {
+            state.order.artwork = {
+              name: file.name,
+              ext,
+              sizeBytes: file.size,
+              isImage: true,
+              dataUrl,
+              naturalWidth: img.naturalWidth || 0,
+              naturalHeight: img.naturalHeight || 0,
+              isSample: false
+            };
+            renderCustomerView();
+            showToast(`Artwork "${file.name}" validated & rendered on banner`);
+          };
+          img.onerror = () => {
+            state.order.artwork = {
+              name: file.name,
+              ext,
+              sizeBytes: file.size,
+              isImage: true,
+              dataUrl,
+              naturalWidth: 0,
+              naturalHeight: 0,
+              isSample: false
+            };
+            renderCustomerView();
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        state.order.artwork = {
+          name: file.name,
+          ext,
+          sizeBytes: file.size,
+          isImage: false,
+          dataUrl: null,
+          naturalWidth: 0,
+          naturalHeight: 0,
+          isSample: false
+        };
+        renderCustomerView();
+        showToast(`Vector artwork "${file.name}" validated`);
+      }
+    }
+
+    function buildOrderPayload() {
+      const pricing = computePricing();
+      return {
+        endpoint: 'POST /backend/api.php?route=orders',
+        note: 'Server ignores client totals and recalculates pricing authoritatively from MySQL.',
+        payload: {
+          widthCm: pricing.widthCm,
+          heightCm: pricing.heightCm,
+          materialSlug: pricing.material ? pricing.material.slug : null,
+          finishingSlugs: pricing.finishingLines.map(f => f.slug),
+          quantity: pricing.quantity,
+          artwork: state.order.artwork ? {
+            filename: state.order.artwork.name,
+            extension: state.order.artwork.ext,
+            sizeBytes: state.order.artwork.sizeBytes
+          } : null,
+          artworkNotes: state.order.artworkNotes || null
+        },
+        clientPreviewCalculation: {
+          areaSqm: round2(pricing.areaSqm),
+          perimeterM: round2(pricing.perimeterM),
+          materialCost: pricing.materialCost,
+          finishingCost: pricing.finishingTotal,
+          unitTotal: pricing.unitTotal,
+          grandTotal: pricing.grandTotal,
+          currency: state.config.settings.currencyCode
+        }
+      };
+    }
+
+    function addCurrentBannerToCart() {
+      const validation = computeValidation();
+      if (!validation.canCheckout) return;
+      const pricing = computePricing();
+      state.cart.push({
+        id: 'ITEM-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+        widthCm: pricing.widthCm,
+        heightCm: pricing.heightCm,
+        areaSqm: round2(pricing.areaSqm),
+        materialName: pricing.material.name,
+        finishings: pricing.finishingLines.map(f => f.name),
+        artworkName: state.order.artwork ? state.order.artwork.name : 'No artwork attached yet',
+        quantity: pricing.quantity,
+        unitTotal: pricing.unitTotal,
+        grandTotal: pricing.grandTotal
+      });
+      renderCustomerView();
+      openOrderModal('cart');
+      showToast('Custom banner added to cart');
+    }
+
+    function openOrderModal(mode) {
+      const modal = document.getElementById('order-modal');
+      const title = document.getElementById('modal-title');
+      const sub = document.getElementById('modal-subtitle');
+      const body = document.getElementById('modal-body');
+
+      if (mode === 'json') {
+        title.textContent = 'Authoritative Order API Payload (JSON)';
+        sub.textContent = 'Ready for POST /backend/api.php?route=orders — PHP recalculates exact totals from MySQL.';
+        body.innerHTML = `<pre class="code-block">${escapeHtml(JSON.stringify(buildOrderPayload(), null, 2))}</pre>`;
+      } else {
+        title.textContent = `Order Cart (${state.cart.reduce((s, i) => s + i.quantity, 0)} Banners)`;
+        sub.textContent = 'Each line item submits cleanly to the PHP 8 / MySQL orders endpoint.';
+        if (state.cart.length === 0) {
+          body.innerHTML = `<div class="card-subtitle">Your cart is empty. Configure a banner and click <strong>Add Banner to Cart</strong>.</div>`;
+        } else {
+          const cartTotal = round2(state.cart.reduce((s, i) => s + i.grandTotal, 0));
+          body.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${state.cart.map((item, idx) => `
+                <div style="border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+                  <div>
+                    <div style="font-weight:700; font-size:13.5px;">${escapeHtml(item.materialName)} · <span class="mono">${item.widthCm}×${item.heightCm} cm</span></div>
+                    <div style="font-size:12px; color:var(--ink-500); margin-top:2px;">Area: ${item.areaSqm.toFixed(2)} m² · Finishings: ${item.finishings.length ? escapeHtml(item.finishings.join(', ')) : 'Trim only'}</div>
+                    <div style="font-size:11.5px; color:var(--ink-500); margin-top:2px;">Artwork: ${escapeHtml(item.artworkName)} · Qty: ${item.quantity}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="mono" style="font-weight:700; font-size:15px;">${formatMoney(item.grandTotal)}</div>
+                    <button class="mini-btn danger" style="margin-top:6px;" onclick="removeCartItem(${idx})">Remove</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
+              <span style="font-weight:700;">Cart Grand Total</span>
+              <span class="mono" style="font-size:22px; font-weight:800; color:var(--cobalt-600);">${formatMoney(cartTotal)}</span>
+            </div>
+            <details>
+              <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--ink-700);">Inspect Current Banner API JSON Payload</summary>
+              <pre class="code-block" style="margin-top:8px;">${escapeHtml(JSON.stringify(buildOrderPayload(), null, 2))}</pre>
+            </details>
+          `;
+        }
+      }
+      modal.classList.add('open');
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      renderCustomerView();
+      openOrderModal('cart');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.remove('open');
+    }
+
+    // =========================================================================
+    // Admin Panel Mutations (Instant Live Sync)
+    // =========================================================================
+    function updateMaterial(idx, field, value) {
+      const mat = state.config.materials[idx];
+      if (!mat) return;
+      if (field === 'active') {
+        const activeCount = state.config.materials.filter(m => m.active).length;
+        if (!value && activeCount <= 1) {
+          showToast('At least one active material is required');
+          renderAdminView();
+          return;
+        }
+        mat.active = Boolean(value);
+      } else if (field === 'pricePerSqm') {
+        const n = parseFloat(value);
+        if (Number.isFinite(n) && n >= 0) mat.pricePerSqm = round2(n);
+      } else {
+        mat[field] = value;
+      }
+      persistConfig();
+      renderAdminKpis();
+      renderCustomerView();
+    }
+
+    function deleteMaterial(idx) {
+      if (state.config.materials.length <= 1) return;
+      state.config.materials.splice(idx, 1);
+      if (!state.config.materials.some(m => m.active)) {
+        state.config.materials[0].active = true;
+      }
+      persistConfig();
+      renderAdminView();
+      renderCustomerView();
+      showToast('Material removed and synced');
+    }
+
+    function handleAddMaterial(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-mat-name').value.trim();
+      const specBadge = document.getElementById('new-mat-spec').value.trim() || 'Custom Substrate';
+      const textureType = document.getElementById('new-mat-texture').value;
+      const pricePerSqm = round2(parseFloat(document.getElementById('new-mat-price').value));
+      if (!name || !Number.isFinite(pricePerSqm) || pricePerSqm < 0) return;
+
+      const slug = slugify(name) + '-' + Date.now().toString(36).slice(-3);
+      state.config.materials.push({
+        slug,
+        name,
+        specBadge,
+        description: 'Added via No-Code Admin Panel — ready for instant customer ordering.',
+        textureType,
+        pricePerSqm,
+        active: true
+      });
+      event.target.reset();
+      persistConfig();
+      renderAdminView();
+      renderCustomerView();
+      showToast(`Material "${name}" added & live on Customer Page`);
+    }
+
+    function updateFinishing(idx, field, value) {
+      const fin = state.config.finishings[idx];
+      if (!fin) return;
+      if (field === 'active') {
+        fin.active = Boolean(value);
+        if (!fin.active) state.order.selectedFinishings.delete(fin.slug);
+      } else if (field === 'price') {
+        const n = parseFloat(value);
+        if (Number.isFinite(n) && n >= 0) fin.price = round2(n);
+      } else {
+        fin[field] = value;
+      }
+      persistConfig();
+      renderAdminKpis();
+      renderCustomerView();
+    }
+
+    function deleteFinishing(idx) {
+      const [removed] = state.config.finishings.splice(idx, 1);
+      if (removed) state.order.selectedFinishings.delete(removed.slug);
+      persistConfig();
+      renderAdminView();
+      renderCustomerView();
+      showToast('Finishing option deleted');
+    }
+
+    function handleAddFinishing(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-fin-name').value.trim();
+      const description = document.getElementById('new-fin-desc').value.trim() || 'Custom finishing added from Admin Panel.';
+      const pricingType = document.getElementById('new-fin-pricing').value;
+      const price = round2(parseFloat(document.getElementById('new-fin-price').value));
+      const previewOverlay = document.getElementById('new-fin-overlay').value;
+      if (!name || !Number.isFinite(price) || price < 0) return;
+
+      const slug = slugify(name) + '-' + Date.now().toString(36).slice(-3);
+      state.config.finishings.push({
+        slug,
+        name,
+        description,
+        pricingType,
+        price,
+        previewOverlay,
+        active: true,
+        defaultSelected: false
+      });
+      event.target.reset();
+      persistConfig();
+      renderAdminView();
+      renderCustomerView();
+      showToast(`Finishing "${name}" added & synced`);
+    }
+
+    function updateSetting(key, rawValue) {
+      const num = parseFloat(rawValue);
+      if (!Number.isFinite(num) || num <= 0) return;
+      const s = state.config.settings;
+      const prev = s[key];
+      s[key] = num;
+
+      const errEl = document.getElementById('admin-settings-error');
+      if (s.minWidthCm >= s.maxWidthCm || s.minHeightCm >= s.maxHeightCm) {
+        errEl.style.display = 'flex';
+        errEl.innerHTML = '<strong>Invalid Bounds:</strong> Max Width and Max Height must be strictly greater than Min Width and Min Height.';
+        s[key] = prev;
+        return;
+      }
+      errEl.style.display = 'none';
+      persistConfig();
+      renderAdminKpis();
+      renderCustomerView();
+    }
+
+    function toggleAllowedExt(ext) {
+      const list = state.config.settings.allowedExtensions;
+      const idx = list.indexOf(ext);
+      if (idx >= 0) {
+        if (list.length <= 1) {
+          showToast('Keep at least one allowed artwork format');
+          return;
+        }
+        list.splice(idx, 1);
+      } else {
+        list.push(ext);
+      }
+      persistConfig();
+      renderAdminView();
+      renderCustomerView();
+    }
+
+    function resetAdminDefaults() {
+      state.config = createDefaultConfig();
+      state.order.materialSlug = state.config.materials[0].slug;
+      state.order.selectedFinishings = new Set(['hemmed-edges']);
+      persistConfig();
+      renderAdminView();
+      renderCustomerView();
+      showToast('Configuration restored to factory defaults');
+    }
+
+    function exportConfigJson() {
+      downloadFile('presscraft-banner-config.json', JSON.stringify(state.config, null, 2), 'application/json');
+      showToast('Exported presscraft-banner-config.json');
+    }
+
+    function exportMysqlSeed() {
+      const s = state.config.settings;
+      const sqlLines = [
+        '-- PressCraft Dynamic Banner Configurator — Generated MySQL 8 Seed',
+        `UPDATE banner_settings SET min_width_cm=${s.minWidthCm}, max_width_cm=${s.maxWidthCm}, min_height_cm=${s.minHeightCm}, max_height_cm=${s.maxHeightCm}, max_upload_mb=${s.maxUploadMb}, allowed_extensions='${JSON.stringify(s.allowedExtensions)}' WHERE id=1;`,
+        ''
+      ];
+      state.config.materials.forEach((m, i) => {
+        sqlLines.push(
+          `INSERT INTO banner_materials (slug, name, spec_badge, description, texture_type, price_per_sqm, is_active, sort_order) VALUES ('${sqlEsc(m.slug)}', '${sqlEsc(m.name)}', '${sqlEsc(m.specBadge)}', '${sqlEsc(m.description)}', '${sqlEsc(m.textureType)}', ${Number(m.pricePerSqm).toFixed(2)}, ${m.active ? 1 : 0}, ${i + 1}) ON DUPLICATE KEY UPDATE name=VALUES(name), price_per_sqm=VALUES(price_per_sqm), is_active=VALUES(is_active);`
+        );
+      });
+      sqlLines.push('');
+      state.config.finishings.forEach((f, i) => {
+        sqlLines.push(
+          `INSERT INTO banner_finishings (slug, name, description, pricing_type, price, preview_overlay, is_active, sort_order) VALUES ('${sqlEsc(f.slug)}', '${sqlEsc(f.name)}', '${sqlEsc(f.description)}', '${sqlEsc(f.pricingType)}', ${Number(f.price).toFixed(2)}, '${sqlEsc(f.previewOverlay)}', ${f.active ? 1 : 0}, ${i + 1}) ON DUPLICATE KEY UPDATE name=VALUES(name), pricing_type=VALUES(pricing_type), price=VALUES(price), is_active=VALUES(is_active);`
+        );
+      });
+      downloadFile('presscraft-seed.sql', sqlLines.join('\n'), 'text/sql');
+      showToast('Exported live MySQL seed SQL');
+    }
+
+    // =========================================================================
+    // Utilities & Drag-Drop Initialization
+    // =========================================================================
+    function slugify(str) {
+      return String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function sqlEsc(str) {
+      return String(str ?? '').replace(/'/g, "''");
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return '0 B';
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Drag and Drop wiring
+    const dropzone = document.getElementById('upload-dropzone');
+    ['dragenter', 'dragover'].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+      });
+    });
+    dropzone.addEventListener('drop', e => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleFileSelect(e.dataTransfer.files);
+      }
+    });
+
+    // Optional PHP API Hydration when deployed on live PHP/MySQL server
+    async function hydrateFromPhpApiIfConfigured() {
+      if (!window.BANNER_API_BASE) return;
+      try {
+        const res = await fetch(`${window.BANNER_API_BASE}?route=config`);
+        const json = await res.json();
+        if (json && json.ok && json.data) {
+          state.config = json.data;
+          document.getElementById('sync-mode-label').textContent = 'MySQL Live';
+          renderCustomerView();
+          renderAdminView();
+        }
+      } catch (e) {
+        console.warn('PHP API unreachable; running in standalone localStorage mode.', e);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.activeView === 'customer') renderCustomerView();
+    });
+
+    // Initial render
+    renderCustomerView();
+    renderAdminView();
+    hydrateFromPhpApiIfConfigured();
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# PressCraft Banner Configurator — Apache Security & Routing Rules
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct web access to config files and SQL schemas
+  RewriteRule ^(config(\.example)?\.php|schema\.sql)$ - [F,L]
+
+  # Clean REST routing: /backend/config -> api.php?route=config
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)$ api.php?route=$1 [QSA,L]
+</IfModule>
+
+# Disable script execution inside uploaded artwork directory
+<FilesMatch "\.(php|phtml|phar|sh|cgi|pl)$">
+  <If "%{REQUEST_URI} =~ m#/uploads/#">
+    Require all denied
+  </If>
+</FilesMatch>
