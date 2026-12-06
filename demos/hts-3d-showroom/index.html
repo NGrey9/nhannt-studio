@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HTS · Enology Systems — Interactive 3D Industrial Showroom</title>
+  <link rel="stylesheet" href="./css/showroom.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app" class="showroom-root">
+    <!-- WebGL 3D Canvas Stage -->
+    <div id="canvas-stage" class="canvas-stage" aria-label="Interactive 3D Industrial Wine Equipment Stage"></div>
+
+    <!-- Projected 3D Technical Hotspots Overlay -->
+    <div id="hotspot-layer" class="hotspot-layer" aria-label="3D Technical Inspection Points"></div>
+
+    <!-- Top Floating Exhibition Header -->
+    <header class="hud-header" role="banner">
+      <div class="brand-lockup">
+        <div class="brand-monogram" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" stroke="#D4A56A" stroke-width="1.5" fill="rgba(140,29,64,0.22)" />
+            <polygon points="22,6 36,14 36,30 22,38 8,30 8,14" stroke="rgba(232,237,244,0.38)" stroke-width="1" fill="none" />
+            <path d="M13 15V29M13 22H21M21 15V29" stroke="#F4F7FB" stroke-width="2.4" stroke-linecap="square" />
+            <path d="M24 16H32M28 16V29" stroke="#D4A56A" stroke-width="2.3" stroke-linecap="square" />
+            <circle cx="28" cy="12" r="1.8" fill="#E6497A" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">HTS <span class="brand-sep">·</span> ENOLOGY SYSTEMS</div>
+          <div class="brand-sub">CALIFORNIA EXHIBITION PREVIEW <span class="sub-dot">·</span> ITALY</div>
+        </div>
+      </div>
+
+      <!-- 3 Selectable Precision Machines -->
+      <nav class="machine-switcher" role="tablist" aria-label="Select Industrial Wine Machine">
+        <button class="machine-tab is-active" data-machine="0" role="tab" aria-selected="true">
+          <span class="tab-num">01</span>
+          <span class="tab-name">PM600 Press</span>
+        </button>
+        <button class="machine-tab" data-machine="1" role="tab" aria-selected="false">
+          <span class="tab-num">02</span>
+          <span class="tab-name">CF40 Filtration</span>
+        </button>
+        <button class="machine-tab" data-machine="2" role="tab" aria-selected="false">
+          <span class="tab-num">03</span>
+          <span class="tab-name">TF120 Tank</span>
+        </button>
+      </nav>
+
+      <!-- Exhibition Stage Actions -->
+      <div class="header-actions">
+        <button id="btn-turntable" class="icon-pill" type="button" title="Toggle Auto-Turntable" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6" stroke-linecap="round" />
+            <path d="M16.5 3.8v3.1h-3.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Turntable</span>
+        </button>
+        <button id="btn-reset" class="icon-pill" type="button" title="Reset Camera View">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="10" r="3" />
+            <path d="M10 2.5v2.4M10 15.1v2.4M2.5 10h2.4M15.1 10h2.4" stroke-linecap="round" />
+          </svg>
+          <span>Reset</span>
+        </button>
+        <button id="btn-kiosk" class="icon-pill" type="button" title="Toggle Clean Kiosk Mode" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="14" height="12" rx="1.8" />
+            <path d="M7 8h6M7 12h4" stroke-linecap="round" />
+          </svg>
+          <span>Kiosk</span>
+        </button>
+        <button id="btn-fullscreen" class="icon-pill icon-pill--accent" type="button" title="Exhibition Fullscreen Mode" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3.5 7.5V3.5h4M16.5 7.5V3.5h-4M3.5 12.5v4h4M16.5 12.5v4h-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="hide-sm">Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Machine Title Watermark (Top-Left, Unobtrusive) -->
+    <section id="machine-title-badge" class="machine-badge" aria-live="polite">
+      <div class="machine-badge-kicker" id="machine-category">GENTLE EXTRACTION · 60 HL CLOSED/SLOTTED CAGE</div>
+      <h1 class="machine-badge-title" id="machine-name">HTS-PM600 Pneumatic Membrane Press</h1>
+      <div class="machine-badge-hint">Drag to Orbit 360° · Pinch/Scroll to Zoom · Tap Numbered Pins</div>
+    </section>
+
+    <!-- Floating Technical Hotspot Spec Card (Left Dock on Desktop, Bottom Sheet on Mobile) -->
+    <aside id="hotspot-card" class="hotspot-card is-hidden" role="dialog" aria-label="Component Engineering Specifications">
+      <div class="hotspot-card-head">
+        <div class="hotspot-card-index" id="hs-index">01</div>
+        <div class="hotspot-card-titles">
+          <div class="hotspot-card-tag" id="hs-tag">ENGINEERING MODULE</div>
+          <h2 class="hotspot-card-title" id="hs-title">Component Title</h2>
+        </div>
+        <button id="btn-hs-close" class="hs-close" type="button" aria-label="Close specification card">×</button>
+      </div>
+      <div class="hotspot-card-body">
+        <div class="spec-row">
+          <span class="spec-label">MATERIAL GRADE</span>
+          <span class="spec-value" id="hs-material">—</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">ENGINEERING SPEC</span>
+          <p class="spec-desc" id="hs-spec">—</p>
+        </div>
+        <div class="spec-row spec-row--highlight">
+          <span class="spec-label">CALIFORNIA WINERY THROUGHPUT</span>
+          <span class="spec-value spec-value--accent" id="hs-throughput">—</span>
+        </div>
+      </div>
+      <div class="hotspot-card-foot">
+        <button id="btn-hs-prev" class="hs-nav-btn" type="button">‹ Prev Pin</button>
+        <span class="hs-counter" id="hs-counter">1 / 5</span>
+        <button id="btn-hs-next" class="hs-nav-btn" type="button">Next Pin ›</button>
+      </div>
+    </aside>
+
+    <!-- Compact Live Machine Telemetry HUD (Right Dock · Phase 2 IoT/PLC Preview) -->
+    <aside id="telemetry-hud" class="telemetry-hud" aria-label="Live Machine PLC Telemetry">
+      <button id="btn-telemetry-toggle" class="telemetry-header" type="button" aria-expanded="true">
+        <div class="telemetry-title-wrap">
+          <span id="telemetry-dot" class="status-dot is-live"></span>
+          <span class="telemetry-title">PLC TELEMETRY</span>
+          <span class="telemetry-badge">PHASE 2 IoT</span>
+        </div>
+        <span class="telemetry-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="telemetry-body">
+        <div class="telemetry-phase" id="telemetry-phase">STAGE 03 · PROGRESSIVE PRESSING</div>
+        <div class="telemetry-grid" id="telemetry-grid">
+          <div class="tele-tile">
+            <span class="tele-label" id="tele-l0">MEMBRANE</span>
+            <div class="tele-val-row"><span class="tele-val" id="tele-v0">1.82</span><span class="tele-unit" id="tele-u0">BAR</span></div>
+          </div>
+          <div class="tele-tile">
+            <span class="tele-label" id="tele-l1">MUST YIELD</span>
+            <div class="tele-val-row"><span class="tele-val" id="tele-v1">4280</span><span class="tele-unit" id="tele-u1">L/H</span></div>
+          </div>
+          <div class="tele-tile">
+            <span class="tele-label" id="tele-l2">MUST TEMP</span>
+            <div class="tele-val-row"><span class="tele-val" id="tele-v2">12.4</span><span class="tele-unit" id="tele-u2">°C</span></div>
+          </div>
+          <div class="tele-tile">
+            <span class="tele-label" id="tele-l3">DRUM ROT</span>
+            <div class="tele-val-row"><span class="tele-val" id="tele-v3">4.2</span><span class="tele-unit" id="tele-u3">RPM</span></div>
+          </div>
+        </div>
+        <div class="telemetry-chart-wrap">
+          <div class="telemetry-chart-legend">
+            <span><i class="leg-dot leg-dot--cyan"></i>Pressure / Cycle</span>
+            <span><i class="leg-dot leg-dot--ruby"></i>Flow / Yield</span>
+          </div>
+          <canvas id="telemetry-canvas" width="236" height="52"></canvas>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Floating Touchscreen Exhibition Control Dock -->
+    <footer class="hud-dock" role="region" aria-label="Machine Inspection Controls">
+      <div class="dock-primary">
+        <button id="btn-run" class="ctrl-btn ctrl-btn--run is-active" type="button" aria-pressed="true">
+          <span class="ctrl-indicator"></span>
+          <span id="btn-run-label">Run Cycle</span>
+        </button>
+
+        <button id="btn-xray" class="ctrl-btn ctrl-btn--xray" type="button" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="3" width="14" height="14" rx="2" stroke-dasharray="3 2" />
+            <circle cx="10" cy="10" r="3.2" />
+          </svg>
+          <span>X-Ray Cutaway</span>
+        </button>
+
+        <div class="explode-control">
+          <div class="explode-meta">
+            <label for="explode-slider" class="explode-label">EXPLODED VIEW</label>
+            <span id="explode-pct" class="explode-pct">0%</span>
+          </div>
+          <div class="explode-slider-row">
+            <input id="explode-slider" class="explode-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Exploded View Percentage" />
+            <button id="btn-explode" class="ctrl-btn ctrl-btn--explode" type="button" aria-pressed="false">
+              Explode
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dock-footer-strip">
+        <span class="cad-badge">
+          <i class="cad-dot"></i>
+          Offline Windows Build &amp; Confidential STEP/GLB CAD Integration Ready
+        </span>
+        <span class="perf-readout" id="perf-readout">AISI-316L PBR · 60 FPS</span>
+      </div>
+    </footer>
+
+    <!-- Subtle Kiosk Exit Button (visible only in Clean Kiosk mode) -->
+    <button id="btn-exit-kiosk" class="kiosk-exit-btn" type="button">Exit Kiosk View</button>
+  </div>
+
+  <script type="module" src="./js/showroom.js"></script>
+</body>
+</html>
