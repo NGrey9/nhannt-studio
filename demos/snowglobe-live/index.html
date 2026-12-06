@@ -6,14 +6,14 @@
   <title>SNOWGLOBE.LIVE — Multiplayer 3D Crystal Snowglobe Gift Studio & Holiday Arcade</title>
   <meta name="description" content="Craft & share bespoke 3D crystal snowglobe gifts and compete live in the Ornament Catch & Shake Rush arcade — powered by Three.js r170 and Netlify Server." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='28' r='22' fill='%231c3a5e' stroke='%23ebc572' stroke-width='4'/><rect x='14' y='46' width='36' height='12' rx='4' fill='%23ebc572'/></svg>" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 
   <!-- Self-Contained Local Three.js r170 Import Map (ZERO external CDNs) -->
   <script type="importmap">
     {
       "imports": {
-        "three": "/vendor/three/build/three.module.min.js",
-        "three/addons/": "/vendor/three/examples/jsm/"
+        "three": "./vendor/three/build/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
       }
     }
   </script>
@@ -270,6 +270,6 @@
   <!-- Ephemeral Toast -->
   <div id="toast" class="toast" role="status"></div>
 
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

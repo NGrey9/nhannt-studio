@@ -27,6 +27,13 @@ export class SnowglobeNetClient {
     this.room = (roomCode || 'LOBBY').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16) || 'LOBBY';
     this.playerName = playerName || 'Guest';
 
+    // On static GitHub Pages showcase preview, skip backend probe for zero 404 console noise
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+      this.online = false;
+      this.callbacks.onStatus?.({ online: false, ws: false, room: this.room, count: 1 });
+      return false;
+    }
+
     // Probe Netlify Server health first so offline static previews stay 0-console-error clean
     try {
       const res = await fetch('/api/health', { cache: 'no-store' });
