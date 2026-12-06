@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angstadt Autobody — Collision Repair &amp; PA State Inspections | Allentown, PA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0F1218; --surface:#161B24; --dark:#0A0C10; --accent:#DC2626; --soft:rgba(220,38,38,0.16); --at:#FCA5A5; --ink:#F4F6FA; --muted:#9BA6B8; --line:rgba(255,255,255,0.10); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; line-height:1.6; padding-bottom:74px; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1160px; margin:0 auto; padding:0 22px; }
+    .ribbon { background:var(--dark); color:#E2E8F0; text-align:center; font-size:12.5px; padding:8px 16px; }
+    .ribbon strong { color:#FFFFFF; }
+    header { position:sticky; top:0; z-index:40; background:rgba(15,18,24,0.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:74px; gap:14px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .mark { width:40px; height:40px; border-radius:11px; background:var(--accent); color:#FFFFFF; display:grid; place-items:center; font-weight:800; font-size:16px; }
+    .bn { font-weight:800; font-size:16.5px; line-height:1.15; }
+    .bs { font-size:11.5px; color:var(--muted); }
+    .nav-links { display:flex; gap:24px; font-size:14px; font-weight:600; color:var(--muted); }
+    .nav-cta { padding:10px 18px; border-radius:10px; background:var(--accent); color:#FFFFFF; font-weight:800; font-size:14px; }
+
+    .hero { padding:48px 0 64px; }
+    .hero-grid { display:grid; grid-template-columns:1.02fr 0.98fr; gap:38px; align-items:center; }
+    .pill { display:inline-flex; padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--at); font-weight:700; font-size:12px; margin-bottom:16px; }
+    h1 { font-family:'Space Grotesk',serif; font-size:clamp(34px,4.5vw,52px); line-height:1.06; letter-spacing:-0.02em; margin-bottom:16px; }
+    .hero p { font-size:16px; color:var(--muted); margin-bottom:26px; max-width:535px; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px; }
+    .bp { padding:14px 24px; border-radius:12px; background:var(--accent); color:#FFFFFF; font-weight:800; font-size:15px; }
+    .bs2 { padding:14px 22px; border-radius:12px; background:var(--surface); border:1.5px solid var(--line); color:var(--ink); font-weight:700; font-size:15px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding-top:20px; border-top:1px solid var(--line); }
+    .stats strong { display:block; font-size:21px; font-weight:800; color:var(--at); }
+    .stats span { font-size:12px; color:var(--muted); }
+
+    .photo { position:relative; border-radius:22px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 60px -24px rgba(0,0,0,0.34); }
+    .photo img { display:block; width:100%; height:465px; object-fit:cover; }
+    .cap { position:absolute; bottom:16px; left:16px; right:16px; background:rgba(14,18,26,0.88); backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .cap strong { display:block; font-size:14px; color:#FFFFFF; }
+    .cap span { font-size:12px; color:#CBD5E1; }
+    .chip { background:var(--soft); color:var(--at); padding:6px 11px; border-radius:8px; font-weight:800; font-size:11.5px; white-space:nowrap; }
+
+    section.sec { padding:64px 0; border-top:1px solid var(--line); }
+    .ssec { background:var(--surface); }
+    .kicker { font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--at); margin-bottom:8px; }
+    h2 { font-family:'Space Grotesk',serif; font-size:clamp(28px,3.8vw,40px); margin-bottom:10px; }
+    .sub { color:var(--muted); max-width:640px; margin-bottom:30px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:18px; }
+    .card { background:#1D222C; border:1px solid var(--line); border-radius:18px; padding:24px; }
+    .card h3 { font-size:17.5px; font-weight:800; margin-bottom:8px; }
+    .card p { font-size:14px; color:var(--muted); }
+
+    .split { display:grid; grid-template-columns:0.92fr 1.08fr; gap:30px; }
+    .dbox { background:var(--dark); color:#E2E8F0; border-radius:22px; padding:30px; }
+    .dbox h3 { font-family:'Space Grotesk',serif; font-size:28px; color:#FFF; margin-bottom:10px; }
+    .dbox p { color:#A8B6C8; font-size:14px; margin-bottom:18px; }
+    .cl { padding:12px 0; border-top:1px solid rgba(255,255,255,0.12); }
+    .cl small { display:block; color:#93C5FD; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; }
+    .cl a, .cl strong { font-size:15.5px; color:#FFF; font-weight:700; word-break:break-word; }
+
+    .fcard { background:#FFFFFF; color:#111827; border:1px solid var(--line); border-radius:22px; padding:30px; }
+    .fr { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    .fg { margin-bottom:12px; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#1E293B; margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:11px 13px; border:1.5px solid #D5DCE4; border-radius:10px; font-family:inherit; font-size:14px; color:#0F172A; background:#FFF; }
+    button.go { width:100%; padding:14px; border:none; border-radius:11px; background:var(--accent); color:#FFFFFF; font-weight:800; font-size:15px; cursor:pointer; }
+    .ok { display:none; margin-top:12px; padding:11px 14px; border-radius:10px; background:#ECFDF5; color:#065F46; font-size:13px; font-weight:600; }
+
+    footer { padding:28px 0; text-align:center; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+    .mbar { display:none; position:fixed; bottom:0; left:0; right:0; z-index:50; background:var(--dark); padding:11px 14px; gap:8px; }
+    .mbar a { flex:1; text-align:center; padding:10px; border-radius:9px; font-weight:800; font-size:13.5px; }
+    .m1 { background:var(--accent); color:#FFFFFF; }
+    .m2 { background:rgba(255,255,255,0.14); color:#FFF; }
+    @media (max-width:860px) { .nav-links { display:none; } .hero-grid, .split, .fr { grid-template-columns:1fr; } .photo img { height:290px; } .mbar { display:flex; } }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Mobile-First Redesign Preview crafted for <strong>Angstadt Autobody</strong> (Allentown, PA &middot; Since 1995)</div>
+  <header><div class="container nav"><a href="#" class="brand"><div class="mark">AA</div><div><div class="bn">Angstadt Autobody</div><div class="bs">I-CAR Gold Class &middot; Allentown, PA Since 1995</div></div></a><nav class="nav-links"><a href="#services">Services</a><a href="#quote">Free Estimate</a></nav><a href="tel:+16103982393" class="nav-cta">Call (610) 398-2393</a></div></header>
+  <main>
+    <section class="hero"><div class="container hero-grid">
+      <div>
+        <div class="pill">I-CAR Gold Class Certified &middot; Founded 1995 &middot; BBB Member &middot; 4.7 &#9733;</div>
+        <h1>Quality service the first time through &mdash; Allentown's trusted body shop.</h1>
+        <p>Founded in 1995 by lifelong Allentown craftsman Glenn Angstadt. Full-service collision repair, precision paint matching, mechanical repairs, and PA safety, emissions &amp; enhanced reconstructed-title inspections.</p>
+        <div class="btns"><a href="tel:+16103982393" class="bp">Tap to Call (610) 398-2393</a><a href="#quote" class="bs2">Request Free Estimate</a></div>
+        <div class="stats"><div><strong>30+ Yrs</strong><span>Allentown heritage</span></div>
+<div><strong>I-CAR</strong><span>Gold Class Certified</span></div>
+<div><strong>4.7 &#9733;</strong><span>Trusted local rating</span></div></div>
+      </div>
+      <div class="photo"><img src="hero.jpg" alt="Angstadt Autobody studio showcase"><div class="cap"><div><strong>Collision, Custom Paint &amp; PA Enhanced Inspections</strong><span>625 Grammes Lane, Allentown, PA 18104 &middot; Direct insurance support</span></div><div class="chip">GOLD CLASS</div></div></div>
+    </div></section>
+    <section id="services" class="sec ssec"><div class="container">
+      <div class="kicker">Trusted Local Craftsmanship</div>
+      <h2>Core Services</h2>
+      <p class="sub">Direct local service, honest pricing, and zero broken links or confusing menus on mobile.</p>
+      <div class="cards"><article class="card"><h3>Collision &amp; Auto Body Repair</h3><p>Precision structural, dent, and bumper restoration bringing your vehicle back to factory fit and safety.</p></article>
+<article class="card"><h3>Custom Paint Matching</h3><p>Decades of master refinishing expertise delivering seamless color-matched clearcoat finishes.</p></article>
+<article class="card"><h3>PA Safety &amp; Emissions Testing</h3><p>Annual Pennsylvania state safety inspections, emissions testing, plus Enhanced Safety Inspections (R-titles).</p></article>
+<article class="card"><h3>Full Mechanical Service</h3><p>Preventative maintenance, oil changes, brakes, exhaust, and engine diagnostics under one Allentown roof.</p></article></div>
+    </div></section>
+    <section id="quote" class="sec"><div class="container split">
+      <div class="dbox">
+        <h3>Direct Contact &amp; Dispatch</h3>
+        <p>Tap to call or email directly from your phone — fast response without middlemen or broken web forms.</p>
+        <div class="cl"><small>Direct Phone</small><a href="tel:+16103982393">(610) 398-2393</a></div>
+        <div class="cl"><small>Verified Email</small><a href="mailto:Glenn@AngstadtAutobody.com">Glenn@AngstadtAutobody.com</a></div>
+        <div class="cl"><small>Location / Area</small><strong>625 Grammes Lane, Allentown, PA 18104</strong></div>
+      </div>
+      <form class="fcard" id="qForm">
+        <div class="fr"><div><label for="qn">Full Name</label><input id="qn" type="text" placeholder="Your name" required></div><div><label for="qp">Phone Number</label><input id="qp" type="tel" placeholder="(610) 398-2393" required></div></div>
+        <div class="fg"><label for="qs">Service Needed</label><select id="qs"><option>Collision / Body Estimate</option>
+<option>PA Annual Safety &amp; Emissions Inspection</option>
+<option>PA Enhanced Inspection (Reconstructed Title)</option>
+<option>Mechanical Repair / Oil Change</option></select></div>
+        <div class="fg"><label for="qm">Project Details</label><textarea id="qm" rows="3" placeholder="Tell us how we can help or your preferred callback window..."></textarea></div>
+        <button type="submit" class="go">Send Estimate Request &rarr;</button>
+        <div class="ok" id="qok">Preview Mode: On angstadtautobody.com, this replaces the broken ?page_id=21 404 link and emails Glenn@AngstadtAutobody.com directly.</div>
+      </form>
+    </div></section>
+  </main>
+  <footer><div class="container">&copy; 2026 Angstadt Autobody &middot; 625 Grammes Lane, Allentown, PA 18104 &middot; <a href="tel:+16103982393">(610) 398-2393</a></div></footer>
+  <div class="mbar"><a href="tel:+16103982393" class="m1">Call (610) 398-2393</a><a href="#quote" class="m2">Free Estimate</a></div>
+  <script>document.getElementById('qForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('qok').style.display='block';});</script>
+</body></html>
