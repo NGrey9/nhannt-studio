@@ -383,8 +383,10 @@ window.addEventListener('resize', () => {
   syncCameraGoal(worlds[activeIdx], true);
 });
 
-// Initialize World 01 immediately
-activateWorld(0, true);
+// Initialize active world (supports ?world=0..3 deep-linking for bespoke client pitches!)
+const urlWorld = Number(new URLSearchParams(window.location.search).get('world'));
+const initialWorldIdx = Number.isInteger(urlWorld) && urlWorld >= 0 && urlWorld < worlds.length ? urlWorld : 0;
+activateWorld(initialWorldIdx, true);
 
 // Expose clean debug/QA handle for Playwright visual verification
 window.__NHANNT_STUDIO__ = {
