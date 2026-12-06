@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perry Electrical Services, LLC — Licensed Orlando Electrician | FL #EC13004870</title>
+  <meta name="description" content="Florida DBPR Certified Electrical Contractor (#EC13004870) serving Orlando &amp; Central Florida. Residential, commercial &amp; industrial electrical. Call (321) 276-2792.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0B0E14; --surface: #121722; --card: #181F2E; --gold: #F5B82E; --ink: #F4F6FA; --muted: #9AA5B8; --line: rgba(255,255,255,0.10); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; padding-bottom: 74px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .ribbon { background: var(--gold); color: #121008; text-align: center; font-size: 12.5px; font-weight: 800; padding: 8px 16px; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(11,14,20,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), #D98A16); color: #121008; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; }
+    .bn { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.15; }
+    .bs { font-size: 11.5px; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-cta { padding: 10px 18px; border-radius: 10px; background: var(--gold); color: #121008; font-weight: 800; font-size: 14px; }
+
+    .hero { padding: 52px 0 66px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 38px; align-items: center; }
+    .pill { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: rgba(245,184,46,0.14); border: 1px solid rgba(245,184,46,0.36); color: var(--gold); font-weight: 700; font-size: 12px; margin-bottom: 18px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 26px; max-width: 530px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .bp { padding: 14px 24px; border-radius: 12px; background: var(--gold); color: #121008; font-weight: 800; font-size: 15px; }
+    .bs2 { padding: 14px 22px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); color: #FFF; font-weight: 700; font-size: 15px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .stats strong { display: block; font-size: 19px; font-weight: 800; color: var(--gold); }
+    .stats span { font-size: 12px; color: var(--muted); }
+
+    .photo { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 34px 68px -24px rgba(0,0,0,0.75); }
+    .photo img { display: block; width: 100%; height: 465px; object-fit: cover; }
+    .cap { position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(11,14,20,0.88); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .cap strong { display: block; font-size: 14px; }
+    .cap span { font-size: 12px; color: var(--muted); }
+    .lic { background: rgba(245,184,46,0.18); color: var(--gold); padding: 6px 11px; border-radius: 8px; font-weight: 800; font-size: 11.5px; white-space: nowrap; }
+
+    section.sec { padding: 66px 0; border-top: 1px solid var(--line); }
+    .ssec { background: var(--surface); }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.8vw, 40px); margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 640px; margin-bottom: 32px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .card h3 { font-size: 18.5px; font-weight: 700; color: #FFF; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .split { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; }
+    .info-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; }
+    .info-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin-bottom: 10px; }
+    .info-box p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .cl { padding: 13px 0; border-top: 1px solid var(--line); }
+    .cl small { display: block; color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .cl a, .cl strong { font-size: 16px; color: #FFF; font-weight: 700; }
+
+    .f-card { background: #FFFFFF; color: #0B0E14; border-radius: 20px; padding: 30px; }
+    .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .fg { margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #D5DBE3; border-radius: 10px; font-family: inherit; font-size: 14px; }
+    button.go { width: 100%; padding: 14px; border: none; border-radius: 11px; background: var(--gold); color: #121008; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .ok { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: #ECFDF5; color: #065F46; font-size: 13px; font-weight: 600; }
+
+    footer { padding: 30px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .m-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #121722; border-top: 1px solid var(--line); padding: 11px 14px; gap: 8px; }
+    .m-bar a { flex: 1; text-align: center; padding: 10px; border-radius: 9px; font-weight: 800; font-size: 13.5px; }
+    .m1 { background: var(--gold); color: #121008; }
+    .m2 { background: rgba(255,255,255,0.12); color: #FFF; }
+    @media (max-width: 860px) { .nav-links { display: none; } .hero-grid, .split, .fr { grid-template-columns: 1fr; } .photo img { height: 290px; } .m-bar { display: flex; } }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Secure HTTPS Redesign Preview crafted for Perry Electrical Services, LLC (Orlando &amp; Central Florida)</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="mark">PE</div>
+        <div>
+          <div class="bn">Perry Electrical Services</div>
+          <div class="bs">Florida Certified #EC13004870 &middot; Orlando, FL</div>
+        </div>
+      </a>
+      <nav class="nav-links"><a href="#services">Services</a><a href="#quote">Request Quote</a></nav>
+      <a href="tel:+13212762792" class="nav-cta">Call (321) 276-2792</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Florida DBPR Certified #EC13004870 &middot; Fully Licensed &amp; Insured</div>
+          <h1>Precision electrical craftsmanship across Orlando &amp; Central Florida.</h1>
+          <p>From panel upgrades, whole-home rewiring, and architectural lighting to commercial power systems and industrial troubleshooting — serving Orlando, Titusville, Palm Coast, and Central Florida.</p>
+          <div class="btns">
+            <a href="tel:+13212762792" class="bp">Tap to Call (321) 276-2792</a>
+            <a href="#quote" class="bs2">Request Free Estimate</a>
+          </div>
+          <div class="stats">
+            <div><strong>EC13004870</strong><span>Active FL certification</span></div>
+            <div><strong>3 Sectors</strong><span>Res &middot; Comm &middot; Ind</span></div>
+            <div><strong>Central FL</strong><span>Orlando to Space Coast</span></div>
+          </div>
+        </div>
+        <div class="photo">
+          <img src="hero.jpg" alt="Modern Orlando home kitchen and dusk patio with architectural recessed LED and pendant lighting">
+          <div class="cap">
+            <div><strong>Code-Compliant Electrical Upgrades</strong><span>Panels, lighting, pool/landscape power, cameras &amp; commercial build-outs</span></div>
+            <div class="lic">FL LICENSED</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="sec ssec">
+      <div class="container">
+        <div class="kicker">Residential &middot; Commercial &middot; Industrial</div>
+        <h2>Complete Licensed Electrical Solutions</h2>
+        <p class="sub">Clean installations, honest cost comparisons, and dependable safety standards for Florida homeowners and facility managers.</p>
+        <div class="cards">
+          <article class="card"><h3>Residential Electrical</h3><p>Service panel modernization, rewiring, recessed &amp; designer lighting, ceiling/exhaust fans, outlets, appliance circuits, pool &amp; landscape path lighting, cameras, motion detectors &amp; alarms.</p></article>
+          <article class="card"><h3>Commercial Electrical</h3><p>Fast electrical troubleshooting, dedicated power distribution, tenant remodeling, lighting retrofits, and new commercial construction.</p></article>
+          <article class="card"><h3>Industrial Electrical</h3><p>Heavy-duty power systems, equipment hook-ups, safety diagnostics, and code-compliant maintenance for Central Florida facilities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="sec">
+      <div class="container split">
+        <div class="info-box">
+          <h3>Request an Electrical Estimate</h3>
+          <p>Reach Perry Electrical Services directly for transparent pricing and prompt scheduling across Orlando and Central Florida.</p>
+          <div class="cl"><small>Direct Dispatch</small><a href="tel:+13212762792">(321) 276-2792</a></div>
+          <div class="cl"><small>Direct Email</small><a href="mailto:sperry@perryelectricalservices.com">sperry@perryelectricalservices.com</a></div>
+          <div class="cl"><small>Orlando Address</small><strong>4409 Hoffner Ave. #340, Orlando, FL 32812</strong></div>
+          <div class="cl"><small>FL DBPR License</small><strong>Certified Electrical Contractor #EC13004870</strong></div>
+        </div>
+        <form class="f-card" id="pForm">
+          <div class="fr">
+            <div><label for="pn">Full Name</label><input id="pn" type="text" placeholder="Your name" required></div>
+            <div><label for="pp">Phone Number</label><input id="pp" type="tel" placeholder="(321) 555-0174" required></div>
+          </div>
+          <div class="fr">
+            <div><label for="ps">Project Category</label><select id="ps"><option>Panel Upgrade / Rewiring</option><option>Lighting / Fans / Pool &amp; Yard</option><option>Security Cameras / Alarms</option><option>Commercial Build-Out / Repair</option><option>Industrial Electrical</option></select></div>
+            <div><label for="pc">City / Area</label><input id="pc" type="text" placeholder="Orlando / Central FL"></div>
+          </div>
+          <div class="fg"><label for="pm">Project Scope</label><textarea id="pm" rows="3" placeholder="Tell us about your electrical project or troubleshooting issue..."></textarea></div>
+          <button type="submit" class="go">Send Estimate Request &rarr;</button>
+          <div class="ok" id="pok">Preview Mode: On perryelectricalservices.com (with valid HTTPS SSL &amp; zero 503 errors), this emails sperry@perryelectricalservices.com directly.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">&copy; 2026 Perry Electrical Services, LLC &middot; FL License #EC13004870 &middot; 4409 Hoffner Ave. #340, Orlando, FL 32812</div></footer>
+  <div class="m-bar"><a href="tel:+13212762792" class="m1">Call (321) 276-2792</a><a href="#quote" class="m2">Free Quote</a></div>
+  <script>document.getElementById('pForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('pok').style.display='block';});</script>
+</body>
+</html>

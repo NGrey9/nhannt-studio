@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PestKil Termite &amp; Pest Management — Spring Hill, FL | Since 1995</title>
+  <meta name="description" content="Trusted Florida pest control and Advance Termite Baiting Systems in Spring Hill, Hernando, Pasco, Citrus &amp; Hillsborough Counties. BBB A+ rated, 4.9 stars. Call (352) 200-0952.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F4; --surface: #FFFFFF; --pine: #0F4C3A; --pine-dark: #0A3428;
+      --sage: #E6F0EC; --gold: #C68A2B; --ink: #13221D; --muted: #52635D;
+      --border: rgba(19, 34, 29, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; padding-bottom: 72px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    .preview-ribbon {
+      background: #0A3428; color: #D7EFE6; text-align: center;
+      font-size: 12.5px; padding: 8px 16px; letter-spacing: 0.02em;
+    }
+    .preview-ribbon strong { color: #FFFFFF; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--pine); color: #FFF;
+      display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px;
+    }
+    .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; color: var(--pine-dark); line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--pine); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+      border-radius: 999px; background: var(--pine); color: #FFF; font-weight: 700; font-size: 14px;
+      box-shadow: 0 10px 24px -10px rgba(15, 76, 58, 0.55);
+    }
+    .nav-cta:hover { background: var(--pine-dark); }
+
+    /* Hero */
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 40px; align-items: center; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage); color: var(--pine-dark); border: 1px solid rgba(15,76,58,0.16);
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif; font-size: clamp(36px, 4.6vw, 56px);
+      line-height: 1.07; letter-spacing: -0.02em; color: var(--pine-dark); margin-bottom: 18px;
+    }
+    .hero p { font-size: 16.5px; color: var(--muted); margin-bottom: 28px; max-width: 540px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px; padding: 14px 24px;
+      border-radius: 12px; background: var(--pine); color: #FFF; font-weight: 700; font-size: 15px;
+      box-shadow: 0 14px 30px -12px rgba(15,76,58,0.5);
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 9px; padding: 14px 22px;
+      border-radius: 12px; background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--pine-dark); font-weight: 700; font-size: 15px;
+    }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--pine-dark); }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    .hero-photo {
+      position: relative; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 32px 64px -24px rgba(15, 76, 58, 0.30); border: 1px solid var(--border);
+    }
+    .hero-photo img { display: block; width: 100%; height: 470px; object-fit: cover; }
+    .photo-badge {
+      position: absolute; bottom: 18px; left: 18px; right: 18px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+      border-radius: 16px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.2);
+    }
+    .photo-badge strong { font-size: 14px; color: var(--pine-dark); display: block; }
+    .photo-badge span { font-size: 12.5px; color: var(--muted); }
+    .stars { color: var(--gold); font-weight: 800; font-size: 14px; white-space: nowrap; }
+
+    /* Sections */
+    section.block { padding: 68px 0; }
+    .alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .sec-h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.6vw, 40px); color: var(--pine-dark); margin-bottom: 12px; line-height: 1.12; }
+    .sec-sub { color: var(--muted); max-width: 640px; margin-bottom: 34px; font-size: 15.5px; }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--sage); color: var(--pine);
+      display: grid; place-items: center; font-weight: 800; font-size: 19px;
+    }
+    .card h3 { font-size: 19px; font-weight: 800; color: var(--pine-dark); }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+    .check-list li::before { content: "✓ "; color: var(--pine); font-weight: 800; }
+
+    /* Quote Form */
+    .quote-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; align-items: start; }
+    .info-card { background: var(--pine-dark); color: #EAF5F0; border-radius: 24px; padding: 34px; }
+    .info-card h3 { font-family: 'Fraunces', serif; font-size: 28px; color: #FFF; margin-bottom: 12px; }
+    .info-card p { color: #B8D4C9; font-size: 14.5px; margin-bottom: 24px; }
+    .contact-item { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .contact-item small { display: block; color: #8BB6A6; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-item a, .contact-item strong { color: #FFF; font-size: 16px; font-weight: 700; }
+
+    .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; box-shadow: 0 22px 48px -28px rgba(15,76,58,0.2); }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--pine-dark); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 11px; border: 1.5px solid #D5DFDB;
+      font-family: inherit; font-size: 14.5px; background: #FFF; color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pine); }
+    .submit-btn {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      background: var(--pine); color: #FFF; font-weight: 800; font-size: 15.5px; cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--pine-dark); }
+    .msg-ok { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--sage); color: var(--pine-dark); font-size: 13.5px; font-weight: 600; }
+
+    footer { padding: 34px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    .mobile-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--pine-dark); color: #FFF; padding: 12px 16px;
+      gap: 10px; box-shadow: 0 -8px 24px rgba(0,0,0,0.18);
+    }
+    .mobile-bar a { flex: 1; text-align: center; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    .mb-call { background: var(--gold); color: #FFF; }
+    .mb-quote { background: rgba(255,255,255,0.14); color: #FFF; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-grid, .quote-grid, .field-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 300px; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">Mobile-First Redesign Preview crafted for <strong>PestKil Termite &amp; Pest Management</strong> (Spring Hill, FL)</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <div class="brand-name">PestKil Termite &amp; Pest</div>
+          <div class="brand-sub">Spring Hill, FL &middot; Serving Florida Since 1995</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#programs">Programs</a>
+        <a href="#areas">Service Areas</a>
+        <a href="#quote">Free Estimate</a>
+      </nav>
+      <a href="tel:+13522000952" class="nav-cta">Call (352) 200-0952</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="trust-pill">BBB A+ Rated (0 Complaints) &middot; FDACS Licensed &amp; Insured</div>
+          <h1>Dependable Florida pest &amp; termite protection since 1995.</h1>
+          <p>Family-owned and led by Eric Kroon in Spring Hill, PestKil keeps Hernando, Pasco, Citrus, and Hillsborough homes and businesses completely pest-free — backed by our no-hassle free re-treatment guarantee.</p>
+          <div class="btn-row">
+            <a href="tel:+13522000952" class="btn-primary">Tap to Call (352) 200-0952</a>
+            <a href="#quote" class="btn-outline">Request Free Inspection</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>30+ Yrs</strong><span>Local FL experience</span></div>
+            <div class="stat"><strong>4.9 &#9733;</strong><span>190+ verified reviews</span></div>
+            <div class="stat"><strong>BBB A+</strong><span>Zero complaints</span></div>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="hero.jpg" alt="Spotless sunlit coastal Florida family home protected by PestKil">
+          <div class="photo-badge">
+            <div>
+              <strong>PestKil Pest Free Program</strong>
+              <span>Quarterly inside &amp; outside barrier with free re-treatments</span>
+            </div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="block alt">
+      <div class="container">
+        <div class="kicker">Proven Protection Plans</div>
+        <h2 class="sec-h2">Residential, Termite &amp; Commercial Services</h2>
+        <p class="sec-sub">Licensed by the Florida Department of Agriculture (FDACS) across household pests, lawn &amp; ornamental care, fumigation, and wood-destroying organisms.</p>
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>PestKil's Pest Free Program</h3>
+            <p>Thorough quarterly interior &amp; perimeter protection tailored for Florida's year-round climate — with complimentary return service whenever pests reappear.</p>
+            <ul class="check-list">
+              <li>Roaches, ants, spiders &amp; fleas</li>
+              <li>Silverfish, earwigs &amp; scorpions</li>
+              <li>Rodent control (rats &amp; mice)</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Termite Protection (ATBS)</h3>
+            <p>Defend your home's structure with the proven Advance Termite Baiting System — targeted colony elimination without invasive trenching.</p>
+            <ul class="check-list">
+              <li>Advance Termite Baiting System</li>
+              <li>Wood-destroying insect inspections</li>
+              <li>Ongoing perimeter monitoring</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Commercial Pest Management</h3>
+            <p>Discreet, audit-ready pest prevention scheduled around your operating hours so your guests and inspectors see spotless compliance.</p>
+            <ul class="check-list">
+              <li>Restaurants &amp; food service</li>
+              <li>Hotels, motels &amp; hospitality</li>
+              <li>Offices &amp; multi-unit properties</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas" class="block">
+      <div class="container quote-grid" id="quote">
+        <div class="info-card">
+          <h3>Schedule Your Free Inspection</h3>
+          <p>Speak directly with our Spring Hill team — no call centers, no hidden fees, and honest local service backed by 30+ years in Florida.</p>
+          <div class="contact-item">
+            <small>Direct Dispatch</small>
+            <a href="tel:+13522000952">(352) 200-0952</a>
+          </div>
+          <div class="contact-item">
+            <small>Owner Email</small>
+            <a href="mailto:ekroon@pestkilonline.com">ekroon@pestkilonline.com</a>
+          </div>
+          <div class="contact-item">
+            <small>Office Address</small>
+            <strong>4142 Mariner Blvd. #604, Spring Hill, FL 34609</strong>
+          </div>
+          <div class="contact-item">
+            <small>Counties Served</small>
+            <strong>Hernando, Pasco, Citrus &amp; Hillsborough Counties</strong>
+          </div>
+        </div>
+
+        <form class="form-card" id="quoteForm">
+          <div class="field-grid">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" type="text" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" placeholder="(352) 555-0199" required>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div>
+              <label for="service">Service Needed</label>
+              <select id="service">
+                <option>Pest Free Quarterly Program</option>
+                <option>Termite Baiting System (ATBS)</option>
+                <option>Commercial Pest Control</option>
+                <option>Rodent / One-Time Inspection</option>
+              </select>
+            </div>
+            <div>
+              <label for="county">County / City</label>
+              <input id="county" type="text" placeholder="Spring Hill / Hernando County">
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">How can we help?</label>
+            <textarea id="notes" rows="3" placeholder="Tell us what pests you've noticed or your preferred callback time..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Request Free Estimate &rarr;</button>
+          <div class="msg-ok" id="msgOk">Preview Mode: On your live domain, this submits directly to ekroon@pestkilonline.com with instant mobile confirmation.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 PestKil Termite &amp; Pest Management &middot; 4142 Mariner Blvd. #604, Spring Hill, FL 34609 &middot; <a href="tel:+13522000952">(352) 200-0952</a>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+13522000952" class="mb-call">Call (352) 200-0952</a>
+    <a href="#quote" class="mb-quote">Free Estimate</a>
+  </div>
+
+  <script>
+    document.getElementById('quoteForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('msgOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

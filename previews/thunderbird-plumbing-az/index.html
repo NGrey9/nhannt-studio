@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thunderbird Plumbing, Inc. — Phoenix, Scottsdale &amp; Valley-Wide AZ | ROC173826</title>
+  <meta name="description" content="Family-owned Arizona plumbing since 2003. Licensed, bonded &amp; insured (ROC173826 / ROC173825), BBB A+. Tap to call Phoenix (602) 440-3302, West Valley (623) 975-3302, East Valley (480) 598-3302.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBF9F5; --white: #FFFFFF; --slate: #162436; --terra: #B85A34;
+      --sand: #EFE8DC; --ink: #1B2430; --muted: #5A6472; --line: rgba(22,36,54,0.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; padding-bottom: 76px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    .ribbon { background: var(--slate); color: #E2E8F0; text-align: center; font-size: 12.5px; padding: 8px 16px; }
+    .ribbon strong { color: #F5CBA7; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(251,249,245,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: var(--slate); color: #F4C095; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 23px; }
+    .b-name { font-weight: 800; font-size: 17px; color: var(--slate); line-height: 1.15; }
+    .b-sub { font-size: 11.5px; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-cta { padding: 10px 18px; border-radius: 999px; background: var(--terra); color: #FFF; font-weight: 700; font-size: 13.5px; }
+
+    /* Valley Dispatch Strip */
+    .dispatch { background: var(--slate); color: #FFF; padding: 14px 0; }
+    .dispatch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .d-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      padding: 10px 16px; border-radius: 12px; transition: background .18s;
+    }
+    .d-pill:hover { background: rgba(184,90,52,0.45); }
+    .d-pill span { font-size: 12px; color: #CBD5E1; font-weight: 600; }
+    .d-pill strong { font-size: 15px; color: #FFF; font-weight: 800; }
+
+    /* Hero */
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 38px; align-items: center; }
+    .eyebrow { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: var(--sand); color: var(--terra); font-weight: 800; font-size: 12px; margin-bottom: 16px; }
+    .hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(40px, 5vw, 60px); line-height: 1.03; color: var(--slate); margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 26px; max-width: 530px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn-p { padding: 14px 24px; border-radius: 12px; background: var(--terra); color: #FFF; font-weight: 800; font-size: 15px; }
+    .btn-s { padding: 14px 22px; border-radius: 12px; background: var(--white); border: 1.5px solid var(--line); color: var(--slate); font-weight: 700; font-size: 15px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .stats strong { display: block; font-size: 20px; font-weight: 800; color: var(--slate); }
+    .stats span { font-size: 12px; color: var(--muted); }
+
+    .photo { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(22,36,54,0.3); }
+    .photo img { display: block; width: 100%; height: 465px; object-fit: cover; }
+    .p-tag { position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .p-tag strong { color: var(--slate); font-size: 14px; display: block; }
+    .p-tag span { color: var(--muted); font-size: 12px; }
+    .roc { background: var(--slate); color: #F4C095; padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+
+    section.sec { padding: 66px 0; }
+    .white-sec { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 44px); color: var(--slate); margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 640px; margin-bottom: 32px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .card h3 { font-size: 18px; font-weight: 800; color: var(--slate); margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .contact-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; }
+    .dark-box { background: var(--slate); color: #E2E8F0; border-radius: 22px; padding: 32px; }
+    .dark-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #FFF; margin-bottom: 10px; }
+    .dark-box p { color: #A6B4C6; font-size: 14px; margin-bottom: 20px; }
+    .c-line { padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .c-line small { display: block; color: #F4C095; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .c-line a, .c-line strong { font-size: 16px; color: #FFF; font-weight: 700; }
+
+    .f-card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .f-g { margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: var(--slate); margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #D8DFE7; border-radius: 10px; font-family: inherit; font-size: 14px; }
+    button.go { width: 100%; padding: 14px; border: none; border-radius: 11px; background: var(--terra); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .ok { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: #ECFDF5; color: #065F46; font-size: 13px; font-weight: 600; }
+
+    footer { padding: 30px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .m-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--slate); padding: 10px 12px; gap: 6px; }
+    .m-bar a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 8px; font-weight: 800; font-size: 12px; background: var(--terra); color: #FFF; }
+    .m-bar a.s { background: rgba(255,255,255,0.14); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .dispatch-row, .hero-grid, .contact-grid, .f-row { grid-template-columns: 1fr; }
+      .photo img { height: 290px; }
+      .m-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Mobile-First HTTPS Preview crafted for <strong>Thunderbird Plumbing, Inc.</strong> (Phoenix / Scottsdale / Valley-Wide AZ)</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="mark">T</div>
+        <div>
+          <div class="b-name">Thunderbird Plumbing, Inc.</div>
+          <div class="b-sub">ROC173826 &amp; ROC173825 &middot; BBB A+ Since 2003</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#contact">Valley Dispatch</a>
+        <a href="#request">Schedule Service</a>
+      </nav>
+      <a href="tel:+16024403302" class="nav-cta">Call (602) 440-3302</a>
+    </div>
+  </header>
+
+  <div class="dispatch">
+    <div class="container dispatch-row">
+      <a href="tel:+16024403302" class="d-pill"><span>Phoenix / Scottsdale</span><strong>(602) 440-3302</strong></a>
+      <a href="tel:+16239753302" class="d-pill"><span>West Valley / Surprise</span><strong>(623) 975-3302</strong></a>
+      <a href="tel:+14805983302" class="d-pill"><span>East Valley</span><strong>(480) 598-3302</strong></a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Family-Owned &middot; Licensed, Bonded &amp; Insured &middot; Rosie on the House Partner</div>
+          <h1>Before you take the plunge &mdash; call the Valley's trusted pros.</h1>
+          <p>Led by Joseph &amp; Tracie Skok with certified backflow specialist Joe Skok Sr., Thunderbird Plumbing brings upfront pricing and service trucks stocked with 3,000+ parts to fix it right the first visit.</p>
+          <div class="btns">
+            <a href="#request" class="btn-p">Request Valley Service &rarr;</a>
+            <a href="tel:+16024403302" class="btn-s">Tap to Call Phoenix</a>
+          </div>
+          <div class="stats">
+            <div><strong>3,000+</strong><span>Parts on every truck</span></div>
+            <div><strong>BBB A+</strong><span>Accredited since 2003</span></div>
+            <div><strong>100%</strong><span>Satisfaction guarantee</span></div>
+          </div>
+        </div>
+        <div class="photo">
+          <img src="hero.jpg" alt="Modern Scottsdale desert luxury bathroom with brushed brass faucet and travertine basin">
+          <div class="p-tag">
+            <div>
+              <strong>Upfront Flat-Rate Pricing</strong>
+              <span>Residential C-37R &amp; Commercial L-37 licensed experts</span>
+            </div>
+            <div class="roc">ROC173826</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="sec white-sec">
+      <div class="container">
+        <div class="kicker">Residential &amp; Commercial Plumbing</div>
+        <h2>Complete Valley-Wide Plumbing Craftsmanship</h2>
+        <p class="sub">Reliable workmanship designed to ensure your family's safety and protect your Arizona property.</p>
+        <div class="grid-3">
+          <article class="card"><h3>General Plumbing &amp; Fixtures</h3><p>Water lines, drain lines, faucets, toilets, sinks, and emergency shut-off valves repaired or upgraded cleanly.</p></article>
+          <article class="card"><h3>Drain Cleaning &amp; Jetting</h3><p>Professional rooter clearing, high-pressure hydro-jetting, and stubborn root elimination to restore full flow.</p></article>
+          <article class="card"><h3>Water Heaters</h3><p>Fast diagnosis, repair, and energy-efficient water heater replacements backed by full manufacturer &amp; labor warranties.</p></article>
+          <article class="card"><h3>Natural Gas &amp; Propane Lines</h3><p>Safe new gas line installations, precision leak detection, and outdoor kitchen or appliance hook-ups.</p></article>
+          <article class="card"><h3>Certified Backflow Prevention</h3><p>Annual backflow assembly testing, certification, and valve repair led by certified specialist Joe Skok Sr.</p></article>
+          <article class="card"><h3>Under-Slab Leak Detection</h3><p>Non-invasive slab leak pinpointing and clean copper/PEX rerouting to protect your home's foundation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="sec">
+      <div class="container contact-grid" id="request">
+        <div class="dark-box">
+          <h3>Valley-Wide Dispatch</h3>
+          <p>Tap any local number below to reach Thunderbird Plumbing directly from your phone — serving Phoenix, Scottsdale, Surprise, Waddell, West Valley &amp; East Valley.</p>
+          <div class="c-line"><small>Phoenix / Scottsdale</small><a href="tel:+16024403302">(602) 440-3302</a></div>
+          <div class="c-line"><small>West Valley (Surprise / Waddell)</small><a href="tel:+16239753302">(623) 975-3302</a></div>
+          <div class="c-line"><small>East Valley</small><a href="tel:+14805983302">(480) 598-3302</a></div>
+          <div class="c-line"><small>Direct Email</small><a href="mailto:joseph@thunderbirdplumbing.com">joseph@thunderbirdplumbing.com</a></div>
+          <div class="c-line"><small>Arizona Licenses</small><strong>ROC173826 (Residential) &middot; ROC173825 (Commercial)</strong></div>
+        </div>
+
+        <form class="f-card" id="tForm">
+          <div class="f-row">
+            <div><label for="tn">Full Name</label><input id="tn" type="text" placeholder="Your name" required></div>
+            <div><label for="tp">Phone Number</label><input id="tp" type="tel" placeholder="(602) 555-0192" required></div>
+          </div>
+          <div class="f-row">
+            <div>
+              <label for="ta">Valley Area</label>
+              <select id="ta">
+                <option>Phoenix / Scottsdale</option>
+                <option>West Valley / Surprise / Waddell</option>
+                <option>East Valley</option>
+              </select>
+            </div>
+            <div>
+              <label for="ts">Service Needed</label>
+              <select id="ts">
+                <option>General Plumbing / Fixture</option>
+                <option>Drain Cleaning / Hydro-Jetting</option>
+                <option>Water Heater Repair / Replace</option>
+                <option>Under-Slab Leak Detection</option>
+                <option>Gas / Propane Line</option>
+                <option>Certified Backflow Testing</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-g"><label for="tm">How can we help?</label><textarea id="tm" rows="3" placeholder="Describe the issue or preferred appointment window..."></textarea></div>
+          <button type="submit" class="go">Schedule Valley Service &rarr;</button>
+          <div class="ok" id="tok">Preview Mode: On thunderbirdplumbing.com (with valid HTTPS SSL), this sends directly to joseph@thunderbirdplumbing.com.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">&copy; 2026 Thunderbird Plumbing, Inc. &middot; ROC173826 / ROC173825 &middot; BBB A+ Accredited Since 2003</div></footer>
+  <div class="m-bar">
+    <a href="tel:+16024403302">602-440-3302</a>
+    <a href="tel:+16239753302" class="s">623-975-3302</a>
+    <a href="tel:+14805983302" class="s">480-598-3302</a>
+  </div>
+  <script>document.getElementById('tForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('tok').style.display='block';});</script>
+</body>
+</html>

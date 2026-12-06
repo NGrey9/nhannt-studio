@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathis Roofing &amp; Construction — Plano / DFW &amp; East Texas | GAF Certified</title>
+  <meta name="description" content="35+ years roofing &amp; construction excellence across DFW &amp; East Texas. GAF/ELK Certified, BBB A+ (0 complaints). Free roof inspections: (972) 415-8693 or (903) 883-7633.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111317; --surface: #181B21; --card: #1F232B;
+      --copper: #D97736; --copper-light: #F3A56C; --ivory: #F8F5F0; --muted: #A1A8B3;
+      --line: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ivory); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; padding-bottom: 74px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    .ribbon { background: var(--copper); color: #160D06; text-align: center; font-size: 12.5px; font-weight: 700; padding: 8px 16px; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(17,19,23,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--copper), #9C4618); display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #FFF; }
+    .b-title { font-weight: 800; font-size: 16.5px; letter-spacing: 0.01em; line-height: 1.15; }
+    .b-sub { font-size: 11.5px; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: #FFF; }
+    .call-group { display: flex; gap: 10px; }
+    .call-btn { padding: 10px 16px; border-radius: 10px; background: var(--copper); color: #160D06; font-weight: 800; font-size: 13.5px; }
+    .call-btn.alt { background: rgba(255,255,255,0.08); color: #FFF; border: 1px solid var(--line); }
+
+    /* Hero */
+    .hero { position: relative; padding: 54px 0 68px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 38px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(217,119,54,0.14); border: 1px solid rgba(217,119,54,0.38); color: var(--copper-light); font-size: 12px; font-weight: 700; margin-bottom: 18px; }
+    .hero h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(42px, 5.2vw, 64px); line-height: 1.02; font-weight: 400; margin-bottom: 18px; }
+    .hero h1 em { color: var(--copper-light); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 26px; max-width: 530px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn-main { padding: 14px 24px; border-radius: 12px; background: linear-gradient(135deg, #E68542, #C45D21); color: #FFF; font-weight: 800; font-size: 15px; box-shadow: 0 14px 32px -12px rgba(217,119,54,0.55); }
+    .btn-sec { padding: 14px 20px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); color: #FFF; font-weight: 700; font-size: 14.5px; }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .metrics strong { display: block; font-size: 22px; font-weight: 800; color: var(--copper-light); }
+    .metrics span { font-size: 12px; color: var(--muted); }
+
+    .hero-img { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 36px 70px -24px rgba(0,0,0,0.75); }
+    .hero-img img { display: block; width: 100%; height: 470px; object-fit: cover; }
+    .img-cap { position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(17,19,23,0.88); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .img-cap strong { display: block; font-size: 14px; }
+    .img-cap span { font-size: 12px; color: var(--muted); }
+    .bbb { background: rgba(217,119,54,0.18); color: var(--copper-light); padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+
+    /* Services */
+    section.sec { padding: 68px 0; border-top: 1px solid var(--line); }
+    .sec-surface { background: var(--surface); }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper-light); margin-bottom: 8px; }
+    h2 { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 4vw, 46px); font-weight: 400; margin-bottom: 12px; }
+    .sub { color: var(--muted); max-width: 620px; margin-bottom: 34px; font-size: 15.5px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #FFF; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Offices + Estimate */
+    .split { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; align-items: start; }
+    .office-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+    .office { padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+    .office small { color: var(--copper-light); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 4px; }
+    .office a { font-size: 19px; font-weight: 800; display: block; margin: 4px 0; }
+    .office p { font-size: 13.5px; color: var(--muted); }
+
+    .form-box { background: #FFFFFF; color: #111317; border-radius: 22px; padding: 30px; }
+    .form-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .form-box .f-sub { font-size: 13.5px; color: #525A66; margin-bottom: 20px; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .f-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #D5DAE0; border-radius: 10px; font-family: inherit; font-size: 14px; }
+    button.go { width: 100%; padding: 14px; border: none; border-radius: 11px; background: var(--copper); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .ok { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: #ECFDF5; color: #065F46; font-size: 13px; font-weight: 600; }
+
+    footer { padding: 30px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .m-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #181B21; border-top: 1px solid var(--line); padding: 11px 14px; gap: 8px; }
+    .m-bar a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 9px; font-weight: 800; font-size: 13px; }
+    .m1 { background: var(--copper); color: #160D06; }
+    .m2 { background: rgba(255,255,255,0.10); color: #FFF; }
+
+    @media (max-width: 880px) {
+      .nav-links, .call-btn.alt { display: none; }
+      .hero-grid, .split, .f-row { grid-template-columns: 1fr; }
+      .hero-img img { height: 290px; }
+      .m-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Mobile-First Redesign Preview crafted for Mathis Roofing &amp; Construction (DFW &amp; East Texas)</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="mark">M</div>
+        <div>
+          <div class="b-title">Mathis Roofing &amp; Construction</div>
+          <div class="b-sub">GAF/ELK Certified &middot; DFW &amp; East Texas</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#offices">DFW &amp; East TX Offices</a>
+        <a href="#estimate">Free Inspection</a>
+      </nav>
+      <div class="call-group">
+        <a href="tel:+19724158693" class="call-btn">DFW (972) 415-8693</a>
+        <a href="tel:+19038837633" class="call-btn alt">East TX (903) 883-7633</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">35+ Years Texas Experience &middot; BBB A+ (0 Complaints)</div>
+          <h1>Built to weather every <em>Texas storm</em> — backed for decades.</h1>
+          <p>Family-owned roofing &amp; exterior craftsmanship serving Plano, the DFW Metroplex, North East Texas, and Oklahoma. GAF/ELK Certified &amp; CertainTeed commercial and residential specialists.</p>
+          <div class="cta-row">
+            <a href="#estimate" class="btn-main">Get Free Roof Inspection &rarr;</a>
+            <a href="tel:+19724158693" class="btn-sec">Call (972) 415-8693</a>
+          </div>
+          <div class="metrics">
+            <div><strong>35+ Yrs</strong><span>Contracting legacy</span></div>
+            <div><strong>BBB A+</strong><span>0 complaints since 2007</span></div>
+            <div><strong>GAF/ELK</strong><span>Certified contractor</span></div>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="hero.jpg" alt="Modern Texas residence with standing-seam metal and architectural shingle roof with copper flashing">
+          <div class="img-cap">
+            <div>
+              <strong>Free Inspections &amp; Insurance Claim Guidance</strong>
+              <span>Emergency storm repairs, metal, slate, copper &amp; impact-resistant roofs</span>
+            </div>
+            <div class="bbb">BBB A+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="sec sec-surface">
+      <div class="container">
+        <div class="kicker">Residential &amp; Commercial Craftsmanship</div>
+        <h2>Complete Roofing &amp; Exterior Solutions</h2>
+        <p class="sub">From hail-resistant residential shingles and custom standing-seam metal to commercial systems and cedar patio covers.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Residential Roofing</h3>
+            <p>Architectural asphalt shingles, standing-seam metal, slate, copper roofing &amp; flashing, plus Class-4 impact-resistant insurance credit roofs.</p>
+          </article>
+          <article class="card">
+            <h3>Commercial &amp; Solar Roofing</h3>
+            <p>CertainTeed commercial roofing systems, energy-saving green roofs, and integrated solar roof shingle installations built for longevity.</p>
+          </article>
+          <article class="card">
+            <h3>Storm Repair &amp; Insurance Claims</h3>
+            <p>Thorough free roof inspections, rapid emergency leak repairs, and straightforward documentation support for hail and wind claims.</p>
+          </article>
+          <article class="card">
+            <h3>Gutters &amp; Cedar Patio Covers</h3>
+            <p>Seamless rain gutter systems, custom cedar patio covers, and covered porches engineered to match your home's architecture.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="offices" class="sec">
+      <div class="container split" id="estimate">
+        <div class="office-box">
+          <div>
+            <div class="kicker">Two Local Texas Offices</div>
+            <h2 style="font-size:34px;margin-bottom:4px;">Direct Dispatch &amp; Estimates</h2>
+          </div>
+          <div class="office">
+            <small>Dallas / Plano — DFW Metroplex</small>
+            <a href="tel:+19724158693">(972) 415-8693</a>
+            <p>2903 K Avenue, Plano, TX 75074</p>
+          </div>
+          <div class="office">
+            <small>East Texas Office</small>
+            <a href="tel:+19038837633">(903) 883-7633 (903-883-ROOF)</a>
+            <p>110 Frank St., Grand Saline, TX 75140</p>
+          </div>
+          <div class="office">
+            <small>Direct Email</small>
+            <a href="mailto:sales@mathisroofing.com" style="font-size:16px;">sales@mathisroofing.com</a>
+            <p>Serving DFW Metroplex, North East Texas &amp; Oklahoma</p>
+          </div>
+        </div>
+
+        <form class="form-box" id="estForm">
+          <h3>Request a Free Roof Estimate &amp; Inspection</h3>
+          <p class="f-sub">Zero broken links — submit your property details below and our Texas team will respond promptly.</p>
+          <div class="f-row">
+            <div><label for="mn">Full Name</label><input id="mn" type="text" placeholder="Your name" required></div>
+            <div><label for="mp">Phone Number</label><input id="mp" type="tel" placeholder="(972) 555-0148" required></div>
+          </div>
+          <div class="f-row">
+            <div>
+              <label for="ms">Project Type</label>
+              <select id="ms">
+                <option>Free Roof Inspection / Storm Check</option>
+                <option>Residential Roof Replacement</option>
+                <option>Metal / Copper / Slate Roof</option>
+                <option>Commercial Roofing</option>
+                <option>Gutters / Cedar Patio Cover</option>
+              </select>
+            </div>
+            <div><label for="mc">City / ZIP</label><input id="mc" type="text" placeholder="Plano, TX 75074"></div>
+          </div>
+          <div class="f-group">
+            <label for="mnotes">Details or Storm / Leak Notes</label>
+            <textarea id="mnotes" rows="3" placeholder="Tell us about your roof, storm damage, or preferred inspection day..."></textarea>
+          </div>
+          <button type="submit" class="go">Schedule Free Roofing Estimate &rarr;</button>
+          <div class="ok" id="mok">Preview Mode: On mathisroofing.com, this delivers straight to sales@mathisroofing.com (replacing the broken /free_roofing_estimate 404 links).</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Mathis Roofing &amp; Construction &middot; Plano, TX &amp; Grand Saline, TX &middot; sales@mathisroofing.com</div>
+  </footer>
+
+  <div class="m-bar">
+    <a href="tel:+19724158693" class="m1">DFW (972) 415-8693</a>
+    <a href="tel:+19038837633" class="m2">East TX (903) 883-7633</a>
+  </div>
+  <script>document.getElementById('estForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('mok').style.display='block';});</script>
+</body>
+</html>

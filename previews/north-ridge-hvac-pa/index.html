@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North Ridge Mechanical LLC — Heating, Cooling &amp; HVAC | Carlisle &amp; Harrisburg, PA</title>
+  <meta name="description" content="Trusted family-owned HVAC contractor serving Carlisle, Harrisburg &amp; South Central PA since 1997. 5.0-star Google rating, 24/7 service. Call (717) 241-5994.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #F6F7F9; --white: #FFFFFF; --navy: #142236; --amber: #D96B27; --ice: #E9F0F8; --ink: #17202D; --muted: #566375; --line: rgba(20,34,54,0.10); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; padding-bottom: 74px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .ribbon { background: var(--navy); color: #DBEAFE; text-align: center; font-size: 12.5px; padding: 8px 16px; }
+    .ribbon strong { color: #FDBA74; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: var(--navy); color: #FDBA74; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+    .bn { font-weight: 800; font-size: 16.5px; color: var(--navy); line-height: 1.15; }
+    .bs { font-size: 11.5px; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-cta { padding: 10px 18px; border-radius: 10px; background: var(--amber); color: #FFF; font-weight: 800; font-size: 14px; }
+
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 38px; align-items: center; }
+    .pill { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: var(--ice); color: var(--navy); font-weight: 700; font-size: 12px; margin-bottom: 16px; }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.06; color: var(--navy); margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 26px; max-width: 530px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .bp { padding: 14px 24px; border-radius: 12px; background: var(--amber); color: #FFF; font-weight: 800; font-size: 15px; }
+    .bs2 { padding: 14px 22px; border-radius: 12px; background: var(--white); border: 1.5px solid var(--line); color: var(--navy); font-weight: 700; font-size: 15px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .stats strong { display: block; font-size: 21px; font-weight: 800; color: var(--navy); }
+    .stats span { font-size: 12px; color: var(--muted); }
+
+    .photo { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(20,34,54,0.32); }
+    .photo img { display: block; width: 100%; height: 465px; object-fit: cover; }
+    .cap { position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(20,34,54,0.90); backdrop-filter: blur(12px); color: #FFF; border-radius: 14px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .cap strong { display: block; font-size: 14px; }
+    .cap span { font-size: 12px; color: #CBD5E1; }
+    .rating { background: rgba(217,107,39,0.22); color: #FDBA74; padding: 6px 11px; border-radius: 8px; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+
+    section.sec { padding: 66px 0; }
+    .wsec { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.8vw, 40px); color: var(--navy); margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 640px; margin-bottom: 32px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 25px; }
+    .card h3 { font-size: 17.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .brands { margin-top: 26px; padding: 18px 22px; border-radius: 14px; background: var(--ice); font-size: 13.5px; color: var(--navy); font-weight: 600; text-align: center; }
+
+    .split { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; }
+    .dark-box { background: var(--navy); color: #E2E8F0; border-radius: 22px; padding: 32px; }
+    .dark-box h3 { font-family: 'Fraunces', serif; font-size: 28px; color: #FFF; margin-bottom: 10px; }
+    .dark-box p { color: #A6B8CE; font-size: 14px; margin-bottom: 20px; }
+    .cl { padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .cl small { display: block; color: #FDBA74; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .cl a, .cl strong { font-size: 16px; color: #FFF; font-weight: 700; }
+
+    .f-card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+    .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .fg { margin-bottom: 12px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #D5DDE6; border-radius: 10px; font-family: inherit; font-size: 14px; }
+    button.go { width: 100%; padding: 14px; border: none; border-radius: 11px; background: var(--amber); color: #FFF; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .ok { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: #ECFDF5; color: #065F46; font-size: 13px; font-weight: 600; }
+
+    footer { padding: 30px 0; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+    .m-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--navy); padding: 11px 14px; gap: 8px; }
+    .m-bar a { flex: 1; text-align: center; padding: 10px; border-radius: 9px; font-weight: 800; font-size: 13.5px; }
+    .m1 { background: var(--amber); color: #FFF; }
+    .m2 { background: rgba(255,255,255,0.12); color: #FFF; }
+    @media (max-width: 860px) { .nav-links { display: none; } .hero-grid, .split, .fr { grid-template-columns: 1fr; } .photo img { height: 290px; } .m-bar { display: flex; } }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Mobile-First HTTPS Preview crafted for <strong>North Ridge Mechanical LLC</strong> (Carlisle &amp; Harrisburg, PA)</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="mark">NR</div>
+        <div>
+          <div class="bn">North Ridge Mechanical LLC</div>
+          <div class="bs">Carlisle &amp; Harrisburg, PA &middot; Since 1997</div>
+        </div>
+      </a>
+      <nav class="nav-links"><a href="#services">Heating &amp; Cooling</a><a href="#brands">Brands</a><a href="#quote">Free Consultation</a></nav>
+      <a href="tel:+17172415994" class="nav-cta">24/7: (717) 241-5994</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">5.0 &#9733; Google Rating &middot; 24/7 Answering Service &middot; Serving PA Since 1997</div>
+          <h1>Reliable Pennsylvania heating &amp; comfort when winter hits hardest.</h1>
+          <p>Independently family-owned and led by Jason Jancse in Carlisle, PA. From emergency furnace repair and geothermal systems to Aeroseal duct sealing and new HVAC installs across South Central PA.</p>
+          <div class="btns">
+            <a href="tel:+17172415994" class="bp">Tap to Call (717) 241-5994</a>
+            <a href="#quote" class="bs2">Free In-Home Consultation</a>
+          </div>
+          <div class="stats">
+            <div><strong>25+ Yrs</strong><span>Serving South Central PA</span></div>
+            <div><strong>5.0 &#9733;</strong><span>Verified Google rating</span></div>
+            <div><strong>24 / 7</strong><span>Answering service</span></div>
+          </div>
+        </div>
+        <div class="photo">
+          <img src="hero.jpg" alt="Warm Pennsylvania stone and timber home interior overlooking snowy pines">
+          <div class="cap">
+            <div><strong>Free In-Home HVAC Consultations</strong><span>Oil &amp; gas furnaces, heat pumps, geothermal, radiant heat &amp; central A/C</span></div>
+            <div class="rating">5.0 &#9733; PA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="sec wsec">
+      <div class="container">
+        <div class="kicker">Complete Comfort Engineering</div>
+        <h2>Heating, Cooling &amp; Indoor Air Quality</h2>
+        <p class="sub">Honest diagnostics, factory-trained installations, and preventative maintenance built for Pennsylvania winters and humid summers.</p>
+        <div class="cards">
+          <article class="card"><h3>Furnaces &amp; Heating Repair</h3><p>Oil and gas furnaces, heat pumps, radiant floor heating, and rapid no-heat troubleshooting backed by 24/7 phone support.</p></article>
+          <article class="card"><h3>Geothermal &amp; Ductless Mini-Splits</h3><p>High-efficiency geothermal heating &amp; cooling systems and whisper-quiet Mitsubishi &amp; Fujitsu ductless zones.</p></article>
+          <article class="card"><h3>Central A/C &amp; Replacement</h3><p>Properly sized central air conditioning installations and equipment replacements engineered for lower utility bills.</p></article>
+          <article class="card"><h3>Aeroseal Duct Sealing &amp; IAQ</h3><p>Precision ductwork fabrication, Aeroseal duct sealing, whole-home humidifiers, dehumidifiers, air purifiers &amp; water heaters.</p></article>
+        </div>
+        <div class="brands" id="brands">Authorized Service &amp; Installations Across Leading Brands: Bryant &middot; Trane &middot; Lennox &middot; Mitsubishi &middot; Fujitsu &middot; Honeywell &middot; Aprilaire &middot; Amana &middot; Goodman &middot; ClimateMaster</div>
+      </div>
+    </section>
+
+    <section id="quote" class="sec">
+      <div class="container split">
+        <div class="dark-box">
+          <h3>Schedule Service or Free Estimate</h3>
+          <p>Serving Carlisle, Harrisburg, Mechanicsburg, and surrounding South Central Pennsylvania communities directly from our Carlisle shop.</p>
+          <div class="cl"><small>24/7 Phone Line</small><a href="tel:+17172415994">(717) 241-5994</a></div>
+          <div class="cl"><small>Direct Email</small><a href="mailto:nridgemechanical@gmail.com">nridgemechanical@gmail.com</a></div>
+          <div class="cl"><small>Shop Address</small><strong>7816 Wertzville Road, Carlisle, PA 17013</strong></div>
+        </div>
+        <form class="f-card" id="nrForm">
+          <div class="fr">
+            <div><label for="nn">Full Name</label><input id="nn" type="text" placeholder="Your name" required></div>
+            <div><label for="np">Phone Number</label><input id="np" type="tel" placeholder="(717) 555-0144" required></div>
+          </div>
+          <div class="fr">
+            <div><label for="ns">Service Needed</label><select id="ns"><option>Heating / Furnace Repair</option><option>Free New System Consultation</option><option>Heat Pump / Geothermal</option><option>Aeroseal Duct Sealing / IAQ</option><option>Preventive Maintenance</option></select></div>
+            <div><label for="nc">Town / ZIP</label><input id="nc" type="text" placeholder="Carlisle / Harrisburg, PA"></div>
+          </div>
+          <div class="fg"><label for="nm">System Details or Urgency</label><textarea id="nm" rows="3" placeholder="Tell us your system type, issue, or best time for a callback..."></textarea></div>
+          <button type="submit" class="go">Request Free Consultation &rarr;</button>
+          <div class="ok" id="nok">Preview Mode: On northridgemechanical.com (with valid HTTPS SSL &amp; clean URLs), this emails nridgemechanical@gmail.com instantly.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">&copy; 2026 North Ridge Mechanical LLC &middot; 7816 Wertzville Road, Carlisle, PA 17013 &middot; <a href="tel:+17172415994">(717) 241-5994</a></div></footer>
+  <div class="m-bar"><a href="tel:+17172415994" class="m1">Call (717) 241-5994</a><a href="#quote" class="m2">Free Estimate</a></div>
+  <script>document.getElementById('nrForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nok').style.display='block';});</script>
+</body>
+</html>
