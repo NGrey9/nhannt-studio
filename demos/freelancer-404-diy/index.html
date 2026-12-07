@@ -134,8 +134,10 @@
       flex-shrink: 0;
     }
     .brand-link:hover { opacity: 0.88; }
-    .brand-logo-svg { display: block; height: 30px; width: auto; }
-    .brand-wordmark { fill: var(--ink-primary); transition: fill 0.28s ease; }
+    .brand-logo-img { display: block; height: 30px; width: auto; object-fit: contain; }
+    .brand-logo-dark { display: none; }
+    [data-theme="dark"] .brand-logo-light { display: none; }
+    [data-theme="dark"] .brand-logo-dark { display: block; }
 
     .primary-nav {
       display: flex;
@@ -258,7 +260,7 @@
     .stage-wrap {
       position: relative;
       width: 100%;
-      max-width: 740px;
+      max-width: 800px;
       margin: 0 auto 8px;
       padding: 4px 0 0;
       cursor: pointer;
@@ -717,6 +719,41 @@
       88%, 100% { opacity: 0; transform: translateY(8px) scale(0.85); }
     }
 
+    /* Synced "Post a Project" Brief Pop-Up Card + CTA Guide Arrow (50%–86% Punchline!) */
+    #vfx-post-project-card {
+      transform-origin: 1138px 370px;
+      animation: projectCardPop var(--dur) cubic-bezier(0.22, 1.25, 0.36, 1) infinite;
+    }
+    @keyframes projectCardPop {
+      0%, 48%   { opacity: 0; transform: translate(-24px, 30px) scale(0.62) rotate(-6deg); }
+      55%       { opacity: 1; transform: translate(0px, -4px) scale(1.04) rotate(1.2deg); }
+      60%, 84%  { opacity: 1; transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      89%, 100% { opacity: 0; transform: translate(0px, -10px) scale(0.86) rotate(2deg); }
+    }
+
+    #vfx-cta-guide {
+      transform-origin: 1095px 510px;
+      animation: ctaGuideArc var(--dur) ease-in-out infinite;
+    }
+    @keyframes ctaGuideArc {
+      0%, 54%   { opacity: 0; transform: translateY(-10px); }
+      61%       { opacity: 1; transform: translateY(2px); }
+      69%       { opacity: 0.78; transform: translateY(-3px); }
+      77%       { opacity: 1; transform: translateY(4px); }
+      84%       { opacity: 0.9; transform: translateY(0px); }
+      89%, 100% { opacity: 0; transform: translateY(8px); }
+    }
+
+    #primaryCtaBtn.anim-actor {
+      animation: primaryCtaSpotlight var(--dur) ease-in-out infinite;
+    }
+    @keyframes primaryCtaSpotlight {
+      0%, 54%, 89%, 100% { box-shadow: var(--btn-shadow); transform: translateY(0) scale(1); }
+      62% { box-shadow: 0 0 0 6px var(--fl-pink-ring), var(--btn-shadow-h); transform: translateY(-2px) scale(1.028); }
+      70% { box-shadow: 0 0 0 2px var(--fl-pink-ring), var(--btn-shadow); transform: translateY(0) scale(1); }
+      78% { box-shadow: 0 0 0 7px var(--fl-pink-ring), var(--btn-shadow-h); transform: translateY(-2px) scale(1.028); }
+    }
+
     /* Dynamic Ground Shadows */
     #shadow-zero {
       transform-origin: 725px 669px;
@@ -766,6 +803,9 @@
     html[data-motion="still"] #vfx-zero-arcs { opacity: 0.76 !important; }
     html[data-motion="still"] #vfx-screw-arcs { opacity: 0.82 !important; }
     html[data-motion="still"] #vfx-sweat-drop { opacity: 0.92 !important; }
+    html[data-motion="still"] #vfx-post-project-card { opacity: 1 !important; transform: none !important; }
+    html[data-motion="still"] #vfx-cta-guide { opacity: 0.85 !important; transform: none !important; }
+    html[data-motion="still"] #primaryCtaBtn { box-shadow: var(--btn-shadow) !important; transform: none !important; }
     html[data-motion="still"] #vfx-cta-nudge { opacity: 0.92 !important; }
     html[data-motion="still"] #shadow-four-left { opacity: 0.42 !important; }
     html[data-motion="still"] #shadow-bird { opacity: 0.36 !important; }
@@ -781,6 +821,9 @@
       html[data-motion="auto"] #vfx-zero-arcs { opacity: 0.76 !important; }
       html[data-motion="auto"] #vfx-screw-arcs { opacity: 0.82 !important; }
       html[data-motion="auto"] #vfx-sweat-drop { opacity: 0.92 !important; }
+      html[data-motion="auto"] #vfx-post-project-card { opacity: 1 !important; transform: none !important; }
+      html[data-motion="auto"] #vfx-cta-guide { opacity: 0.85 !important; transform: none !important; }
+      html[data-motion="auto"] #primaryCtaBtn { box-shadow: var(--btn-shadow) !important; transform: none !important; }
       html[data-motion="auto"] #vfx-cta-nudge { opacity: 0.92 !important; }
       html[data-motion="auto"] #shadow-four-left { opacity: 0.42 !important; }
       html[data-motion="auto"] #shadow-bird { opacity: 0.36 !important; }
@@ -798,7 +841,7 @@
       .nav-right { gap: 10px; }
       .nav-auth.signup-link { display: none; }
       .nav-post-btn { height: 32px; padding: 0 11px; font-size: 12px; }
-      .brand-logo-svg { height: 24px; }
+      .brand-logo-img { height: 24px; }
       .ctrl-btn { height: 28px; padding: 0 9px; font-size: 11.5px; }
       .page-main { padding: 6px 16px 28px; justify-content: flex-start; }
       .stage-wrap { margin: 4px auto 12px; }
@@ -823,18 +866,8 @@
         </button>
 
         <a class="brand-link" href="https://www.freelancer.com/" aria-label="Freelancer Home">
-          <svg class="brand-logo-svg" viewBox="0 0 176 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <g>
-              <polygon points="10,4 23,13 15,15" fill="#29B2FE"/>
-              <polygon points="2,3 14,9 10,14" fill="#1772EB"/>
-              <polygon points="10,14 23,13 18,22 12,19" fill="#1772EB"/>
-              <polygon points="23,13 31,10 26,16" fill="#29B2FE"/>
-              <polygon points="31,10 38,11 28,14" fill="#1772EB"/>
-              <polygon points="12,19 18,22 7,30" fill="#0D4BB0"/>
-              <polygon points="18,22 25,18 16,26" fill="#29B2FE"/>
-            </g>
-            <text x="44" y="24" class="brand-wordmark" font-family="'Roboto Flex', Roboto, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22.5" font-weight="900" letter-spacing="-0.6">freelancer</text>
-          </svg>
+          <img class="brand-logo-img brand-logo-light" src="./assets/FLN_LOGO_WEB.png" alt="Freelancer.com" />
+          <img class="brand-logo-img brand-logo-dark" src="./assets/FLN_LOGO_WEB_INVERSE.png" alt="Freelancer.com" />
         </a>
 
         <nav class="primary-nav" aria-label="Primary Freelancer Navigation">
@@ -879,7 +912,7 @@
 
   <main class="page-main">
     <div class="stage-wrap" id="stageWrap" title="Click to tighten the bolt again">
-      <svg class="scene-svg" id="scene404" viewBox="36 120 1138 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svgTitle svgDesc">
+      <svg class="scene-svg" id="scene404" viewBox="36 120 1246 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svgTitle svgDesc">
   <title id="svgTitle">Animated 404 DIY mishap illustration</title>
   <desc id="svgDesc">A DIY handyman tightens the last bolt on a 404 sign. The bottom golden screw pops out, the right 4 swings sideways on its top bolt, the cobalt 0 drops and rolls into a coffee mug spilling espresso, beside an upside-down DIY blueprint and tilted spirit level — proving some jobs are better left to a real freelancer.</desc>
   <defs>
@@ -984,6 +1017,32 @@
       <path d="M160 198 C160 198 168 211 168 217 A8 8 0 1 1 152 217 C152 211 160 198 160 198 Z" fill="url(#sweatGrad)"/>
       <ellipse cx="157.2" cy="215.5" rx="2" ry="3.6" fill="#FFFFFF" opacity="0.78" transform="rotate(-14 157.2 215.5)"/>
     </g>
+
+    <!-- Tighter Tie-In: Animated "Post a Project" Brief Pop-Up Card springing out right after the DIY collapse! -->
+    <g id="vfx-post-project-card" class="anim-actor">
+      <rect x="1044" y="276" width="224" height="164" rx="18" fill="var(--bg-input)" stroke="var(--border-strong)" stroke-width="2.2" filter="drop-shadow(0 16px 26px rgba(15,23,42,0.16))"/>
+      <!-- Live status kicker -->
+      <circle cx="1066" cy="302" r="5" fill="#10B981"/>
+      <text x="1079" y="306.5" fill="var(--ink-muted)" font-family="'Roboto Flex', Roboto, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.9">POST A PROJECT</text>
+      <!-- Brief Title -->
+      <text x="1062" y="336" fill="var(--ink-primary)" font-family="'Roboto Flex', Roboto, sans-serif" font-size="18.5" font-weight="850" letter-spacing="-0.3">Fix this 404 page</text>
+      <!-- Sub-meta: real pros ready -->
+      <text x="1062" y="360" fill="var(--ink-secondary)" font-family="'Roboto Flex', Roboto, sans-serif" font-size="13" font-weight="500">Web Dev &amp; UI &middot; Bids in 60s</text>
+      <!-- Mini avatar trio + checkmark badge -->
+      <circle cx="1072" cy="386" r="10.5" fill="#1772EB" stroke="var(--bg-input)" stroke-width="2"/>
+      <circle cx="1088" cy="386" r="10.5" fill="#29B2FE" stroke="var(--bg-input)" stroke-width="2"/>
+      <circle cx="1104" cy="386" r="10.5" fill="#E60278" stroke="var(--bg-input)" stroke-width="2"/>
+      <text x="1123" y="390.5" fill="#10B981" font-family="'Roboto Flex', Roboto, sans-serif" font-size="12.5" font-weight="750">&#10003; 14 pros online</text>
+      <!-- Mini pink action bar inside card -->
+      <rect x="1062" y="404" width="188" height="24" rx="7" fill="#E60278"/>
+      <text x="1156" y="420" text-anchor="middle" fill="#FFFFFF" font-family="'Roboto Flex', Roboto, sans-serif" font-size="11.5" font-weight="750" letter-spacing="0.2">Hire a real freelancer &#8594;</text>
+    </g>
+
+    <!-- Gentle dashed pink arrow curving down from Project Brief card toward the main "Post a Project" CTA -->
+    <g id="vfx-cta-guide" class="anim-actor" fill="none" stroke="#E60278" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1156 446 C1158 518, 1072 562, 976 626" stroke-dasharray="8 8" opacity="0.82"/>
+      <polyline points="992,626 973,628 981,611"/>
+    </g>
   </g>
 </svg>
     </div>
@@ -1001,7 +1060,7 @@
       </p>
 
       <div class="cta-row">
-        <a class="btn-primary" href="https://www.freelancer.com/post-project" target="_blank" rel="noopener noreferrer">
+        <a id="primaryCtaBtn" class="btn-primary anim-actor" href="https://www.freelancer.com/post-project" target="_blank" rel="noopener noreferrer">
           <span>Post a Project</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
