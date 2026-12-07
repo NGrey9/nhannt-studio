@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER CREMA — Interactive 3D Wall-Mounted Lever Espresso Machine</title>
+  <meta name="description" content="Bespoke Three.js r170 3D interactive showcase for European precision lever espresso machines — pull the manual brass lever, watch the 9-bar extraction & golden crema pour, swap Aged Brass / Mirror Chrome / Copper finishes, and inspect the exploded brass boiler cutaway.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #151210;
+      --surface: rgba(24, 20, 17, 0.78);
+      --surface-solid: #1B1714;
+      --ink: #F5EFE6;
+      --muted: rgba(245, 239, 230, 0.68);
+      --faint: rgba(245, 239, 230, 0.44);
+      --line: rgba(196, 152, 92, 0.24);
+      --line-soft: rgba(245, 239, 230, 0.12);
+      --accent: #C9985A;
+      --crema: #D88A38;
+      --btn-bg: rgba(255, 248, 238, 0.05);
+      --btn-hover: rgba(201, 152, 90, 0.16);
+      --scrim: linear-gradient(90deg, rgba(18,15,13,0.84) 0%, rgba(18,15,13,0.32) 36%, rgba(18,15,13,0) 64%);
+    }
+
+    body.daylight {
+      --bg: #EFECE6;
+      --surface: rgba(249, 247, 242, 0.86);
+      --surface-solid: #F7F4EE;
+      --ink: #1C1815;
+      --muted: rgba(28, 24, 21, 0.68);
+      --faint: rgba(28, 24, 21, 0.48);
+      --line: rgba(138, 98, 48, 0.26);
+      --line-soft: rgba(28, 24, 21, 0.12);
+      --accent: #8D622F;
+      --crema: #B86B20;
+      --btn-bg: rgba(28, 24, 21, 0.05);
+      --btn-hover: rgba(141, 98, 47, 0.13);
+      --scrim: linear-gradient(90deg, rgba(239,236,230,0.88) 0%, rgba(239,236,230,0.34) 35%, rgba(239,236,230,0) 62%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    #stage-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--scrim); transition: background 0.55s ease;
+    }
+
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 32px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: baseline; gap: 14px; }
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+      padding-left: 14px; border-left: 1px solid var(--line);
+    }
+
+    .top-actions { pointer-events: auto; display: flex; align-items: center; gap: 10px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line);
+      background: var(--surface); backdrop-filter: blur(14px);
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer;
+      transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .pill-btn.primary {
+      background: var(--accent); color: #16120E; border-color: var(--accent); font-weight: 600;
+    }
+    body.daylight .pill-btn.primary { color: #FAF6EE; }
+
+    /* Left Rail */
+    .left-rail {
+      position: fixed; top: 88px; left: 32px; bottom: 28px;
+      width: min(362px, calc(100vw - 48px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.17em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .kicker::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 3.8vw, 50px); font-weight: 500; line-height: 1.03; margin-bottom: 12px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { font-size: 13.5px; line-height: 1.62; color: var(--muted); max-width: 332px; }
+
+    .spec-grid {
+      margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 344px;
+    }
+    .spec-cell {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 10px;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 3px;
+    }
+    .spec-val { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; color: var(--ink); }
+    .spec-val.live-hot { color: var(--crema); }
+
+    .cam-presets { pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active { color: var(--ink); border-color: var(--accent); background: var(--btn-hover); }
+
+    /* Right Config Dock */
+    .config-dock {
+      position: fixed; top: 84px; right: 32px; width: 320px; max-height: calc(100vh - 112px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line); border-radius: 18px; padding: 19px;
+      display: flex; flex-direction: column; gap: 15px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+    }
+    body.daylight .config-dock { box-shadow: 0 20px 50px rgba(45, 34, 20, 0.12); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+    .section-title { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .section-val { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); }
+
+    .pull-btn {
+      width: 100%; appearance: none; border: 1px solid var(--accent);
+      background: linear-gradient(135deg, rgba(201,152,90,0.28), rgba(216,138,56,0.16));
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase;
+      padding: 12px 14px; border-radius: 11px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      transition: all 0.22s ease;
+    }
+    .pull-btn:hover { background: var(--accent); color: #16120E; }
+    .pull-btn.extracting { background: var(--crema); border-color: var(--crema); color: #16120E; }
+
+    .swatch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .swatch-card {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      border-radius: 11px; padding: 8px 9px; display: flex; align-items: center; gap: 8px;
+      cursor: pointer; color: var(--ink); text-align: left; transition: all 0.2s ease;
+    }
+    .swatch-card:hover { border-color: var(--line); }
+    .swatch-card.active { border-color: var(--accent); background: var(--btn-hover); }
+    .swatch-dot {
+      width: 21px; height: 21px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .swatch-name { font-size: 11px; font-weight: 500; line-height: 1.2; }
+    .swatch-sub { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--faint); display: block; margin-top: 1px; }
+
+    .seg-group {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--btn-bg); padding: 4px; border-radius: 11px; border: 1px solid var(--line-soft);
+    }
+    .seg-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 500; padding: 7px 6px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .seg-btn.active { background: var(--btn-hover); border-color: var(--line); color: var(--ink); }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+      border-radius: 99px; background: var(--line-soft); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--surface-solid); box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--faint); white-space: nowrap;
+    }
+    .dock-footer a { color: var(--accent); text-decoration: none; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40; background: rgba(10, 8, 7, 0.72);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(490px, 100%); background: var(--surface-solid); border: 1px solid var(--line);
+      border-radius: 18px; padding: 26px; color: var(--ink);
+    }
+    .modal-card h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12.5px; }
+    .spec-table td { padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+    .spec-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+    .spec-table td:last-child { text-align: right; font-weight: 500; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 12px 14px; gap: 8px; }
+      .brand-sub { display: none; }
+      .brand-mark { font-size: 15px; letter-spacing: 0.1em; }
+      .pill-btn { padding: 6px 10px; font-size: 9px; }
+      .left-rail { top: 58px; left: 14px; bottom: auto; width: calc(100vw - 28px); }
+      .kicker, .lead, .spec-grid { display: none; }
+      h1 { font-size: 26px; margin-bottom: 8px; }
+      .cam-presets { flex-wrap: wrap; gap: 5px; }
+      .cam-btn { font-size: 8.5px; padding: 5px 8px; }
+      .config-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 37vh; padding: 14px; gap: 11px; }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .brand-mark { font-size: 13.5px; }
+      .top-actions { gap: 6px; }
+      .pill-btn { padding: 6px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Atelier Crema</div>
+      <div class="brand-sub">European Precision Lever Espresso · 3D Studio</div>
+    </div>
+    <div class="top-actions">
+      <button id="room-mode-btn" class="pill-btn" type="button">
+        <span id="room-mode-dot">☾</span> <span id="room-mode-label">Bar<span class="hide-sm"> Dusk</span></span>
+      </button>
+      <button id="spec-open-btn" class="pill-btn primary" type="button"><span class="hide-sm">Machine </span>Spec<span class="hide-sm"> Sheet</span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker">Wall-Mounted Direct Lever Sculpture</div>
+      <h1>Precision <em>Lever</em><br>Espresso CT-02</h1>
+      <p class="lead">
+        Hand-machined solid brass open boiler, calibrated 9-bar direct manual lever, and turned European walnut handles. Pull the lever to extract a real-time espresso shot or explode the grouphead engineering.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <span class="spec-label">Pressure</span>
+          <span class="spec-val live-hot" id="readout-bar">0.0 bar</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Boiler Temp</span>
+          <span class="spec-val">93.0 &deg;C</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Finish</span>
+          <span class="spec-val" id="readout-finish">Aged Brass</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="hero" type="button">3/4 Gallery</button>
+      <button class="cam-btn" data-cam="lever" type="button">Lever &amp; Boiler</button>
+      <button class="cam-btn" data-cam="pour" type="button">Crema Macro</button>
+      <button class="cam-btn" data-cam="side" type="button">Profile</button>
+    </div>
+  </aside>
+
+  <section class="config-dock" aria-label="Espresso Machine 3D Configurator">
+    <div>
+      <button id="pull-shot-btn" class="pull-btn" type="button">
+        <span>&#9660;</span> <span id="pull-btn-label">Pull 9-Bar Espresso Shot</span>
+      </button>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Manual Lever Control</span>
+        <span class="section-val" id="lever-readout">0&deg; · Rest</span>
+      </div>
+      <input id="lever-slider" type="range" min="0" max="100" value="0" aria-label="Manual lever pull angle">
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Machined Metal Body</span>
+        <span class="section-val" id="metal-readout">Aged Brass</span>
+      </div>
+      <div class="swatch-grid" id="metal-grid">
+        <button class="swatch-card active" data-metal="brass" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#D8B06C,#785626)"></span>
+          <span><span class="swatch-name">Aged Brass</span><span class="swatch-sub">Hand Patinated</span></span>
+        </button>
+        <button class="swatch-card" data-metal="chrome" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#FFFFFF,#949BA4)"></span>
+          <span><span class="swatch-name">Mirror Chrome</span><span class="swatch-sub">Polished 316L</span></span>
+        </button>
+        <button class="swatch-card" data-metal="copper" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#E2986A,#7A3E1E)"></span>
+          <span><span class="swatch-name">Brushed Copper</span><span class="swatch-sub">Artisan Raw</span></span>
+        </button>
+        <button class="swatch-card" data-metal="obsidian" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#474542,#161514)"></span>
+          <span><span class="swatch-name">Matte Obsidian</span><span class="swatch-sub">Anodized Noir</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Turned Wood Handles</span>
+        <span class="section-val" id="wood-readout">European Walnut</span>
+      </div>
+      <div class="seg-group" id="wood-group">
+        <button class="seg-btn active" data-wood="walnut" type="button">Walnut</button>
+        <button class="seg-btn" data-wood="oak" type="button">Smoked Oak</button>
+        <button class="seg-btn" data-wood="ebony" type="button">Ebony</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Exploded Grouphead Cutaway</span>
+        <span class="section-val" id="explode-readout">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="Exploded boiler and grouphead cutaway">
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Three.js r170 · Live Physics</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">By NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <!-- Spec Sheet Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+    <div class="modal-card">
+      <h2 id="spec-title">Espresso Engineering Specification</h2>
+      <p class="modal-sub">Live 3D interactive product studio designed for European artisan espresso manufacturers.</p>
+      <table class="spec-table">
+        <tr><td>Architecture</td><td>Wall-Mounted Open Boiler Direct Lever (PID 93.0&deg;C)</td></tr>
+        <tr><td>Body &amp; Grouphead</td><td id="m-metal">Aged Brass (Hand Patinated)</td></tr>
+        <tr><td>Turned Handles</td><td id="m-wood">Oiled European Walnut</td></tr>
+        <tr><td>Portafilter</td><td>50 mm Naked Bottomless Stainless + Brass Collar</td></tr>
+        <tr><td>Extraction Range</td><td>0&ndash;9.2 bar Manual Pre-Infusion &amp; Tactile Lever</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button id="spec-close-btn" class="pill-btn" type="button">Close</button>
+        <a class="pill-btn primary" href="mailto:nguyennhanqng123@gmail.com?subject=Bespoke%203D%20Espresso%20Configurator%20Inquiry">Request Custom 3D Embed</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // PROCEDURAL PBR TEXTURES (BRUSHED METAL, WOOD GRAIN, PRESSURE GAUGE DIAL)
+    // =========================================================================
+    function createBrushedTex() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y++) {
+        const v = 116 + Math.floor(Math.sin(y * 1.4) * 12 + ((y * 13) % 16));
+        ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(0, y, 512, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(2, 3);
+      return tex;
+    }
+
+    function createWoodTex(base, grain) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = base; ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 140; i++) {
+        const y = (i / 140) * 512;
+        ctx.beginPath(); ctx.moveTo(0, y);
+        for (let x = 0; x <= 512; x += 24) ctx.lineTo(x, y + Math.sin(x * 0.015 + i * 0.5) * 6);
+        ctx.strokeStyle = grain; ctx.globalAlpha = 0.36; ctx.lineWidth = 1.6; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const map = new THREE.CanvasTexture(c);
+      map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      return map;
+    }
+
+    function createGaugeDialTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FAF5EC'; ctx.beginPath(); ctx.arc(256, 256, 250, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#2A221B'; ctx.lineWidth = 8; ctx.stroke();
+
+      // 0..12 bar tick marks from 135 deg to 405 deg
+      ctx.translate(256, 256);
+      for (let i = 0; i <= 24; i++) {
+        const a = (Math.PI * 0.75) + (i / 24) * (Math.PI * 1.5);
+        const major = i % 2 === 0;
+        const r1 = major ? 175 : 194;
+        const r2 = 222;
+        ctx.strokeStyle = (i >= 16 && i <= 20) ? '#B86420' : '#25201B';
+        ctx.lineWidth = major ? 5 : 2.5;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+        ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+        ctx.stroke();
+
+        if (major) {
+          ctx.fillStyle = '#1E1915';
+          ctx.font = '600 28px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(i / 2), Math.cos(a) * 142, Math.sin(a) * 142);
+        }
+      }
+      // Sweet spot 8-10 bar arc
+      ctx.strokeStyle = 'rgba(196, 114, 40, 0.45)'; ctx.lineWidth = 14;
+      ctx.beginPath(); ctx.arc(0, 0, 206, Math.PI * 0.75 + (16/24)*Math.PI*1.5, Math.PI * 0.75 + (20/24)*Math.PI*1.5); ctx.stroke();
+
+      ctx.fillStyle = '#6C5E4E'; ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('BAR', 0, 108);
+      ctx.font = '500 18px "Cormorant Garamond", serif';
+      ctx.fillText('ATELIER CREMA', 0, -56);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createWallPlasterTex() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#EAE4DA'; ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 3600; i++) {
+        const x = (Math.sin(i * 19.3) * 10000 % 1 + 1) % 1 * 512;
+        const y = (Math.cos(i * 41.7) * 10000 % 1 + 1) % 1 * 512;
+        const v = 218 + (i % 24);
+        ctx.fillStyle = `rgba(${v},${v-4},${v-10},0.35)`; ctx.fillRect(x, y, 3, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    // =========================================================================
+    // RENDERER, SCENE, CAMERA & LIGHTING
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const bgCur = new THREE.Color('#151210');
+    const bgGoal = new THREE.Color('#151210');
+    scene.background = bgCur;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+    scene.environmentIntensity = 1.05;
+    roomEnv.dispose(); pmrem.dispose();
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(1.9, 1.35, isMob ? 12.6 : 9.45);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055; controls.enablePan = false;
+    controls.minDistance = 3.0; controls.maxDistance = 16.0;
+    controls.target.set(0.0, 0.42, 0.0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.14, 0.45, 0.94);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Gallery Backdrop
+    const domeUniforms = {
+      uTop: { value: new THREE.Color('#211B16') },
+      uMid: { value: new THREE.Color('#161210') },
+      uBot: { value: new THREE.Color('#0C0A09') },
+    };
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(28, 32, 20),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, uniforms: domeUniforms,
+        vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `varying vec3 vP; uniform vec3 uTop,uMid,uBot; void main(){ float y=vP.y; vec3 c=y>0.0?mix(uMid,uTop,smoothstep(0.0,0.85,y)):mix(uMid,uBot,smoothstep(0.0,0.85,-y)); gl_FragColor=vec4(c,1.0); }`,
+      })
+    );
+    scene.add(skyDome);
+
+    const hemiLight = new THREE.HemisphereLight(0xfff1dc, 0x1b1511, 0.56); scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(0xfff2dd, 2.15); keyLight.position.set(4.8, 5.5, 5.5); scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xd9b584, 1.35); rimLight.position.set(-5.2, 2.0, -4.0); scene.add(rimLight);
+    const warmFill = new THREE.PointLight(0xe59d54, 4.0, 12, 1.7); warmFill.position.set(1.5, -0.8, 3.2); scene.add(warmFill);
+
+    // =========================================================================
+    // MATERIALS
+    // =========================================================================
+    const brushedTex = createBrushedTex();
+    const plasterTex = createWallPlasterTex();
+
+    const METALS = {
+      brass:    { label: 'Aged Brass',     full: 'Aged Brass (Hand Patinated)',   color: 0xc29852, metal: 0.91, rough: 0.28 },
+      chrome:   { label: 'Mirror Chrome',  full: 'Mirror Chrome (Polished 316L)', color: 0xe6eaef, metal: 0.98, rough: 0.11 },
+      copper:   { label: 'Brushed Copper', full: 'Artisan Brushed Raw Copper',    color: 0xc97648, metal: 0.92, rough: 0.25 },
+      obsidian: { label: 'Matte Obsidian', full: 'Matte Anodized Obsidian Noir',  color: 0x262422, metal: 0.72, rough: 0.42 },
+    };
+
+    const WOODS = {
+      walnut: { label: 'European Walnut', full: 'Oiled European Walnut', tex: createWoodTex('#4F3120', '#23130B') },
+      oak:    { label: 'Smoked Oak',      full: 'Fumed Dutch Smoked Oak', tex: createWoodTex('#6E563F', '#3A2B1D') },
+      ebony:  { label: 'Ebony',           full: 'Hand-Turned Jet Ebony', tex: createWoodTex('#242120', '#0D0B0A') },
+    };
+
+    const bodyMat = new THREE.MeshPhysicalMaterial({
+      color: METALS.brass.color, metalness: METALS.brass.metal, roughness: METALS.brass.rough,
+      bumpMap: brushedTex, bumpScale: 0.008, clearcoat: 0.14, clearcoatRoughness: 0.22,
+    });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xdce1e7, metalness: 0.95, roughness: 0.18, bumpMap: brushedTex, bumpScale: 0.004 });
+    const copperCoilMat = new THREE.MeshStandardMaterial({ color: 0xc76d3c, metalness: 0.94, roughness: 0.22 });
+    const woodMat = new THREE.MeshStandardMaterial({ map: WOODS.walnut.tex, roughness: 0.44, metalness: 0.02 });
+    const gasketMat = new THREE.MeshStandardMaterial({ color: 0x1b1a19, roughness: 0.78, metalness: 0.05 });
+    const wallSlabMat = new THREE.MeshStandardMaterial({ color: 0x2a241f, map: plasterTex, roughness: 0.90, metalness: 0.02 });
+    const ceramicMat = new THREE.MeshPhysicalMaterial({ color: 0xf4eee4, roughness: 0.16, metalness: 0.0, clearcoat: 0.85, clearcoatRoughness: 0.12 });
+    const cremaMat = new THREE.MeshPhysicalMaterial({ color: 0xb96822, emissive: 0x5c2b08, emissiveIntensity: 0.25, roughness: 0.18, metalness: 0.02, clearcoat: 0.65 });
+
+    // =========================================================================
+    // PROCEDURAL WALL-MOUNTED PRECISION LEVER ESPRESSO MACHINE (CT-02)
+    // =========================================================================
+    const root = new THREE.Group();
+    root.scale.setScalar(0.88);
+    scene.add(root);
+
+    const explodeParts = [];
+    function regExplode(obj, dx, dy, dz) {
+      explodeParts.push({ obj, base: obj.position.clone(), delta: new THREE.Vector3(dx, dy, dz) });
+    }
+
+    // 1) Architectural Wall Mounting Backplate (iconic Strietman sculptural silhouette!)
+    const wallSlab = new THREE.Mesh(new THREE.BoxGeometry(2.75, 4.4, 0.14), wallSlabMat);
+    wallSlab.position.set(0, 0.25, -1.02);
+    root.add(wallSlab);
+
+    const mountPlate = new THREE.Mesh(new THREE.BoxGeometry(1.42, 3.25, 0.09), bodyMat);
+    mountPlate.position.set(0, 0.22, -0.90);
+    root.add(mountPlate);
+
+    // 4 machined brass wall-mount hex bolts
+    for (const [bx, by] of [[-0.56, 1.66], [0.56, 1.66], [-0.56, -1.22], [0.56, -1.22]]) {
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.06, 6), steelMat);
+      bolt.rotation.x = Math.PI / 2;
+      bolt.position.set(bx, by, -0.83);
+      root.add(bolt);
+    }
+    regExplode(mountPlate, 0, 0, -0.35);
+
+    // Architectural Support Arm connecting Backplate to Open Boiler
+    const bracketArm = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.34, 0.96), bodyMat);
+    bracketArm.position.set(0, 0.65, -0.44);
+    root.add(bracketArm);
+
+    // 2) Open Cylindrical Solid Brass Boiler + Removable Walnut Lid + Internal Heating Coil (Explodable!)
+    const boilerOuter = new THREE.Group();
+    boilerOuter.position.set(0, 0.72, 0.08);
+    root.add(boilerOuter);
+
+    const boilerCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 1.38, 48), bodyMat);
+    boilerOuter.add(boilerCyl);
+
+    // Top & bottom chamfered machined rings
+    for (const ry of [0.68, -0.68]) {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.032, 16, 48), bodyMat);
+      rim.rotation.x = Math.PI / 2; rim.position.y = ry; boilerOuter.add(rim);
+    }
+
+    // Internal Copper Immersion Heater Coil & Brass Piston Shaft (visible cleanly in Exploded Cutaway!)
+    const internalGroup = new THREE.Group();
+    internalGroup.position.set(0, 0.72, 0.08);
+    root.add(internalGroup);
+
+    const coilPts = [];
+    for (let i = 0; i <= 72; i++) {
+      const t = i / 72;
+      const a = t * Math.PI * 10;
+      coilPts.push(new THREE.Vector3(Math.cos(a) * 0.28, -0.45 + t * 0.78, Math.sin(a) * 0.28));
+    }
+    const heaterCoil = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coilPts), 96, 0.032, 10, false), copperCoilMat);
+    internalGroup.add(heaterCoil);
+
+    const pistonRod = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 1.55, 24), steelMat);
+    pistonRod.position.y = 0.05;
+    internalGroup.add(pistonRod);
+
+    const pistonHead = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.16, 32), bodyMat);
+    pistonHead.position.y = -0.68;
+    internalGroup.add(pistonHead);
+    const pistonSeal = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.025, 12, 32), gasketMat);
+    pistonSeal.rotation.x = Math.PI / 2; pistonSeal.position.y = -0.68; internalGroup.add(pistonSeal);
+
+    regExplode(boilerOuter, -0.96, 0.0, 0.24); // Boiler shell slides left while pressure gauge slides right (zero clipping!)
+
+    // Boiler Top Lid + Turned Walnut Knob
+    const lidGroup = new THREE.Group();
+    lidGroup.position.set(0, 1.44, 0.08);
+    root.add(lidGroup);
+    const lidPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.075, 48), bodyMat);
+    lidGroup.add(lidPlate);
+    const lidKnob = new THREE.Mesh(new THREE.LatheGeometry([
+      new THREE.Vector2(0.0, 0.03), new THREE.Vector2(0.07, 0.04), new THREE.Vector2(0.11, 0.14),
+      new THREE.Vector2(0.125, 0.22), new THREE.Vector2(0.06, 0.27), new THREE.Vector2(0.0, 0.28)
+    ], 32), woodMat);
+    lidGroup.add(lidKnob);
+    regExplode(lidGroup, 0, 0.62, 0);
+
+    // 3) Articulated Manual Brass Lever Fork & Turned Wood Handle (rotates dynamically when pulling shot!)
+    const leverPivot = new THREE.Group();
+    leverPivot.position.set(0, 1.62, 0.08);
+    root.add(leverPivot);
+
+    // Upright pivot twin yoke brackets mounted above boiler
+    const yoke = new THREE.Group();
+    yoke.position.set(0, 1.50, 0.08);
+    root.add(yoke);
+    for (const sx of [-0.15, 0.15]) {
+      const ear = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.20), bodyMat);
+      ear.position.set(sx, 0.08, 0); yoke.add(ear);
+    }
+    const hingePin = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.44, 20), steelMat);
+    hingePin.rotation.z = Math.PI / 2; hingePin.position.y = 0.14; yoke.add(hingePin);
+    regExplode(yoke, 0, 0.85, 0);
+
+    // Sweeping Lever Arm + Turned Tapered Walnut Handle extending upward-forward
+    const armCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0.42, 0.16),
+      new THREE.Vector3(0, 0.96, 0.42),
+      new THREE.Vector3(0, 1.38, 0.64),
+    ]);
+    const leverShaft = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 24, 0.042, 16, false), steelMat);
+    leverPivot.add(leverShaft);
+
+    const leverCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.10, 24), bodyMat);
+    leverCollar.position.set(0, 1.32, 0.61); leverCollar.rotation.x = 0.46; leverPivot.add(leverCollar);
+
+    const handlePts = [
+      new THREE.Vector2(0.045, 0.0), new THREE.Vector2(0.072, 0.14), new THREE.Vector2(0.095, 0.42),
+      new THREE.Vector2(0.108, 0.66), new THREE.Vector2(0.088, 0.78), new THREE.Vector2(0.0, 0.82)
+    ];
+    const leverHandle = new THREE.Mesh(new THREE.LatheGeometry(handlePts, 32), woodMat);
+    leverHandle.position.set(0, 1.36, 0.63);
+    leverHandle.rotation.x = 0.46;
+    leverPivot.add(leverHandle);
+    regExplode(leverPivot, 0, 0.95, 0.22);
+
+    // 4) Precision Analog 0–12 Bar Pressure Gauge (mounted right side of grouphead with LIVE needle!)
+    const gaugeGroup = new THREE.Group();
+    gaugeGroup.position.set(0.74, -0.02, 0.26);
+    gaugeGroup.rotation.y = 0.25;
+    root.add(gaugeGroup);
+
+    const gaugeStem = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.36, 16), bodyMat);
+    gaugeStem.rotation.z = Math.PI / 2; gaugeStem.position.set(-0.24, 0, -0.06); gaugeGroup.add(gaugeStem);
+
+    const gaugeCase = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 36), bodyMat);
+    gaugeCase.rotation.x = Math.PI / 2; gaugeGroup.add(gaugeCase);
+
+    const dialFace = new THREE.Mesh(
+      new THREE.CircleGeometry(0.245, 36),
+      new THREE.MeshBasicMaterial({ map: createGaugeDialTexture() })
+    );
+    dialFace.position.z = 0.063; gaugeGroup.add(dialFace);
+
+    const gaugeNeedlePivot = new THREE.Group();
+    gaugeNeedlePivot.position.z = 0.072;
+    gaugeGroup.add(gaugeNeedlePivot);
+    const needle = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.19, 0.008), new THREE.MeshBasicMaterial({ color: 0xb5351a }));
+    needle.position.y = 0.075;
+    gaugeNeedlePivot.add(needle);
+    const needlePin = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.016, 16), bodyMat);
+    needlePin.rotation.x = Math.PI / 2; gaugeNeedlePivot.add(needlePin);
+    regExplode(gaugeGroup, 0.48, 0, 0.26);
+
+    // 5) Machined Grouphead Cylinder & Naked Bottomless Portafilter
+    const grouphead = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.44, 0.44, 40), bodyMat);
+    grouphead.position.set(0, -0.18, 0.08);
+    root.add(grouphead);
+    const showerScreen = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.03, 32), steelMat);
+    showerScreen.position.set(0, -0.41, 0.08);
+    root.add(showerScreen);
+    regExplode(showerScreen, 0, -0.22, 0);
+
+    const pfGroup = new THREE.Group();
+    pfGroup.position.set(0, -0.48, 0.08);
+    root.add(pfGroup);
+    const pfRing = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.055, 16, 40), steelMat);
+    pfRing.rotation.x = Math.PI / 2; pfGroup.add(pfRing);
+    const pfBasket = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.29, 0.22, 32), steelMat);
+    pfBasket.position.y = -0.06; pfGroup.add(pfBasket);
+    const pfNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.062, 0.28, 20), steelMat);
+    pfNeck.rotation.x = Math.PI / 2; pfNeck.position.set(0, -0.02, 0.48); pfGroup.add(pfNeck);
+    const pfWood = new THREE.Mesh(new THREE.LatheGeometry(handlePts, 28), woodMat);
+    pfWood.scale.set(0.95, 0.92, 0.95);
+    pfWood.rotation.x = Math.PI / 2; pfWood.position.set(0, -0.02, 0.60); pfGroup.add(pfWood);
+    regExplode(pfGroup, 0, -0.48, 0.35);
+
+    // 6) Cantilevered Drip Tray + Ceramic Espresso Demitasse Cup + Live Golden Crema Stream!
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0, -1.52, -0.12);
+    root.add(trayGroup);
+    const trayBase = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.14, 1.48), bodyMat);
+    trayGroup.add(trayBase);
+    // Stainless slotted drip grille bars
+    for (let g = -5; g <= 5; g++) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.02, 0.055), steelMat);
+      bar.position.set(0, 0.075, g * 0.11); trayGroup.add(bar);
+    }
+
+    // Artisan Ceramic Espresso Cup + Saucer centered directly under naked portafilter (z = 0.08)
+    const cupGroup = new THREE.Group();
+    cupGroup.position.set(0, -1.43, 0.08);
+    root.add(cupGroup);
+    const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.30, 0.05, 36), ceramicMat);
+    cupGroup.add(saucer);
+    const cupPts = [
+      new THREE.Vector2(0.0, 0.03), new THREE.Vector2(0.20, 0.03), new THREE.Vector2(0.27, 0.18),
+      new THREE.Vector2(0.31, 0.44), new THREE.Vector2(0.27, 0.44), new THREE.Vector2(0.23, 0.14), new THREE.Vector2(0.0, 0.10)
+    ];
+    const cupMesh = new THREE.Mesh(new THREE.LatheGeometry(cupPts, 36), ceramicMat);
+    cupGroup.add(cupMesh);
+    const cupHandle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.026, 12, 24), ceramicMat);
+    cupHandle.position.set(0.32, 0.25, 0); cupGroup.add(cupHandle);
+
+    // Rising Golden Espresso Crema Liquid Surface inside Cup
+    const cremaPool = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.22, 0.04, 32), cremaMat);
+    cremaPool.position.y = 0.13;
+    cremaPool.scale.set(0.01, 1, 0.01);
+    cupGroup.add(cremaPool);
+
+    // Live Tiger-Stripe Espresso Stream pouring from Naked Portafilter into Cup!
+    const streamMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.042, 0.016, 0.72, 16),
+      cremaMat
+    );
+    streamMesh.position.set(0, -0.96, 0.08);
+    streamMesh.visible = false;
+    root.add(streamMesh);
+
+    // Subtle rising espresso aroma steam particles
+    const steamN = 36;
+    const steamPos = new Float32Array(steamN * 3);
+    for (let i = 0; i < steamN; i++) {
+      steamPos[i*3] = (Math.random() - 0.5) * 0.26;
+      steamPos[i*3+1] = -1.0 + Math.random() * 0.75;
+      steamPos[i*3+2] = 0.08 + (Math.random() - 0.5) * 0.26;
+    }
+    const steamGeo = new THREE.BufferGeometry();
+    steamGeo.setAttribute('position', new THREE.BufferAttribute(steamPos, 3));
+    const steamMat = new THREE.PointsMaterial({ color: 0xf7e6cf, size: 0.075, transparent: true, opacity: 0.0, depthWrite: false });
+    const steamPts = new THREE.Points(steamGeo, steamMat);
+    root.add(steamPts);
+
+    // =========================================================================
+    // INTERACTIVE EXTRACTION PHYSICS & UI STATE
+    // =========================================================================
+    const state = {
+      metal: 'brass',
+      wood: 'walnut',
+      leverTarget: 0.0, // 0 = upright rest, 1 = full 9-bar pull down
+      leverCur: 0.0,
+      autoPulling: false,
+      shotProgress: 0.0,
+      cremaFill: 0.0,
+      explodeTarget: 0.0,
+      explodeCur: 0.0,
+      daylight: false,
+      camGoalPos: camera.position.clone(),
+      camGoalTarget: controls.target.clone(),
+      camLerp: false,
+    };
+
+    const CAM_PRESETS = {
+      hero:  { pos: new THREE.Vector3(1.9, 1.35, isMob ? 12.6 : 9.45), target: new THREE.Vector3(0.0, 0.42, 0.0) },
+      lever: { pos: new THREE.Vector3(2.4, 2.25, 3.85), target: new THREE.Vector3(0.15, 1.15, 0.15) },
+      pour:  { pos: new THREE.Vector3(1.15, -0.75, 2.85), target: new THREE.Vector3(0.0, -0.95, 0.08) },
+      side:  { pos: new THREE.Vector3(7.4, 0.45, 0.85), target: new THREE.Vector3(0.0, 0.20, 0.0) },
+    };
+
+    function applyMetal(k) {
+      state.metal = k;
+      const m = METALS[k];
+      bodyMat.color.setHex(m.color);
+      bodyMat.metalness = m.metal;
+      bodyMat.roughness = m.rough;
+      document.getElementById('metal-readout').textContent = m.label;
+      document.getElementById('readout-finish').textContent = m.label;
+      document.getElementById('m-metal').textContent = m.full;
+    }
+
+    function applyWood(k) {
+      state.wood = k;
+      const w = WOODS[k];
+      woodMat.map = w.tex; woodMat.needsUpdate = true;
+      document.getElementById('wood-readout').textContent = w.label;
+      document.getElementById('m-wood').textContent = w.full;
+    }
+
+    function applyRoomMode(isDay) {
+      state.daylight = isDay;
+      document.body.classList.toggle('daylight', isDay);
+      document.getElementById('room-mode-dot').textContent = isDay ? '☀' : '☾';
+      document.getElementById('room-mode-label').innerHTML = isDay ? 'Daylight<span class="hide-sm"> Plaster</span>' : 'Bar<span class="hide-sm"> Dusk</span>';
+      if (isDay) {
+        bgGoal.set('#EFECE6');
+        domeUniforms.uTop.value.set('#F5F2EC'); domeUniforms.uMid.value.set('#EAE5DC'); domeUniforms.uBot.value.set('#DCD5C8');
+        wallSlabMat.color.setHex(0xded7cb);
+        hemiLight.intensity = 1.25; keyLight.intensity = 2.25; scene.environmentIntensity = 1.25;
+      } else {
+        bgGoal.set('#151210');
+        domeUniforms.uTop.value.set('#211B16'); domeUniforms.uMid.value.set('#161210'); domeUniforms.uBot.value.set('#0C0A09');
+        wallSlabMat.color.setHex(0x2a241f);
+        hemiLight.intensity = 0.56; keyLight.intensity = 2.15; scene.environmentIntensity = 1.05;
+      }
+    }
+
+    // Wire UI
+    const pullBtn = document.getElementById('pull-shot-btn');
+    const pullLbl = document.getElementById('pull-btn-label');
+    const leverSlider = document.getElementById('lever-slider');
+
+    pullBtn.addEventListener('click', () => {
+      state.autoPulling = !state.autoPulling;
+      if (state.autoPulling) {
+        state.shotProgress = 0;
+        state.cremaFill = 0;
+        pullBtn.classList.add('extracting');
+        pullLbl.textContent = 'Extracting 9.0 Bar...';
+      } else {
+        pullBtn.classList.remove('extracting');
+        pullLbl.textContent = 'Pull 9-Bar Espresso Shot';
+        state.leverTarget = 0;
+        leverSlider.value = '0';
+      }
+    });
+
+    leverSlider.addEventListener('input', e => {
+      state.autoPulling = false;
+      pullBtn.classList.remove('extracting');
+      pullLbl.textContent = 'Pull 9-Bar Espresso Shot';
+      state.leverTarget = Number(e.target.value) / 100;
+    });
+
+    document.querySelectorAll('#metal-grid .swatch-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#metal-grid .swatch-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyMetal(btn.dataset.metal);
+      });
+    });
+
+    document.querySelectorAll('#wood-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#wood-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyWood(btn.dataset.wood);
+      });
+    });
+
+    document.getElementById('explode-slider').addEventListener('input', e => {
+      const pct = Number(e.target.value);
+      state.explodeTarget = pct / 100;
+      document.getElementById('explode-readout').textContent = `${pct}%`;
+    });
+
+    document.getElementById('room-mode-btn').addEventListener('click', () => applyRoomMode(!state.daylight));
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) { state.camGoalPos.copy(p.pos); state.camGoalTarget.copy(p.target); state.camLerp = true; }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    const modal = document.getElementById('spec-modal');
+    document.getElementById('spec-open-btn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // Query params (?metal=chrome&mode=daylight&pull=1)
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('metal') && METALS[q.get('metal')]) {
+      document.querySelector(`#metal-grid [data-metal="${q.get('metal')}"]`)?.click();
+    }
+    if (q.get('mode') === 'daylight') applyRoomMode(true);
+    if (q.get('pull') === '1') pullBtn.click();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
+
+      // Automated 7-second authentic lever espresso extraction curve
+      if (state.autoPulling) {
+        state.shotProgress += dt / 6.5;
+        if (state.shotProgress < 0.22) {
+          state.leverTarget = (state.shotProgress / 0.22) * 0.92;
+        } else if (state.shotProgress < 0.82) {
+          state.leverTarget = 0.92;
+          state.cremaFill = Math.min(1, (state.shotProgress - 0.22) / 0.60);
+        } else if (state.shotProgress < 1.0) {
+          state.leverTarget = 0.92 * (1 - (state.shotProgress - 0.82) / 0.18);
+        } else {
+          state.autoPulling = false;
+          state.leverTarget = 0;
+          pullBtn.classList.remove('extracting');
+          pullLbl.textContent = 'Pull Another 9-Bar Shot';
+        }
+        leverSlider.value = String(Math.round(state.leverTarget * 100));
+      }
+
+      state.leverCur += (state.leverTarget - state.leverCur) * Math.min(1, dt * 6.0);
+      // Lever rotates forward down from 0 rad to +1.72 rad (~98 deg)
+      leverPivot.rotation.x = state.leverCur * 1.65;
+      // Piston drives downward inside boiler as lever pulls!
+      pistonRod.position.y = 0.05 - state.leverCur * 0.34;
+      pistonHead.position.y = -0.68 - state.leverCur * 0.26;
+      pistonSeal.position.y = pistonHead.position.y;
+
+      // Calibrated pressure reading (0 -> 9.2 bar) & analog gauge needle sweep
+      const bar = state.leverCur > 0.12 ? Math.min(9.2, (state.leverCur - 0.12) / 0.80 * 9.0) : 0;
+      // Gauge 0 bar = +135 deg (+2.356 rad), 12 bar = -135 deg (-2.356 rad) in Z rotation
+      gaugeNeedlePivot.rotation.z = (Math.PI * 0.75) - (bar / 12.0) * (Math.PI * 1.5);
+
+      const deg = Math.round(state.leverCur * 98);
+      document.getElementById('readout-bar').textContent = `${bar.toFixed(1)} bar`;
+      document.getElementById('lever-readout').textContent = bar > 2.0 ? `${deg}° · ${bar.toFixed(1)} bar` : `${deg}° · Rest`;
+
+      // Golden espresso stream pours cleanly whenever pressure > 3.5 bar and machine isn't exploded
+      const pouring = bar > 3.5 && state.explodeCur < 0.15;
+      streamMesh.visible = pouring;
+      if (pouring) {
+        const pulse = 1 + Math.sin(t * 28) * 0.08;
+        streamMesh.scale.set(pulse, 1, pulse);
+        if (!state.autoPulling) state.cremaFill = Math.min(1, state.cremaFill + dt * 0.28);
+      }
+
+      // Crema level inside cup
+      const cf = Math.max(0.01, state.cremaFill);
+      cremaPool.scale.set(0.75 + cf * 0.25, 1, 0.75 + cf * 0.25);
+      cremaPool.position.y = 0.11 + cf * 0.24;
+      cremaPool.visible = state.cremaFill > 0.02;
+
+      // Subtle warm steam wisps rising once hot crema enters cup
+      steamMat.opacity = state.cremaFill > 0.08 ? Math.min(0.28, state.cremaFill * 0.30) : 0.0;
+      if (steamMat.opacity > 0.01) {
+        const arr = steamGeo.attributes.position.array;
+        for (let i = 0; i < steamN; i++) {
+          arr[i*3+1] += dt * 0.28;
+          arr[i*3] += Math.sin(t * 2 + i) * dt * 0.05;
+          if (arr[i*3+1] > -0.28) {
+            arr[i*3+1] = -1.05;
+            arr[i*3] = (Math.random() - 0.5) * 0.22;
+          }
+        }
+        steamGeo.attributes.position.needsUpdate = true;
+      }
+
+      // Smooth Exploded Grouphead Cutaway
+      state.explodeCur += (state.explodeTarget - state.explodeCur) * Math.min(1, dt * 6.5);
+      for (let i = 0; i < explodeParts.length; i++) {
+        const p = explodeParts[i];
+        p.obj.position.set(
+          p.base.x + p.delta.x * state.explodeCur,
+          p.base.y + p.delta.y * state.explodeCur,
+          p.base.z + p.delta.z * state.explodeCur
+        );
+      }
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.03) state.camLerp = false;
+      }
+
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>

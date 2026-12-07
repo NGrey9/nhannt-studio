@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOSS AUDIO 3D — Reference Class-A Vacuum-Tube Preamp WebGL Showroom</title>
+  <meta name="description" content="Interactive Three.js WebGL 3D Hi-Fi audiophile showroom with real-time glowing KT88 vacuum tubes, foundry-cast bronze & machined aluminum finishes, live volume gain control, and rear I/O terminal inspection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#0A0807; --surf:rgba(18,14,12,0.80); --ink:#FAF3E8; --muted:rgba(250,243,232,0.72);
+      --faint:rgba(250,243,232,0.46); --line:rgba(242,158,76,0.30); --line-soft:rgba(250,243,232,0.12);
+      --amber:#F29E4C; --btn:rgba(255,255,255,0.05); --btn-h:rgba(242,158,76,0.18);
+    }
+    body.day {
+      --bg:#F2EEE8; --surf:rgba(252,250,246,0.88); --ink:#191614; --muted:rgba(25,22,20,0.68);
+      --faint:rgba(25,22,20,0.45); --line:rgba(168,94,32,0.30); --line-soft:rgba(25,22,20,0.12);
+      --amber:#B5621E; --btn:rgba(25,22,20,0.04); --btn-h:rgba(168,94,32,0.14);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;}
+    #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1;cursor:grab;}
+    #c:active{cursor:grabbing;}
+    .top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 30px;pointer-events:none;}
+    .brand{pointer-events:auto;display:flex;align-items:center;gap:12px;}
+    .bm{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;}
+    .bs{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);padding-left:12px;border-left:1px solid var(--line);}
+    .acts{pointer-events:auto;display:flex;gap:8px;}
+    .pill{border:1px solid var(--line);background:var(--surf);backdrop-filter:blur(14px);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s;}
+    .pill:hover{border-color:var(--amber);background:var(--btn-h);}
+    .left{position:fixed;top:88px;left:30px;bottom:28px;width:min(350px,calc(100vw - 44px));z-index:10;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;}
+    .copy{pointer-events:auto;}
+    .kick{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+    .kick::before{content:'';width:18px;height:1px;background:var(--amber);}
+    h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.8vw,50px);font-weight:600;line-height:1.02;margin-bottom:12px;}
+    h1 em{font-style:italic;color:var(--amber);}
+    .lead{font-size:13px;line-height:1.6;color:var(--muted);max-width:330px;}
+    .cams{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap;}
+    .cam{border:1px solid var(--line-soft);background:var(--surf);backdrop-filter:blur(12px);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.07em;text-transform:uppercase;padding:7px 11px;border-radius:8px;cursor:pointer;transition:.2s;}
+    .cam:hover,.cam.on{color:var(--ink);border-color:var(--amber);background:var(--btn-h);}
+    .dock{position:fixed;top:84px;right:30px;width:316px;z-index:10;background:var(--surf);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,0.42);}
+    .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+    .st{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);}
+    .sv{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--btn);padding:3px;border-radius:10px;border:1px solid var(--line-soft);}
+    .sb{border:1px solid transparent;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:7px 4px;border-radius:7px;cursor:pointer;transition:.2s;}
+    .sb.on{background:var(--btn-h);border-color:var(--line);color:var(--ink);}
+    input[type=range]{width:100%;accent-color:var(--amber);cursor:pointer;}
+    .div{height:1px;background:var(--line-soft);}
+    .ftr{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--faint);}
+    .ftr a{color:var(--amber);text-decoration:none;}
+    @media(max-width:960px){.bs,.lead{display:none;}.dock{top:auto;left:12px;right:12px;bottom:12px;width:auto;padding:12px;gap:10px;}.left{top:58px;left:14px;bottom:auto;}}
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <header class="top">
+    <div class="brand">
+      <div class="bm">Voss Reference</div>
+      <div class="bs">Class-A Tube Audio · 3D WebGL Showroom</div>
+    </div>
+    <div class="acts">
+      <button id="themeBtn" class="pill" type="button">☀ Daylight Room</button>
+    </div>
+  </header>
+
+  <aside class="left">
+    <div class="copy">
+      <div class="kick">Model VR-300B · Balanced Reference Preamp</div>
+      <h1><em>Warmth</em> Sculpted<br>in Bronze &amp; Glass</h1>
+      <p class="lead">Inspect the CNC-machined chassis, adjust Class-A tube bias &amp; stepped attenuator gain in real time, and orbit around the rear panel to examine every gold-plated balanced XLR &amp; RCA terminal.</p>
+    </div>
+    <div class="cams">
+      <button class="cam on" data-cam="hero" type="button">Listening Room</button>
+      <button class="cam" data-cam="tubes" type="button">Vacuum Tubes</button>
+      <button class="cam" data-cam="knobs" type="button">Faceplate</button>
+      <button class="cam" data-cam="rear" type="button">Rear XLR / RCA</button>
+    </div>
+  </aside>
+
+  <section class="dock">
+    <div>
+      <div class="sh"><span class="st">Chassis Metallurgy</span><span class="sv" id="matLbl">Foundry Bronze</span></div>
+      <div class="seg" id="matSeg">
+        <button class="sb on" data-m="bronze" type="button">Bronze</button>
+        <button class="sb" data-m="alu" type="button">Silver CNC</button>
+        <button class="sb" data-m="black" type="button">Obsidian</button>
+      </div>
+    </div>
+    <div>
+      <div class="sh"><span class="st">Stepped Attenuator &amp; Tube Bias</span><span class="sv" id="gainLbl">68% · Warm Class-A</span></div>
+      <input id="gainSlider" type="range" min="0" max="100" value="68">
+    </div>
+    <div class="div"></div>
+    <div class="ftr">
+      <span>Three.js AgX · Live PBR &amp; Bloom</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { Reflector } from 'three/jsm/objects/Reflector.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0A0807');
+    scene.fog = new THREE.FogExp2('#0A0807', 0.032);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color('#120E0B');
+    [
+      [[-8, 9, 8], [14, 8], [4.0, 3.2, 2.2]],
+      [[10, 7, -6], [12, 8], [2.4, 2.8, 3.6]],
+      [[0, 12, 0], [16, 16], [2.8, 2.4, 2.0]],
+    ].forEach(([p, s, col]) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(s[0], s[1]), new THREE.MeshBasicMaterial({ color: new THREE.Color(...col), side: THREE.DoubleSide }));
+      m.position.set(...p); m.lookAt(0, 0, 0); envScene.add(m);
+    });
+    scene.environment = pmrem.fromScene(envScene, 0.035).texture;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(3.4, 2.8, 6.8);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055;
+    controls.minDistance = 3.0; controls.maxDistance = 13.0;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.target.set(0, 0.72, 0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.36, 0.55, 1.05);
+    composer.addPass(bloom);
+    composer.addPass(new OutputPass());
+
+    const keyLight = new THREE.SpotLight(0xffe6c4, 46, 28, Math.PI / 3.8, 0.6, 1.3);
+    keyLight.position.set(5, 8, 6); keyLight.castShadow = true; keyLight.shadow.mapSize.set(2048, 2048); scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x9ac2ff, 1.25); rimLight.position.set(-7, 5, -6); scene.add(rimLight);
+    const hemi = new THREE.HemisphereLight(0xf6e6d0, 0x1c140e, 0.52); scene.add(hemi);
+    const tubePoint = new THREE.PointLight(0xff7e26, 8.5, 9, 1.6); tubePoint.position.set(0, 1.85, -0.1); scene.add(tubePoint);
+
+    // Real-Time Walnut & Obsidian Mirror Rack Floor (Reflector)
+    const mirror = new Reflector(new THREE.PlaneGeometry(24, 24), {
+      clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: 0x4a3b30
+    });
+    mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.02; scene.add(mirror);
+    const floorVeil = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshPhysicalMaterial({ color: 0x150f0b, roughness: 0.14, metalness: 0.18, transparent: true, opacity: 0.58 })
+    );
+    floorVeil.rotation.x = -Math.PI / 2; floorVeil.receiveShadow = true; scene.add(floorVeil);
+
+    // Build Reference Class-A Tube Preamp Sculpture
+    const amp = new THREE.Group(); scene.add(amp);
+    const chassisMat = new THREE.MeshPhysicalMaterial({ color: 0x8f6b47, metalness: 0.88, roughness: 0.28, clearcoat: 0.2 });
+    const darkTrimMat = new THREE.MeshStandardMaterial({ color: 0x18171a, metalness: 0.65, roughness: 0.36 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xe6bf6e, metalness: 0.94, roughness: 0.18 });
+    const walnutMat = new THREE.MeshPhysicalMaterial({ color: 0x4a2a19, roughness: 0.36, metalness: 0.05, clearcoat: 0.5 });
+
+    // Isolation Feet
+    for (const fx of [-2.0, 2.0]) for (const fz of [-1.25, 1.25]) {
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.18, 24), brassMat);
+      foot.position.set(fx, 0.09, fz); foot.castShadow = true; amp.add(foot);
+    }
+    // Main Machined Chassis + Walnut Side Cheeks + Top Deck
+    const body = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.92, 3.0), chassisMat);
+    body.position.set(0, 0.64, 0); body.castShadow = true; body.receiveShadow = true; amp.add(body);
+    for (const sx of [-2.42, 2.42]) {
+      const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.96, 3.08), walnutMat);
+      cheek.position.set(sx, 0.64, 0); cheek.castShadow = true; amp.add(cheek);
+    }
+    // Rear Transformer Housing Block (Toroidal Power Supply!)
+    const transBox = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.86, 1.05), darkTrimMat);
+    transBox.position.set(0, 1.50, -0.82); transBox.castShadow = true; amp.add(transBox);
+    const transCap = new THREE.Mesh(new THREE.BoxGeometry(4.14, 0.06, 1.09), brassMat);
+    transCap.position.set(0, 1.94, -0.82); amp.add(transCap);
+
+    // 4 Glass Vacuum Tubes (KT88 / 300B) with Glowing Tungsten Filaments Inside!
+    const tubeGlassMat = new THREE.MeshPhysicalMaterial({ color: 0xfff6e8, roughness: 0.05, metalness: 0.15, clearcoat: 1.0, clearcoatRoughness: 0.04, transparent: true, opacity: 0.26, depthWrite: false });
+    const filaMat = new THREE.MeshStandardMaterial({ color: 0xffaa44, emissive: 0xff6210, emissiveIntensity: 3.4, roughness: 0.3 });
+    for (const tx of [-1.45, -0.50, 0.50, 1.45]) {
+      const tg = new THREE.Group(); tg.position.set(tx, 1.10, 0.42); amp.add(tg);
+      const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.16, 24), brassMat);
+      sock.position.y = 0.08; tg.add(sock);
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.72, 16), darkTrimMat);
+      core.position.y = 0.54; tg.add(core);
+      const filament = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.62, 12), filaMat);
+      filament.position.y = 0.56; tg.add(filament);
+      const tipGlow = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), filaMat);
+      tipGlow.position.y = 0.92; tg.add(tipGlow);
+      const bulb = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.58, 14, 24), tubeGlassMat);
+      bulb.position.y = 0.62; tg.add(bulb);
+    }
+
+    // Front Faceplate: Glowing Analog VU Meter + Knurled Brass Volume & Selector Knobs
+    const vuMat = new THREE.MeshStandardMaterial({ color: 0xffe4b0, emissive: 0xff9f38, emissiveIntensity: 1.45, roughness: 0.3 });
+    const vu = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.44), vuMat);
+    vu.position.set(0, 0.66, 1.528); amp.add(vu);
+    const vuFrame = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.54, 0.04), darkTrimMat);
+    vuFrame.position.set(0, 0.66, 1.495); amp.add(vuFrame);
+    const vuNeedle = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.34, 0.01), new THREE.MeshBasicMaterial({ color: 0x1a120c }));
+    vuNeedle.position.set(0, 0.58, 1.536); amp.add(vuNeedle);
+
+    const volKnob = new THREE.Group(); volKnob.position.set(1.42, 0.64, 1.56); amp.add(volKnob);
+    const kCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.24, 36), brassMat);
+    kCyl.rotation.x = Math.PI / 2; volKnob.add(kCyl);
+    const kDot = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.14, 0.04), darkTrimMat);
+    kDot.position.set(0, 0.20, 0.12); volKnob.add(kDot);
+    const selKnob = volKnob.clone(); selKnob.position.set(-1.42, 0.64, 1.56); amp.add(selKnob);
+
+    // Rear Panel: Balanced Gold-Plated XLR & RCA Audio Terminals!
+    for (let i = 0; i < 6; i++) {
+      const rx = -1.65 + i * 0.66;
+      const jack = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.12, 18), brassMat);
+      jack.rotation.x = Math.PI / 2; jack.position.set(rx, 0.64, -1.55); amp.add(jack);
+      const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.13, 14), darkTrimMat);
+      hole.rotation.x = Math.PI / 2; hole.position.set(rx, 0.64, -1.56); amp.add(hole);
+    }
+
+    // Controls
+    const MATS = {
+      bronze: { lbl: 'Foundry Bronze', col: 0x8f6b47, rough: 0.28 },
+      alu:    { lbl: 'Machined Silver CNC', col: 0xd6dae2, rough: 0.22 },
+      black:  { lbl: 'Anodized Obsidian', col: 0x20232a, rough: 0.30 },
+    };
+    document.querySelectorAll('#matSeg .sb').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#matSeg .sb').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      const m = MATS[b.dataset.m]; chassisMat.color.setHex(m.col); chassisMat.roughness = m.rough;
+      document.getElementById('matLbl').textContent = m.lbl;
+    }));
+    const gs = document.getElementById('gainSlider');
+    let gain = 0.68;
+    gs.addEventListener('input', () => {
+      gain = (+gs.value) / 100;
+      filaMat.emissiveIntensity = 0.8 + gain * 4.2;
+      tubePoint.intensity = 2.0 + gain * 11.0;
+      volKnob.rotation.z = -gain * 4.2 + 1.8;
+      document.getElementById('gainLbl').textContent = `${gs.value}% · ${gain > 0.5 ? 'Warm Class-A' : 'Standby Bias'}`;
+    });
+
+    let camGoal = null, tgtGoal = new THREE.Vector3(0, 0.72, 0);
+    const CAMS = {
+      hero:  [new THREE.Vector3(3.4, 2.8, 6.8), new THREE.Vector3(0, 0.72, 0)],
+      tubes: [new THREE.Vector3(1.8, 2.5, 3.6), new THREE.Vector3(0, 1.55, 0.3)],
+      knobs: [new THREE.Vector3(0.2, 1.15, 5.2), new THREE.Vector3(0, 0.68, 1.2)],
+      rear:  [new THREE.Vector3(-2.4, 2.2, -5.8), new THREE.Vector3(0, 0.8, -1.2)],
+    };
+    document.querySelectorAll('.cam').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.cam').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      camGoal = CAMS[b.dataset.cam][0].clone(); tgtGoal = CAMS[b.dataset.cam][1].clone();
+    }));
+    controls.addEventListener('start', () => { camGoal = null; });
+
+    let day = false;
+    document.getElementById('themeBtn').addEventListener('click', e => {
+      day = !day; document.body.classList.toggle('day', day);
+      scene.background.set(day ? '#F2EEE8' : '#0A0807'); scene.fog.color.set(day ? '#F2EEE8' : '#0A0807');
+      floorVeil.material.color.set(day ? '#D8CFC2' : '#150F0B'); floorVeil.material.opacity = day ? 0.44 : 0.58;
+      e.target.textContent = day ? '☾ Listening Night' : '☀ Daylight Room';
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clk = new THREE.Clock();
+    (function loop() {
+      requestAnimationFrame(loop);
+      const t = clk.getElapsedTime();
+      vuNeedle.rotation.z = -0.35 + gain * 0.65 + Math.sin(t * 7.2) * (0.04 + gain * 0.14) + Math.cos(t * 13.5) * 0.04;
+      if (camGoal) {
+        camera.position.lerp(camGoal, 0.07); controls.target.lerp(tgtGoal, 0.07);
+        if (camera.position.distanceTo(camGoal) < 0.04) camGoal = null;
+      }
+      controls.update(); composer.render();
+    })();
+  </script>
+</body>
+</html>
