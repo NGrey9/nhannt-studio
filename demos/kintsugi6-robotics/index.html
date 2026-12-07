@@ -739,6 +739,34 @@
     trayVelvet.position.y = 0.03;
     trayGroup.add(trayVelvet);
 
+    // Meshy AI Master Reference Digital-Twin Calibration Plinth (rear-right optical bench)
+    const meshyPlinth = new THREE.Group();
+    meshyPlinth.position.set(2.85, 0.0, -1.12);
+    labGroup.add(meshyPlinth);
+    const mpBase = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.62, 0.12, 40), darkFrameMat);
+    mpBase.position.y = 0.06; meshyPlinth.add(mpBase);
+    const mpBrass = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.015, 10, 48), brassGearMat);
+    mpBrass.rotation.x = Math.PI / 2; mpBrass.position.y = 0.125; meshyPlinth.add(mpBrass);
+    const mpHalo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.52, 0.008, 8, 48),
+      new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.72 })
+    );
+    mpHalo.rotation.x = Math.PI / 2; mpHalo.position.y = 0.86; meshyPlinth.add(mpHalo);
+    const meshyRefPivot = new THREE.Group();
+    meshyRefPivot.position.y = 0.12;
+    meshyPlinth.add(meshyRefPivot);
+    new GLTFLoader().load('./assets/meshy_celadon_vase.glb', gltf => {
+      const m = gltf.scene;
+      const box = new THREE.Box3().setFromObject(m);
+      const sz = box.getSize(new THREE.Vector3());
+      const sc = 1.52 / Math.max(sz.x, sz.y, sz.z, 0.001);
+      m.scale.setScalar(sc);
+      box.setFromObject(m);
+      const ctr = box.getCenter(new THREE.Vector3());
+      m.position.set(-ctr.x, -box.min.y, -ctr.z);
+      meshyRefPivot.add(m);
+    }, undefined, () => {});
+
     // =========================================================================
     // HERITAGE CELADON VASE + 4 REMOVABLE FRACTURE SHARDS + 24K KINTSUGI SEAMS
     // =========================================================================
@@ -1558,6 +1586,8 @@
 
       bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
       laserFanMat.uniforms.uTime.value = t;
+      meshyRefPivot.rotation.y += dt * 0.32;
+      mpHalo.position.y = 0.75 + Math.sin(t * 1.4) * 0.45;
 
       // Advance autonomous restoration state machine
       updateAutonomousCycle(dt);

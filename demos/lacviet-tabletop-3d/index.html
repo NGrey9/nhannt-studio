@@ -732,19 +732,44 @@
       hpGroup.name = 'hp-pips';
       root.add(hpGroup);
 
-      // Optional Meshy AI GLB Hot-Swap Hook (zero 404 console noise when not configured)
+      // Authentic Meshy AI Sculpted Sovereign 32mm Miniature (.glb cached & faction-patinated!)
+      window.__MESHY_ASSETS__ = window.__MESHY_ASSETS__ || {
+        sovereign: './assets/meshy_lacviet_sovereign.glb',
+      };
       if (window.__MESHY_ASSETS__ && window.__MESHY_ASSETS__[role]) {
-        new GLTFLoader().load(window.__MESHY_ASSETS__[role], gltf => {
-          const m = gltf.scene;
+        const mountMeshy = (srcScene) => {
+          const m = srcScene.clone(true);
           const b = new THREE.Box3().setFromObject(m);
           const sz = b.getSize(new THREE.Vector3());
-          m.scale.setScalar(1.15 / Math.max(sz.x, sz.y, sz.z, 0.001));
+          m.scale.setScalar(1.62 / Math.max(sz.x, sz.y, sz.z, 0.001));
           b.setFromObject(m);
           const ctr = b.getCenter(new THREE.Vector3());
-          m.position.set(-ctr.x, 0.14 - b.min.y, -ctr.z);
+          m.position.set(-ctr.x, 0.02 - b.min.y, -ctr.z);
+          m.traverse(o => {
+            if (!o.isMesh) return;
+            o.castShadow = true; o.receiveShadow = true;
+            o.userData = { type: 'unit', unitId: root.userData.unitId };
+            if (faction === 'jade' && o.material) {
+              o.material = o.material.clone();
+              o.material.color = new THREE.Color(0x52e0b4);
+              o.material.emissive = new THREE.Color(0x0b3326);
+              o.material.emissiveIntensity = 0.25;
+            }
+          });
           fig.visible = false;
+          ped.visible = false;
           root.add(m);
-        }, undefined, () => {});
+        };
+        if (!window.__MESHY_GLB_CACHE__) window.__MESHY_GLB_CACHE__ = {};
+        const url = window.__MESHY_ASSETS__[role];
+        if (window.__MESHY_GLB_CACHE__[url] instanceof Promise) {
+          window.__MESHY_GLB_CACHE__[url].then(mountMeshy).catch(() => {});
+        } else {
+          window.__MESHY_GLB_CACHE__[url] = new Promise((resolve, reject) => {
+            new GLTFLoader().load(url, g => resolve(g.scene), undefined, reject);
+          });
+          window.__MESHY_GLB_CACHE__[url].then(mountMeshy).catch(() => {});
+        }
       }
       return root;
     }
@@ -998,6 +1023,7 @@
       ];
       roster.forEach((cfg, idx) => {
         const mesh = buildSculptedMiniature(cfg.role, cfg.faction);
+        mesh.userData.unitId = idx;
         const pos = axialToWorld(cfg.q, cfg.r).setY(0.60);
         mesh.position.copy(pos);
         mesh.rotation.y = cfg.faction === 'bronze' ? Math.PI : 0;
@@ -1115,7 +1141,8 @@
       mini:    () => {
         const u = game.selected || game.units[0];
         const p = u.mesh.position;
-        return { pos: new THREE.Vector3(p.x + 1.8, p.y + 1.45, p.z + 2.3), tgt: new THREE.Vector3(p.x, p.y + 0.65, p.z) };
+        const dir = u.faction === 'bronze' ? -1 : 1;
+        return { pos: new THREE.Vector3(p.x + 1.45, p.y + 1.35, p.z + dir * 2.15), tgt: new THREE.Vector3(p.x, p.y + 0.72, p.z) };
       },
     };
 

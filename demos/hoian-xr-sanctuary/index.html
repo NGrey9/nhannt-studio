@@ -732,20 +732,28 @@
       bridgeGroup.add(finial);
     }
 
-    // 3) Sculpted Heritage Guardian Plinths (Carved Bronze Incense Censers; hot-swappable with Meshy AI .glb!)
+    // 3) Sculpted Heritage Guardian Plinths — Authentic Meshy AI Linh Khuyển Temple Guardians!
+    window.__MESHY_ASSETS__ = window.__MESHY_ASSETS__ || {
+      guardianLeft: './assets/meshy_hoian_guardian.glb',
+      guardianRight: './assets/meshy_hoian_guardian.glb',
+    };
     const relicPlinths = [];
     for (const side of [-1, 1]) {
       const pGroup = new THREE.Group();
-      pGroup.position.set(side * 6.3, 1.4, 0.45);
+      pGroup.position.set(side * 5.85, 1.4, 1.35);
+      pGroup.rotation.y = side < 0 ? 0.36 : -0.36;
       worldGroup.add(pGroup);
-      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.96, 0.92), stoneMat);
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.96, 1.02), stoneMat);
       ped.position.y = 0.48; pGroup.add(ped);
-      const pedCap = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.12, 1.04), goldTrimMat);
+      const pedCap = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.12, 1.14), goldTrimMat);
       pedCap.position.y = 0.98; pGroup.add(pedCap);
+      const plinthGlow = new THREE.PointLight(0xffcb82, 8.5, 6.5, 1.6);
+      plinthGlow.position.set(-side * 0.35, 1.95, 0.75);
+      pGroup.add(plinthGlow);
 
       const proceduralGuardian = new THREE.Group();
       proceduralGuardian.name = 'procedural-guardian';
-      // Tiered bronze Vietnamese temple incense censer & lotus finial
+      // Tiered bronze Vietnamese temple incense censer fallback before GLB arrives
       const censerPts = [
         new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.28, 0.02), new THREE.Vector2(0.18, 0.14),
         new THREE.Vector2(0.32, 0.34), new THREE.Vector2(0.28, 0.46), new THREE.Vector2(0.22, 0.50),
@@ -760,25 +768,24 @@
       relicPlinths.push({ group: pGroup, fallback: proceduralGuardian, key: side < 0 ? 'guardianLeft' : 'guardianRight' });
     }
 
-    // Optional Meshy AI GLB Hot-Swap Hook (zero 404 console errors until window.__MESHY_ASSETS__ is provided)
+    // Load Authentic Meshy AI Sculpted Linh Khuyển Temple Guardians onto both bridgehead plinths
     if (window.__MESHY_ASSETS__) {
       const gltfLoader = new GLTFLoader();
-      relicPlinths.forEach(slot => {
-        const url = window.__MESHY_ASSETS__[slot.key];
-        if (!url) return;
-        gltfLoader.load(url, gltf => {
-          const model = gltf.scene;
+      gltfLoader.load(window.__MESHY_ASSETS__.guardianLeft, gltf => {
+        const src = gltf.scene;
+        relicPlinths.forEach(slot => {
+          const model = src.clone(true);
           const box = new THREE.Box3().setFromObject(model);
           const sz = box.getSize(new THREE.Vector3());
-          const scale = 1.05 / Math.max(sz.x, sz.y, sz.z, 0.001);
+          const scale = 1.52 / Math.max(sz.x, sz.y, sz.z, 0.001);
           model.scale.setScalar(scale);
           box.setFromObject(model);
           const ctr = box.getCenter(new THREE.Vector3());
           model.position.set(-ctr.x, 1.04 - box.min.y, -ctr.z);
           slot.fallback.visible = false;
           slot.group.add(model);
-        }, undefined, () => {});
-      });
+        });
+      }, undefined, () => {});
     }
 
     // 4) Authentic Sculpted Solid Wooden Vietnamese Sampan River Boat (left foreground)
