@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶筒 CHAZUTSU ATELIER — Interactive 3D Kyoto Tea Caddy &amp; 10-Year Patina Studio</title>
+  <meta name="description" content="Bespoke Three.js r170 interactive 3D experience for handcrafted Kyoto metal tea caddies — scrub a real-time Day 1 to Year 10 Patina Aging slider, trigger slow airtight gravity lid-drop physics, switch Copper / Brass / Tin metals, and explore the double-wall inner tea chamber.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #14110F;
+      --surface: rgba(23, 19, 16, 0.78);
+      --surface-solid: #1B1613;
+      --ink: #F4EEE5;
+      --muted: rgba(244, 238, 229, 0.68);
+      --faint: rgba(244, 238, 229, 0.44);
+      --line: rgba(204, 138, 86, 0.25);
+      --line-soft: rgba(244, 238, 229, 0.12);
+      --accent: #CE8952;
+      --matcha: #6E8B5B;
+      --btn-bg: rgba(255, 248, 238, 0.05);
+      --btn-hover: rgba(206, 137, 82, 0.16);
+      --scrim: linear-gradient(90deg, rgba(16,13,11,0.85) 0%, rgba(16,13,11,0.34) 36%, rgba(16,13,11,0) 64%);
+    }
+
+    body.shoji {
+      --bg: #F0ECE3;
+      --surface: rgba(249, 246, 239, 0.85);
+      --surface-solid: #F6F2EA;
+      --ink: #1C1815;
+      --muted: rgba(28, 24, 21, 0.68);
+      --faint: rgba(28, 24, 21, 0.48);
+      --line: rgba(148, 92, 48, 0.28);
+      --line-soft: rgba(28, 24, 21, 0.12);
+      --accent: #9A5B2C;
+      --matcha: #4E6B3E;
+      --btn-bg: rgba(28, 24, 21, 0.05);
+      --btn-hover: rgba(154, 91, 44, 0.13);
+      --scrim: linear-gradient(90deg, rgba(240,236,227,0.88) 0%, rgba(240,236,227,0.34) 35%, rgba(240,236,227,0) 62%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    #stage-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--scrim); transition: background 0.55s ease;
+    }
+
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 32px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: center; gap: 13px; }
+    .seal {
+      width: 30px; height: 30px; border-radius: 5px;
+      border: 1.5px solid var(--accent); color: var(--accent);
+      font-family: 'Noto Serif JP', serif; font-size: 14px; font-weight: 600;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .brand-jp {
+      font-family: 'Noto Serif JP', serif; font-size: 11.5px; letter-spacing: 0.18em;
+      color: var(--accent); padding-left: 12px; border-left: 1px solid var(--line);
+    }
+
+    .top-actions { pointer-events: auto; display: flex; align-items: center; gap: 10px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(14px); color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .pill-btn.primary { background: var(--accent); color: #16120E; border-color: var(--accent); font-weight: 600; }
+    body.shoji .pill-btn.primary { color: #FAF6EE; }
+
+    /* Left Rail */
+    .left-rail {
+      position: fixed; top: 88px; left: 32px; bottom: 28px;
+      width: min(362px, calc(100vw - 48px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .kicker-jp { font-family: 'Noto Serif JP', serif; letter-spacing: 0.12em; }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 3.7vw, 50px); font-weight: 500; line-height: 1.04; margin-bottom: 12px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { font-size: 13.5px; line-height: 1.62; color: var(--muted); max-width: 332px; }
+
+    .spec-grid {
+      margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 344px;
+    }
+    .spec-cell {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 10px;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 3px;
+    }
+    .spec-val { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; color: var(--ink); }
+
+    .cam-presets { pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active { color: var(--ink); border-color: var(--accent); background: var(--btn-hover); }
+
+    /* Right Config Dock */
+    .config-dock {
+      position: fixed; top: 84px; right: 32px; width: 322px; max-height: calc(100vh - 112px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 18px;
+      padding: 19px; display: flex; flex-direction: column; gap: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+    }
+    body.shoji .config-dock { box-shadow: 0 20px 50px rgba(45, 34, 20, 0.12); }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+    .section-title { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .section-val { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); }
+
+    .gravity-btn {
+      width: 100%; appearance: none; border: 1px solid var(--accent);
+      background: linear-gradient(135deg, rgba(206,137,82,0.26), rgba(110,139,91,0.12));
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase;
+      padding: 12px 14px; border-radius: 11px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.22s ease;
+    }
+    .gravity-btn:hover { background: var(--accent); color: #16120E; }
+    .gravity-btn.gliding { background: var(--matcha); border-color: var(--matcha); color: #FAF6EE; }
+
+    .seg-group {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--btn-bg); padding: 4px; border-radius: 11px; border: 1px solid var(--line-soft);
+    }
+    .seg-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 500; padding: 7px 6px; border-radius: 8px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; transition: all 0.2s ease;
+    }
+    .seg-btn .jp-mini { font-family: 'Noto Serif JP', serif; font-size: 11px; opacity: 0.85; }
+    .seg-btn.active { background: var(--btn-hover); border-color: var(--line); color: var(--ink); }
+
+    .patina-stops {
+      display: flex; justify-content: space-between; margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--faint);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+      border-radius: 99px; background: var(--line-soft); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--surface-solid); box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--faint); white-space: nowrap;
+    }
+    .dock-footer a { color: var(--accent); text-decoration: none; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40; background: rgba(10, 8, 7, 0.72);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(490px, 100%); background: var(--surface-solid); border: 1px solid var(--line);
+      border-radius: 18px; padding: 26px; color: var(--ink);
+    }
+    .modal-card h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12.5px; }
+    .spec-table td { padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+    .spec-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+    .spec-table td:last-child { text-align: right; font-weight: 500; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 12px 14px; gap: 8px; }
+      .brand-jp { display: none; }
+      .brand-mark { font-size: 15px; letter-spacing: 0.1em; }
+      .pill-btn { padding: 6px 10px; font-size: 9px; }
+      .left-rail { top: 58px; left: 14px; bottom: auto; width: calc(100vw - 28px); }
+      .kicker, .lead, .spec-grid { display: none; }
+      h1 { font-size: 26px; margin-bottom: 8px; }
+      .cam-presets { flex-wrap: wrap; gap: 5px; }
+      .cam-btn { font-size: 8.5px; padding: 5px 8px; }
+      .config-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 37vh; padding: 14px; gap: 11px; }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .seal { width: 24px; height: 24px; font-size: 12px; }
+      .brand-mark { font-size: 13.5px; }
+      .top-actions { gap: 6px; }
+      .pill-btn { padding: 6px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal">茶</div>
+      <div class="brand-mark">Chazutsu Atelier</div>
+      <div class="brand-jp">京都 手作り茶筒 · 経年変化 3D体験</div>
+    </div>
+    <div class="top-actions">
+      <button id="room-mode-btn" class="pill-btn" type="button">
+        <span id="room-mode-dot">墨</span> <span id="room-mode-label">Tea Room<span class="hide-sm"> Dusk</span></span>
+      </button>
+      <button id="spec-open-btn" class="pill-btn primary" type="button"><span class="hide-sm">Craft </span>Spec<span class="hide-sm"> Sheet</span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker"><span class="kicker-jp">経年変化と自重降下</span> &middot; Kyoto Hand-Soldered Craft</div>
+      <h1>200g <em>Patina</em><br>Metal Tea Caddy</h1>
+      <p class="lead">
+        Experience how bare Kyoto copper, brass, and tin mature across ten years of daily hand touch — and watch the airtight double-wall outer lid glide shut by pure gravity when its hairline seam aligns.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <span class="spec-label">Patina Age</span>
+          <span class="spec-val" id="readout-age">Year 3.0</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Seal Status</span>
+          <span class="spec-val" id="readout-seal">Airtight</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Capacity</span>
+          <span class="spec-val">200 g Sencha</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="hero" type="button">3/4 Tea Room</button>
+      <button class="cam-btn" data-cam="seam" type="button">Hairline Seam</button>
+      <button class="cam-btn" data-cam="tea" type="button">Uji Chamber</button>
+      <button class="cam-btn" data-cam="scoop" type="button">Chasaji Scoop</button>
+    </div>
+  </aside>
+
+  <section class="config-dock" aria-label="Kyoto Tea Caddy 3D Configurator">
+    <div>
+      <button id="gravity-drop-btn" class="gravity-btn" type="button">
+        <span>&#8595;</span> <span id="gravity-btn-label">Test Gravity Lid-Drop (自重降下)</span>
+      </button>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Patina Age (経年)</span>
+        <span class="section-val" id="patina-readout">Yr 3.0 · Amber</span>
+      </div>
+      <input id="patina-slider" type="range" min="0" max="100" value="30" aria-label="Patina age from Day 1 to Year 10">
+      <div class="patina-stops">
+        <span>Day 1 Raw</span><span>Year 3</span><span>Year 6</span><span>Year 10 Deep</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Bare Metal Craft</span>
+        <span class="section-val" id="metal-readout">Copper (銅)</span>
+      </div>
+      <div class="seg-group" id="metal-group">
+        <button class="seg-btn active" data-metal="copper" type="button"><span class="jp-mini">銅</span>Copper</button>
+        <button class="seg-btn" data-metal="brass" type="button"><span class="jp-mini">真鍮</span>Brass</button>
+        <button class="seg-btn" data-metal="tin" type="button"><span class="jp-mini">錻力</span>Tin</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Exploded Double-Wall Chamber</span>
+        <span class="section-val" id="explode-readout">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="Exploded tea caddy inner chamber">
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Three.js r170 · Living Patina</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">By NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <!-- Spec Sheet Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+    <div class="modal-card">
+      <h2 id="spec-title">Kyoto Chazutsu Craft Specification</h2>
+      <p class="modal-sub">Interactive 3D living-patina experience designed for heritage Japanese metalcraft &amp; tea houses.</p>
+      <table class="spec-table">
+        <tr><td>Vessel Model</td><td>Long 200 g Double-Wall Airtight Tea Caddy</td></tr>
+        <tr><td>Selected Metal</td><td id="m-metal">Bare Hand-Soldered Copper (銅)</td></tr>
+        <tr><td>Patina Simulation</td><td id="m-patina">Year 3.0 — Warm Amber Hand-Touch Luster</td></tr>
+        <tr><td>Closure Engineering</td><td>Air-Cushion Gravity Drop · Hand-Matched Hairline Seam</td></tr>
+        <tr><td>Included Accessory</td><td>Hand-Hammered Matching Chasaji Tea Scoop (茶さじ)</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button id="spec-close-btn" class="pill-btn" type="button">Close</button>
+        <a class="pill-btn primary" href="mailto:nguyennhanqng123@gmail.com?subject=Bespoke%203D%20Kyoto%20Craft%20Patina%20Studio">Commission 3D Studio</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // PROCEDURAL LIVING PATINA TEXTURE + KYOTO CEDAR TRAY + SENCHA TEA BED
+    // =========================================================================
+    function createPatinaMaps() {
+      // Micro hand-burnish & subtle hand-grip patina variation map (grayscale mask)
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+
+      // Base neutral tone + horizontal lathe-spun micro brushing
+      ctx.fillStyle = '#D4D4D4'; ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y++) {
+        const v = 204 + Math.floor(Math.sin(y * 1.9) * 10 + ((y * 11) % 12));
+        ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(0, y, 512, 1);
+      }
+
+      // Organic hand-touch patina clouds concentrated near middle grip zone (y=180..360)
+      for (let i = 0; i < 65; i++) {
+        const x = ((Math.sin(i * 17.7) * 43758.5) % 1 + 1) % 1 * 512;
+        const y = 110 + ((Math.cos(i * 31.3) * 43758.5) % 1 + 1) % 1 * 300;
+        const r = 28 + (i % 6) * 14;
+        const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+        g.addColorStop(0, i % 2 === 0 ? 'rgba(130,118,108,0.22)' : 'rgba(245,240,235,0.16)');
+        g.addColorStop(1, 'rgba(180,180,180,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Signature Kaikado vertical hand-soldered hairline seam (at u = 0.5)
+      ctx.fillStyle = 'rgba(40, 32, 26, 0.52)';
+      ctx.fillRect(255, 0, 2, 512);
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.35)';
+      ctx.fillRect(257, 0, 1, 512);
+
+      const map = new THREE.CanvasTexture(c);
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      return map;
+    }
+
+    function createCedarTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#33261D'; ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 150; i++) {
+        const y = (i / 150) * 512;
+        ctx.beginPath(); ctx.moveTo(0, y);
+        for (let x = 0; x <= 512; x += 24) ctx.lineTo(x, y + Math.sin(x * 0.014 + i * 0.4) * 5);
+        ctx.strokeStyle = '#1B130E'; ctx.globalAlpha = 0.44; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function createSenchaTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#25381F'; ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 2400; i++) {
+        const x = ((Math.sin(i * 23.1) * 10000) % 1 + 1) % 1 * 512;
+        const y = ((Math.cos(i * 47.9) * 10000) % 1 + 1) % 1 * 512;
+        const ang = (i * 1.7) % Math.PI;
+        const len = 8 + (i % 10);
+        const greens = ['#3C5B2D', '#2D4722', '#4D6E3A', '#1E3018', '#5C7E46'];
+        ctx.strokeStyle = greens[i % greens.length];
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // SCENE, RENDERER, PMREM & LIGHTING
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const bgCur = new THREE.Color('#14110F');
+    const bgGoal = new THREE.Color('#14110F');
+    scene.background = bgCur;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.035).texture;
+    scene.environmentIntensity = 1.15;
+    roomEnv.dispose(); pmrem.dispose();
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(1.15, 1.85, isMob ? 10.2 : 7.55);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055; controls.enablePan = false;
+    controls.minDistance = 2.5; controls.maxDistance = 13.0;
+    controls.target.set(0.05, 0.18, 0.0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.12, 0.45, 0.94);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    const domeUniforms = {
+      uTop: { value: new THREE.Color('#211A15') },
+      uMid: { value: new THREE.Color('#14110F') },
+      uBot: { value: new THREE.Color('#0B0908') },
+    };
+    scene.add(new THREE.Mesh(
+      new THREE.SphereGeometry(28, 32, 20),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, uniforms: domeUniforms,
+        vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `varying vec3 vP; uniform vec3 uTop,uMid,uBot; void main(){ float y=vP.y; vec3 c=y>0.0?mix(uMid,uTop,smoothstep(0.0,0.85,y)):mix(uMid,uBot,smoothstep(0.0,0.85,-y)); gl_FragColor=vec4(c,1.0); }`,
+      })
+    ));
+
+    const hemiLight = new THREE.HemisphereLight(0xfef2e0, 0x1c1510, 0.54); scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.25); keyLight.position.set(4.5, 5.2, 5.2); scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xe5b182, 1.50); rimLight.position.set(-5.0, 2.6, -4.2); scene.add(rimLight);
+    const softFill = new THREE.PointLight(0xd9935a, 3.6, 12, 1.7); softFill.position.set(-2.0, 0.2, 3.4); scene.add(softFill);
+
+    // =========================================================================
+    // LIVING PATINA METALS (DAY 1 MIRROR -> YEAR 10 DEEP KYOTO PATINA)
+    // =========================================================================
+    const patinaTex = createPatinaMaps();
+
+    const METAL_CURVES = {
+      copper: {
+        label: 'Copper (銅)',
+        full: 'Bare Hand-Soldered Copper (銅)',
+        rawColor: new THREE.Color('#E89A6C'),
+        midColor: new THREE.Color('#B56333'),
+        agedColor: new THREE.Color('#4B2214'),
+        rawRough: 0.14, agedRough: 0.36,
+        rawMetal: 0.96, agedMetal: 0.80,
+      },
+      brass: {
+        label: 'Brass (真鍮)',
+        full: 'Bare Hand-Soldered Brass (真鍮)',
+        rawColor: new THREE.Color('#ECCB7E'),
+        midColor: new THREE.Color('#BC9448'),
+        agedColor: new THREE.Color('#5A431E'),
+        rawRough: 0.15, agedRough: 0.38,
+        rawMetal: 0.96, agedMetal: 0.78,
+      },
+      tin: {
+        label: 'Tin (錻力)',
+        full: 'Traditional Buriki Tinplate (錻力)',
+        rawColor: new THREE.Color('#E3E6EA'),
+        midColor: new THREE.Color('#B2B6BC'),
+        agedColor: new THREE.Color('#666B72'),
+        rawRough: 0.16, agedRough: 0.42,
+        rawMetal: 0.94, agedMetal: 0.72,
+      },
+    };
+
+    const vesselMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#B56333'),
+      map: patinaTex,
+      bumpMap: patinaTex,
+      bumpScale: 0.004,
+      metalness: 0.90,
+      roughness: 0.22,
+      clearcoat: 0.18,
+      clearcoatRoughness: 0.26,
+    });
+
+    const innerTinMat = new THREE.MeshStandardMaterial({
+      color: 0xd9dde2, metalness: 0.93, roughness: 0.22,
+    });
+    const knobBrassMat = new THREE.MeshStandardMaterial({
+      color: 0xd8b26a, metalness: 0.94, roughness: 0.20,
+    });
+    const senchaMat = new THREE.MeshStandardMaterial({
+      map: createSenchaTexture(), roughness: 0.92, metalness: 0.0,
+    });
+    const trayMat = new THREE.MeshStandardMaterial({
+      map: createCedarTexture(), color: 0x624d3d, roughness: 0.62, metalness: 0.04,
+    });
+
+    // =========================================================================
+    // PROCEDURAL KYOTO CHAZUTSU TEA CADDY + INNER LID + SENCHA + CHASAJI SCOOP
+    // =========================================================================
+    const stageGroup = new THREE.Group();
+    scene.add(stageGroup);
+
+    const explodeParts = [];
+    function regExplode(obj, dx, dy, dz) {
+      explodeParts.push({ obj, base: obj.position.clone(), delta: new THREE.Vector3(dx, dy, dz) });
+    }
+
+    // 1) Minimalist Kyoto Yakisugi Cedar Tea Tray (grounded base at y = -1.38)
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0.10, -1.36, 0);
+    stageGroup.add(trayGroup);
+
+    const trayBase = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 2.35), trayMat);
+    trayGroup.add(trayBase);
+    // Raised bevel tray rims
+    const rimF = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.10, 0.08), trayMat); rimF.position.set(0, 0.08, 1.14); trayGroup.add(rimF);
+    const rimB = rimF.clone(); rimB.position.z = -1.14; trayGroup.add(rimB);
+    const rimL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.10, 2.35), trayMat); rimL.position.set(-2.06, 0.08, 0); trayGroup.add(rimL);
+    const rimR = rimL.clone(); rimR.position.x = 2.06; trayGroup.add(rimR);
+
+    // 2) Chazutsu Caddy Assembly (centered slightly left of scoop at x = -0.35)
+    const caddyGroup = new THREE.Group();
+    caddyGroup.position.set(-0.32, -1.28, 0);
+    stageGroup.add(caddyGroup);
+
+    // Lower Outer Vessel Body (Height 1.80, Radius 0.72, stepped neck sleeve inside!)
+    const lowerBody = new THREE.Group();
+    caddyGroup.add(lowerBody);
+
+    // Outer base cylinder (visible below lid seam at y = 0..1.05)
+    const outerLower = new THREE.Mesh(new THREE.CylinderGeometry(0.73, 0.73, 1.05, 64, 1, false), vesselMat);
+    outerLower.position.y = 0.525;
+    // Rotate so vertical soldered hairline seam faces camera cleanly (+Z!)
+    outerLower.rotation.y = Math.PI;
+    lowerBody.add(outerLower);
+
+    // Subtle rolled base bead ring
+    const baseBead = new THREE.Mesh(new THREE.TorusGeometry(0.725, 0.022, 14, 64), vesselMat);
+    baseBead.rotation.x = Math.PI / 2; baseBead.position.y = 0.022; lowerBody.add(baseBead);
+
+    // Precision Inner Neck Cylinder (Radius 0.706, extends up to y = 2.12 — the airtight sleeve!)
+    const innerSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.706, 0.706, 1.12, 64, 1, true), vesselMat);
+    innerSleeve.position.y = 1.56;
+    innerSleeve.rotation.y = Math.PI;
+    lowerBody.add(innerSleeve);
+
+    // Inner bright tin-lined cylinder wall + aromatic Uji Sencha loose tea chamber!
+    const innerWall = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.05, 48, 1, true), innerTinMat);
+    innerWall.position.y = 1.54;
+    innerWall.material = innerTinMat.clone(); innerWall.material.side = THREE.BackSide;
+    lowerBody.add(innerWall);
+
+    const teaBed = new THREE.Mesh(new THREE.CylinderGeometry(0.675, 0.675, 0.06, 48), senchaMat);
+    teaBed.position.y = 1.72;
+    lowerBody.add(teaBed);
+
+    // 3) Inner Moisture-Seal Lid (中蓋 — Nakabuta with turned solid brass center knob!)
+    const innerLidGroup = new THREE.Group();
+    innerLidGroup.position.y = 2.08;
+    caddyGroup.add(innerLidGroup);
+
+    const innerLidDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.695, 0.695, 0.07, 56), innerTinMat);
+    innerLidGroup.add(innerLidDisc);
+    const innerLidRim = new THREE.Mesh(new THREE.TorusGeometry(0.685, 0.022, 12, 56), innerTinMat);
+    innerLidRim.rotation.x = Math.PI / 2; innerLidRim.position.y = 0.035; innerLidGroup.add(innerLidRim);
+
+    const knobPts = [
+      new THREE.Vector2(0.0, 0.03), new THREE.Vector2(0.06, 0.04), new THREE.Vector2(0.045, 0.09),
+      new THREE.Vector2(0.11, 0.14), new THREE.Vector2(0.12, 0.19), new THREE.Vector2(0.05, 0.23), new THREE.Vector2(0.0, 0.235)
+    ];
+    const brassKnob = new THREE.Mesh(new THREE.LatheGeometry(knobPts, 32), knobBrassMat);
+    innerLidGroup.add(brassKnob);
+    regExplode(innerLidGroup, 0.72, 0.48, 0.15);
+
+    // 4) Iconic Precision-Fitted Outer Sliding Lid (slides smoothly under Gravity Lid-Drop OR Exploded View!)
+    const outerLidGroup = new THREE.Group();
+    outerLidGroup.position.y = 1.055; // resting closed flush against lower body seam!
+    caddyGroup.add(outerLidGroup);
+
+    const lidSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.731, 0.731, 1.32, 64, 1, true), vesselMat);
+    lidSkirt.position.y = 0.66;
+    lidSkirt.rotation.y = Math.PI; // hairline seam aligns flush with base seam!
+    outerLidGroup.add(lidSkirt);
+
+    // Slightly domed hand-spun top crown
+    const lidTopPts = [
+      new THREE.Vector2(0.731, 0.0), new THREE.Vector2(0.725, 0.045),
+      new THREE.Vector2(0.66, 0.082), new THREE.Vector2(0.35, 0.102), new THREE.Vector2(0.0, 0.108)
+    ];
+    const lidCrown = new THREE.Mesh(new THREE.LatheGeometry(lidTopPts, 64), vesselMat);
+    lidCrown.position.y = 1.31;
+    outerLidGroup.add(lidCrown);
+
+    // Inner bright tin lining visible inside lifted lid
+    const lidInnerLining = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.715, 0.715, 1.30, 48, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xd9dde2, metalness: 0.92, roughness: 0.24, side: THREE.BackSide })
+    );
+    lidInnerLining.position.y = 0.66;
+    outerLidGroup.add(lidInnerLining);
+    regExplode(outerLidGroup, -0.88, 0.78, 0.18);
+
+    // 5) Companion Hand-Hammered Chasaji Tea Scoop (茶さじ) resting beside Caddy on Cedar Tray!
+    const scoopGroup = new THREE.Group();
+    scoopGroup.position.set(1.18, -1.20, 0.25);
+    scoopGroup.rotation.y = -0.35;
+    stageGroup.add(scoopGroup);
+
+    const scoopCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.12, -0.78),
+      new THREE.Vector3(0, 0.06, -0.30),
+      new THREE.Vector3(0, 0.04, 0.24),
+      new THREE.Vector3(0, 0.10, 0.68),
+    ]);
+    // Sculpted curved trough scoop built from deformed plane
+    const scoopGeo = new THREE.PlaneGeometry(0.38, 1.48, 14, 32);
+    scoopGeo.rotateX(-Math.PI / 2);
+    const sp = scoopGeo.attributes.position;
+    for (let i = 0; i < sp.count; i++) {
+      const x = sp.getX(i);
+      const z = sp.getZ(i); // -0.74 to +0.74
+      const nz = (z + 0.74) / 1.48; // 0 = handle end, 1 = curved scoop tip
+      // Taper width softly toward handle end, wider rounded spoon at front
+      const widthScale = 0.56 + 0.52 * Math.sin(nz * Math.PI * 0.78);
+      const nx = x * widthScale;
+      // U-shaped curved trough cross-section + upturned ergonomic tail
+      const trough = Math.pow(Math.abs(x) / 0.19, 2.0) * (0.04 + 0.08 * nz);
+      const arch = Math.pow(nz - 0.5, 2.0) * 0.22;
+      sp.setXYZ(i, nx, trough + arch, z);
+    }
+    scoopGeo.computeVertexNormals();
+    const scoopMat = vesselMat.clone();
+    scoopMat.side = THREE.DoubleSide;
+    const scoopMesh = new THREE.Mesh(scoopGeo, scoopMat);
+    scoopGroup.add(scoopMesh);
+    regExplode(scoopGroup, 0.35, 0.28, 0.18);
+
+    // =========================================================================
+    // LIVING PATINA INTERPOLATION & GRAVITY LID-DROP PHYSICS
+    // =========================================================================
+    const state = {
+      metal: 'copper',
+      patina: 0.30, // 0..1 -> Day 1 to Year 10
+      explodeTarget: 0.0,
+      explodeCur: 0.0,
+      gravityActive: false,
+      gravityTime: 0.0,
+      gravityLiftOffset: 0.0,
+      shoji: false,
+      camGoalPos: camera.position.clone(),
+      camGoalTarget: controls.target.clone(),
+      camLerp: false,
+    };
+
+    const CAM_PRESETS = {
+      hero:  { pos: new THREE.Vector3(1.15, 1.85, isMob ? 10.2 : 7.55), target: new THREE.Vector3(0.05, 0.18, 0.0) },
+      seam:  { pos: new THREE.Vector3(-0.32, 0.15, 3.25), target: new THREE.Vector3(-0.32, -0.05, 0.0) },
+      tea:   { pos: new THREE.Vector3(-0.25, 2.85, 3.10), target: new THREE.Vector3(-0.32, 0.55, 0.0) },
+      scoop: { pos: new THREE.Vector3(1.95, 0.42, 2.95), target: new THREE.Vector3(1.05, -1.05, 0.25) },
+    };
+
+    function applyMetalAndPatina() {
+      const m = METAL_CURVES[state.metal];
+      const p = state.patina;
+      const col = new THREE.Color();
+      if (p < 0.5) {
+        col.lerpColors(m.rawColor, m.midColor, p * 2.0);
+      } else {
+        col.lerpColors(m.midColor, m.agedColor, (p - 0.5) * 2.0);
+      }
+      vesselMat.color.copy(col);
+      vesselMat.roughness = m.rawRough + (m.agedRough - m.rawRough) * p;
+      vesselMat.metalness = m.rawMetal + (m.agedMetal - m.rawMetal) * p;
+      vesselMat.clearcoat = 0.08 + p * 0.28; // Hand oils create subtle heirloom luster over years!
+
+      scoopMat.color.copy(col);
+      scoopMat.roughness = vesselMat.roughness;
+      scoopMat.metalness = vesselMat.metalness;
+
+      const yrs = (p * 10).toFixed(1);
+      let stageTxt = 'Raw Sheen';
+      if (p >= 0.78) stageTxt = 'Deep Patina';
+      else if (p >= 0.48) stageTxt = 'Chestnut';
+      else if (p >= 0.18) stageTxt = 'Warm Amber';
+
+      document.getElementById('patina-readout').textContent = p < 0.03 ? 'Day 1 · Raw' : `Yr ${yrs} · ${stageTxt}`;
+      document.getElementById('readout-age').textContent = p < 0.03 ? 'Day 1' : `Year ${yrs}`;
+      document.getElementById('metal-readout').textContent = m.label;
+      document.getElementById('m-metal').textContent = m.full;
+      document.getElementById('m-patina').textContent = p < 0.03 ? 'Day 1 — Freshly Hand-Soldered Raw Finish' : `Year ${yrs} — ${stageTxt}`;
+    }
+
+    function applyRoomMode(isShoji) {
+      state.shoji = isShoji;
+      document.body.classList.toggle('shoji', isShoji);
+      document.getElementById('room-mode-dot').textContent = isShoji ? '障' : '墨';
+      document.getElementById('room-mode-label').innerHTML = isShoji ? 'Shoji<span class="hide-sm"> Daylight</span>' : 'Tea Room<span class="hide-sm"> Dusk</span>';
+      if (isShoji) {
+        bgGoal.set('#F0ECE3');
+        domeUniforms.uTop.value.set('#F6F3EC'); domeUniforms.uMid.value.set('#ECE7DC'); domeUniforms.uBot.value.set('#DED6C7');
+        hemiLight.intensity = 1.28; keyLight.intensity = 2.35; scene.environmentIntensity = 1.32;
+      } else {
+        bgGoal.set('#14110F');
+        domeUniforms.uTop.value.set('#211A15'); domeUniforms.uMid.value.set('#14110F'); domeUniforms.uBot.value.set('#0B0908');
+        hemiLight.intensity = 0.54; keyLight.intensity = 2.25; scene.environmentIntensity = 1.15;
+      }
+    }
+
+    // Wire UI
+    const gravBtn = document.getElementById('gravity-drop-btn');
+    const gravLbl = document.getElementById('gravity-btn-label');
+    gravBtn.addEventListener('click', () => {
+      // Reset explode if open so gravity drop sits accurately on sleeve!
+      state.explodeTarget = 0;
+      document.getElementById('explode-slider').value = '0';
+      document.getElementById('explode-readout').textContent = '0%';
+      state.gravityActive = true;
+      state.gravityTime = 0;
+      gravBtn.classList.add('gliding');
+      gravLbl.textContent = 'Gliding Under Air Cushion...';
+    });
+
+    document.getElementById('patina-slider').addEventListener('input', e => {
+      state.patina = Number(e.target.value) / 100;
+      applyMetalAndPatina();
+    });
+
+    document.querySelectorAll('#metal-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#metal-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.metal = btn.dataset.metal;
+        applyMetalAndPatina();
+      });
+    });
+
+    document.getElementById('explode-slider').addEventListener('input', e => {
+      const pct = Number(e.target.value);
+      state.gravityActive = false;
+      state.gravityLiftOffset = 0;
+      gravBtn.classList.remove('gliding');
+      gravLbl.textContent = 'Test Gravity Lid-Drop (自重降下)';
+      state.explodeTarget = pct / 100;
+      document.getElementById('explode-readout').textContent = `${pct}%`;
+      document.getElementById('readout-seal').textContent = pct > 10 ? 'Chamber Open' : 'Airtight';
+    });
+
+    document.getElementById('room-mode-btn').addEventListener('click', () => applyRoomMode(!state.shoji));
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) {
+          state.camGoalPos.copy(p.pos); state.camGoalTarget.copy(p.target); state.camLerp = true;
+          if (btn.dataset.cam === 'tea' && state.explodeTarget < 0.6) {
+            state.explodeTarget = 0.85;
+            document.getElementById('explode-slider').value = '85';
+            document.getElementById('explode-readout').textContent = '85%';
+          }
+        }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    const modal = document.getElementById('spec-modal');
+    document.getElementById('spec-open-btn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('metal') && METAL_CURVES[q.get('metal')]) {
+      document.querySelector(`#metal-group [data-metal="${q.get('metal')}"]`)?.click();
+    }
+    if (q.get('mode') === 'shoji') applyRoomMode(true);
+
+    applyMetalAndPatina();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
+
+      // Gentle meditative rotation
+      if (!state.gravityActive) {
+        caddyGroup.rotation.y += dt * 0.16;
+      }
+
+      // Authentic Kaikado 4.8-second Air-Cushion Gravity Lid-Drop Animation!
+      if (state.gravityActive) {
+        state.gravityTime += dt;
+        const gt = state.gravityTime;
+        if (gt < 0.85) {
+          // Lift lid gracefully 0.88 units off sleeve
+          const u = gt / 0.85;
+          const easeOut = 1 - Math.pow(1 - u, 3);
+          state.gravityLiftOffset = easeOut * 0.88;
+          document.getElementById('readout-seal').textContent = 'Seam Aligning';
+        } else if (gt < 4.55) {
+          // Iconic slow viscous air-cushion glide downward under pure gravity!
+          const u = (gt - 0.85) / 3.70;
+          const glide = 1 - Math.pow(u, 1.35);
+          state.gravityLiftOffset = Math.max(0, glide * 0.88);
+          document.getElementById('readout-seal').textContent = `Gliding ${Math.round(u * 100)}%`;
+        } else {
+          state.gravityLiftOffset = 0;
+          state.gravityActive = false;
+          gravBtn.classList.remove('gliding');
+          gravLbl.textContent = 'Test Gravity Lid-Drop (自重降下)';
+          document.getElementById('readout-seal').textContent = 'Airtight Seal';
+        }
+      }
+
+      // Smooth Exploded Chamber + Gravity Lid offset
+      state.explodeCur += (state.explodeTarget - state.explodeCur) * Math.min(1, dt * 6.0);
+      for (let i = 0; i < explodeParts.length; i++) {
+        const p = explodeParts[i];
+        const extraY = (p.obj === outerLidGroup) ? state.gravityLiftOffset : 0;
+        p.obj.position.set(
+          p.base.x + p.delta.x * state.explodeCur,
+          p.base.y + p.delta.y * state.explodeCur + extraY,
+          p.base.z + p.delta.z * state.explodeCur
+        );
+      }
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.03) state.camLerp = false;
+      }
+
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>
