@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HỘI AN LANTERN SANCTUARY — Living WebXR Heritage Bridge &amp; Water-Lantern World</title>
+  <meta name="description" content="Z-Axis Awards XR Track Entry: Interactive WebXR spatial sanctuary inspired by Hoi An's UNESCO Covered Bridge (Chua Cau) and Thu Bon River floating lotus lantern ritual — real navigator.xr VR support, GLSL water reflections, spatial pentatonic Web Audio, and Meshy AI 3D heritage artifacts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #080C18;
+      --surface: rgba(12, 17, 30, 0.76);
+      --surface-solid: #101626;
+      --ink: #FAF3E6;
+      --muted: rgba(250, 243, 230, 0.72);
+      --faint: rgba(250, 243, 230, 0.46);
+      --line: rgba(242, 184, 96, 0.28);
+      --line-soft: rgba(250, 243, 230, 0.13);
+      --gold: #F2B860;
+      --crimson: #D9483B;
+      --jade: #4AC29A;
+      --btn-bg: rgba(255, 246, 230, 0.06);
+      --btn-hover: rgba(242, 184, 96, 0.18);
+      --scrim: linear-gradient(90deg, rgba(8,12,24,0.78) 0%, rgba(8,12,24,0.28) 34%, rgba(8,12,24,0) 60%);
+    }
+
+    body.dawn {
+      --bg: #DDE6E4;
+      --surface: rgba(246, 244, 238, 0.84);
+      --surface-solid: #F4F1EA;
+      --ink: #1B2026;
+      --muted: rgba(27, 32, 38, 0.70);
+      --faint: rgba(27, 32, 38, 0.48);
+      --line: rgba(168, 92, 42, 0.28);
+      --line-soft: rgba(27, 32, 38, 0.12);
+      --gold: #B06A28;
+      --crimson: #B53326;
+      --btn-bg: rgba(27, 32, 38, 0.05);
+      --btn-hover: rgba(176, 106, 40, 0.14);
+      --scrim: linear-gradient(90deg, rgba(221,230,228,0.82) 0%, rgba(221,230,228,0.28) 34%, rgba(221,230,228,0) 60%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--scrim); transition: background 0.6s ease;
+    }
+
+    /* Top Minimal Sanctuary Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+    .lantern-badge {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #FFE09E, #D9483B 72%, #7D1B14);
+      box-shadow: 0 0 14px rgba(242, 184, 96, 0.55);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold); padding-left: 12px; border-left: 1px solid var(--line);
+    }
+
+    .top-actions { pointer-events: auto; display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(14px); color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--gold); background: var(--btn-hover); }
+    .pill-btn.active { border-color: var(--jade); color: var(--jade); }
+    .pill-btn.xr-btn {
+      background: linear-gradient(135deg, #D9483B, #E68A3E);
+      color: #FFF9EE; border-color: rgba(255,220,160,0.45); font-weight: 600;
+    }
+
+    /* Left Storytelling Rail */
+    .left-rail {
+      position: fixed; top: 82px; left: 28px; bottom: 24px;
+      width: min(354px, calc(100vw - 44px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 9px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kicker::before { content: ''; width: 18px; height: 1px; background: var(--gold); }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 3.6vw, 48px); font-weight: 600; line-height: 1.03; margin-bottom: 10px;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .lead { font-size: 13px; line-height: 1.58; color: var(--muted); max-width: 332px; }
+
+    .lore-card {
+      margin-top: 14px; background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; max-width: 340px;
+    }
+    .lore-kicker { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .lore-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+    .lore-body { font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+    .stats-row { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; max-width: 340px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--line-soft); border-radius: 9px; padding: 7px 9px;
+    }
+    .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 2px; }
+    .stat-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--ink); }
+
+    .cam-presets { pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 5px; align-items: center; }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active { color: var(--ink); border-color: var(--gold); background: var(--btn-hover); }
+
+    /* Right Interactive Ritual & WebXR Control Dock */
+    .ritual-dock {
+      position: fixed; top: 78px; right: 28px; width: 320px; max-height: calc(100vh - 104px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px;
+      padding: 17px 18px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .release-btn {
+      width: 100%; appearance: none; border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(217,72,59,0.42), rgba(242,184,96,0.28));
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 12px 14px; border-radius: 11px; cursor: pointer; transition: all 0.22s ease;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .release-btn:hover { background: var(--gold); color: #16120E; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .section-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .section-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--gold); }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .swatch-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      border-radius: 10px; padding: 7px 4px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; cursor: pointer; color: var(--muted); font-size: 9.5px; transition: all 0.2s ease;
+    }
+    .swatch-btn.active { border-color: var(--gold); background: var(--btn-hover); color: var(--ink); }
+    .sw-orb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
+
+    .seg-group {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: var(--btn-bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line-soft);
+    }
+    .seg-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; padding: 7px 4px;
+      border-radius: 7px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .seg-btn.active { background: var(--btn-hover); border-color: var(--line); color: var(--ink); }
+
+    .tour-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mini-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 6px; border-radius: 9px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mini-btn:hover { border-color: var(--line); color: var(--ink); }
+    .mini-btn.active { border-color: var(--jade); background: rgba(74,194,154,0.14); color: var(--jade); }
+
+    .controls-hint {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; line-height: 1.5;
+      color: var(--faint); background: var(--btn-bg); border-radius: 9px; padding: 8px 10px;
+    }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--faint); white-space: nowrap;
+    }
+    .dock-footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      .left-rail { top: 54px; left: 14px; bottom: auto; width: calc(100vw - 28px); }
+      .kicker, .lead, .lore-card, .stats-row { display: none; }
+      h1 { font-size: 25px; margin-bottom: 6px; }
+      .cam-presets { flex-wrap: wrap; }
+      .ritual-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 36vh; padding: 12px; gap: 10px; }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .brand-mark { font-size: 14px; }
+      .pill-btn { padding: 6px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="lantern-badge"></div>
+      <div class="brand-mark">Hội An Sanctuary</div>
+      <div class="brand-sub">Living WebXR Heritage World · Thu Bồn River</div>
+    </div>
+    <div class="top-actions">
+      <button id="audio-btn" class="pill-btn" type="button">♪ <span class="hide-sm">Đàn Tranh </span>Audio: Off</button>
+      <button id="xr-launch-btn" class="pill-btn xr-btn" type="button">🥽 <span id="xr-lbl">WebXR<span class="hide-sm"> VR Ready</span></span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker">UNESCO Heritage · Interactive Spatial Sanctuary</div>
+      <h1><em>Hội An</em> Lantern<br>Sanctuary XR</h1>
+      <p class="lead">
+        Step onto the stone quay of Vietnam's ancient Thu Bồn River before the 16th-century Covered Bridge (Chùa Cầu). Light a silk lotus lantern, release it onto glowing river ripples, and roam freely in 3D or WebXR VR.
+      </p>
+
+      <div class="lore-card">
+        <div class="lore-kicker" id="lore-kicker">01 · LANDMARK ARCHITECTURE</div>
+        <div class="lore-title" id="lore-title">Chùa Cầu — Japanese Covered Bridge</div>
+        <div class="lore-body" id="lore-body">Built in the 1590s linking Hoi An's historic quarters: curved yin-yang tiled eaves, lacquered ironwood pillars, and glowing silk lanterns reflected in the river tide.</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span class="stat-lbl">Lanterns Afloat</span><span class="stat-val" id="s-lanterns">14 Hoa Đăng</span></div>
+        <div class="stat-box"><span class="stat-lbl">Atmosphere</span><span class="stat-val" id="s-sky">Full Moon</span></div>
+        <div class="stat-box"><span class="stat-lbl">XR Engine</span><span class="stat-val" id="s-xr">WebXR Ready</span></div>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Spatial viewpoints">
+      <button class="cam-btn active" data-cam="quay" type="button">River Quay</button>
+      <button class="cam-btn" data-cam="bridge" type="button">Covered Bridge</button>
+      <button class="cam-btn" data-cam="water" type="button">Water Level</button>
+      <button class="cam-btn" data-cam="aerial" type="button">Sanctuary</button>
+    </div>
+  </aside>
+
+  <section class="ritual-dock" aria-label="Lantern Ritual & Spatial Controls">
+    <button id="release-btn" class="release-btn" type="button">
+      <span>✦</span> Release Lotus Water Lantern (Thả Hoa Đăng)
+    </button>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Silk Lantern Dye</span>
+        <span class="section-val" id="dye-val">Imperial Crimson</span>
+      </div>
+      <div class="swatch-grid" id="dye-grid">
+        <button class="swatch-btn active" data-dye="crimson" type="button"><span class="sw-orb" style="background:radial-gradient(#FF9F85,#C92A2A)"></span>Crimson</button>
+        <button class="swatch-btn" data-dye="gold" type="button"><span class="sw-orb" style="background:radial-gradient(#FFF3B0,#D98A1A)"></span>Saffron</button>
+        <button class="swatch-btn" data-dye="jade" type="button"><span class="sw-orb" style="background:radial-gradient(#A3F7DC,#1C9671)"></span>Jade</button>
+        <button class="swatch-btn" data-dye="indigo" type="button"><span class="sw-orb" style="background:radial-gradient(#B5D0FF,#3358B5)"></span>Indigo</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Festival Atmosphere</span>
+        <span class="section-val" id="time-val">Đêm Rằm (Night)</span>
+      </div>
+      <div class="seg-group" id="time-group">
+        <button class="seg-btn active" data-time="night" type="button">Full Moon</button>
+        <button class="seg-btn" data-time="sunset" type="button">Sunset</button>
+        <button class="seg-btn" data-time="dawn" type="button">Misty Dawn</button>
+      </div>
+    </div>
+
+    <div class="tour-row">
+      <button id="tour-btn" class="mini-btn" type="button">Cinematic Tour</button>
+      <button id="sky-lantern-btn" class="mini-btn" type="button">Launch Sky Lantern</button>
+    </div>
+
+    <div class="controls-hint">
+      <strong>Explore:</strong> Drag to orbit · Scroll to zoom · <strong>WASD / Arrows</strong> to walk along the quay · Tap water to release a lantern.
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Z-Axis XR · Three.js WebXR</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+    import { GLTFLoader } from 'three/jsm/loaders/GLTFLoader.js';
+
+    // =========================================================================
+    // PROCEDURAL VIETNAMESE PENTATONIC ĐÀN TRANH / CHIME WEB AUDIO ENGINE
+    // =========================================================================
+    class SanctuaryAudio {
+      constructor() { this.on = false; this.ctx = null; this.drone = null; this.droneGain = null; }
+      toggle() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          // Warm low ambient temple bell drone
+          this.drone = this.ctx.createOscillator();
+          this.drone.type = 'sine'; this.drone.frequency.value = 146.83; // D3
+          this.droneGain = this.ctx.createGain(); this.droneGain.gain.value = 0;
+          this.drone.connect(this.droneGain); this.droneGain.connect(this.ctx.destination);
+          this.drone.start();
+        }
+        this.on = !this.on;
+        if (this.on && this.ctx.state === 'suspended') this.ctx.resume();
+        this.droneGain.gain.setTargetAtTime(this.on ? 0.022 : 0.0, this.ctx.currentTime, 0.2);
+        return this.on;
+      }
+      pluckPentatonic(idx = 0) {
+        if (!this.on || !this.ctx) return;
+        // Vietnamese Nam Ai / Pentatonic scale (D4, F4, G4, A4, C5, D5, F5)
+        const notes = [293.66, 349.23, 392.00, 440.00, 523.25, 587.33, 698.46];
+        const freq = notes[Math.abs(idx) % notes.length];
+        const now = this.ctx.currentTime;
+        const o1 = this.ctx.createOscillator();
+        const o2 = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o1.type = 'triangle'; o1.frequency.setValueAtTime(freq, now);
+        o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2, now);
+        g.gain.setValueAtTime(0.085, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+        o1.connect(g); o2.connect(g); g.connect(this.ctx.destination);
+        o1.start(now); o2.start(now);
+        o1.stop(now + 1.95); o2.stop(now + 1.95);
+      }
+    }
+    const audio = new SanctuaryAudio();
+
+    // =========================================================================
+    // PROCEDURAL HERITAGE TEXTURES (YIN-YANG ROOF TILES, WEATHERED QUAY STONE, SILK)
+    // =========================================================================
+    function createRoofTileTex() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#382B26'; ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y += 32) {
+        for (let x = 0; x < 512; x += 24) {
+          ctx.fillStyle = ((x + y) % 48 === 0) ? '#4A362E' : '#2C211D';
+          ctx.beginPath(); ctx.arc(x + 12, y + 16, 12, 0, Math.PI); ctx.fill();
+          ctx.strokeStyle = 'rgba(18,12,10,0.65)'; ctx.lineWidth = 2; ctx.stroke();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(6, 3);
+      return tex;
+    }
+
+    function createQuayStoneTex() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#4B4843'; ctx.fillRect(0, 0, 512, 512);
+      for (let r = 0; r < 12; r++) {
+        const y = r * 43;
+        const off = (r % 2) * 32;
+        for (let col = -1; col < 8; col++) {
+          const x = col * 72 + off;
+          const shade = 64 + ((r * 13 + col * 19) % 24);
+          ctx.fillStyle = `rgb(${shade+4},${shade+1},${shade-4})`;
+          ctx.fillRect(x + 2, y + 2, 68, 39);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(5, 2);
+      return tex;
+    }
+
+    function createSilkLanternTex() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, '#D4B89A'); g.addColorStop(0.5, '#FFFFFF'); g.addColorStop(1, '#CFAF8C');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+      // Bamboo lantern ribs
+      ctx.strokeStyle = 'rgba(40,18,10,0.34)'; ctx.lineWidth = 2;
+      for (let x = 0; x < 256; x += 21) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // RENDERER (WEBXR ENABLED!), SCENE, COMPOSER & ATMOSPHERES
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.xr.enabled = true;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2('#0B1124', 0.022);
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(43, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(1.5, 4.2, isMob ? 19.8 : 16.0);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055;
+    controls.minDistance = 4.0; controls.maxDistance = 32.0;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.target.set(0.0, 2.55, -1.6);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.36, 0.62, 0.78);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Sky Dome Shader (Full Moon Night / Golden Sunset / Misty Dawn)
+    const skyUniforms = {
+      uZenith:  { value: new THREE.Color('#060A18') },
+      uHorizon: { value: new THREE.Color('#1B294B') },
+      uGlow:    { value: new THREE.Color('#F2B860') },
+      uMoonDir: { value: new THREE.Vector3(-0.35, 0.42, -0.84).normalize() },
+      uTime:    { value: 0 },
+    };
+    scene.add(new THREE.Mesh(
+      new THREE.SphereGeometry(72, 36, 24),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, uniforms: skyUniforms,
+        vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `
+          varying vec3 vDir; uniform vec3 uZenith, uHorizon, uGlow, uMoonDir; uniform float uTime;
+          void main() {
+            vec3 d = normalize(vDir);
+            float h = clamp(d.y * 1.45, 0.0001, 1.0);
+            vec3 col = mix(uHorizon, uZenith, pow(h, 0.62));
+            float mDot = max(dot(d, uMoonDir), 0.0001);
+            col += uGlow * (pow(mDot, 16.0) * 0.32 + smoothstep(0.9965, 0.9985, mDot) * 1.4);
+            float warmH = pow(max(1.0 - abs(d.y), 0.0001), 5.0) * 0.18;
+            col += uGlow * warmH;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    ));
+
+    // Lighting Rig — Balanced Moonlight + Warm Heritage Bridge Architectural Uplights
+    const hemiLight = new THREE.HemisphereLight(0x9bb7ec, 0x2b1b12, 0.68); scene.add(hemiLight);
+    const moonLight = new THREE.DirectionalLight(0xdbe8ff, 1.35); moonLight.position.set(-10, 17, 14); scene.add(moonLight);
+    const rimMoon = new THREE.DirectionalLight(0x88b4ff, 0.65); rimMoon.position.set(12, 12, -16); scene.add(rimMoon);
+    const bridgeGlowLight = new THREE.PointLight(0xffb454, 24.0, 26, 1.4); bridgeGlowLight.position.set(0, 3.7, 0.6); scene.add(bridgeGlowLight);
+    const archUplightL = new THREE.PointLight(0xff9b42, 14.0, 15, 1.5); archUplightL.position.set(-3.2, 1.5, 0.5); scene.add(archUplightL);
+    const archUplightR = new THREE.PointLight(0xff9b42, 14.0, 15, 1.5); archUplightR.position.set(3.2, 1.5, 0.5); scene.add(archUplightR);
+    const eaveFillLight = new THREE.PointLight(0xffc978, 12.0, 18, 1.45); eaveFillLight.position.set(0, 6.2, 2.8); scene.add(eaveFillLight);
+    const leftBankLight = new THREE.PointLight(0xff9347, 13.0, 18, 1.5); leftBankLight.position.set(-7.5, 3.8, 3.2); scene.add(leftBankLight);
+    const rightBankLight = new THREE.PointLight(0xffa652, 13.0, 18, 1.5); rightBankLight.position.set(7.5, 3.8, 3.2); scene.add(rightBankLight);
+
+    // =========================================================================
+    // CUSTOM GLSL RIPPLING THU BỒN RIVER WATER WITH CRISP SILK LANTERN STREAKS
+    // =========================================================================
+    const waterUniforms = {
+      uTime: { value: 0 },
+      uDeep: { value: new THREE.Color('#040A17') },
+      uReflect: { value: new THREE.Color('#132544') },
+      uLanternGlow: { value: new THREE.Color('#FF9F3C') },
+    };
+    const waterMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(110, 110, 72, 72),
+      new THREE.ShaderMaterial({
+        uniforms: waterUniforms,
+        vertexShader: `
+          uniform float uTime; varying vec3 vWorld; varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            vec3 p = position;
+            p.z += sin(p.x * 1.15 + uTime * 1.35) * 0.032 + cos(p.y * 1.45 - uTime * 1.05) * 0.025;
+            vec4 w = modelMatrix * vec4(p, 1.0);
+            vWorld = w.xyz;
+            gl_Position = projectionMatrix * viewMatrix * w;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime; uniform vec3 uDeep, uReflect, uLanternGlow;
+          varying vec3 vWorld; varying vec2 vUv;
+          void main() {
+            float w1 = sin(vWorld.x * 3.6 + uTime * 2.0 + sin(vWorld.z * 3.2)) * 0.5 + 0.5;
+            float w2 = cos(vWorld.z * 7.2 - uTime * 1.8 + vWorld.x * 1.2) * 0.5 + 0.5;
+            float w3 = sin(vWorld.z * 13.0 + uTime * 2.7 - vWorld.x * 2.4) * 0.5 + 0.5;
+            float ripple = w1 * 0.35 + w2 * 0.45 + w3 * 0.20;
+            vec3 base = mix(uDeep, uReflect, ripple * 0.36);
+            // Crisp dark-water silk reflection ribbons directly under shrine & lantern arches
+            float bridgeCol = exp(-abs(vWorld.x) * 0.42) * exp(-abs(vWorld.z - 1.5) * 0.10);
+            float archLeft  = exp(-abs(vWorld.x + 3.4) * 0.85) * exp(-abs(vWorld.z - 1.0) * 0.14);
+            float archRight = exp(-abs(vWorld.x - 3.4) * 0.85) * exp(-abs(vWorld.z - 1.0) * 0.14);
+            float bankRef = (exp(-abs(vWorld.x + 7.5) * 0.55) + exp(-abs(vWorld.x - 7.5) * 0.55)) * exp(-abs(vWorld.z - 3.2) * 0.15);
+            float ribbon = pow(max(w2 * 0.65 + w3 * 0.35, 0.0001), 5.5);
+            float energy = (bridgeCol * 0.82 + (archLeft + archRight) * 0.45 + bankRef * 0.52);
+            vec3 col = base + uLanternGlow * (ribbon * energy * 0.95 + energy * 0.09);
+            float distFade = clamp(length(vWorld.xz) / 50.0, 0.0, 1.0);
+            col = mix(col, uDeep, distFade * 0.85);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      })
+    );
+    waterMesh.rotation.x = -Math.PI / 2;
+    waterMesh.position.y = 0.0;
+    scene.add(waterMesh);
+
+    // =========================================================================
+    // ICONIC CHÙA CẦU — HOI AN JAPANESE COVERED BRIDGE & ANCIENT STONE QUAYS
+    // =========================================================================
+    const stoneTex = createQuayStoneTex();
+    const roofTex = createRoofTileTex();
+    const silkTex = createSilkLanternTex();
+
+    const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xafa494, roughness: 0.82, metalness: 0.05 });
+    const lacquerRedMat = new THREE.MeshPhysicalMaterial({ color: 0xa52b1f, roughness: 0.28, metalness: 0.10, clearcoat: 0.5 });
+    const darkTimberMat = new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.66, metalness: 0.06 });
+    const teakWoodMat = new THREE.MeshStandardMaterial({ color: 0x6b452c, roughness: 0.62, metalness: 0.05 });
+    const bambooMat = new THREE.MeshStandardMaterial({ color: 0xc29e68, roughness: 0.72, metalness: 0.04 });
+    const roofTileMat = new THREE.MeshStandardMaterial({ map: roofTex, color: 0x876353, roughness: 0.56, metalness: 0.14 });
+    const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xebc06b, metalness: 0.92, roughness: 0.24 });
+    const bronzePatinaMat = new THREE.MeshStandardMaterial({ color: 0x6c7c66, metalness: 0.78, roughness: 0.36 });
+    const paperGlowMat = new THREE.MeshStandardMaterial({ color: 0xffe6b8, emissive: 0xffb347, emissiveIntensity: 1.6, roughness: 0.38 });
+    const plasterOchreMat = new THREE.MeshStandardMaterial({ color: 0xe3b154, roughness: 0.80, metalness: 0.02 }); // Iconic Hoi An Mustard Yellow!
+
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // 1) Left & Right Stone Quays + Historic Hoi An Mustard-Ochre Heritage Facades
+    for (const side of [-1, 1]) {
+      const bank = new THREE.Group();
+      bank.position.set(side * 10.2, 0, -1.5);
+      worldGroup.add(bank);
+
+      const quay = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.7, 16.0), stoneMat);
+      quay.position.set(0, 0.55, 2.5);
+      bank.add(quay);
+
+      // Stone balustrade posts along river edge
+      for (let z = -3.5; z <= 9.5; z += 2.2) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.92, 0.28), stoneMat);
+        post.position.set(-side * 4.35, 1.82, z);
+        bank.add(post);
+      }
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 13.4), stoneMat);
+      rail.position.set(-side * 4.35, 2.22, 3.0);
+      bank.add(rail);
+
+      // Iconic Hoi An Mustard-Yellow Shophouse Pavilion on each bank
+      const house = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.8, 5.2), plasterOchreMat);
+      house.position.set(side * 1.4, 3.3, 3.6);
+      bank.add(house);
+      const hRoof = new THREE.Mesh(new THREE.ConeGeometry(4.2, 1.75, 4), roofTileMat);
+      hRoof.rotation.y = Math.PI / 4; hRoof.position.set(side * 1.4, 6.0, 3.6);
+      bank.add(hRoof);
+      // Warm glowing wooden shutter window with traditional lattice frame & timber balcony
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 1.65), paperGlowMat);
+      win.rotation.y = -side * Math.PI / 2;
+      win.position.set(side * -0.82, 3.25, 3.6);
+      bank.add(win);
+      for (const dy of [-0.84, 0, 0.84]) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 1.72), darkTimberMat);
+        bar.position.set(side * -0.84, 3.25 + dy, 3.6);
+        bank.add(bar);
+      }
+      for (const dz of [-0.78, 0, 0.78]) {
+        const mull = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.74, 0.08), darkTimberMat);
+        mull.position.set(side * -0.84, 3.25, 3.6 + dz);
+        bank.add(mull);
+      }
+      const eaveTrim = new THREE.Mesh(new THREE.BoxGeometry(4.75, 0.14, 5.55), goldTrimMat);
+      eaveTrim.position.set(side * 1.4, 5.18, 3.6);
+      bank.add(eaveTrim);
+    }
+
+    // 2) Iconic Chùa Cầu (Arched Covered Pagoda Bridge spanning x = -5.8 .. +5.8 at z = -1.8)
+    const bridgeGroup = new THREE.Group();
+    bridgeGroup.position.set(0, 0, -1.8);
+    worldGroup.add(bridgeGroup);
+
+    // 4 Arched Stone Piers submerged in river + sculpted capitals
+    for (const px of [-4.6, -1.9, 1.9, 4.6]) {
+      const pier = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.6, 3.2), stoneMat);
+      pier.position.set(px, 0.75, 0);
+      bridgeGroup.add(pier);
+      const pierCap = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.16, 3.35), stoneMat);
+      pierCap.position.set(px, 1.88, 0);
+      bridgeGroup.add(pierCap);
+    }
+    // Arched Stone Deck Spanning the Canal
+    const deckShape = new THREE.Shape();
+    deckShape.moveTo(-6.2, 1.2);
+    deckShape.quadraticCurveTo(0, 2.55, 6.2, 1.2);
+    deckShape.lineTo(6.2, 1.85);
+    deckShape.quadraticCurveTo(0, 3.15, -6.2, 1.85);
+    deckShape.closePath();
+    const deckGeo = new THREE.ExtrudeGeometry(deckShape, { depth: 3.1, bevelEnabled: false });
+    deckGeo.translate(0, 0, -1.55);
+    bridgeGroup.add(new THREE.Mesh(deckGeo, stoneMat));
+
+    // Lacquered Vermilion Columns + Golden Capitals + Carved Balustrade Railings across Bridge
+    for (let i = 0; i <= 6; i++) {
+      const x = -5.2 + (i / 6) * 10.4;
+      const archY = 1.65 + (1 - Math.pow(x / 6.2, 2)) * 1.15;
+      for (const z of [-1.28, 1.28]) {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 2.35, 16), lacquerRedMat);
+        col.position.set(x, archY + 1.15, z);
+        bridgeGroup.add(col);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.34), goldTrimMat);
+        cap.position.set(x, archY + 2.32, z);
+        bridgeGroup.add(cap);
+        const baseRing = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.16, 12), stoneMat);
+        baseRing.position.set(x, archY + 0.08, z);
+        bridgeGroup.add(baseRing);
+      }
+      // Carved lacquered waist railing spanning between columns
+      if (i < 6) {
+        const xNext = -5.2 + ((i + 1) / 6) * 10.4;
+        const archYNext = 1.65 + (1 - Math.pow(xNext / 6.2, 2)) * 1.15;
+        const segLen = Math.hypot(xNext - x, archYNext - archY);
+        const tilt = Math.atan2(archYNext - archY, xNext - x);
+        for (const z of [-1.28, 1.28]) {
+          const rBar = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.09, 0.12), lacquerRedMat);
+          rBar.position.set((x + xNext) / 2, (archY + archYNext) / 2 + 0.72, z);
+          rBar.rotation.z = tilt;
+          bridgeGroup.add(rBar);
+          const eaveBeam = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.12, 0.16), goldTrimMat);
+          eaveBeam.position.set((x + xNext) / 2, (archY + archYNext) / 2 + 2.28, z);
+          eaveBeam.rotation.z = tilt;
+          bridgeGroup.add(eaveBeam);
+        }
+      }
+    }
+    // Warm Backlit Central Shrine Chamber + Carved Lacquered Lattice Doorway + Golden Plaque
+    const shrineWall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.2, 2.2), lacquerRedMat);
+    shrineWall.position.set(0, 3.7, -0.35);
+    bridgeGroup.add(shrineWall);
+    const shrineDoor = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.80), paperGlowMat);
+    shrineDoor.position.set(0, 3.65, 0.78);
+    bridgeGroup.add(shrineDoor);
+    // Traditional wooden lattice mullions framing the backlit shrine sanctuary
+    for (const lx of [-0.88, -0.32, 0.32, 0.88]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.86, 0.08), darkTimberMat);
+      m.position.set(lx, 3.65, 0.81);
+      bridgeGroup.add(m);
+    }
+    for (const ly of [2.75, 3.35, 3.95, 4.55]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1.84, 0.07, 0.08), darkTimberMat);
+      m.position.set(0, ly, 0.81);
+      bridgeGroup.add(m);
+    }
+    // Iconic golden "LAI VIỄN KIỀU" heritage plaque centered over the shrine entrance
+    const plaqueFrame = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.44, 0.12), goldTrimMat);
+    plaqueFrame.position.set(0, 4.86, 1.38);
+    bridgeGroup.add(plaqueFrame);
+    const plaqueInner = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.30, 0.13), lacquerRedMat);
+    plaqueInner.position.set(0, 4.86, 1.39);
+    bridgeGroup.add(plaqueInner);
+
+    // Double-Tiered Curved Yin-Yang Pagoda Roof (Arched along X with Swept Eaves!)
+    function createPagodaRoof(spanX, depthZ, heightY, yBase) {
+      const geo = new THREE.PlaneGeometry(spanX, depthZ, 28, 14);
+      geo.rotateX(-Math.PI / 2);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), z = pos.getZ(i);
+        const nx = Math.min(1, Math.abs(x) / (spanX / 2));
+        const nz = Math.min(1, Math.abs(z) / (depthZ / 2));
+        // Gentle bridge arch along X + dramatic concave pagoda eaves along Z + upturned dragon corners!
+        const arch = (1 - nx * nx) * 0.75;
+        const slope = Math.pow(Math.max(0, 1 - nz), 1.35) * heightY;
+        const cornerUpturn = Math.pow(nx, 3) * Math.pow(nz, 2) * 0.48;
+        pos.setY(i, yBase + arch + slope + cornerUpturn);
+      }
+      geo.computeVertexNormals();
+      const mat = roofTileMat.clone(); mat.side = THREE.DoubleSide;
+      return new THREE.Mesh(geo, mat);
+    }
+    bridgeGroup.add(createPagodaRoof(13.2, 4.5, 1.38, 4.35));
+    bridgeGroup.add(createPagodaRoof(5.8, 3.3, 1.22, 5.75));
+    // Golden Dragon-Crest Ridge Beam & Upturned Finials atop Upper Sanctuary Roof
+    const ridgeBeam = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 0.18), goldTrimMat);
+    ridgeBeam.position.set(0, 7.68, 0);
+    bridgeGroup.add(ridgeBeam);
+    for (const fx of [-2.35, 2.35]) {
+      const finial = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.56, 6), goldTrimMat);
+      finial.position.set(fx, 7.95, 0);
+      finial.rotation.z = fx < 0 ? 0.38 : -0.38;
+      bridgeGroup.add(finial);
+    }
+
+    // 3) Sculpted Heritage Guardian Plinths (Carved Bronze Incense Censers; hot-swappable with Meshy AI .glb!)
+    const relicPlinths = [];
+    for (const side of [-1, 1]) {
+      const pGroup = new THREE.Group();
+      pGroup.position.set(side * 6.3, 1.4, 0.45);
+      worldGroup.add(pGroup);
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.96, 0.92), stoneMat);
+      ped.position.y = 0.48; pGroup.add(ped);
+      const pedCap = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.12, 1.04), goldTrimMat);
+      pedCap.position.y = 0.98; pGroup.add(pedCap);
+
+      const proceduralGuardian = new THREE.Group();
+      proceduralGuardian.name = 'procedural-guardian';
+      // Tiered bronze Vietnamese temple incense censer & lotus finial
+      const censerPts = [
+        new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.28, 0.02), new THREE.Vector2(0.18, 0.14),
+        new THREE.Vector2(0.32, 0.34), new THREE.Vector2(0.28, 0.46), new THREE.Vector2(0.22, 0.50),
+        new THREE.Vector2(0.25, 0.62), new THREE.Vector2(0.06, 0.82), new THREE.Vector2(0.0, 0.86),
+      ];
+      const censer = new THREE.Mesh(new THREE.LatheGeometry(censerPts, 24), bronzePatinaMat);
+      proceduralGuardian.add(censer);
+      const lotusOrb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), goldTrimMat);
+      lotusOrb.position.y = 0.92; proceduralGuardian.add(lotusOrb);
+      proceduralGuardian.position.y = 1.04;
+      pGroup.add(proceduralGuardian);
+      relicPlinths.push({ group: pGroup, fallback: proceduralGuardian, key: side < 0 ? 'guardianLeft' : 'guardianRight' });
+    }
+
+    // Optional Meshy AI GLB Hot-Swap Hook (zero 404 console errors until window.__MESHY_ASSETS__ is provided)
+    if (window.__MESHY_ASSETS__) {
+      const gltfLoader = new GLTFLoader();
+      relicPlinths.forEach(slot => {
+        const url = window.__MESHY_ASSETS__[slot.key];
+        if (!url) return;
+        gltfLoader.load(url, gltf => {
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const sz = box.getSize(new THREE.Vector3());
+          const scale = 1.05 / Math.max(sz.x, sz.y, sz.z, 0.001);
+          model.scale.setScalar(scale);
+          box.setFromObject(model);
+          const ctr = box.getCenter(new THREE.Vector3());
+          model.position.set(-ctr.x, 1.04 - box.min.y, -ctr.z);
+          slot.fallback.visible = false;
+          slot.group.add(model);
+        }, undefined, () => {});
+      });
+    }
+
+    // 4) Authentic Sculpted Solid Wooden Vietnamese Sampan River Boat (left foreground)
+    const boatGroup = new THREE.Group();
+    boatGroup.position.set(-4.4, 0.04, 5.1);
+    boatGroup.rotation.y = 0.46;
+    worldGroup.add(boatGroup);
+
+    // Double-ended pointed wooden sampan hull via sculpted ExtrudeGeometry
+    const hullPlan = new THREE.Shape();
+    hullPlan.moveTo(0, -1.95);
+    hullPlan.quadraticCurveTo(0.74, -0.75, 0.72, 0.0);
+    hullPlan.quadraticCurveTo(0.74, 0.75, 0, 1.95);
+    hullPlan.quadraticCurveTo(-0.74, 0.75, -0.72, 0.0);
+    hullPlan.quadraticCurveTo(-0.74, -0.75, 0, -1.95);
+    const outerHullGeo = new THREE.ExtrudeGeometry(hullPlan, {
+      depth: 0.34, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 4,
+    });
+    outerHullGeo.rotateX(Math.PI / 2);
+    outerHullGeo.translate(0, 0.34, 0);
+    const outerHull = new THREE.Mesh(outerHullGeo, teakWoodMat);
+    boatGroup.add(outerHull);
+
+    // Dark recessed interior timber deck & bench ribs
+    const deckInset = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.06, 1.75), darkTimberMat);
+    deckInset.position.set(0, 0.38, -0.05);
+    boatGroup.add(deckInset);
+    for (const bz of [-0.75, 0.0, 0.75]) {
+      const thwart = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.22), teakWoodMat);
+      thwart.position.set(0, 0.44, bz);
+      boatGroup.add(thwart);
+    }
+    // Arched traditional woven bamboo canopy shelter over aft half of sampan
+    const canopyGeo = new THREE.CylinderGeometry(0.68, 0.68, 1.25, 20, 1, true, 0, Math.PI);
+    canopyGeo.rotateZ(Math.PI / 2);
+    canopyGeo.rotateY(Math.PI / 2);
+    const canopy = new THREE.Mesh(canopyGeo, new THREE.MeshStandardMaterial({ color: 0xb99159, roughness: 0.78, side: THREE.DoubleSide }));
+    canopy.position.set(0, 0.44, -0.45);
+    boatGroup.add(canopy);
+    // Resting bamboo rowing oar angled across gunwale
+    const oar = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 2.35, 8), bambooMat);
+    oar.position.set(0.54, 0.49, 0.25);
+    oar.rotation.set(1.42, 0.18, 0.16);
+    boatGroup.add(oar);
+    // Curved bow lantern pole on sampan prow
+    const bowPole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 1.4, 8), darkTimberMat);
+    bowPole.position.set(0, 0.82, 1.62); bowPole.rotation.x = 0.24; boatGroup.add(bowPole);
+
+    // =========================================================================
+    // HANGING SILK BROCADE LANTERNS + FLOATING LOTUS WATER LANTERNS (HOA ĐĂNG)
+    // =========================================================================
+    const DYE_PALETTES = {
+      crimson: { label: 'Imperial Crimson', hex: 0xff5a45, emissive: 0xe63524 },
+      gold:    { label: 'Saffron Gold',     hex: 0xffcf66, emissive: 0xf09d24 },
+      jade:    { label: 'Lotus Jade',       hex: 0x5ee6b8, emissive: 0x22b586 },
+      indigo:  { label: 'Celestial Indigo', hex: 0x7da8ff, emissive: 0x3b6ee8 },
+    };
+    const dyeKeys = Object.keys(DYE_PALETTES);
+
+    function createSilkLanternMesh(dyeKey, scale = 1.0) {
+      const p = DYE_PALETTES[dyeKey];
+      const g = new THREE.Group();
+      const pts = [
+        new THREE.Vector2(0.0, -0.32), new THREE.Vector2(0.11, -0.28),
+        new THREE.Vector2(0.24, -0.10), new THREE.Vector2(0.26, 0.08),
+        new THREE.Vector2(0.18, 0.26), new THREE.Vector2(0.09, 0.31), new THREE.Vector2(0.0, 0.32)
+      ];
+      const bodyMat = new THREE.MeshStandardMaterial({
+        map: silkTex, color: p.hex, emissive: p.emissive, emissiveIntensity: 1.45, roughness: 0.45,
+      });
+      const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 18), bodyMat);
+      g.add(body);
+      for (const cy of [-0.31, 0.31]) {
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.05, 12), darkTimberMat);
+        cap.position.y = cy; g.add(cap);
+      }
+      const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.26, 8), new THREE.MeshBasicMaterial({ color: p.hex }));
+      tassel.position.y = -0.45; g.add(tassel);
+      g.scale.setScalar(scale);
+      return g;
+    }
+
+    // Hang 24 swaying silk lanterns across bridge eaves & quay lantern poles
+    const hangingLanterns = [];
+    for (let i = 0; i < 10; i++) {
+      const x = -4.9 + (i / 9) * 9.8;
+      const y = 3.85 + (1 - Math.pow(x / 6.2, 2)) * 0.85;
+      const l = createSilkLanternMesh(dyeKeys[i % 4], 0.82);
+      l.position.set(x, y, 0.15);
+      worldGroup.add(l);
+      hangingLanterns.push({ mesh: l, phase: i * 0.7 });
+    }
+    // Quay arching bamboo lantern poles along both riverbanks
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 4; k++) {
+        const z = 0.5 + k * 2.55;
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 3.6, 8), darkTimberMat);
+        pole.position.set(side * 6.0, 2.8, z);
+        pole.rotation.z = side * 0.16;
+        worldGroup.add(pole);
+        const l = createSilkLanternMesh(dyeKeys[(k + (side > 0 ? 1 : 0)) % 4], 0.95);
+        l.position.set(side * 5.6, 4.25, z);
+        worldGroup.add(l);
+        hangingLanterns.push({ mesh: l, phase: k * 1.1 + side });
+      }
+    }
+    // Sampan bow lantern
+    const bowLantern = createSilkLanternMesh('gold', 0.65);
+    bowLantern.position.set(0, 1.15, 1.72);
+    boatGroup.add(bowLantern);
+
+    // Floating 3D Lotus Water Lanterns (Hoa Đăng) drifting across Thu Bon River!
+    const waterLanterns = [];
+    function spawnWaterLantern(dyeKey, x, z, custom = false) {
+      const p = DYE_PALETTES[dyeKey];
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.05, 8), darkTimberMat);
+      g.add(base);
+      // 8 sculpted lotus petals glowing warmly from inner candle
+      const petalMat = new THREE.MeshStandardMaterial({
+        color: p.hex, emissive: p.emissive, emissiveIntensity: 1.55, roughness: 0.4, side: THREE.DoubleSide,
+      });
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const pet = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 4), petalMat);
+        pet.position.set(Math.cos(a) * 0.12, 0.12, Math.sin(a) * 0.12);
+        pet.rotation.z = -Math.cos(a) * 0.45;
+        pet.rotation.x = Math.sin(a) * 0.45;
+        g.add(pet);
+      }
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfff4c2 }));
+      flame.position.y = 0.12;
+      g.add(flame);
+
+      g.position.set(x, 0.05, z);
+      scene.add(g);
+      waterLanterns.push({
+        mesh: g,
+        speed: 0.28 + Math.random() * 0.24,
+        driftX: (Math.random() - 0.5) * 0.08,
+        phase: Math.random() * Math.PI * 2,
+      });
+      document.getElementById('s-lanterns').textContent = `${waterLanterns.length} Hoa Đăng`;
+      if (custom) audio.pluckPentatonic(waterLanterns.length);
+    }
+
+    // Seed 14 initial floating lotus lanterns shimmering along the river
+    for (let i = 0; i < 14; i++) {
+      spawnWaterLantern(dyeKeys[i % 4], (Math.random() - 0.5) * 7.8, -6.5 + Math.random() * 16.5, false);
+    }
+
+    // Rising Sky Lanterns & River Fireflies
+    const skyLanterns = [];
+    function launchSkyLantern(dyeKey) {
+      const l = createSilkLanternMesh(dyeKey, 0.72);
+      l.position.set((Math.random() - 0.5) * 5.0, 2.2, 2.5 + Math.random() * 2.5);
+      scene.add(l);
+      skyLanterns.push({ mesh: l, vy: 0.45 + Math.random() * 0.25, phase: Math.random() * 6 });
+      audio.pluckPentatonic(skyLanterns.length + 2);
+    }
+    for (let i = 0; i < 5; i++) {
+      const l = createSilkLanternMesh(dyeKeys[i % 2], 0.65);
+      l.position.set(-6 + i * 3.1, 6.2 + (i % 3) * 2.1, -6 - (i % 2) * 3);
+      scene.add(l);
+      skyLanterns.push({ mesh: l, vy: 0.16, phase: i });
+    }
+
+    const ffCount = 130;
+    const ffPos = new Float32Array(ffCount * 3);
+    for (let i = 0; i < ffCount; i++) {
+      ffPos[i*3] = (Math.random() - 0.5) * 26;
+      ffPos[i*3+1] = 0.6 + Math.random() * 9.5;
+      ffPos[i*3+2] = (Math.random() - 0.5) * 22;
+    }
+    const ffGeo = new THREE.BufferGeometry();
+    ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+    const ffMat = new THREE.PointsMaterial({ color: 0xffd97d, size: 0.09, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+    const fireflies = new THREE.Points(ffGeo, ffMat);
+    scene.add(fireflies);
+
+    // =========================================================================
+    // INTERACTIVE CONTROLS, WEBXR LAUNCHER, WASD ROAM & ATMOSPHERE MORPH
+    // =========================================================================
+    const state = {
+      dye: 'crimson',
+      tour: false,
+      keys: {},
+      camGoalPos: camera.position.clone(),
+      camGoalTarget: controls.target.clone(),
+      camLerp: false,
+    };
+
+    const CAM_PRESETS = {
+      quay:   { pos: new THREE.Vector3(1.5, 4.2, isMob ? 19.8 : 16.0), target: new THREE.Vector3(0.0, 2.55, -1.6), k: '01 · LANDMARK ARCHITECTURE', t: 'Chùa Cầu — Japanese Covered Bridge', b: 'Built in the 1590s linking Hoi An\'s historic quarters: curved yin-yang tiled eaves, lacquered ironwood pillars, and glowing silk lanterns reflected in the river tide.' },
+      bridge: { pos: new THREE.Vector3(5.8, 3.8, 5.2), target: new THREE.Vector3(0.0, 3.2, -1.8), k: '02 · SACRED TIMBER JOINERY', t: 'Double-Tiered Pagoda Roof & Shrine', b: 'Traditional mortise-and-tenon ironwood framing shelters an interior sanctuary lit by silk lanterns, designed to endure centuries of central Vietnamese monsoons.' },
+      water:  { pos: new THREE.Vector3(-0.6, 1.15, 9.6), target: new THREE.Vector3(0.0, 1.75, -1.5), k: '03 · FULL MOON RITUAL', t: 'Hoa Đăng — Floating Lotus Lanterns', b: 'On the 14th night of every lunar month, locals and visitors release glowing paper lotus candles onto the Thu Bồn River to carry wishes for peace and harmony.' },
+      aerial: { pos: new THREE.Vector3(-12.5, 9.8, 16.0), target: new THREE.Vector3(0.0, 2.0, 0.4), k: '04 · SPATIAL SANCTUARY', t: 'Thu Bồn River Heritage District', b: 'Explore both mustard-ochre riverside shophouse quays, floating sampans, and the lantern-lit canal in Desktop 3D or WebXR VR.' },
+    };
+
+    const ATMOS = {
+      night:  { label: 'Đêm Rằm (Night)', short: 'Full Moon', fog: '#091022', zen: '#050916', hor: '#1A2A4E', glow: '#F2B860', wDeep: '#040A17', wRef: '#132544', hemi: 0.68, bloom: 0.34, dawn: false },
+      sunset: { label: 'Hoàng Hôn',       short: 'Sunset',    fog: '#26141A', zen: '#1D1838', hor: '#C45A38', glow: '#FFAE52', wDeep: '#181020', wRef: '#8C4332', hemi: 0.88, bloom: 0.30, dawn: false },
+      dawn:   { label: 'Bình Minh',       short: 'Misty Dawn',fog: '#C6D4D3', zen: '#7FA3B8', hor: '#E8DFCF', glow: '#FFE5B4', wDeep: '#2C4D52', wRef: '#9BB8B8', hemi: 1.32, bloom: 0.14, dawn: true },
+    };
+
+    function applyAtmos(k) {
+      const a = ATMOS[k];
+      document.body.classList.toggle('dawn', a.dawn);
+      scene.fog.color.set(a.fog);
+      skyUniforms.uZenith.value.set(a.zen);
+      skyUniforms.uHorizon.value.set(a.hor);
+      skyUniforms.uGlow.value.set(a.glow);
+      waterUniforms.uDeep.value.set(a.wDeep);
+      waterUniforms.uReflect.value.set(a.wRef);
+      hemiLight.intensity = a.hemi;
+      bloomPass.strength = a.bloom;
+      ffMat.opacity = a.dawn ? 0.18 : 0.85;
+      document.getElementById('time-val').textContent = a.label;
+      document.getElementById('s-sky').textContent = a.short;
+    }
+
+    // Wire UI
+    document.getElementById('release-btn').addEventListener('click', () => {
+      spawnWaterLantern(state.dye, (Math.random() - 0.5) * 4.5, 6.2 + Math.random() * 2.2, true);
+    });
+    document.getElementById('sky-lantern-btn').addEventListener('click', () => launchSkyLantern(state.dye));
+
+    document.querySelectorAll('#dye-grid .swatch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dye-grid .swatch-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.dye = btn.dataset.dye;
+        document.getElementById('dye-val').textContent = DYE_PALETTES[state.dye].label;
+      });
+    });
+
+    document.querySelectorAll('#time-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#time-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyAtmos(btn.dataset.time);
+      });
+    });
+
+    document.getElementById('tour-btn').addEventListener('click', (e) => {
+      state.tour = !state.tour;
+      e.target.classList.toggle('active', state.tour);
+      e.target.textContent = state.tour ? 'Stop Tour' : 'Cinematic Tour';
+    });
+
+    document.getElementById('audio-btn').addEventListener('click', (e) => {
+      const on = audio.toggle();
+      e.currentTarget.classList.toggle('active', on);
+      e.currentTarget.innerHTML = `♪ <span class="hide-sm">Đàn Tranh </span>Audio: ${on ? 'On' : 'Off'}`;
+      if (on) audio.pluckPentatonic(0);
+    });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) {
+          state.tour = false;
+          document.getElementById('tour-btn').classList.remove('active');
+          document.getElementById('tour-btn').textContent = 'Cinematic Tour';
+          state.camGoalPos.copy(p.pos); state.camGoalTarget.copy(p.target); state.camLerp = true;
+          document.getElementById('lore-kicker').textContent = p.k;
+          document.getElementById('lore-title').textContent = p.t;
+          document.getElementById('lore-body').textContent = p.b;
+        }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; state.tour = false; });
+
+    // Tap/Click directly on river water to release a lantern at that exact coordinate!
+    const raycaster = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+    let downX = 0, downY = 0;
+    canvas.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+    canvas.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      const r = canvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(ptr, camera);
+      const hits = raycaster.intersectObject(waterMesh);
+      if (hits.length && Math.abs(hits[0].point.x) < 12 && hits[0].point.z > -8 && hits[0].point.z < 14) {
+        spawnWaterLantern(state.dye, hits[0].point.x, hits[0].point.z, true);
+      }
+    });
+
+    // Keyboard WASD / Arrow spatial walking
+    window.addEventListener('keydown', e => { state.keys[e.code] = true; });
+    window.addEventListener('keyup', e => { state.keys[e.code] = false; });
+
+    // Real WebXR VR Session Support
+    let xrSession = null;
+    const xrBtn = document.getElementById('xr-launch-btn');
+    if (navigator.xr) {
+      navigator.xr.isSessionSupported('immersive-vr').then(ok => {
+        document.getElementById('s-xr').textContent = ok ? 'VR Headset Ready' : '3D Spatial Web';
+      }).catch(() => {});
+    }
+    xrBtn.addEventListener('click', async () => {
+      if (xrSession) { await xrSession.end(); return; }
+      if (navigator.xr && await navigator.xr.isSessionSupported('immersive-vr').catch(() => false)) {
+        try {
+          xrSession = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor'] });
+          renderer.xr.setSession(xrSession);
+          document.getElementById('xr-lbl').textContent = 'Exit VR';
+          xrSession.addEventListener('end', () => { xrSession = null; document.getElementById('xr-lbl').innerHTML = 'WebXR<span class="hide-sm"> VR Ready</span>'; });
+          return;
+        } catch (err) {}
+      }
+      // Graceful Desktop/Mobile Spatial Immersive Tour fallback when no VR headset attached
+      state.tour = !state.tour;
+      document.getElementById('tour-btn').classList.toggle('active', state.tour);
+      document.getElementById('tour-btn').textContent = state.tour ? 'Stop Tour' : 'Cinematic Tour';
+      if (!audio.on) document.getElementById('audio-btn').click();
+    });
+
+    // Query params (?time=sunset|dawn)
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('time') && ATMOS[q.get('time')]) {
+      document.querySelector(`#time-group [data-time="${q.get('time')}"]`)?.click();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // ANIMATION LOOP (COMPATIBLE WITH BOTH WEBXR setAnimationLoop & COMPOSER)
+    // =========================================================================
+    const clock = new THREE.Clock();
+    const fwd = new THREE.Vector3();
+    const right = new THREE.Vector3();
+
+    renderer.setAnimationLoop(() => {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      skyUniforms.uTime.value = t;
+      waterUniforms.uTime.value = t;
+
+      // Gentle breeze swaying hanging silk lanterns
+      for (let i = 0; i < hangingLanterns.length; i++) {
+        const hl = hangingLanterns[i];
+        hl.mesh.rotation.z = Math.sin(t * 1.3 + hl.phase) * 0.085;
+        hl.mesh.rotation.x = Math.cos(t * 1.0 + hl.phase) * 0.05;
+      }
+
+      // Sampan boat gentle water bob
+      boatGroup.position.y = 0.08 + Math.sin(t * 1.4) * 0.04;
+      boatGroup.rotation.z = Math.sin(t * 1.1) * 0.035;
+
+      // Drift floating lotus water lanterns peacefully under the Covered Bridge
+      for (let i = 0; i < waterLanterns.length; i++) {
+        const wl = waterLanterns[i];
+        wl.mesh.position.z -= wl.speed * dt;
+        wl.mesh.position.x += Math.sin(t * 0.6 + wl.phase) * 0.06 * dt + wl.driftX * dt;
+        wl.mesh.position.y = 0.04 + Math.sin(t * 2.2 + wl.phase) * 0.025;
+        wl.mesh.rotation.y += dt * 0.18;
+        if (wl.mesh.position.z < -12) {
+          wl.mesh.position.z = 11.5;
+          wl.mesh.position.x = (Math.random() - 0.5) * 6.8;
+        }
+      }
+
+      // Sky lanterns rise gently into night sky
+      for (let i = 0; i < skyLanterns.length; i++) {
+        const sl = skyLanterns[i];
+        sl.mesh.position.y += sl.vy * dt;
+        sl.mesh.position.x += Math.sin(t * 0.5 + sl.phase) * 0.14 * dt;
+        if (sl.mesh.position.y > 22) sl.mesh.position.y = 3.5;
+      }
+
+      // Fireflies shimmer
+      fireflies.rotation.y = t * 0.03;
+
+      // WASD spatial walking along the sanctuary
+      const moveSpd = 5.5 * dt;
+      if (state.keys.KeyW || state.keys.ArrowUp || state.keys.KeyS || state.keys.ArrowDown || state.keys.KeyA || state.keys.ArrowLeft || state.keys.KeyD || state.keys.ArrowRight) {
+        state.camLerp = false; state.tour = false;
+        camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+        right.crossVectors(fwd, THREE.Object3D.DEFAULT_UP).normalize();
+        const delta = new THREE.Vector3();
+        if (state.keys.KeyW || state.keys.ArrowUp) delta.addScaledVector(fwd, moveSpd);
+        if (state.keys.KeyS || state.keys.ArrowDown) delta.addScaledVector(fwd, -moveSpd);
+        if (state.keys.KeyD || state.keys.ArrowRight) delta.addScaledVector(right, moveSpd);
+        if (state.keys.KeyA || state.keys.ArrowLeft) delta.addScaledVector(right, -moveSpd);
+        camera.position.add(delta);
+        controls.target.add(delta);
+      }
+
+      if (state.tour) {
+        const ang = t * 0.16;
+        camera.position.x = Math.sin(ang) * 12.2;
+        camera.position.z = Math.cos(ang) * 10.8 + 2.2;
+        camera.position.y = 3.2 + Math.sin(t * 0.35) * 1.1;
+        controls.target.set(0, 2.3, -1.6);
+      } else if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 3.8));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 3.8));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.05) state.camLerp = false;
+      }
+
+      controls.update();
+      if (renderer.xr.isPresenting) renderer.render(scene, camera);
+      else composer.render();
+    });
+  </script>
+</body>
+</html>

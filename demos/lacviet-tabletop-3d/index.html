@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LẠC VIỆT CHRONICLES — 3D Đông Sơn Bronze-Drum Tactical Tabletop &amp; Miniature Studio</title>
+  <meta name="description" content="Z-Axis Awards Tabletop Track Entry: Complete playable 3D tactical hex board game set on a sculpted Đông Sơn Bronze Drum with Smart AI, 3D ivory dice combat, miniature turntable studio, 1-click 3D-printable .OBJ exporter, and Meshy AI .glb miniature hooks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0E0B09;
+      --surface: rgba(20, 15, 12, 0.80);
+      --ink: #F8F0E3;
+      --muted: rgba(248, 240, 227, 0.72);
+      --faint: rgba(248, 240, 227, 0.46);
+      --line: rgba(218, 168, 86, 0.30);
+      --line-soft: rgba(248, 240, 227, 0.13);
+      --bronze: #E2B35A;
+      --jade: #3CC79C;
+      --crimson: #E05344;
+      --btn-bg: rgba(255, 246, 230, 0.05);
+      --btn-hover: rgba(226, 179, 90, 0.16);
+      --scrim: linear-gradient(90deg, rgba(14,11,9,0.78) 0%, rgba(14,11,9,0.22) 32%, rgba(14,11,9,0) 58%);
+    }
+
+    body.gallery {
+      --bg: #EFE9DF;
+      --surface: rgba(252, 249, 243, 0.86);
+      --ink: #1C1612;
+      --muted: rgba(28, 22, 18, 0.72);
+      --faint: rgba(28, 22, 18, 0.48);
+      --line: rgba(148, 96, 36, 0.28);
+      --line-soft: rgba(28, 22, 18, 0.12);
+      --bronze: #A86A1E;
+      --jade: #1B8768;
+      --crimson: #B83528;
+      --btn-bg: rgba(28, 22, 18, 0.05);
+      --btn-hover: rgba(168, 106, 30, 0.14);
+      --scrim: linear-gradient(90deg, rgba(239,233,223,0.82) 0%, rgba(239,233,223,0.20) 32%, rgba(239,233,223,0) 58%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: pointer;
+    }
+    .editorial-scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--scrim); transition: background 0.45s ease;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 28px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+    .sun-emblem {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: radial-gradient(circle, #FFE59E 18%, #C98E34 62%, #472D10 100%);
+      border: 1.5px solid var(--bronze);
+      box-shadow: 0 0 14px rgba(226, 179, 90, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: 'Cinzel', Georgia, serif; font-size: 18px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.11em;
+      text-transform: uppercase; color: var(--bronze); padding-left: 12px; border-left: 1px solid var(--line);
+    }
+    .top-actions { pointer-events: auto; display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(14px); color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--bronze); background: var(--btn-hover); }
+    .pill-btn.active { border-color: var(--jade); color: var(--jade); }
+
+    /* Left Tactical HUD */
+    .left-rail {
+      position: fixed; top: 76px; left: 28px; bottom: 22px;
+      width: min(334px, calc(100vw - 44px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--bronze); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kicker::before { content: ''; width: 16px; height: 1px; background: var(--bronze); }
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(26px, 2.8vw, 37px); font-weight: 600; line-height: 1.08; margin-bottom: 8px;
+    }
+    h1 em { font-style: normal; color: var(--bronze); }
+    .lead { font-size: 12.5px; line-height: 1.54; color: var(--muted); max-width: 318px; }
+
+    .turn-banner {
+      margin-top: 13px; background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; max-width: 322px;
+    }
+    .turn-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .turn-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px;
+      background: rgba(226, 179, 90, 0.22); color: var(--bronze); border: 1px solid var(--line);
+    }
+    .turn-pill.jade { background: rgba(60, 199, 156, 0.2); color: var(--jade); border-color: rgba(60, 199, 156, 0.45); }
+    .turn-round { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--faint); }
+    .turn-status { font-size: 12px; line-height: 1.45; color: var(--ink); }
+
+    .log-box {
+      margin-top: 9px; background: var(--surface); border: 1px solid var(--line-soft);
+      border-radius: 10px; padding: 9px 11px; max-width: 322px; max-height: 112px; overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; line-height: 1.55; color: var(--muted);
+    }
+    .log-entry { padding: 2px 0; border-bottom: 1px dashed var(--line-soft); }
+    .log-entry:last-child { border-bottom: none; }
+
+    .cam-presets { pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 5px; }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active { color: var(--ink); border-color: var(--bronze); background: var(--btn-hover); }
+
+    /* Right Tabletop & 3D-Print Miniature Studio Dock */
+    .studio-dock {
+      position: fixed; top: 74px; right: 28px; width: 316px; max-height: calc(100vh - 96px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px 17px; display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .section-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .section-val { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--bronze); }
+
+    .unit-card {
+      background: var(--btn-bg); border: 1px solid var(--line-soft); border-radius: 11px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .unit-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .unit-name { font-family: 'Cinzel', serif; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .unit-faction { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; color: var(--bronze); }
+    .unit-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .u-stat { background: rgba(0,0,0,0.16); border-radius: 7px; padding: 5px 6px; text-align: center; }
+    body.gallery .u-stat { background: rgba(28,22,18,0.06); }
+    .u-lbl { font-family: 'JetBrains Mono', monospace; font-size: 7.5px; color: var(--faint); display: block; text-transform: uppercase; }
+    .u-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: var(--ink); }
+    .unit-desc { font-size: 11px; line-height: 1.42; color: var(--muted); }
+
+    .seg-group {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--btn-bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line-soft);
+    }
+    .seg-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 9.2px; padding: 7px 5px;
+      border-radius: 7px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .seg-btn.active { background: var(--btn-hover); border-color: var(--line); color: var(--ink); }
+
+    .action-btn {
+      width: 100%; appearance: none; border: 1px solid var(--bronze);
+      background: linear-gradient(135deg, rgba(226,179,90,0.28), rgba(180,104,32,0.22));
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .action-btn:hover { background: var(--bronze); color: #161009; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mini-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 6px; border-radius: 9px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mini-btn:hover { border-color: var(--bronze); color: var(--ink); }
+    .mini-btn.active { border-color: var(--jade); background: rgba(60,199,156,0.14); color: var(--jade); }
+
+    .dice-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--btn-bg); border: 1px solid var(--line-soft); border-radius: 10px;
+      padding: 8px 11px;
+    }
+    .dice-val { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--bronze); white-space: nowrap; flex-shrink: 0; margin-left: 8px; }
+    .dice-meta { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 8.8px; color: var(--faint); white-space: nowrap;
+    }
+    .dock-footer a { color: var(--bronze); text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      .left-rail { top: 52px; left: 14px; bottom: auto; width: calc(100vw - 28px); }
+      .kicker, .lead, .log-box { display: none; }
+      h1 { font-size: 22px; margin-bottom: 5px; }
+      .turn-banner { margin-top: 6px; padding: 8px 10px; }
+      .cam-presets { display: none; }
+      .studio-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 36vh; padding: 12px; gap: 9px; }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .brand-mark { font-size: 13.5px; }
+      .pill-btn { padding: 5px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="sun-emblem"></div>
+      <div class="brand-mark">Lạc Việt Chronicles</div>
+      <div class="brand-sub">Đông Sơn Bronze-Drum Tabletop &amp; 3D-Print Studio</div>
+    </div>
+    <div class="top-actions">
+      <button id="audio-btn" class="pill-btn" type="button">♪ <span class="hide-sm">Trống Đồng </span>Audio: Off</button>
+      <button id="theme-btn" class="pill-btn" type="button">☀ <span class="hide-sm">Gallery </span>Light</button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker">Z-Axis Tabletop · Playable 3D Hex Strategy</div>
+      <h1><em>Lạc Việt</em><br>Chronicles</h1>
+      <p class="lead">
+        Command sculpted bronze &amp; jade miniatures across a relief-carved Đông Sơn Bronze Drum. Claim the central 12-Ray Sun Sanctum or defeat the rival Sovereign — then export any miniature as a 3D-printable .OBJ file.
+      </p>
+
+      <div class="turn-banner">
+        <div class="turn-top">
+          <span class="turn-pill" id="turn-pill">Imperial Bronze Turn</span>
+          <span class="turn-round" id="turn-round">Round 1 · Sun Hold 0/2</span>
+        </div>
+        <div class="turn-status" id="turn-status">Click a golden Imperial Bronze miniature on the board to see valid moves &amp; attacks.</div>
+      </div>
+
+      <div class="log-box" id="battle-log">
+        <div class="log-entry">✦ Match ready: Hold Center Sun Sanctum (2 turns) or vanquish the rival Sovereign.</div>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="table" type="button">Tabletop</button>
+      <button class="cam-btn" data-cam="top" type="button">Tactical Top</button>
+      <button class="cam-btn" data-cam="sanctum" type="button">Sun Drum</button>
+      <button class="cam-btn" data-cam="mini" type="button">Mini Macro</button>
+    </div>
+  </aside>
+
+  <section class="studio-dock" aria-label="Tabletop Controls & Miniature Exporter">
+    <div>
+      <div class="section-head">
+        <span class="section-title">Selected Miniature</span>
+        <span class="section-val" id="unit-coord">Hex (0, 2)</span>
+      </div>
+      <div class="unit-card">
+        <div class="unit-head">
+          <span class="unit-name" id="u-name">Lạc Bird Sovereign</span>
+          <span class="unit-faction" id="u-faction">Imperial Bronze</span>
+        </div>
+        <div class="unit-stats">
+          <div class="u-stat"><span class="u-lbl">HP</span><span class="u-val" id="u-hp">4 / 4</span></div>
+          <div class="u-stat"><span class="u-lbl">Move</span><span class="u-val" id="u-mov">1 Hex</span></div>
+          <div class="u-stat"><span class="u-lbl">Range</span><span class="u-val" id="u-rng">1 Hex</span></div>
+        </div>
+        <div class="unit-desc" id="u-desc">Sacred Commander of the Lạc Hồng clan. Grants +1 combat die bonus to adjacent allies; losing your Sovereign forfeits the match.</div>
+      </div>
+    </div>
+
+    <div class="dice-bar">
+      <div>
+        <div class="section-title" style="margin-bottom:2px;">Ivory Combat Die (D6)</div>
+        <div class="dice-meta" id="dice-meta">Roll ≥ 3 to strike · Sovereign aura +1</div>
+      </div>
+      <div class="dice-val" id="dice-val">D6 · 6</div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Game Mode</span>
+        <span class="section-val" id="mode-val">vs Smart AI</span>
+      </div>
+      <div class="seg-group" id="mode-group">
+        <button class="seg-btn active" data-mode="ai" type="button">vs Smart AI</button>
+        <button class="seg-btn" data-mode="pvp" type="button">2P Pass &amp; Play</button>
+      </div>
+    </div>
+
+    <button id="export-obj-btn" class="action-btn" type="button">
+      ⬇ Export Selected Mini (.OBJ 3D-Print)
+    </button>
+
+    <div class="btn-row">
+      <button id="roll-demo-btn" class="mini-btn" type="button">Roll 3D Die</button>
+      <button id="reset-btn" class="mini-btn" type="button">New Match</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Z-Axis Tabletop · Three.js 3D</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/jsm/loaders/GLTFLoader.js';
+
+    // =========================================================================
+    // PROCEDURAL ĐÔNG SƠN BRONZE DRUM & IVORY DICE WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    class DrumAudio {
+      constructor() { this.on = false; this.ctx = null; }
+      toggle() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+        }
+        this.on = !this.on;
+        if (this.on && this.ctx.state === 'suspended') this.ctx.resume();
+        return this.on;
+      }
+      playDrum(freq = 110, dur = 0.75, gain = 0.18) {
+        if (!this.on || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const over = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + dur);
+        over.type = 'triangle'; over.frequency.setValueAtTime(freq * 2.41, now); // Bronze metallic overtone
+        g.gain.setValueAtTime(gain, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g); over.connect(g); g.connect(this.ctx.destination);
+        osc.start(now); over.start(now);
+        osc.stop(now + dur + 0.05); over.stop(now + dur + 0.05);
+      }
+      playDice() {
+        if (!this.on || !this.ctx) return;
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => this.playDrum(420 + i * 95, 0.08, 0.06), i * 85);
+        }
+      }
+    }
+    const audio = new DrumAudio();
+
+    // =========================================================================
+    // PROCEDURAL ĐÔNG SƠN BRONZE DRUM RELIEF TEXTURE & LACQUERED ROSEWOOD TABLE
+    // =========================================================================
+    function createDongSonDrumTex() {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      const cx = 512, cy = 512;
+      const bg = ctx.createRadialGradient(cx, cy, 40, cx, cy, 512);
+      bg.addColorStop(0, '#78582B'); bg.addColorStop(0.45, '#594224');
+      bg.addColorStop(0.82, '#3B3022'); bg.addColorStop(1, '#26211A');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1024, 1024);
+
+      // Concentric bronze relief rings
+      const radii = [105, 148, 215, 290, 370, 445, 488];
+      ctx.strokeStyle = 'rgba(232, 186, 102, 0.58)';
+      radii.forEach((r, idx) => {
+        ctx.lineWidth = idx % 2 === 0 ? 5 : 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      // Iconic 12-Ray Central Đông Sơn Starburst
+      ctx.fillStyle = '#E6B75E';
+      ctx.beginPath();
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const r = (i % 2 === 0) ? 102 : 42;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fill();
+
+      // Concentric sawtooth & flying Lạc bird geometric relief motifs
+      ctx.strokeStyle = 'rgba(240, 198, 118, 0.45)'; ctx.lineWidth = 3;
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * 375, cy + Math.sin(a) * 375);
+        ctx.lineTo(cx + Math.cos(a + 0.06) * 435, cy + Math.sin(a + 0.06) * 435);
+        ctx.stroke();
+      }
+      // Stylised Lạc Bird ring
+      ctx.fillStyle = 'rgba(232, 188, 102, 0.48)';
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(cx + Math.cos(a) * 330, cy + Math.sin(a) * 330);
+        ctx.rotate(a + Math.PI / 2);
+        ctx.beginPath();
+        ctx.moveTo(-26, 0); ctx.lineTo(0, -10); ctx.lineTo(30, 0); ctx.lineTo(4, 9);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createRosewoodTex() {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#241510'; ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y += 3) {
+        const v = Math.sin(y * 0.045) * 8 + ((y * 17) % 11);
+        ctx.fillStyle = `rgba(${46 + v}, ${24 + v * 0.5}, ${18 + v * 0.3}, 0.55)`;
+        ctx.fillRect(0, y, 512, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    function createDiceFaceTex(num) {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#F2E7D0'; ctx.fillRect(0, 0, 128, 128);
+      ctx.strokeStyle = '#C9973E'; ctx.lineWidth = 8; ctx.strokeRect(6, 6, 116, 116);
+      const pips = {
+        1: [[64,64]],
+        2: [[36,36],[92,92]],
+        3: [[36,36],[64,64],[92,92]],
+        4: [[36,36],[92,36],[36,92],[92,92]],
+        5: [[36,36],[92,36],[64,64],[36,92],[92,92]],
+        6: [[36,34],[92,34],[36,64],[92,64],[36,94],[92,94]],
+      };
+      ctx.fillStyle = num === 1 ? '#B83227' : '#26180E';
+      (pips[num] || pips[6]).forEach(([x, y]) => {
+        ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill();
+      });
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // RENDERER, SCENE, STUDIO ENVIRONMENT & CAMERA
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0E0B09');
+    scene.fog = new THREE.Fog('#0E0B09', 22, 48);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.72;
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 90);
+    camera.position.set(0.0, 9.2, isMob ? 15.2 : 11.4);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.06;
+    controls.minDistance = 3.2; controls.maxDistance = 22.0;
+    controls.maxPolarAngle = Math.PI * 0.45;
+    controls.target.set(0, 0.65, 0);
+
+    // Warm Museum Gallery Pendant Spotlights
+    const keySpot = new THREE.SpotLight(0xffe1b5, 48, 30, Math.PI / 3.4, 0.55, 1.15);
+    keySpot.position.set(4.5, 12.5, 5.5);
+    keySpot.castShadow = true; keySpot.shadow.mapSize.set(2048, 2048); keySpot.shadow.bias = -0.0005;
+    scene.add(keySpot);
+    const fillLight = new THREE.DirectionalLight(0x88b4e6, 0.75);
+    fillLight.position.set(-8, 7, -6); scene.add(fillLight);
+    const rimLight = new THREE.PointLight(0xffb85c, 16, 18, 1.5);
+    rimLight.position.set(0, 4.2, -5.8); scene.add(rimLight);
+    const hemi = new THREE.HemisphereLight(0xf6e6c8, 0x241610, 0.55); scene.add(hemi);
+
+    // =========================================================================
+    // LACQUERED VIETNAMESE ROSEWOOD TABLE + SCULPTED ĐÔNG SƠN BRONZE DRUM BOARD
+    // =========================================================================
+    const drumTex = createDongSonDrumTex();
+    const woodTex = createRosewoodTex();
+
+    const tableMat = new THREE.MeshPhysicalMaterial({ map: woodTex, color: 0x523124, roughness: 0.34, metalness: 0.06, clearcoat: 0.55 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xe2b35a, metalness: 0.90, roughness: 0.25 });
+    const patinaBronzeMat = new THREE.MeshStandardMaterial({ color: 0x4b5c49, metalness: 0.72, roughness: 0.44 });
+    const imperialGoldMat = new THREE.MeshPhysicalMaterial({ color: 0xebc163, metalness: 0.88, roughness: 0.22, clearcoat: 0.25 });
+    const obsidianJadeMat = new THREE.MeshPhysicalMaterial({ color: 0x249c79, metalness: 0.32, roughness: 0.22, clearcoat: 0.65 });
+    const darkStoneBaseMat = new THREE.MeshStandardMaterial({ color: 0x24201c, roughness: 0.72, metalness: 0.14 });
+
+    // Wide Lacquered Gaming Table Surface + Brass Corner Inlay Frame
+    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(26, 0.6, 20), tableMat);
+    tableTop.position.set(0, -0.82, 0); tableTop.receiveShadow = true; scene.add(tableTop);
+
+    const frameRing = new THREE.Mesh(new THREE.TorusGeometry(5.55, 0.06, 12, 80), brassMat);
+    frameRing.rotation.x = Math.PI / 2; frameRing.position.y = -0.50; scene.add(frameRing);
+
+    // Iconic Sculpted Đông Sơn Bronze Drum Plinth (Waisted Hourglass Bronze Cylinder + 4 Side Handles!)
+    const drumProfile = [
+      new THREE.Vector2(4.65, -0.52),
+      new THREE.Vector2(4.20, -0.22),
+      new THREE.Vector2(4.10, 0.05),
+      new THREE.Vector2(4.78, 0.38),
+      new THREE.Vector2(4.92, 0.44),
+      new THREE.Vector2(4.92, 0.50),
+    ];
+    const drumBody = new THREE.Mesh(new THREE.LatheGeometry(drumProfile, 64), patinaBronzeMat);
+    drumBody.receiveShadow = true; drumBody.castShadow = true;
+    scene.add(drumBody);
+
+    // Sculpted Bronze Drum Tympanum Face (12-Ray Sunburst Relief Texture)
+    const drumTop = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.88, 4.88, 0.04, 64),
+      new THREE.MeshStandardMaterial({ map: drumTex, metalness: 0.76, roughness: 0.34 })
+    );
+    drumTop.position.y = 0.50; drumTop.receiveShadow = true; scene.add(drumTop);
+
+    // Raised Brass Rim & 4 Traditional Bronze Frog Finials / Side Handles on Drum Edge
+    const drumRim = new THREE.Mesh(new THREE.TorusGeometry(4.88, 0.08, 16, 72), brassMat);
+    drumRim.rotation.x = Math.PI / 2; drumRim.position.y = 0.52; scene.add(drumRim);
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.055, 10, 20, Math.PI), brassMat);
+      handle.position.set(Math.cos(a) * 4.58, 0.14, Math.sin(a) * 4.58);
+      handle.rotation.y = -a + Math.PI / 2;
+      handle.rotation.x = Math.PI / 2;
+      scene.add(handle);
+      // Ceremonial Bronze Toad Statuette perched on rim (authentic Đông Sơn drum detail!)
+      const toad = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), brassMat);
+      toad.scale.set(1.2, 0.65, 1.0);
+      toad.position.set(Math.cos(a) * 4.52, 0.59, Math.sin(a) * 4.52);
+      toad.rotation.y = -a;
+      scene.add(toad);
+    }
+
+    // =========================================================================
+    // 19-HEX SACRED BOARD (AXIAL COORDINATES RADIUS 2)
+    // =========================================================================
+    const HEX_R = 0.86;
+    const hexTiles = new Map();
+    const hexMeshes = [];
+
+    function axialToWorld(q, r) {
+      const x = HEX_R * Math.sqrt(3) * (q + r / 2);
+      const z = HEX_R * 1.5 * r;
+      return new THREE.Vector3(x, 0.56, z);
+    }
+    function hexDist(a, b) {
+      return (Math.abs(a.q - b.q) + Math.abs(a.q + a.r - b.q - b.r) + Math.abs(a.r - b.r)) / 2;
+    }
+
+    const hexGeo = new THREE.CylinderGeometry(HEX_R * 0.91, HEX_R * 0.94, 0.09, 6);
+    hexGeo.rotateY(Math.PI / 6);
+
+    for (let q = -2; q <= 2; q++) {
+      for (let r = -2; r <= 2; r++) {
+        if (Math.abs(q + r) > 2) continue;
+        const isSun = (q === 0 && r === 0);
+        const pos = axialToWorld(q, r);
+        const mat = new THREE.MeshStandardMaterial({
+          color: isSun ? 0x6b4b1e : ((q + r) % 2 === 0 ? 0x302923 : 0x26211c),
+          metalness: isSun ? 0.82 : 0.42,
+          roughness: isSun ? 0.28 : 0.58,
+          emissive: isSun ? 0x6e4710 : 0x000000,
+          emissiveIntensity: isSun ? 0.55 : 0.0,
+        });
+        const tile = new THREE.Mesh(hexGeo, mat);
+        tile.position.copy(pos);
+        tile.receiveShadow = true;
+        tile.userData = { type: 'hex', q, r };
+        scene.add(tile);
+
+        // Delicate recessed brass hex border outline
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(HEX_R * 0.80, HEX_R * 0.87, 6),
+          new THREE.MeshBasicMaterial({ color: isSun ? 0xffd573 : 0xb58a42, side: THREE.DoubleSide, transparent: true, opacity: isSun ? 0.95 : 0.42 })
+        );
+        ring.rotation.x = -Math.PI / 2; ring.rotation.z = Math.PI / 6;
+        ring.position.set(pos.x, pos.y + 0.048, pos.z);
+        scene.add(ring);
+
+        hexTiles.set(`${q},${r}`, { q, r, pos, mesh: tile, ring, baseColor: mat.color.clone(), isSun });
+        hexMeshes.push(tile);
+      }
+    }
+
+    // =========================================================================
+    // BESPOKE SCULPTED 3D TABLETOP MINIATURES (+ MESHY AI .GLB HOOKS!)
+    // =========================================================================
+    const UNIT_SPECS = {
+      sovereign: { name: 'Lạc Bird Sovereign', maxHp: 4, move: 1, range: 1, desc: 'Sacred Commander. Grants +1 combat die bonus to adjacent allies; losing your Sovereign forfeits the match.' },
+      elephant:  { name: 'Bronze War Elephant', maxHp: 4, move: 1, range: 1, desc: 'Armored Vanguard with ceremonial howdah turret. Resilient frontline bruiser built to hold the Sun Sanctum.' },
+      archer:    { name: 'Đông Sơn Spirit Archer', maxHp: 2, move: 2, range: 2, desc: 'Swift ranged skirmisher firing bronze-tipped arrows up to 2 hexes away across the drum face.' },
+    };
+
+    function buildSculptedMiniature(role, faction) {
+      const root = new THREE.Group();
+      const bodyMat = faction === 'bronze' ? imperialGoldMat : obsidianJadeMat;
+      const accentMat = faction === 'bronze' ? patinaBronzeMat : brassMat;
+
+      // Sculpted Beveled Wargaming Miniature Pedestal Base (32mm Tabletop Standard!)
+      const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.14, 24), darkStoneBaseMat);
+      ped.position.y = 0.07; ped.castShadow = true; ped.receiveShadow = true;
+      root.add(ped);
+      const pedRim = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.028, 10, 28), bodyMat);
+      pedRim.rotation.x = Math.PI / 2; pedRim.position.y = 0.14;
+      root.add(pedRim);
+
+      const fig = new THREE.Group();
+      fig.name = 'sculpt-mesh';
+      fig.position.y = 0.14;
+      root.add(fig);
+
+      if (role === 'sovereign') {
+        // Majestic Lạc Bird Sovereign Totem with Sweeping Feathered Wings & Crown
+        const robePts = [
+          new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.32, 0.02), new THREE.Vector2(0.24, 0.35),
+          new THREE.Vector2(0.16, 0.72), new THREE.Vector2(0.22, 0.88), new THREE.Vector2(0.09, 1.05), new THREE.Vector2(0.0, 1.08),
+        ];
+        const torso = new THREE.Mesh(new THREE.LatheGeometry(robePts, 20), bodyMat);
+        torso.castShadow = true; fig.add(torso);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), bodyMat);
+        head.position.y = 1.14; head.castShadow = true; fig.add(head);
+        // Sunburst Feather Headdress Crown (authentic Lạc Việt Warrior Crown!)
+        for (let i = -3; i <= 3; i++) {
+          const pl = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.34, 6), accentMat);
+          pl.position.set(i * 0.042, 1.32 - Math.abs(i) * 0.02, -0.02);
+          pl.rotation.z = -i * 0.18;
+          pl.castShadow = true; fig.add(pl);
+        }
+        // Sweeping Sculpted Lạc Bird Wings
+        for (const s of [-1, 1]) {
+          const wingShape = new THREE.Shape();
+          wingShape.moveTo(0, 0); wingShape.quadraticCurveTo(0.38, 0.18, 0.56, 0.54);
+          wingShape.quadraticCurveTo(0.25, 0.36, 0.04, 0.28); wingShape.closePath();
+          const wGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015 });
+          const wing = new THREE.Mesh(wGeo, bodyMat);
+          wing.position.set(s * 0.12, 0.58, -0.06);
+          if (s < 0) wing.scale.x = -1;
+          wing.castShadow = true; fig.add(wing);
+        }
+      } else if (role === 'elephant') {
+        // Armored Vietnamese War Elephant Miniature with Curved Tusks & Howdah Turret
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 16), bodyMat);
+        body.scale.set(0.95, 0.92, 1.32); body.position.set(0, 0.44, -0.04); body.castShadow = true; fig.add(body);
+        for (const [lx, lz] of [[-0.17, 0.22], [0.17, 0.22], [-0.17, -0.22], [0.17, -0.22]]) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.34, 10), bodyMat);
+          leg.position.set(lx, 0.17, lz); leg.castShadow = true; fig.add(leg);
+        }
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), bodyMat);
+        head.position.set(0, 0.58, 0.36); head.castShadow = true; fig.add(head);
+        for (const s of [-1, 1]) {
+          const ear = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.04), accentMat);
+          ear.position.set(s * 0.22, 0.59, 0.32); ear.rotation.y = s * -0.45; fig.add(ear);
+          const tusk = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.30, 8), new THREE.MeshStandardMaterial({ color: 0xf4ead3, roughness: 0.3 }));
+          tusk.position.set(s * 0.10, 0.45, 0.56); tusk.rotation.x = 1.15; fig.add(tusk);
+        }
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.032, 0.38, 10), bodyMat);
+        trunk.position.set(0, 0.35, 0.52); trunk.rotation.x = 0.22; fig.add(trunk);
+        // Ceremonial Howdah Battle Turret on Elephant's Back
+        const howdah = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.28, 0.36), accentMat);
+        howdah.position.set(0, 0.82, -0.04); howdah.castShadow = true; fig.add(howdah);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.20, 4), bodyMat);
+        roof.rotation.y = Math.PI / 4; roof.position.set(0, 1.06, -0.04); fig.add(roof);
+      } else {
+        // Đông Sơn Spirit Archer Miniature with Longbow & Bronze Halberd Plume
+        const stance = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.24, 0.62, 14), bodyMat);
+        stance.position.y = 0.31; stance.castShadow = true; fig.add(stance);
+        const chest = new THREE.Mesh(new THREE.ConeGeometry(0.20, 0.34, 10), accentMat);
+        chest.rotation.x = Math.PI; chest.position.y = 0.72; fig.add(chest);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 14), bodyMat);
+        head.position.y = 0.96; head.castShadow = true; fig.add(head);
+        const helmet = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.18, 12), accentMat);
+        helmet.position.y = 1.08; fig.add(helmet);
+        // Sweeping Curved Recurve Bow
+        const bow = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.025, 8, 22, Math.PI * 1.08), accentMat);
+        bow.position.set(0.16, 0.68, 0.16); bow.rotation.set(0, 0.4, -Math.PI / 2);
+        bow.castShadow = true; fig.add(bow);
+        const arrow = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.54, 6), brassMat);
+        arrow.rotation.x = Math.PI / 2; arrow.position.set(0.16, 0.68, 0.24);
+        fig.add(arrow);
+      }
+
+      // Floating HP Gem Pips around Pedestal Front
+      const hpGroup = new THREE.Group();
+      hpGroup.name = 'hp-pips';
+      root.add(hpGroup);
+
+      // Optional Meshy AI GLB Hot-Swap Hook (zero 404 console noise when not configured)
+      if (window.__MESHY_ASSETS__ && window.__MESHY_ASSETS__[role]) {
+        new GLTFLoader().load(window.__MESHY_ASSETS__[role], gltf => {
+          const m = gltf.scene;
+          const b = new THREE.Box3().setFromObject(m);
+          const sz = b.getSize(new THREE.Vector3());
+          m.scale.setScalar(1.15 / Math.max(sz.x, sz.y, sz.z, 0.001));
+          b.setFromObject(m);
+          const ctr = b.getCenter(new THREE.Vector3());
+          m.position.set(-ctr.x, 0.14 - b.min.y, -ctr.z);
+          fig.visible = false;
+          root.add(m);
+        }, undefined, () => {});
+      }
+      return root;
+    }
+
+    // =========================================================================
+    // 3D ANIMATED IVORY COMBAT DIE (RESTING ON LACQUER TABLE RIM)
+    // =========================================================================
+    const diceMats = [1, 2, 3, 4, 5, 6].map(n => new THREE.MeshStandardMaterial({ map: createDiceFaceTex(n), roughness: 0.35, metalness: 0.08 }));
+    const diceMesh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), diceMats);
+    diceMesh.position.set(5.35, -0.18, 2.25);
+    diceMesh.castShadow = true;
+    scene.add(diceMesh);
+
+    const diceAnim = { active: false, t: 0, value: 6, startPos: new THREE.Vector3(5.35, 1.5, 2.25), targetRot: new THREE.Euler(0, 0, 0) };
+    // Face-up Euler mapping for BoxGeometry materials order [+x:1, -x:2, +y:3, -y:4, +z:5, -z:6]
+    const DIE_UP_ROT = {
+      1: new THREE.Euler(0, 0, Math.PI / 2),
+      2: new THREE.Euler(0, 0, -Math.PI / 2),
+      3: new THREE.Euler(0, 0, 0),
+      4: new THREE.Euler(Math.PI, 0, 0),
+      5: new THREE.Euler(-Math.PI / 2, 0, 0),
+      6: new THREE.Euler(Math.PI / 2, 0, 0),
+    };
+    function triggerDiceRoll(val) {
+      diceAnim.value = val;
+      diceAnim.active = true;
+      diceAnim.t = 0;
+      diceAnim.targetRot.copy(DIE_UP_ROT[val]);
+      audio.playDice();
+      document.getElementById('dice-val').textContent = `D6 · ${val}`;
+    }
+
+    // =========================================================================
+    // FULL TACTICAL BOARD GAME STATE ENGINE (AI + 2P PASS & PLAY!)
+    // =========================================================================
+    const game = {
+      mode: 'ai',
+      turn: 'bronze', // 'bronze' (Player 1) | 'jade' (AI or Player 2)
+      round: 1,
+      sunHolder: null,
+      sunStreak: 0,
+      over: false,
+      units: [],
+      selected: null,
+      validMoves: new Set(),
+      validAttacks: new Set(),
+      camGoalPos: camera.position.clone(),
+      camGoalTarget: controls.target.clone(),
+      camLerp: false,
+    };
+
+    function addLog(msg) {
+      const box = document.getElementById('battle-log');
+      const div = document.createElement('div');
+      div.className = 'log-entry';
+      div.textContent = msg;
+      box.prepend(div);
+      while (box.children.length > 10) box.lastChild.remove();
+    }
+
+    function updateUnitHpPips(u) {
+      const grp = u.mesh.getObjectByName('hp-pips');
+      while (grp.children.length) grp.remove(grp.children[0]);
+      for (let i = 0; i < u.maxHp; i++) {
+        const pip = new THREE.Mesh(
+          new THREE.SphereGeometry(0.048, 8, 8),
+          new THREE.MeshBasicMaterial({ color: i < u.hp ? (u.faction === 'bronze' ? 0xffd166 : 0x4ae3b5) : 0x3a322c })
+        );
+        const ang = ((i - (u.maxHp - 1) / 2) * 0.28);
+        pip.position.set(Math.sin(ang) * 0.44, 0.21, Math.cos(ang) * 0.44);
+        grp.add(pip);
+      }
+    }
+
+    function selectUnitUI(u) {
+      if (!u) return;
+      const spec = UNIT_SPECS[u.role];
+      document.getElementById('u-name').textContent = spec.name;
+      document.getElementById('u-faction').textContent = u.faction === 'bronze' ? 'Imperial Bronze' : 'Obsidian Jade';
+      document.getElementById('u-hp').textContent = `${u.hp} / ${u.maxHp}`;
+      document.getElementById('u-mov').textContent = `${spec.move} Hex`;
+      document.getElementById('u-rng').textContent = `${spec.range} Hex`;
+      document.getElementById('u-desc').textContent = spec.desc;
+      document.getElementById('unit-coord').textContent = `Hex (${u.q}, ${u.r})`;
+    }
+
+    function unitAt(q, r) {
+      return game.units.find(u => u.hp > 0 && u.q === q && u.r === r) || null;
+    }
+
+    function refreshHighlights() {
+      hexTiles.forEach((t, key) => {
+        if (game.selected && game.selected.q === t.q && game.selected.r === t.r) {
+          t.mesh.material.color.setHex(0xc99634);
+          t.mesh.material.emissive.setHex(0x523608);
+          t.mesh.material.emissiveIntensity = 0.7;
+        } else if (game.validAttacks.has(key)) {
+          t.mesh.material.color.setHex(0x8c251d);
+          t.mesh.material.emissive.setHex(0x9c2015);
+          t.mesh.material.emissiveIntensity = 0.85;
+        } else if (game.validMoves.has(key)) {
+          t.mesh.material.color.setHex(0x215948);
+          t.mesh.material.emissive.setHex(0x1b6650);
+          t.mesh.material.emissiveIntensity = 0.65;
+        } else {
+          t.mesh.material.color.copy(t.baseColor);
+          t.mesh.material.emissive.setHex(t.isSun ? 0x6e4710 : 0x000000);
+          t.mesh.material.emissiveIntensity = t.isSun ? 0.55 : 0.0;
+        }
+      });
+    }
+
+    function computeValidTargets(u) {
+      game.validMoves.clear();
+      game.validAttacks.clear();
+      if (!u || game.over) return;
+      const spec = UNIT_SPECS[u.role];
+      hexTiles.forEach((t, key) => {
+        const d = hexDist(u, t);
+        if (d === 0) return;
+        const occ = unitAt(t.q, t.r);
+        if (!occ && d <= spec.move) game.validMoves.add(key);
+        if (occ && occ.faction !== u.faction && d <= spec.range) game.validAttacks.add(key);
+      });
+    }
+
+    function updateTurnBanner(msg) {
+      const pill = document.getElementById('turn-pill');
+      pill.textContent = game.over ? 'Match Complete' : (game.turn === 'bronze' ? 'Imperial Bronze Turn' : 'Obsidian Jade Turn');
+      pill.classList.toggle('jade', game.turn === 'jade' && !game.over);
+      document.getElementById('turn-round').textContent = `Round ${game.round} · Sun Hold ${game.sunStreak}/2`;
+      if (msg) document.getElementById('turn-status').textContent = msg;
+    }
+
+    function advanceTurn() {
+      // Check Sun Sanctum (0,0) hold victory!
+      const centerOcc = unitAt(0, 0);
+      if (centerOcc) {
+        if (game.sunHolder === centerOcc.faction) game.sunStreak++;
+        else { game.sunHolder = centerOcc.faction; game.sunStreak = 1; }
+        if (game.sunStreak >= 2) {
+          game.over = true;
+          const win = centerOcc.faction === 'bronze' ? 'Imperial Bronze' : 'Obsidian Jade';
+          audio.playDrum(82, 1.5, 0.28);
+          addLog(`🏆 VICTORY: ${win} held the 12-Ray Sun Sanctum!`);
+          updateTurnBanner(`🏆 ${win} claims the Đông Sơn Bronze Drum by holding the Sun Sanctum!`);
+          game.selected = null; game.validMoves.clear(); game.validAttacks.clear(); refreshHighlights();
+          return;
+        }
+      } else {
+        game.sunHolder = null; game.sunStreak = 0;
+      }
+
+      // Check Sovereign defeat
+      const bronzeKing = game.units.find(u => u.faction === 'bronze' && u.role === 'sovereign' && u.hp > 0);
+      const jadeKing = game.units.find(u => u.faction === 'jade' && u.role === 'sovereign' && u.hp > 0);
+      if (!bronzeKing || !jadeKing) {
+        game.over = true;
+        const win = bronzeKing ? 'Imperial Bronze' : 'Obsidian Jade';
+        audio.playDrum(82, 1.5, 0.28);
+        addLog(`🏆 VICTORY: ${win} defeated the rival Sovereign!`);
+        updateTurnBanner(`🏆 ${win} wins the battle by defeating the rival Sovereign!`);
+        game.selected = null; game.validMoves.clear(); game.validAttacks.clear(); refreshHighlights();
+        return;
+      }
+
+      game.turn = (game.turn === 'bronze') ? 'jade' : 'bronze';
+      if (game.turn === 'bronze') game.round++;
+      game.selected = null; game.validMoves.clear(); game.validAttacks.clear(); refreshHighlights();
+
+      if (game.mode === 'ai' && game.turn === 'jade') {
+        updateTurnBanner('Obsidian Jade AI is weighing tactical maneuvers on the drum...');
+        setTimeout(runSmartAI, 720);
+      } else {
+        updateTurnBanner(`Select any ${game.turn === 'bronze' ? 'Imperial Bronze' : 'Obsidian Jade'} miniature to move or strike.`);
+      }
+    }
+
+    function executeMove(u, q, r) {
+      u.q = q; u.r = r;
+      u.goalPos.copy(axialToWorld(q, r)).setY(0.60);
+      audio.playDrum(155, 0.32, 0.14);
+      addLog(`▸ ${u.faction === 'bronze' ? 'Bronze' : 'Jade'} ${UNIT_SPECS[u.role].name} marched to (${q},${r}).`);
+      selectUnitUI(u);
+      advanceTurn();
+    }
+
+    function executeAttack(attacker, defender) {
+      // Check adjacent Sovereign +1 inspiration aura
+      const aura = game.units.some(a => a.hp > 0 && a.faction === attacker.faction && a.role === 'sovereign' && a !== attacker && hexDist(a, attacker) === 1) ? 1 : 0;
+      const roll = 1 + Math.floor(Math.random() * 6);
+      const total = roll + aura;
+      triggerDiceRoll(roll);
+      if (total >= 3) {
+        const dmg = (roll === 6) ? 2 : 1;
+        defender.hp = Math.max(0, defender.hp - dmg);
+        updateUnitHpPips(defender);
+        audio.playDrum(96, 0.75, 0.24);
+        document.getElementById('dice-meta').textContent = `Rolled ${roll}${aura ? ' +1 Aura' : ''} → HIT for ${dmg} DMG!`;
+        addLog(`⚔ ${UNIT_SPECS[attacker.role].name} rolled ${roll}${aura?'+1':''} — struck ${UNIT_SPECS[defender.role].name} (-${dmg} HP)!`);
+        if (defender.hp <= 0) {
+          defender.mesh.visible = false;
+          addLog(`✦ ${UNIT_SPECS[defender.role].name} fell from the drum!`);
+        }
+      } else {
+        audio.playDrum(210, 0.22, 0.10);
+        document.getElementById('dice-meta').textContent = `Rolled ${roll}${aura ? ' +1 Aura' : ''} → Blocked by bronze shield!`;
+        addLog(`🛡 ${UNIT_SPECS[attacker.role].name} rolled ${roll} — strike deflected!`);
+      }
+      selectUnitUI(attacker);
+      advanceTurn();
+    }
+
+    function runSmartAI() {
+      if (game.over || game.turn !== 'jade') return;
+      const myUnits = game.units.filter(u => u.hp > 0 && u.faction === 'jade');
+      let best = null;
+      for (const u of myUnits) {
+        computeValidTargets(u);
+        for (const k of game.validAttacks) {
+          const [q, r] = k.split(',').map(Number);
+          const def = unitAt(q, r);
+          const score = 100 + (def.role === 'sovereign' ? 50 : 0) + (5 - def.hp) * 15;
+          if (!best || score > best.score) best = { type: 'atk', u, def, score };
+        }
+        for (const k of game.validMoves) {
+          const [q, r] = k.split(',').map(Number);
+          const distCenter = hexDist({ q, r }, { q: 0, r: 0 });
+          const score = 40 - distCenter * 14 + (u.role === 'elephant' && distCenter === 0 ? 25 : 0) + Math.random() * 4;
+          if (!best || score > best.score) best = { type: 'mov', u, q, r, score };
+        }
+      }
+      if (!best) { advanceTurn(); return; }
+      if (best.type === 'atk') executeAttack(best.u, best.def);
+      else executeMove(best.u, best.q, best.r);
+    }
+
+    function resetMatch() {
+      game.units.forEach(u => scene.remove(u.mesh));
+      game.units = [];
+      game.turn = 'bronze'; game.round = 1; game.sunHolder = null; game.sunStreak = 0; game.over = false;
+      game.selected = null; game.validMoves.clear(); game.validAttacks.clear();
+
+      const roster = [
+        { faction: 'bronze', role: 'sovereign', q: 0, r: 2 },
+        { faction: 'bronze', role: 'elephant',  q: -1, r: 2 },
+        { faction: 'bronze', role: 'archer',    q: 1, r: 1 },
+        { faction: 'jade',   role: 'sovereign', q: 0, r: -2 },
+        { faction: 'jade',   role: 'elephant',  q: 1, r: -2 },
+        { faction: 'jade',   role: 'archer',    q: -1, r: -1 },
+      ];
+      roster.forEach((cfg, idx) => {
+        const mesh = buildSculptedMiniature(cfg.role, cfg.faction);
+        const pos = axialToWorld(cfg.q, cfg.r).setY(0.60);
+        mesh.position.copy(pos);
+        mesh.rotation.y = cfg.faction === 'bronze' ? Math.PI : 0;
+        mesh.traverse(obj => { if (obj.isMesh) obj.userData = { type: 'unit', unitId: idx }; });
+        scene.add(mesh);
+        const spec = UNIT_SPECS[cfg.role];
+        const u = { id: idx, ...cfg, hp: spec.maxHp, maxHp: spec.maxHp, mesh, goalPos: pos.clone() };
+        updateUnitHpPips(u);
+        game.units.push(u);
+      });
+
+      game.selected = game.units[0];
+      computeValidTargets(game.selected);
+      selectUnitUI(game.selected);
+      refreshHighlights();
+      document.getElementById('battle-log').innerHTML = '<div class="log-entry">✦ New match on the Đông Sơn Bronze Drum — Imperial Bronze moves first!</div>';
+      updateTurnBanner('Imperial Bronze Sovereign selected — click a teal hex to march or a crimson hex to attack.');
+    }
+    resetMatch();
+
+    // =========================================================================
+    // 1-CLICK 3D-PRINTABLE .OBJ MINIATURE EXPORTER (SELF-CONTAINED SERIALIZER)
+    // =========================================================================
+    function exportGroupToOBJ(group, filename) {
+      group.updateWorldMatrix(true, true);
+      let out = `# Lac Viet Chronicles - 3D Printable Tabletop Miniature (${filename})\n`;
+      let vOffset = 1;
+      const v = new THREE.Vector3();
+      const invRoot = new THREE.Matrix4().copy(group.matrixWorld).invert();
+      const relMat = new THREE.Matrix4();
+
+      group.traverse(obj => {
+        if (!obj.isMesh || !obj.visible || obj.parent?.name === 'hp-pips') return;
+        const geo = obj.geometry;
+        const pos = geo.attributes.position;
+        if (!pos) return;
+        relMat.multiplyMatrices(invRoot, obj.matrixWorld);
+        out += `o ${obj.name || 'part'}\n`;
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(relMat);
+          // Scale cleanly to ~32mm tabletop miniature height in millimeters
+          out += `v ${(v.x * 28).toFixed(4)} ${(v.y * 28).toFixed(4)} ${(v.z * 28).toFixed(4)}\n`;
+        }
+        const idx = geo.index;
+        if (idx) {
+          for (let i = 0; i < idx.count; i += 3) {
+            out += `f ${idx.getX(i) + vOffset} ${idx.getX(i+1) + vOffset} ${idx.getX(i+2) + vOffset}\n`;
+          }
+        } else {
+          for (let i = 0; i < pos.count; i += 3) {
+            out += `f ${i + vOffset} ${i+1 + vOffset} ${i+2 + vOffset}\n`;
+          }
+        }
+        vOffset += pos.count;
+      });
+      const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      addLog(`⬇ Exported 3D-printable miniature: ${filename} (32mm tabletop scale)`);
+    }
+
+    // =========================================================================
+    // POINTER RAYCASTING + CAMERA PRESETS + UI HANDLERS
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const ptr = new THREE.Vector2();
+    let downX = 0, downY = 0;
+    canvas.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+    canvas.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6 || game.over) return;
+      if (game.mode === 'ai' && game.turn === 'jade') return;
+      const r = canvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(ptr, camera);
+
+      const unitMeshes = [];
+      game.units.forEach(u => { if (u.hp > 0) u.mesh.traverse(o => { if (o.isMesh) unitMeshes.push(o); }); });
+      const hits = raycaster.intersectObjects([...unitMeshes, ...hexMeshes], false);
+      if (!hits.length) return;
+
+      const ud = hits[0].object.userData;
+      let targetQ = ud.q, targetR = ud.r;
+      if (ud.type === 'unit') {
+        const clickedU = game.units[ud.unitId];
+        if (!clickedU || clickedU.hp <= 0) return;
+        if (clickedU.faction === game.turn) {
+          game.selected = clickedU;
+          computeValidTargets(clickedU);
+          selectUnitUI(clickedU);
+          refreshHighlights();
+          audio.playDrum(240, 0.16, 0.08);
+          updateTurnBanner(`${UNIT_SPECS[clickedU.role].name} ready — click a highlighted teal hex to move or crimson hex to strike.`);
+          return;
+        }
+        targetQ = clickedU.q; targetR = clickedU.r;
+      }
+
+      if (game.selected && targetQ !== undefined) {
+        const key = `${targetQ},${targetR}`;
+        if (game.validMoves.has(key)) {
+          executeMove(game.selected, targetQ, targetR);
+        } else if (game.validAttacks.has(key)) {
+          const def = unitAt(targetQ, targetR);
+          if (def) executeAttack(game.selected, def);
+        }
+      }
+    });
+
+    const CAM_PRESETS = {
+      table:   () => ({ pos: new THREE.Vector3(0.0, 9.2, isMob ? 15.2 : 11.4), tgt: new THREE.Vector3(0, 0.65, 0) }),
+      top:     () => ({ pos: new THREE.Vector3(0.0, 12.6, 2.2), tgt: new THREE.Vector3(0, 0.55, 0) }),
+      sanctum: () => ({ pos: new THREE.Vector3(5.8, 4.3, 6.2), tgt: new THREE.Vector3(0, 0.75, 0) }),
+      mini:    () => {
+        const u = game.selected || game.units[0];
+        const p = u.mesh.position;
+        return { pos: new THREE.Vector3(p.x + 1.8, p.y + 1.45, p.z + 2.3), tgt: new THREE.Vector3(p.x, p.y + 0.65, p.z) };
+      },
+    };
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const fn = CAM_PRESETS[btn.dataset.cam];
+        if (fn) {
+          const res = fn();
+          game.camGoalPos.copy(res.pos); game.camGoalTarget.copy(res.tgt); game.camLerp = true;
+        }
+      });
+    });
+    controls.addEventListener('start', () => { game.camLerp = false; });
+
+    document.querySelectorAll('#mode-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mode-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        game.mode = btn.dataset.mode;
+        document.getElementById('mode-val').textContent = game.mode === 'ai' ? 'vs Smart AI' : '2P Pass & Play';
+      });
+    });
+
+    document.getElementById('export-obj-btn').addEventListener('click', () => {
+      const u = game.selected || game.units[0];
+      exportGroupToOBJ(u.mesh, `lacviet_${u.faction}_${u.role}_32mm.obj`);
+    });
+    document.getElementById('roll-demo-btn').addEventListener('click', () => triggerDiceRoll(1 + Math.floor(Math.random() * 6)));
+    document.getElementById('reset-btn').addEventListener('click', resetMatch);
+
+    document.getElementById('audio-btn').addEventListener('click', e => {
+      const on = audio.toggle();
+      e.currentTarget.classList.toggle('active', on);
+      e.currentTarget.innerHTML = `♪ <span class="hide-sm">Trống Đồng </span>Audio: ${on ? 'On' : 'Off'}`;
+      if (on) audio.playDrum(118, 0.9, 0.16);
+    });
+
+    let galleryLight = false;
+    function setTheme(light) {
+      galleryLight = light;
+      document.body.classList.toggle('gallery', light);
+      scene.background.set(light ? '#EFE9DF' : '#0E0B09');
+      scene.fog.color.set(light ? '#EFE9DF' : '#0E0B09');
+      tableMat.color.setHex(light ? 0x8a6443 : 0x523124);
+      tableMat.clearcoat = light ? 0.14 : 0.55;
+      hemi.intensity = light ? 1.15 : 0.55;
+      keySpot.intensity = light ? 60 : 48;
+      document.getElementById('theme-btn').innerHTML = light ? '☾ <span class="hide-sm">Lacquer </span>Night' : '☀ <span class="hide-sm">Gallery </span>Light';
+    }
+    document.getElementById('theme-btn').addEventListener('click', () => setTheme(!galleryLight));
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('theme') === 'light') setTheme(true);
+    if (qs.get('cam') && CAM_PRESETS[qs.get('cam')]) {
+      document.querySelector(`.cam-btn[data-cam="${qs.get('cam')}"]`)?.click();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    // =========================================================================
+    // ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      // Smooth piece sliding + subtle living bob for selected miniature
+      game.units.forEach(u => {
+        if (u.hp <= 0) return;
+        u.mesh.position.x = THREE.MathUtils.lerp(u.mesh.position.x, u.goalPos.x, Math.min(1, dt * 8));
+        u.mesh.position.z = THREE.MathUtils.lerp(u.mesh.position.z, u.goalPos.z, Math.min(1, dt * 8));
+        const bob = (game.selected === u) ? (0.06 + Math.sin(t * 4.5) * 0.035) : 0;
+        u.mesh.position.y = THREE.MathUtils.lerp(u.mesh.position.y, u.goalPos.y + bob, Math.min(1, dt * 10));
+      });
+
+      // 3D Ivory Combat Die Tumble & Bounce Animation
+      if (diceAnim.active) {
+        diceAnim.t += dt * 1.9;
+        const p = Math.min(1, diceAnim.t);
+        const bounce = Math.abs(Math.sin(p * Math.PI * 2.5)) * (1 - p) * 1.85;
+        diceMesh.position.y = -0.18 + bounce;
+        if (p < 1) {
+          diceMesh.rotation.x += dt * 13 * (1 - p * 0.65);
+          diceMesh.rotation.y += dt * 11 * (1 - p * 0.65);
+          diceMesh.rotation.z += dt * 9 * (1 - p * 0.65);
+        } else {
+          diceMesh.rotation.copy(diceAnim.targetRot);
+          diceMesh.position.y = -0.18;
+          diceAnim.active = false;
+        }
+      }
+
+      if (game.camLerp) {
+        camera.position.lerp(game.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(game.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(game.camGoalPos) < 0.05) game.camLerp = false;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

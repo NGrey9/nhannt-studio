@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINTSUGI-6 — Autonomous 6-DOF Ceramic Restoration Robot &amp; LiDAR IK Simulator</title>
+  <meta name="description" content="Z-Axis Awards Robotics Track Entry: Real-time 6-DOF Inverse Kinematics heritage restoration robot simulator with 3D LiDAR fracture scanning, articulated shard pick-and-place physics, 24K gold Kintsugi seam extrusion, X-Ray harmonic drive cutaway, and Web Audio servo acoustics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0D1014;
+      --surface: rgba(16, 20, 25, 0.80);
+      --surface-solid: #141920;
+      --ink: #F2EFE8;
+      --muted: rgba(242, 239, 232, 0.70);
+      --faint: rgba(242, 239, 232, 0.44);
+      --line: rgba(214, 178, 108, 0.25);
+      --line-soft: rgba(242, 239, 232, 0.12);
+      --gold: #DFB76A;
+      --lidar: #34D399;
+      --cobalt: #4B8BE5;
+      --btn-bg: rgba(255, 252, 244, 0.05);
+      --btn-hover: rgba(223, 183, 106, 0.16);
+      --scrim: linear-gradient(90deg, rgba(11,14,18,0.84) 0%, rgba(11,14,18,0.34) 34%, rgba(11,14,18,0) 60%);
+    }
+
+    body.daylight {
+      --bg: #EAE6DE;
+      --surface: rgba(248, 245, 238, 0.86);
+      --surface-solid: #F5F1E9;
+      --ink: #181C21;
+      --muted: rgba(24, 28, 33, 0.68);
+      --faint: rgba(24, 28, 33, 0.48);
+      --line: rgba(145, 108, 46, 0.28);
+      --line-soft: rgba(24, 28, 33, 0.12);
+      --gold: #9A712B;
+      --lidar: #0E9F6E;
+      --cobalt: #2563EB;
+      --btn-bg: rgba(24, 28, 33, 0.05);
+      --btn-hover: rgba(154, 113, 43, 0.13);
+      --scrim: linear-gradient(90deg, rgba(234,230,222,0.88) 0%, rgba(234,230,222,0.34) 34%, rgba(234,230,222,0) 60%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease, color 0.4s ease;
+    }
+
+    #stage-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--scrim); transition: background 0.5s ease;
+    }
+
+    /* Top Minimal Robotics Lab Header */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+    .seal {
+      width: 30px; height: 30px; border-radius: 6px;
+      background: linear-gradient(135deg, rgba(223,183,106,0.22), rgba(52,211,153,0.14));
+      border: 1px solid var(--gold); color: var(--gold);
+      font-family: 'Noto Serif JP', serif; font-size: 14px; font-weight: 600;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold); padding-left: 12px; border-left: 1px solid var(--line);
+    }
+
+    .top-actions { pointer-events: auto; display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(14px); color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--gold); background: var(--btn-hover); }
+    .pill-btn.active { border-color: var(--lidar); color: var(--lidar); }
+    .pill-btn.primary { background: var(--gold); color: #121417; border-color: var(--gold); font-weight: 600; }
+    body.daylight .pill-btn.primary { color: #FAF6EE; }
+
+    /* Left Telemetry & Mission Rail */
+    .left-rail {
+      position: fixed; top: 82px; left: 28px; bottom: 24px;
+      width: min(352px, calc(100vw - 44px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .phase-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .phase-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--lidar);
+      box-shadow: 0 0 8px var(--lidar);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 3.4vw, 46px); font-weight: 600; line-height: 1.03; margin-bottom: 10px;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .lead { font-size: 13px; line-height: 1.56; color: var(--muted); max-width: 332px; }
+
+    /* Live Mission Progress Bar */
+    .mission-card {
+      margin-top: 14px; background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--line-soft); border-radius: 12px; padding: 11px 13px; max-width: 340px;
+    }
+    .mc-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .mc-title { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+    .mc-val { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--gold); font-weight: 500; }
+    .prog-track { width: 100%; height: 4px; border-radius: 99px; background: var(--line-soft); overflow: hidden; }
+    .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--lidar), var(--gold)); transition: width 0.2s linear; }
+    .mc-steps { display: flex; justify-content: space-between; margin-top: 7px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--faint); }
+    .mc-steps span.on { color: var(--ink); font-weight: 600; }
+
+    /* Live Kinematics & Torque Oscilloscope */
+    .telem-grid {
+      margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; max-width: 340px;
+    }
+    .telem-cell {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line-soft); border-radius: 9px; padding: 7px 9px;
+    }
+    .telem-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 2px; }
+    .telem-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: var(--ink); }
+
+    .scope-wrap {
+      margin-top: 10px; max-width: 340px; background: var(--surface);
+      border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px;
+    }
+    .scope-head { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: var(--faint); margin-bottom: 4px; }
+    #torque-scope { width: 100%; height: 42px; display: block; }
+
+    .cam-presets { pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 5px; align-items: center; }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active { color: var(--ink); border-color: var(--gold); background: var(--btn-hover); }
+
+    /* Right Robotics Teach Pendant Dock */
+    .pendant-dock {
+      position: fixed; top: 78px; right: 28px; width: 326px; max-height: calc(100vh - 104px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+    }
+    body.daylight .pendant-dock { box-shadow: 0 20px 50px rgba(24, 28, 33, 0.12); }
+
+    .run-row { display: grid; grid-template-columns: 1fr auto; gap: 7px; }
+    .run-btn {
+      appearance: none; border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(223,183,106,0.28), rgba(52,211,153,0.16));
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 11px 12px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .run-btn:hover { background: var(--gold); color: #121417; }
+    .run-btn.running { border-color: var(--lidar); background: rgba(52,211,153,0.22); color: var(--lidar); }
+    .reset-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      padding: 0 11px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .reset-btn:hover { border-color: var(--gold); color: var(--ink); }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .section-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .section-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--gold); }
+
+    .mode-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      background: var(--btn-bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line-soft);
+    }
+    .mode-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; padding: 6px 4px; border-radius: 7px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mode-btn.active { background: var(--btn-hover); border-color: var(--line); color: var(--ink); }
+
+    .joint-list { display: flex; flex-direction: column; gap: 8px; }
+    .j-row { display: grid; grid-template-columns: 58px 1fr 44px; align-items: center; gap: 8px; }
+    .j-name { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); }
+    .j-deg { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--gold); text-align: right; }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 3.5px;
+      border-radius: 99px; background: var(--line-soft); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--surface-solid);
+    }
+
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .tog-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 8px; border-radius: 9px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .tog-btn:hover { border-color: var(--line); color: var(--ink); }
+    .tog-btn.active { border-color: var(--lidar); background: rgba(52,211,153,0.14); color: var(--lidar); }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--faint); white-space: nowrap;
+    }
+    .dock-footer a, .dock-footer button {
+      background: none; border: none; color: var(--gold); font-family: inherit; font-size: inherit;
+      cursor: pointer; text-decoration: none;
+    }
+
+    /* Engineering & Meshy AI Spec Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40; background: rgba(8, 10, 14, 0.76);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(540px, 100%); background: var(--surface-solid); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px; color: var(--ink);
+    }
+    .modal-card h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12px; }
+    .spec-table td { padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
+    .spec-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+    .spec-table td:last-child { text-align: right; font-weight: 500; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      .left-rail { top: 54px; left: 14px; bottom: auto; width: calc(100vw - 28px); }
+      .lead, .mission-card, .telem-grid, .scope-wrap { display: none; }
+      .phase-badge { margin-bottom: 6px; font-size: 9px; }
+      h1 { font-size: 24px; margin-bottom: 6px; }
+      .cam-presets { flex-wrap: wrap; }
+      .pendant-dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 36vh; padding: 12px; gap: 10px; }
+    }
+    @media (max-width: 560px) {
+      .hide-sm { display: none; }
+      .brand-mark { font-size: 13px; }
+      .pill-btn { padding: 6px 9px; font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal">金</div>
+      <div class="brand-mark">KINTSUGI-6</div>
+      <div class="brand-sub">Autonomous 6-DOF Heritage Restoration Robotics Sim</div>
+    </div>
+    <div class="top-actions">
+      <button id="audio-btn" class="pill-btn" type="button">♪ <span class="hide-sm">Servo </span>Audio: Off</button>
+      <button id="room-btn" class="pill-btn" type="button"><span id="room-dot">☾</span> <span id="room-lbl">Lab<span class="hide-sm"> Dusk</span></span></button>
+      <button id="spec-btn" class="pill-btn primary" type="button"><span class="hide-sm">URDF &amp; </span>Spec</button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="phase-badge"><span class="phase-dot" id="phase-dot"></span> <span id="phase-text">STANDBY · FRACTURED RELIC DETECTED</span></div>
+      <h1>6-DOF <em>Kintsugi</em><br>Restoration Arm</h1>
+      <p class="lead">
+        Autonomous robotic conservation simulator: sweeps a 3D laser LiDAR plane across shattered celadon porcelain, solves real-time 6-axis inverse kinematics to seat fragile shards, and extrudes luminous 24K gold Urushi seams.
+      </p>
+
+      <div class="mission-card">
+        <div class="mc-row">
+          <span class="mc-title">Restoration Pipeline</span>
+          <span class="mc-val" id="mission-pct">0% · Ready</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="mission-bar"></div></div>
+        <div class="mc-steps">
+          <span id="st-1">01 LiDAR Scan</span>
+          <span id="st-2">02 6-DOF Pick</span>
+          <span id="st-3">03 24K Kintsugi</span>
+        </div>
+      </div>
+
+      <div class="telem-grid">
+        <div class="telem-cell"><span class="telem-lbl">TCP XYZ (mm)</span><span class="telem-val" id="t-tcp">+420, +380</span></div>
+        <div class="telem-cell"><span class="telem-lbl">LiDAR Points</span><span class="telem-val" id="t-pts">0 pts</span></div>
+        <div class="telem-cell"><span class="telem-lbl">Shards Seated</span><span class="telem-val" id="t-shards">0 / 4</span></div>
+      </div>
+
+      <div class="scope-wrap">
+        <div class="scope-head"><span>HARMONIC DRIVE TORQUE (N·m)</span><span id="t-torque">4.2 N·m</span></div>
+        <canvas id="torque-scope" width="318" height="42"></canvas>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="hero" type="button">Lab 3/4</button>
+      <button class="cam-btn" data-cam="vessel" type="button">Vessel Macro</button>
+      <button class="cam-btn" data-cam="arm" type="button">6-DOF Joint</button>
+      <button class="cam-btn" data-cam="top" type="button">Work Envelope</button>
+    </div>
+  </aside>
+
+  <section class="pendant-dock" aria-label="KINTSUGI-6 Teach Pendant">
+    <div class="run-row">
+      <button id="run-btn" class="run-btn" type="button"><span id="run-icon">&#9654;</span> <span id="run-lbl">Run Auto Restoration</span></button>
+      <button id="reset-btn" class="reset-btn" type="button" title="Shatter vessel and reset cycle">Reset</button>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Control Mode</span>
+        <span class="section-val" id="mode-val">Autonomous IK</span>
+      </div>
+      <div class="mode-tabs" id="mode-tabs">
+        <button class="mode-btn active" data-mode="auto" type="button">Auto Cycle</button>
+        <button class="mode-btn" data-mode="ik" type="button">Click IK</button>
+        <button class="mode-btn" data-mode="manual" type="button">6-Axis FK</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">6-DOF Joint Angles</span>
+        <span class="section-val" id="grip-val">Grip: Open</span>
+      </div>
+      <div class="joint-list">
+        <div class="j-row"><span class="j-name">J1 Base</span><input id="s-j1" type="range" min="-160" max="160" value="18"><span class="j-deg" id="v-j1">18&deg;</span></div>
+        <div class="j-row"><span class="j-name">J2 Shldr</span><input id="s-j2" type="range" min="-55" max="75" value="22"><span class="j-deg" id="v-j2">22&deg;</span></div>
+        <div class="j-row"><span class="j-name">J3 Elbow</span><input id="s-j3" type="range" min="-120" max="85" value="-62"><span class="j-deg" id="v-j3">-62&deg;</span></div>
+        <div class="j-row"><span class="j-name">J4 Roll</span><input id="s-j4" type="range" min="-180" max="180" value="0"><span class="j-deg" id="v-j4">0&deg;</span></div>
+        <div class="j-row"><span class="j-name">J5 Pitch</span><input id="s-j5" type="range" min="-110" max="90" value="-50"><span class="j-deg" id="v-j5">-50&deg;</span></div>
+        <div class="j-row"><span class="j-name">J6 Tool</span><input id="s-j6" type="range" min="-180" max="180" value="0"><span class="j-deg" id="v-j6">0&deg;</span></div>
+      </div>
+    </div>
+
+    <div class="toggle-grid">
+      <button id="xray-btn" class="tog-btn" type="button">X-Ray Actuators</button>
+      <button id="env-btn" class="tog-btn" type="button">Reach Envelope</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <button id="export-btn" type="button">Export Trajectory JSON &#8615;</button>
+      <span id="meshy-badge">Z-Axis Robotics · 6-DOF IK</span>
+    </div>
+  </section>
+
+  <!-- Robotics Kinematics & Meshy AI Architecture Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+    <div class="modal-card">
+      <h2 id="spec-title">KINTSUGI-6 Kinematic &amp; AI Architecture</h2>
+      <p class="modal-sub">
+        Hybrid AI-to-Robotics conservation simulator built for the <strong>Meshy Z-Axis Awards — Robotics Track</strong>. Combines AI-generated heritage/bionic 3D assets (`.glb` GLTFLoader pipeline) with an analytical 6-DOF inverse-kinematics solver, volumetric LiDAR scanning, and sub-millimeter Kintsugi seam extrusion.
+      </p>
+      <table class="spec-table">
+        <tr><td>Degrees of Freedom</td><td>6-Axis Revolute (J1 Yaw, J2/J3 Pitch, J4/J6 Roll, J5 Pitch)</td></tr>
+        <tr><td>IK Solver</td><td>Closed-Form Law-of-Cosines + Wrist Orientation Decoupling</td></tr>
+        <tr><td>Link Lengths</td><td>L1 = 215 mm (Upper Arm) · L2 = 185 mm (Forearm) · Reach 480 mm</td></tr>
+        <tr><td>End-Effector</td><td>Dual-Optic LiDAR + 3-Finger Soft Micro-Gripper + 24K Urushi Nozzle</td></tr>
+        <tr><td>3D Asset Pipeline</td><td id="m-asset-mode">Meshy AI GLB Pipeline + Procedural Harmonic-Drive Assembly</td></tr>
+        <tr><td>Simulation Rate</td><td>60 Hz Real-Time WebGL2 · Web Audio Servo Synthesis</td></tr>
+      </table>
+      <div class="modal-actions">
+        <button id="spec-close" class="pill-btn" type="button">Close</button>
+        <button id="spec-export" class="pill-btn primary" type="button">Download URDF/Trajectory JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+    import { GLTFLoader } from 'three/jsm/loaders/GLTFLoader.js';
+
+    // =========================================================================
+    // PROCEDURAL LAB TEXTURES (OPTICAL BREADBOARD, CELADON CRACKLE, BRUSHED METAL)
+    // =========================================================================
+    function createOpticalTableTex() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#1C2026'; ctx.fillRect(0, 0, 1024, 1024);
+
+      // Subtle milled aluminum sheen lines
+      for (let y = 0; y < 1024; y += 2) {
+        const v = 28 + (y % 4 === 0 ? 4 : 0);
+        ctx.fillStyle = `rgb(${v},${v+3},${v+7})`;
+        ctx.fillRect(0, y, 1024, 1);
+      }
+
+      // Precision M6 optical breadboard hole grid + technical calibration crosshairs
+      ctx.strokeStyle = 'rgba(223,183,106,0.11)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 1024; i += 64) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 1024); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(1024, i); ctx.stroke();
+      }
+      for (let x = 32; x < 1024; x += 64) {
+        for (let y = 32; y < 1024; y += 64) {
+          ctx.fillStyle = '#0A0D10';
+          ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+      // Precision calibration ring printed around turntable coordinate origin
+      ctx.strokeStyle = 'rgba(223,183,106,0.34)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(640, 512, 165, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.arc(384, 512, 190, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createCeladonPorcelainTex() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      // Authentic rich Song/Kyoto Museum Jade-Celadon porcelain glaze gradient (high contrast vs 24K Kintsugi gold!)
+      const g = ctx.createLinearGradient(0, 0, 0, 512);
+      g.addColorStop(0.0, '#96BDB0');
+      g.addColorStop(0.35, '#72A090');
+      g.addColorStop(0.75, '#537E70');
+      g.addColorStop(1.0, '#3C6256');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+
+      // Crisp heritage cobalt-indigo rim & scroll bands
+      ctx.strokeStyle = 'rgba(22, 46, 88, 0.52)';
+      ctx.lineWidth = 4;
+      for (const yBand of [118, 134, 376, 392]) {
+        ctx.beginPath(); ctx.moveTo(0, yBand); ctx.lineTo(512, yBand); ctx.stroke();
+      }
+      // Stylized lotus/cloud filigree around mid belly
+      ctx.lineWidth = 2.8;
+      for (let i = 0; i < 8; i++) {
+        const cx = i * 64 + 32;
+        ctx.beginPath();
+        ctx.arc(cx, 256, 22, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(22, 46, 88, 0.42)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, 256, 10, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      // Fine celadon glaze micro-crackle (Kannyu)
+      ctx.strokeStyle = 'rgba(70, 92, 82, 0.14)';
+      ctx.lineWidth = 1;
+      for (let k = 0; k < 28; k++) {
+        ctx.beginPath();
+        let x = ((k * 73) % 512), y = ((k * 137) % 512);
+        ctx.moveTo(x, y);
+        for (let s = 0; s < 6; s++) {
+          x += Math.sin(k * 3 + s) * 28;
+          y += Math.cos(k * 2 - s) * 28;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    // =========================================================================
+    // PROCEDURAL WEB AUDIO SERVO & CONSERVATION ACOUSTICS ENGINE
+    // =========================================================================
+    class LabAudioEngine {
+      constructor() {
+        this.enabled = false;
+        this.ctx = null;
+        this.servoOsc = null;
+        this.servoGain = null;
+        this.scanOsc = null;
+        this.scanGain = null;
+      }
+      toggle() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          // Harmonic drive precision servo hum
+          this.servoOsc = this.ctx.createOscillator();
+          this.servoOsc.type = 'triangle';
+          this.servoOsc.frequency.value = 110;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass'; filter.frequency.value = 420;
+          this.servoGain = this.ctx.createGain();
+          this.servoGain.gain.value = 0.0;
+          this.servoOsc.connect(filter); filter.connect(this.servoGain); this.servoGain.connect(this.ctx.destination);
+          this.servoOsc.start();
+
+          // Soft crystal LiDAR scan shimmer
+          this.scanOsc = this.ctx.createOscillator();
+          this.scanOsc.type = 'sine';
+          this.scanOsc.frequency.value = 660;
+          this.scanGain = this.ctx.createGain();
+          this.scanGain.gain.value = 0.0;
+          this.scanOsc.connect(this.scanGain); this.scanGain.connect(this.ctx.destination);
+          this.scanOsc.start();
+        }
+        this.enabled = !this.enabled;
+        if (this.enabled && this.ctx.state === 'suspended') this.ctx.resume();
+        if (!this.enabled) {
+          this.servoGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+          this.scanGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+        }
+        return this.enabled;
+      }
+      update(angularSpeed, scanning, extruding) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const vol = Math.min(0.055, angularSpeed * 0.032);
+        this.servoOsc.frequency.setTargetAtTime(95 + Math.min(260, angularSpeed * 110), now, 0.05);
+        this.servoGain.gain.setTargetAtTime(vol, now, 0.06);
+
+        if (scanning) {
+          this.scanOsc.frequency.setTargetAtTime(528 + Math.sin(now * 9) * 44, now, 0.04);
+          this.scanGain.gain.setTargetAtTime(0.025, now, 0.08);
+        } else if (extruding) {
+          this.scanOsc.frequency.setTargetAtTime(396 + Math.sin(now * 5) * 18, now, 0.05);
+          this.scanGain.gain.setTargetAtTime(0.022, now, 0.08);
+        } else {
+          this.scanGain.gain.setTargetAtTime(0, now, 0.08);
+        }
+      }
+      chime(freq = 528, dur = 0.7) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(now); o.stop(now + dur);
+      }
+    }
+    const audio = new LabAudioEngine();
+
+    // =========================================================================
+    // RENDERER, SCENE, LIGHTING & POSTPROCESSING
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const bgCur = new THREE.Color('#0D1014');
+    const bgGoal = new THREE.Color('#0D1014');
+    scene.background = bgCur;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.035).texture;
+    scene.environmentIntensity = 1.05;
+    roomEnv.dispose(); pmrem.dispose();
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(1.2, 3.35, isMob ? 10.6 : 7.55);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055;
+    controls.minDistance = 2.6; controls.maxDistance = 15.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.target.set(0.25, 1.15, 0.0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.48, 0.94);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Lab Cyclorama Dome
+    const domeUniforms = {
+      uTop: { value: new THREE.Color('#161C24') },
+      uMid: { value: new THREE.Color('#0E1116') },
+      uBot: { value: new THREE.Color('#080A0D') },
+    };
+    scene.add(new THREE.Mesh(
+      new THREE.SphereGeometry(32, 32, 20),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, uniforms: domeUniforms,
+        vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `varying vec3 vP; uniform vec3 uTop,uMid,uBot; void main(){ float y=vP.y; vec3 c=y>0.0?mix(uMid,uTop,smoothstep(0.0,0.85,y)):mix(uMid,uBot,smoothstep(0.0,0.85,-y)); gl_FragColor=vec4(c,1.0); }`,
+      })
+    ));
+
+    const hemiLight = new THREE.HemisphereLight(0xf6f0e4, 0x12161d, 0.58); scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.05); keyLight.position.set(5.2, 7.5, 5.8); scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x7fb4e8, 1.20); rimLight.position.set(-5.8, 3.8, -4.5); scene.add(rimLight);
+    const goldAccentLight = new THREE.PointLight(0xe5b964, 3.8, 10, 1.6); goldAccentLight.position.set(1.4, 2.2, 1.8); scene.add(goldAccentLight);
+
+    // =========================================================================
+    // MATERIALS (CERAMIC ROBOT SHELL, HARMONIC GOLD, CELADON, 24K KINTSUGI GOLD)
+    // =========================================================================
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: 0xece8df, roughness: 0.24, metalness: 0.08, clearcoat: 0.55, clearcoatRoughness: 0.18,
+      transparent: true, opacity: 1.0,
+    });
+    const darkFrameMat = new THREE.MeshStandardMaterial({ color: 0x242a32, roughness: 0.36, metalness: 0.82 });
+    const brassGearMat = new THREE.MeshStandardMaterial({ color: 0xd9b164, roughness: 0.24, metalness: 0.94 });
+    const copperCoilMat = new THREE.MeshStandardMaterial({ color: 0xc86d3b, roughness: 0.26, metalness: 0.92 });
+    const statusLedMat = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 2.2, roughness: 0.2 });
+    const nozzleLedMat = new THREE.MeshStandardMaterial({ color: 0xf7c95c, emissive: 0xf7c95c, emissiveIntensity: 0.3, roughness: 0.2 });
+
+    const celadonTex = createCeladonPorcelainTex();
+    const porcelainMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, map: celadonTex, roughness: 0.14, metalness: 0.0,
+      clearcoat: 0.92, clearcoatRoughness: 0.08, side: THREE.DoubleSide,
+    });
+    const clayEdgeMat = new THREE.MeshStandardMaterial({ color: 0xd8cec0, roughness: 0.85, metalness: 0.0 });
+    const kintsugiGoldMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf5c85c, emissive: 0xd99b26, emissiveIntensity: 0.85,
+      metalness: 0.96, roughness: 0.14, clearcoat: 0.6,
+    });
+
+    // =========================================================================
+    // CONSERVATION WORKBENCH, ROTARY TURNTABLE & VELVET SHARD SPECIMEN TRAY
+    // =========================================================================
+    const labGroup = new THREE.Group();
+    scene.add(labGroup);
+
+    const tableMat = new THREE.MeshStandardMaterial({ map: createOpticalTableTex(), roughness: 0.42, metalness: 0.65 });
+    const workbench = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.26, 4.6), tableMat);
+    workbench.position.set(0.25, -0.13, 0);
+    labGroup.add(workbench);
+
+    // Subtle brass bevel perimeter trim apron BELOW top plane (never obscures optical breadboard grid!)
+    const tableFrame = new THREE.Mesh(new THREE.BoxGeometry(7.68, 0.14, 4.68), brassGearMat);
+    tableFrame.position.set(0.25, -0.17, 0);
+    labGroup.add(tableFrame);
+
+    // Interactive invisible raycast plane for Click-IK mode (at y = 0.01)
+    const ikPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.2, 4.2),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    ikPlane.rotation.x = -Math.PI / 2;
+    ikPlane.position.set(0.25, 0.02, 0);
+    scene.add(ikPlane);
+
+    // Click-IK Target Reticle Ring
+    const ikMarker = new THREE.Group();
+    ikMarker.visible = false;
+    const ikRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.14, 0.012, 12, 32),
+      new THREE.MeshBasicMaterial({ color: 0x34d399 })
+    );
+    ikRing.rotation.x = Math.PI / 2;
+    ikMarker.add(ikRing);
+    scene.add(ikMarker);
+
+    // Rotary Precision Conservation Turntable (centered at x = +1.45, z = 0)
+    const VESSEL_POS = new THREE.Vector3(1.45, 0.0, 0.0);
+    const turntableBase = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 1.04, 0.14, 48), darkFrameMat);
+    turntableBase.position.set(VESSEL_POS.x, 0.07, VESSEL_POS.z);
+    labGroup.add(turntableBase);
+
+    const turntableRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.018, 12, 64), brassGearMat);
+    turntableRing.rotation.x = Math.PI / 2;
+    turntableRing.position.set(VESSEL_POS.x, 0.145, VESSEL_POS.z);
+    labGroup.add(turntableRing);
+
+    const turntableRotor = new THREE.Group();
+    turntableRotor.position.set(VESSEL_POS.x, 0.15, VESSEL_POS.z);
+    labGroup.add(turntableRotor);
+
+    const rotorPlatter = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.04, 48), new THREE.MeshStandardMaterial({ color: 0x161a20, roughness: 0.55, metalness: 0.4 }));
+    rotorPlatter.position.y = 0.02;
+    turntableRotor.add(rotorPlatter);
+
+    // Padded Dark Velvet Specimen Tray holding the 4 Fractured Porcelain Shards (at x = +0.55, z = +1.32)
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0.55, 0.03, 1.32);
+    labGroup.add(trayGroup);
+
+    const trayFrame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.07, 0.78), darkFrameMat);
+    trayGroup.add(trayFrame);
+    const trayVelvet = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.04, 0.66), new THREE.MeshStandardMaterial({ color: 0x1b2432, roughness: 0.94, metalness: 0.02 }));
+    trayVelvet.position.y = 0.03;
+    trayGroup.add(trayVelvet);
+
+    // =========================================================================
+    // HERITAGE CELADON VASE + 4 REMOVABLE FRACTURE SHARDS + 24K KINTSUGI SEAMS
+    // =========================================================================
+    // Vase profile helper r(y) for y in [0 .. 1.65]
+    function vaseRadius(y) {
+      const t = y / 1.65;
+      return 0.34 + 0.28 * Math.sin(t * Math.PI * 0.88) - 0.14 * Math.pow(Math.max(0, t - 0.62) / 0.38, 1.5) + 0.06 * Math.pow(Math.max(0, t - 0.86) / 0.14, 2.0);
+    }
+
+    // Build custom patch mesh on the vase surface for phi in [phi0..phi1], y in [y0..y1]
+    function createCurvedVesselPatch(phi0, phi1, y0, y1, segPhi = 20, segY = 18, thickness = 0.036) {
+      const positions = [], uvs = [], indices = [];
+      for (const layer of [0, 1]) {
+        const base = positions.length / 3;
+        const rOff = layer === 0 ? 0 : -thickness;
+        for (let iy = 0; iy <= segY; iy++) {
+          const ty = iy / segY;
+          const y = y0 + (y1 - y0) * ty;
+          const r = vaseRadius(y) + rOff;
+          for (let ip = 0; ip <= segPhi; ip++) {
+            const tp = ip / segPhi;
+            // Subtle organic fracture edge wave on side seams
+            const jag = (ip === 0 || ip === segPhi) ? Math.sin(ty * Math.PI * 3.0 + phi0 * 2.0) * 0.045 : 0;
+            const phi = phi0 + (phi1 - phi0) * tp + jag;
+            positions.push(Math.cos(phi) * r, y, Math.sin(phi) * r);
+            uvs.push(phi / (Math.PI * 2), y / 1.65);
+          }
+        }
+        const stride = segPhi + 1;
+        for (let iy = 0; iy < segY; iy++) {
+          for (let ip = 0; ip < segPhi; ip++) {
+            const a = base + iy * stride + ip;
+            const b = a + 1;
+            const c = a + stride + 1;
+            const d = a + stride;
+            if (layer === 0) indices.push(a, d, c, a, c, b);
+            else indices.push(a, c, d, a, b, c);
+          }
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // Main Vessel Body (Intact Base + Back + Neck Rim, leaving 4 clear fracture windows on front/sides!)
+    const vesselGroup = new THREE.Group();
+    vesselGroup.position.y = 0.04;
+    turntableRotor.add(vesselGroup);
+
+    // Intact Lower Base [y=0..0.46] + Upper Neck [y=1.18..1.65] + Back Arc [phi=1.25*PI .. 2.0*PI + 0.05]
+    const baseCap = new THREE.Mesh(new THREE.CylinderGeometry(vaseRadius(0.02), vaseRadius(0.0), 0.05, 48), porcelainMat);
+    baseCap.position.y = 0.025; vesselGroup.add(baseCap);
+    vesselGroup.add(new THREE.Mesh(createCurvedVesselPatch(0, Math.PI * 2, 0.02, 0.48, 56, 12), porcelainMat));
+    vesselGroup.add(new THREE.Mesh(createCurvedVesselPatch(0, Math.PI * 2, 1.18, 1.65, 56, 12), porcelainMat));
+    vesselGroup.add(new THREE.Mesh(createCurvedVesselPatch(Math.PI * 1.15, Math.PI * 2.05, 0.46, 1.20, 32, 16), porcelainMat));
+
+    // Gold-rimmed top lip
+    const lipRing = new THREE.Mesh(new THREE.TorusGeometry(vaseRadius(1.65), 0.018, 12, 56), brassGearMat);
+    lipRing.rotation.x = Math.PI / 2; lipRing.position.y = 1.65; vesselGroup.add(lipRing);
+
+    // 4 Fractured Porcelain Shards spanning phi in [0.05*PI .. 1.15*PI], y in [0.46 .. 1.20]
+    const SHARD_SPECS = [
+      { id: 'S-01', phi0: 0.05 * Math.PI, phi1: 0.58 * Math.PI, y0: 0.46, y1: 0.84, trayX: -0.72 },
+      { id: 'S-02', phi0: 0.58 * Math.PI, phi1: 1.15 * Math.PI, y0: 0.46, y1: 0.84, trayX: -0.24 },
+      { id: 'S-03', phi0: 0.05 * Math.PI, phi1: 0.60 * Math.PI, y0: 0.84, y1: 1.20, trayX:  0.24 },
+      { id: 'S-04', phi0: 0.60 * Math.PI, phi1: 1.15 * Math.PI, y0: 0.84, y1: 1.20, trayX:  0.72 },
+    ];
+
+    const shards = [];
+    const kintsugiSeams = [];
+
+    SHARD_SPECS.forEach((sp, idx) => {
+      const midPhi = (sp.phi0 + sp.phi1) / 2;
+      const midY = (sp.y0 + sp.y1) / 2;
+      const midR = vaseRadius(midY);
+
+      // Build geometry centered around shard's own local center so rotation & gripping feel natural!
+      const rawGeo = createCurvedVesselPatch(sp.phi0, sp.phi1, sp.y0, sp.y1, 18, 14);
+      const localAnchor = new THREE.Vector3(Math.cos(midPhi) * midR, midY, Math.sin(midPhi) * midR);
+      rawGeo.translate(-localAnchor.x, -localAnchor.y, -localAnchor.z);
+
+      const mesh = new THREE.Mesh(rawGeo, porcelainMat);
+      scene.add(mesh); // Managed in world space during tray -> gripper -> seated transitions!
+
+      // World tray resting pose (cradled neatly horizontal-curved on velvet specimen tray)
+      const trayPos = new THREE.Vector3(trayGroup.position.x + sp.trayX, 0.12, trayGroup.position.z);
+      const qAlign = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), midPhi - Math.PI / 2);
+      const qLayFlat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2.25);
+      const trayQuat = qLayFlat.multiply(qAlign);
+
+      mesh.position.copy(trayPos);
+      mesh.quaternion.copy(trayQuat);
+
+      // Build luminous 24K Kintsugi Gold Seam Tubes tracing the perimeter of each shard!
+      const seamPts = [];
+      const steps = 28;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        let phi, y;
+        if (u < 0.25) { const t = u / 0.25; phi = sp.phi0 + (sp.phi1 - sp.phi0) * t; y = sp.y0; }
+        else if (u < 0.5) { const t = (u - 0.25) / 0.25; phi = sp.phi1 + Math.sin(t * Math.PI * 3 + sp.phi0 * 2) * 0.045; y = sp.y0 + (sp.y1 - sp.y0) * t; }
+        else if (u < 0.75) { const t = (u - 0.5) / 0.25; phi = sp.phi1 - (sp.phi1 - sp.phi0) * t; y = sp.y1; }
+        else { const t = (u - 0.75) / 0.25; phi = sp.phi0 + Math.sin((1 - t) * Math.PI * 3 + sp.phi0 * 2) * 0.045; y = sp.y1 - (sp.y1 - sp.y0) * t; }
+        const r = vaseRadius(y) + 0.011;
+        seamPts.push(new THREE.Vector3(Math.cos(phi) * r, y, Math.sin(phi) * r));
+      }
+      const seamGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPts, true), 96, 0.014, 8, true);
+      const seamMesh = new THREE.Mesh(seamGeo, kintsugiGoldMat.clone());
+      seamMesh.visible = false;
+      vesselGroup.add(seamMesh);
+
+      shards.push({
+        id: sp.id,
+        mesh,
+        localAnchor,
+        midPhi,
+        midY,
+        trayPos,
+        trayQuat,
+        seated: false,
+        seamMesh,
+        seamPts,
+      });
+      kintsugiSeams.push(seamMesh);
+    });
+
+    // Optional Meshy AI GLB Hot-Swap Hook (zero 404 console noise; activates automatically once ./assets/meshy_manifest.json lists GLBs!)
+    const gltfLoader = new GLTFLoader();
+    function tryLoadMeshyGLB(url, parent, targetScale, yOffset, label) {
+      if (!window.__MESHY_ASSETS__ || !window.__MESHY_ASSETS__.includes(url)) return;
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const obj = gltf.scene;
+          const box = new THREE.Box3().setFromObject(obj);
+          const sz = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(sz.x, sz.y, sz.z) || 1;
+          obj.scale.setScalar(targetScale / maxDim);
+          const ctr = box.getCenter(new THREE.Vector3()).multiplyScalar(targetScale / maxDim);
+          obj.position.set(-ctr.x, yOffset - ctr.y, -ctr.z);
+          parent.add(obj);
+          document.getElementById('meshy-badge').textContent = `Meshy AI GLB · ${label}`;
+          document.getElementById('m-asset-mode').textContent = `Live Meshy AI .GLB Assets Mounted (${label})`;
+        },
+        undefined,
+        () => {}
+      );
+    }
+
+    // 3D LiDAR Point-Cloud Reconstruction Markers (populated dynamically during Phase 1 scan!)
+    const MAX_LIDAR_PTS = 320;
+    const lidarPositions = new Float32Array(MAX_LIDAR_PTS * 3);
+    const lidarColors = new Float32Array(MAX_LIDAR_PTS * 3);
+    for (let i = 0; i < MAX_LIDAR_PTS; i++) {
+      const phi = (i / MAX_LIDAR_PTS) * Math.PI * 2 * 5;
+      const y = 0.06 + (i / MAX_LIDAR_PTS) * 1.56;
+      const r = vaseRadius(y) + 0.032;
+      lidarPositions[i * 3] = Math.cos(phi) * r;
+      lidarPositions[i * 3 + 1] = y;
+      lidarPositions[i * 3 + 2] = Math.sin(phi) * r;
+      const isFractureZone = (y > 0.44 && y < 1.22 && (phi % (Math.PI * 2)) < Math.PI * 1.18);
+      lidarColors[i * 3]     = isFractureZone ? 0.98 : 0.22;
+      lidarColors[i * 3 + 1] = isFractureZone ? 0.78 : 0.88;
+      lidarColors[i * 3 + 2] = isFractureZone ? 0.34 : 0.65;
+    }
+    const lidarGeo = new THREE.BufferGeometry();
+    lidarGeo.setAttribute('position', new THREE.BufferAttribute(lidarPositions, 3));
+    lidarGeo.setAttribute('color', new THREE.BufferAttribute(lidarColors, 3));
+    lidarGeo.setDrawRange(0, 0);
+    const lidarMat = new THREE.PointsMaterial({
+      size: 0.038, vertexColors: true, transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const lidarCloud = new THREE.Points(lidarGeo, lidarMat);
+    vesselGroup.add(lidarCloud);
+
+    // =========================================================================
+    // KINTSUGI-6 ARTICULATED 6-DOF ROBOTIC ARM (REAL KINEMATIC HIERARCHY!)
+    // Base origin at x = -1.10, y = 0, z = 0
+    // =========================================================================
+    const ARM_ORIGIN = new THREE.Vector3(-1.10, 0.0, 0.0);
+    const BASE_H = 0.72; // Shoulder J2 pivot height above table
+    const L1 = 2.05;     // Upper arm length (J2 -> J3)
+    const L2 = 1.80;     // Forearm length (J3 -> J5 wrist center)
+    const TOOL_LEN = 0.56; // Wrist J5 -> End-Effector TCP tip
+
+    const robotRoot = new THREE.Group();
+    robotRoot.position.copy(ARM_ORIGIN);
+    scene.add(robotRoot);
+
+    // Pedestal Mounting Flange bolted to optical table
+    const baseFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.62, 0.20, 8), darkFrameMat);
+    baseFoot.position.y = 0.10; robotRoot.add(baseFoot);
+    for (let b = 0; b < 8; b++) {
+      const a = (b / 8) * Math.PI * 2;
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 6), brassGearMat);
+      bolt.position.set(Math.cos(a) * 0.50, 0.21, Math.sin(a) * 0.50); robotRoot.add(bolt);
+    }
+
+    // Reach Workspace Safety Envelope Wireframe (toggleable)
+    const reachSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(L1 + L2, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.56),
+      new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true, transparent: true, opacity: 0.14 })
+    );
+    reachSphere.position.y = BASE_H;
+    reachSphere.visible = false;
+    robotRoot.add(reachSphere);
+
+    // Track internal harmonic-drive actuator gears for spin animation & X-Ray visibility!
+    const internalActuators = [];
+    function addHarmonicDrive(parent, axis = 'z', radius = 0.24, width = 0.30) {
+      const g = new THREE.Group();
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width, 32), brassGearMat);
+      const coil = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.68, radius * 0.16, 12, 24), copperCoilMat);
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.42, radius * 0.42, width * 1.12, 16), darkFrameMat);
+      if (axis === 'z') { ring.rotation.x = Math.PI / 2; core.rotation.x = Math.PI / 2; }
+      else if (axis === 'x') { ring.rotation.z = Math.PI / 2; core.rotation.z = Math.PI / 2; coil.rotation.y = Math.PI / 2; }
+      else { coil.rotation.x = Math.PI / 2; }
+      g.add(ring, coil, core);
+      parent.add(g);
+      internalActuators.push(coil);
+      return g;
+    }
+
+    // --- J1: Base Yaw Turret (rotates around Y) ---
+    const j1Pivot = new THREE.Group();
+    j1Pivot.position.y = 0.20;
+    robotRoot.add(j1Pivot);
+
+    const turretDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.36, 36), shellMat);
+    turretDrum.position.y = 0.18; j1Pivot.add(turretDrum);
+    addHarmonicDrive(j1Pivot, 'y', 0.35, 0.18).position.y = 0.16;
+
+    const shoulderCradle = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.56), darkFrameMat);
+    shoulderCradle.position.y = 0.46; j1Pivot.add(shoulderCradle);
+
+    // Optional Meshy AI sculptural robot base cowling mount
+    const meshyBaseSlot = new THREE.Group();
+    j1Pivot.add(meshyBaseSlot);
+    tryLoadMeshyGLB('./assets/meshy_base.glb', meshyBaseSlot, 0.95, 0.35, 'Base');
+
+    // --- J2: Shoulder Pitch Pivot (at local y = BASE_H - 0.20 = 0.52; rotates around Z so arm extends in +X/+Y!) ---
+    const j2Pivot = new THREE.Group();
+    j2Pivot.position.y = BASE_H - 0.20;
+    j1Pivot.add(j2Pivot);
+
+    addHarmonicDrive(j2Pivot, 'z', 0.26, 0.62);
+    const j2CapL = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 32), shellMat);
+    j2CapL.rotation.x = Math.PI / 2; j2CapL.position.z = 0.33; j2Pivot.add(j2CapL);
+    const j2CapR = j2CapL.clone(); j2CapR.position.z = -0.33; j2Pivot.add(j2CapR);
+
+    // Upper Arm Link L1 (extends along +Y of j2Pivot from 0 to L1!)
+    const upperCore = new THREE.Mesh(new THREE.BoxGeometry(0.18, L1 - 0.24, 0.22), darkFrameMat);
+    upperCore.position.y = L1 / 2; j2Pivot.add(upperCore);
+    // Sculpted ceramic aerodynamic side shells (turn translucent in X-Ray mode!)
+    const upperShell = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, L1 - 0.42, 12, 24), shellMat);
+    upperShell.position.y = L1 / 2; upperShell.scale.set(1.05, 1.0, 0.84); j2Pivot.add(upperShell);
+    // Accent status LED stripe along upper arm
+    const ledStripe1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, L1 * 0.52, 0.04), statusLedMat);
+    ledStripe1.position.set(0.22, L1 * 0.5, 0); j2Pivot.add(ledStripe1);
+
+    // --- J3: Elbow Pitch Pivot (at local y = L1) ---
+    const j3Pivot = new THREE.Group();
+    j3Pivot.position.y = L1;
+    j2Pivot.add(j3Pivot);
+
+    addHarmonicDrive(j3Pivot, 'z', 0.21, 0.48);
+
+    // --- J4: Forearm Roll (extends along +X of j3Pivot -> L2) ---
+    const j4Pivot = new THREE.Group();
+    j3Pivot.add(j4Pivot);
+
+    const forearmCore = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, L2 - 0.2, 20), darkFrameMat);
+    forearmCore.rotation.z = -Math.PI / 2; forearmCore.position.x = L2 / 2; j4Pivot.add(forearmCore);
+    const forearmShell = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, L2 - 0.34, 24), shellMat);
+    forearmShell.rotation.z = -Math.PI / 2; forearmShell.position.x = L2 / 2; j4Pivot.add(forearmShell);
+    const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.018, 12, 32), brassGearMat);
+    collarRing.rotation.y = Math.PI / 2; collarRing.position.x = L2 * 0.72; j4Pivot.add(collarRing);
+
+    // --- J5: Wrist Pitch Pivot (at local x = L2) ---
+    const j5Pivot = new THREE.Group();
+    j5Pivot.position.x = L2;
+    j4Pivot.add(j5Pivot);
+
+    addHarmonicDrive(j5Pivot, 'z', 0.145, 0.30);
+
+    // --- J6: End-Effector Tool Flange (extends along +X of j5Pivot -> TOOL_LEN) ---
+    const j6Pivot = new THREE.Group();
+    j5Pivot.add(j6Pivot);
+
+    const toolHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.24, 24), shellMat);
+    toolHousing.rotation.z = -Math.PI / 2; toolHousing.position.x = 0.16; j6Pivot.add(toolHousing);
+
+    // Optional Meshy AI sculptural bionic LiDAR head mount
+    const meshyHeadSlot = new THREE.Group();
+    meshyHeadSlot.position.set(0.18, 0.0, 0.0);
+    j6Pivot.add(meshyHeadSlot);
+    tryLoadMeshyGLB('./assets/meshy_head.glb', meshyHeadSlot, 0.42, 0.0, 'Sensor Head');
+
+    // Dual-Optic LiDAR Laser Pod mounted atop tool wrist
+    const lidarPod = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.09, 0.18), darkFrameMat);
+    lidarPod.position.set(0.20, 0.13, 0); j6Pivot.add(lidarPod);
+    for (const lz of [-0.045, 0.045]) {
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.03, 16), statusLedMat);
+      lens.rotation.z = Math.PI / 2; lens.position.set(0.28, 0.13, lz); j6Pivot.add(lens);
+    }
+
+    // Volumetric GLSL Laser LiDAR Fan emitted from Dual-Optic Pod during Phase 1!
+    const laserFanMat = new THREE.ShaderMaterial({
+      transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color('#34D399') } },
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      fragmentShader: `
+        varying vec2 vUv; uniform float uTime; uniform vec3 uColor;
+        void main() {
+          float beam = pow(1.0 - abs(vUv.y - 0.5) * 2.0, 1.8);
+          float fade = (1.0 - vUv.x) * smoothstep(0.0, 0.12, vUv.x);
+          float scan = 0.65 + 0.35 * sin(vUv.x * 26.0 - uTime * 14.0);
+          gl_FragColor = vec4(uColor, beam * fade * scan * 0.58);
+        }
+      `,
+    });
+    const laserFan = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.92), laserFanMat);
+    laserFan.position.set(1.10, 0.13, 0);
+    laserFan.visible = false;
+    j6Pivot.add(laserFan);
+
+    // 3-Finger Articulated Soft-Pad Micro-Gripper Fingers
+    const gripperFingers = [];
+    for (let f = 0; f < 3; f++) {
+      const a = (f / 3) * Math.PI * 2;
+      const fg = new THREE.Group();
+      fg.position.set(0.29, Math.cos(a) * 0.095, Math.sin(a) * 0.095);
+      fg.rotation.x = a;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.024, 0.032), darkFrameMat);
+      blade.position.set(0.11, 0, 0);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.028, 0.036), brassGearMat);
+      pad.position.set(0.22, -0.014, 0);
+      fg.add(blade, pad);
+      j6Pivot.add(fg);
+      gripperFingers.push({ group: fg, angle: a });
+    }
+
+    // Precision Heated 24K Gold Urushi Micro-Nozzle centered at TCP tip (x = TOOL_LEN)
+    const nozzleNeedle = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.24, 16), nozzleLedMat);
+    nozzleNeedle.rotation.z = -Math.PI / 2;
+    nozzleNeedle.position.set(0.42, 0, 0);
+    j6Pivot.add(nozzleNeedle);
+
+    // TCP Anchor Point (at exact x = TOOL_LEN = 0.56 in j6Pivot)
+    const tcpMarker = new THREE.Object3D();
+    tcpMarker.position.set(TOOL_LEN, 0, 0);
+    j6Pivot.add(tcpMarker);
+
+    // =========================================================================
+    // CLOSED-FORM 6-DOF ANALYTICAL INVERSE KINEMATICS SOLVER
+    // =========================================================================
+    // Convention:
+    //   j1 (Y yaw): rotates arm plane (+X at j1=0)
+    //   j2 (Z pitch): 0 = straight up (+Y), -pi/2 = horizontal forward (+X)
+    //   j3 (Z pitch): 0 = forearm extends +X relative to j2 (perpendicular to upper arm!)
+    //   j5 (Z pitch): keeps tool tip pointing along desired approach pitch `toolPitch`
+    function solveIK(worldTarget, toolPitch = -Math.PI / 2.2) {
+      const dx = worldTarget.x - ARM_ORIGIN.x;
+      const dz = worldTarget.z - ARM_ORIGIN.z;
+      const dy = worldTarget.y - BASE_H;
+
+      // J1 base yaw aligns +X arm plane directly toward (dx, dz)
+      const j1 = Math.atan2(-dz, dx);
+      const planarR = Math.hypot(dx, dz);
+
+      // Subtract tool tip vector to compute wrist center (J5) target in planar (r, y)
+      const wr = planarR - Math.cos(toolPitch) * TOOL_LEN;
+      const wy = dy - Math.sin(toolPitch) * TOOL_LEN;
+
+      // Clamp reach smoothly inside physical kinematic sphere [0.55 .. L1+L2-0.06]
+      const distRaw = Math.hypot(wr, wy);
+      const maxReach = L1 + L2 - 0.06;
+      const dist = Math.max(0.55, Math.min(maxReach, distRaw));
+      const scale = distRaw > 0.001 ? dist / distRaw : 1;
+      const r = wr * scale;
+      const y = wy * scale;
+
+      // Law of cosines for elbow-up configuration
+      const cosBeta = THREE.MathUtils.clamp((L1 * L1 + L2 * L2 - dist * dist) / (2 * L1 * L2), -1, 1);
+      const beta = Math.acos(cosBeta); // interior elbow angle
+      const gamma = Math.atan2(y, r);  // elevation angle to wrist center
+      const cosAlpha = THREE.MathUtils.clamp((L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist), -1, 1);
+      const alpha = Math.acos(cosAlpha);
+
+      // Upper arm elevation from +X is (gamma + alpha); since j2=0 is +Y (pi/2), j2 = (gamma + alpha) - pi/2
+      const upperElev = gamma + alpha;
+      const j2 = THREE.MathUtils.clamp(upperElev - Math.PI / 2, THREE.MathUtils.degToRad(-55), THREE.MathUtils.degToRad(75));
+
+      // Forearm at j3=0 has direction (upperElev - pi/2). Desired forearm direction is (upperElev - (pi - beta)).
+      // Thus j3 = beta - pi/2!
+      const j3 = THREE.MathUtils.clamp(beta - Math.PI / 2, THREE.MathUtils.degToRad(-120), THREE.MathUtils.degToRad(85));
+
+      // World angle of forearm X-axis is (j2 + j3). To achieve world toolPitch, set j5 = toolPitch - (j2 + j3)
+      const j5 = THREE.MathUtils.clamp(toolPitch - (j2 + j3), THREE.MathUtils.degToRad(-110), THREE.MathUtils.degToRad(90));
+
+      return [j1, j2, j3, 0, j5, 0];
+    }
+
+    // =========================================================================
+    // AUTONOMOUS 3-PHASE KINTSUGI RESTORATION STATE MACHINE
+    // =========================================================================
+    const state = {
+      mode: 'auto',      // 'auto' | 'ik' | 'manual'
+      running: false,
+      cycleTime: 0,      // 0 .. 26.0 seconds complete restoration cycle
+      jointsCur: [0.31, 0.38, -1.08, 0, -0.87, 0],
+      jointsGoal: [0.31, 0.38, -1.08, 0, -0.87, 0],
+      gripClose: 0.0,    // 0 = open, 1 = gripped
+      heldShard: -1,
+      seatedCount: 0,
+      xray: false,
+      daylight: false,
+      torqueHistory: new Array(64).fill(3.8),
+      recordedLog: [],
+      camGoalPos: camera.position.clone(),
+      camGoalTarget: controls.target.clone(),
+      camLerp: false,
+    };
+
+    const CAM_PRESETS = {
+      hero:   { pos: new THREE.Vector3(1.2, 3.35, isMob ? 10.6 : 7.55), target: new THREE.Vector3(0.25, 1.15, 0.0) },
+      vessel: { pos: new THREE.Vector3(2.95, 1.85, 2.55), target: new THREE.Vector3(1.45, 0.95, 0.0) },
+      arm:    { pos: new THREE.Vector3(-1.35, 2.35, 3.85), target: new THREE.Vector3(-0.35, 1.55, 0.0) },
+      top:    { pos: new THREE.Vector3(0.25, 7.6, 2.1), target: new THREE.Vector3(0.25, 0.4, 0.2) },
+    };
+
+    function getSeatedWorldTransform(sh) {
+      vesselGroup.updateWorldMatrix(true, false);
+      const pos = sh.localAnchor.clone().applyMatrix4(vesselGroup.matrixWorld);
+      const quat = new THREE.Quaternion();
+      vesselGroup.getWorldQuaternion(quat);
+      return { pos, quat };
+    }
+
+    function resetVessel() {
+      state.running = false;
+      state.cycleTime = 0;
+      state.heldShard = -1;
+      state.seatedCount = 0;
+      state.gripClose = 0;
+      turntableRotor.rotation.y = 0;
+      lidarGeo.setDrawRange(0, 0);
+      laserFan.visible = false;
+      nozzleLedMat.emissiveIntensity = 0.25;
+      shards.forEach(s => {
+        s.seated = false;
+        s.mesh.position.copy(s.trayPos);
+        s.mesh.quaternion.copy(s.trayQuat);
+        s.seamMesh.visible = false;
+      });
+      state.jointsGoal = solveIK(new THREE.Vector3(0.65, 1.75, 0.25), -0.55);
+      document.getElementById('run-btn').classList.remove('running');
+      document.getElementById('run-icon').innerHTML = '&#9654;';
+      document.getElementById('run-lbl').textContent = 'Run Auto Restoration';
+      document.getElementById('phase-text').textContent = 'STANDBY · FRACTURED RELIC DETECTED';
+      document.getElementById('mission-pct').textContent = '0% · Ready';
+      document.getElementById('mission-bar').style.width = '0%';
+      document.getElementById('t-pts').textContent = '0 pts';
+      document.getElementById('t-shards').textContent = '0 / 4';
+      ['st-1','st-2','st-3'].forEach(id => document.getElementById(id).classList.remove('on'));
+    }
+
+    function updateAutonomousCycle(dt) {
+      if (!state.running) return;
+      state.cycleTime += dt;
+      const t = state.cycleTime;
+      const TOTAL = 26.0;
+      const pct = Math.min(100, Math.round((t / TOTAL) * 100));
+      document.getElementById('mission-bar').style.width = `${pct}%`;
+
+      // PHASE 1: 0.0 -> 5.5s — 3D Laser LiDAR Fracture Scan
+      if (t < 5.5) {
+        const u = t / 5.5;
+        document.getElementById('phase-text').textContent = 'PHASE 01 · 3D LASER LIDAR FRACTURE SCAN';
+        document.getElementById('mission-pct').textContent = `${pct}% · Scanning`;
+        document.getElementById('st-1').classList.add('on');
+        statusLedMat.color.setHex(0x34d399); statusLedMat.emissive.setHex(0x34d399);
+        laserFan.visible = true;
+        turntableRotor.rotation.y = u * Math.PI * 2;
+        const scanY = 0.55 + Math.sin(u * Math.PI * 3) * 0.48 + 0.55;
+        state.jointsGoal = solveIK(new THREE.Vector3(0.42, scanY, 0.08), -0.18);
+        const pts = Math.floor(u * MAX_LIDAR_PTS);
+        lidarGeo.setDrawRange(0, pts);
+        document.getElementById('t-pts').textContent = `${pts} pts`;
+      }
+      // PHASE 2: 5.5 -> 19.5s — Autonomous 6-DOF Pick, Align & Seat All 4 Shards (3.5s per shard!)
+      else if (t < 19.5) {
+        laserFan.visible = false;
+        lidarGeo.setDrawRange(0, MAX_LIDAR_PTS);
+        document.getElementById('t-pts').textContent = `${MAX_LIDAR_PTS} pts`;
+        turntableRotor.rotation.y = 0; // Lock rotary index at 0 deg for precise assembly
+        document.getElementById('st-2').classList.add('on');
+        statusLedMat.color.setHex(0xdfb76a); statusLedMat.emissive.setHex(0xdfb76a);
+
+        const localT = t - 5.5;
+        const idx = Math.min(3, Math.floor(localT / 3.5));
+        const u = (localT - idx * 3.5) / 3.5; // 0..1 within this shard pick-and-place
+        const sh = shards[idx];
+        const seated = getSeatedWorldTransform(sh);
+
+        document.getElementById('phase-text').textContent = `PHASE 02 · 6-DOF PICK & ALIGN SHARD ${sh.id}`;
+        document.getElementById('mission-pct').textContent = `${pct}% · Shard ${idx + 1}/4`;
+
+        // Ensure all previous shards are cleanly seated
+        for (let p = 0; p < idx; p++) {
+          if (!shards[p].seated) {
+            const st = getSeatedWorldTransform(shards[p]);
+            shards[p].mesh.position.copy(st.pos);
+            shards[p].mesh.quaternion.copy(st.quat);
+            shards[p].seated = true;
+          }
+        }
+
+        if (u < 0.28) {
+          // Move above & down onto shard on specimen tray
+          const a = u / 0.28;
+          const target = sh.trayPos.clone().add(new THREE.Vector3(0, 0.55 * (1 - a) + 0.06, 0));
+          state.jointsGoal = solveIK(target, -Math.PI / 2.05);
+          state.gripClose = a > 0.75 ? (a - 0.75) * 4 : 0;
+        } else if (u < 0.76) {
+          // Grip shard, lift along smooth arc, carry to exact fracture pocket on vessel!
+          const a = (u - 0.28) / 0.48;
+          const ease = a * a * (3 - 2 * a);
+          state.gripClose = 1.0;
+          state.heldShard = idx;
+          const arcPos = new THREE.Vector3().lerpVectors(sh.trayPos, seated.pos, ease);
+          arcPos.y += Math.sin(ease * Math.PI) * 0.72;
+          state.jointsGoal = solveIK(arcPos, -0.55);
+          sh.mesh.position.copy(arcPos);
+          sh.mesh.quaternion.slerpQuaternions(sh.trayQuat, seated.quat, ease);
+        } else {
+          // Seat shard flush, open micro-gripper & retract cleanly!
+          const a = (u - 0.76) / 0.24;
+          if (!sh.seated) {
+            sh.seated = true;
+            audio.chime(440 + idx * 66, 0.35);
+          }
+          sh.mesh.position.copy(seated.pos);
+          sh.mesh.quaternion.copy(seated.quat);
+          state.heldShard = -1;
+          state.gripClose = Math.max(0, 1 - a * 2.5);
+          const retract = seated.pos.clone().add(new THREE.Vector3(-0.32 * a, 0.28 * a, 0.18 * a));
+          state.jointsGoal = solveIK(retract, -0.45);
+        }
+        state.seatedCount = shards.filter(s => s.seated).length;
+        document.getElementById('t-shards').textContent = `${state.seatedCount} / 4`;
+      }
+      // PHASE 3: 19.5 -> 26.0s — Luminous 24K Liquid-Gold Urushi Kintsugi Extrusion!
+      else if (t < TOTAL) {
+        const u = (t - 19.5) / (TOTAL - 19.5);
+        document.getElementById('phase-text').textContent = 'PHASE 03 · 24K GOLD KINTSUGI SEAM EXTRUSION';
+        document.getElementById('mission-pct').textContent = `${pct}% · Gilding`;
+        document.getElementById('st-3').classList.add('on');
+        statusLedMat.color.setHex(0xf7c95c); statusLedMat.emissive.setHex(0xf7c95c);
+        nozzleLedMat.emissiveIntensity = 3.2;
+
+        // Guarantee all 4 shards seated cleanly
+        shards.forEach(s => {
+          const st = getSeatedWorldTransform(s);
+          s.mesh.position.copy(st.pos); s.mesh.quaternion.copy(st.quat); s.seated = true;
+        });
+        document.getElementById('t-shards').textContent = '4 / 4';
+
+        // Progressively illuminate & trace each shard's 24K gold fracture perimeter!
+        const sIdx = Math.min(3, Math.floor(u * 4));
+        const subU = (u * 4) - sIdx;
+        const sh = shards[sIdx];
+        for (let i = 0; i <= sIdx; i++) {
+          shards[i].seamMesh.visible = true;
+          shards[i].seamMesh.material.emissiveIntensity = (i === sIdx) ? 1.65 : 0.72;
+        }
+        const ptIdx = Math.min(sh.seamPts.length - 1, Math.floor(subU * sh.seamPts.length));
+        vesselGroup.updateWorldMatrix(true, false);
+        const worldSeamPt = sh.seamPts[ptIdx].clone().applyMatrix4(vesselGroup.matrixWorld);
+        state.jointsGoal = solveIK(worldSeamPt, -0.25);
+
+        // Fade LiDAR cloud softly as gold restoration completes
+        lidarMat.opacity = Math.max(0.12, 0.9 * (1 - u));
+      }
+      // COMPLETE! Celebratory Museum Turntable Inspection
+      else {
+        state.running = false;
+        nozzleLedMat.emissiveIntensity = 0.6;
+        lidarGeo.setDrawRange(0, 0);
+        lidarMat.opacity = 0.9;
+        shards.forEach(s => {
+          const st = getSeatedWorldTransform(s);
+          s.mesh.position.copy(st.pos); s.mesh.quaternion.copy(st.quat); s.seated = true;
+          s.seamMesh.visible = true; s.seamMesh.material.emissiveIntensity = 0.85;
+        });
+        state.seatedCount = 4;
+        document.getElementById('t-shards').textContent = '4 / 4';
+        document.getElementById('t-pts').textContent = `${MAX_LIDAR_PTS} pts`;
+        ['st-1','st-2','st-3'].forEach(id => document.getElementById(id).classList.add('on'));
+        state.jointsGoal = solveIK(new THREE.Vector3(0.25, 2.05, 0.15), -0.35);
+        document.getElementById('phase-text').textContent = 'RESTORATION COMPLETE · 24K KINTSUGI VERIFIED';
+        document.getElementById('mission-pct').textContent = '100% · Complete';
+        document.getElementById('mission-bar').style.width = '100%';
+        document.getElementById('run-btn').classList.remove('running');
+        document.getElementById('run-icon').innerHTML = '&#8635;';
+        document.getElementById('run-lbl').textContent = 'Replay Full Restoration';
+        audio.chime(528, 1.2);
+        setTimeout(() => audio.chime(660, 1.1), 180);
+      }
+    }
+
+    // =========================================================================
+    // UI EVENT WIRING (AUTO, CLICK-IK, 6-AXIS MANUAL, X-RAY, EXPORT JSON)
+    // =========================================================================
+    const runBtn = document.getElementById('run-btn');
+    runBtn.addEventListener('click', () => {
+      if (state.cycleTime >= 25.5) resetVessel();
+      state.mode = 'auto';
+      setActiveModeUI('auto');
+      state.running = !state.running;
+      runBtn.classList.toggle('running', state.running);
+      document.getElementById('run-icon').innerHTML = state.running ? '&#9208;' : '&#9654;';
+      document.getElementById('run-lbl').textContent = state.running ? 'Pause Restoration' : 'Resume Restoration';
+      if (state.running) audio.chime(528, 0.4);
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => resetVessel());
+
+    function setActiveModeUI(m) {
+      document.querySelectorAll('#mode-tabs .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      document.getElementById('mode-val').textContent = m === 'auto' ? 'Autonomous IK' : (m === 'ik' ? 'Click Table IK' : 'Manual 6-Axis');
+      ikMarker.visible = (m === 'ik');
+    }
+
+    document.querySelectorAll('#mode-tabs .mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        setActiveModeUI(state.mode);
+        if (state.mode !== 'auto') {
+          state.running = false;
+          runBtn.classList.remove('running');
+          document.getElementById('run-icon').innerHTML = '&#9654;';
+          document.getElementById('run-lbl').textContent = 'Run Auto Restoration';
+        }
+      });
+    });
+
+    // Click-to-Target IK on the Optical Workbench!
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    canvas.addEventListener('pointerdown', (e) => {
+      if (state.mode !== 'ik') return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObject(ikPlane);
+      if (hits.length) {
+        const pt = hits[0].point.clone();
+        ikMarker.position.set(pt.x, 0.04, pt.z);
+        ikMarker.visible = true;
+        pt.y = 0.72;
+        state.jointsGoal = solveIK(pt, -Math.PI / 2.2);
+        document.getElementById('phase-text').textContent = `CLICK-IK TARGET · X:${Math.round(pt.x*100)} Z:${Math.round(pt.z*100)}`;
+        audio.chime(620, 0.2);
+      }
+    });
+
+    // Manual 6-Axis Teach Pendant Sliders
+    const sliderIds = ['s-j1','s-j2','s-j3','s-j4','s-j5','s-j6'];
+    sliderIds.forEach((id, idx) => {
+      document.getElementById(id).addEventListener('input', e => {
+        state.mode = 'manual';
+        state.running = false;
+        setActiveModeUI('manual');
+        runBtn.classList.remove('running');
+        document.getElementById('run-lbl').textContent = 'Run Auto Restoration';
+        state.jointsGoal[idx] = THREE.MathUtils.degToRad(Number(e.target.value));
+      });
+    });
+
+    // X-Ray Harmonic Drive Cutaway Toggle
+    document.getElementById('xray-btn').addEventListener('click', (e) => {
+      state.xray = !state.xray;
+      e.target.classList.toggle('active', state.xray);
+      shellMat.opacity = state.xray ? 0.24 : 1.0;
+      shellMat.depthWrite = !state.xray;
+      shellMat.needsUpdate = true;
+    });
+
+    // Workspace Reach Envelope Wireframe Toggle
+    document.getElementById('env-btn').addEventListener('click', (e) => {
+      reachSphere.visible = !reachSphere.visible;
+      e.target.classList.toggle('active', reachSphere.visible);
+    });
+
+    // Lab Twilight <-> Daylight Conservation Studio
+    document.getElementById('room-btn').addEventListener('click', () => {
+      state.daylight = !state.daylight;
+      document.body.classList.toggle('daylight', state.daylight);
+      document.getElementById('room-dot').textContent = state.daylight ? '☀' : '☾';
+      document.getElementById('room-lbl').innerHTML = state.daylight ? 'Daylight<span class="hide-sm"> Lab</span>' : 'Lab<span class="hide-sm"> Dusk</span>';
+      if (state.daylight) {
+        bgGoal.set('#EAE6DE');
+        domeUniforms.uTop.value.set('#F5F2EB'); domeUniforms.uMid.value.set('#E9E4DB'); domeUniforms.uBot.value.set('#D8D1C4');
+        hemiLight.intensity = 1.25; keyLight.intensity = 2.35; scene.environmentIntensity = 1.3;
+      } else {
+        bgGoal.set('#0D1014');
+        domeUniforms.uTop.value.set('#161C24'); domeUniforms.uMid.value.set('#0E1116'); domeUniforms.uBot.value.set('#080A0D');
+        hemiLight.intensity = 0.58; keyLight.intensity = 2.05; scene.environmentIntensity = 1.05;
+      }
+    });
+
+    // Web Audio Toggle
+    document.getElementById('audio-btn').addEventListener('click', (e) => {
+      const on = audio.toggle();
+      e.currentTarget.classList.toggle('active', on);
+      e.currentTarget.innerHTML = `♪ <span class="hide-sm">Servo </span>Audio: ${on ? 'On' : 'Off'}`;
+      if (on) audio.chime(528, 0.35);
+    });
+
+    // Camera Presets
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = CAM_PRESETS[btn.dataset.cam];
+        if (p) { state.camGoalPos.copy(p.pos); state.camGoalTarget.copy(p.target); state.camLerp = true; }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    // Spec Modal & JSON Trajectory Export
+    const modal = document.getElementById('spec-modal');
+    document.getElementById('spec-btn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('spec-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    function exportTrajectoryJSON() {
+      const payload = {
+        robot: 'KINTSUGI-6',
+        dof: 6,
+        kinematics: { baseHeight_mm: BASE_H * 100, link1_mm: L1 * 100, link2_mm: L2 * 100, toolLength_mm: TOOL_LEN * 100 },
+        currentJoints_deg: state.jointsCur.map(r => Number(THREE.MathUtils.radToDeg(r).toFixed(2))),
+        missionProgress_pct: Math.min(100, Math.round((state.cycleTime / 26.0) * 100)),
+        shardsRestored: state.seatedCount,
+        recentWaypoints: state.recordedLog.slice(-40),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kintsugi6_trajectory_urdf_spec.json';
+      a.click();
+    }
+    document.getElementById('export-btn').addEventListener('click', exportTrajectoryJSON);
+    document.getElementById('spec-export').addEventListener('click', exportTrajectoryJSON);
+
+    // URL Parameter Hooks for Deterministic Demo/Video Capture (?autorun=1&t=3.5&xray=1&mode=daylight)
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('mode') === 'daylight') document.getElementById('room-btn').click();
+    if (q.get('xray') === '1') document.getElementById('xray-btn').click();
+    if (q.get('autorun') === '1') runBtn.click();
+    if (q.get('t')) {
+      const jumpT = Number(q.get('t'));
+      if (!Number.isNaN(jumpT)) {
+        state.running = true;
+        state.cycleTime = jumpT;
+        updateAutonomousCycle(0.016);
+        state.jointsCur = [...state.jointsGoal];
+      }
+    }
+
+    // Live Torque Oscilloscope Canvas Renderer
+    const scopeCanvas = document.getElementById('torque-scope');
+    const sctx = scopeCanvas.getContext('2d');
+    function drawTorqueScope(torqueNm) {
+      state.torqueHistory.push(torqueNm);
+      if (state.torqueHistory.length > 64) state.torqueHistory.shift();
+      const w = scopeCanvas.width, h = scopeCanvas.height;
+      sctx.clearRect(0, 0, w, h);
+      sctx.strokeStyle = state.daylight ? 'rgba(24,28,33,0.12)' : 'rgba(242,239,232,0.10)';
+      sctx.beginPath(); sctx.moveTo(0, h * 0.5); sctx.lineTo(w, h * 0.5); sctx.stroke();
+
+      sctx.strokeStyle = state.running ? '#34D399' : '#DFB76A';
+      sctx.lineWidth = 1.8;
+      sctx.beginPath();
+      for (let i = 0; i < state.torqueHistory.length; i++) {
+        const x = (i / 63) * w;
+        const y = h - 4 - Math.min(1, state.torqueHistory[i] / 18.0) * (h - 8);
+        if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+      document.getElementById('t-torque').textContent = `${torqueNm.toFixed(1)} N·m`;
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // MAIN 60-HZ KINEMATIC & VISUALIZATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    const tcpWorld = new THREE.Vector3();
+    let logTick = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
+      laserFanMat.uniforms.uTime.value = t;
+
+      // Advance autonomous restoration state machine
+      updateAutonomousCycle(dt);
+
+      // Smooth servo joint slewing + angular velocity calculation
+      let speedSum = 0;
+      const slew = Math.min(1, dt * 7.5);
+      for (let i = 0; i < 6; i++) {
+        const diff = state.jointsGoal[i] - state.jointsCur[i];
+        state.jointsCur[i] += diff * slew;
+        speedSum += Math.abs(diff);
+      }
+
+      // Apply 6-DOF Joint Rotations to Kinematic Chain
+      j1Pivot.rotation.y = state.jointsCur[0];
+      j2Pivot.rotation.z = state.jointsCur[1];
+      j3Pivot.rotation.z = state.jointsCur[2];
+      j4Pivot.rotation.x = state.jointsCur[3];
+      j5Pivot.rotation.z = state.jointsCur[4];
+      j6Pivot.rotation.x = state.jointsCur[5];
+
+      // Spin internal copper stator coils proportionally to joint activity (visible in X-Ray!)
+      internalActuators.forEach((coil, idx) => {
+        coil.rotation.z += dt * (0.4 + speedSum * 4.5) * (idx % 2 === 0 ? 1 : -1);
+      });
+
+      // Animate 3-finger micro-gripper opening/closing
+      gripperFingers.forEach(fg => {
+        const radial = 0.105 - state.gripClose * 0.036;
+        fg.group.position.y = Math.cos(fg.angle) * radial;
+        fg.group.position.z = Math.sin(fg.angle) * radial;
+      });
+      document.getElementById('grip-val').textContent = state.gripClose > 0.5 ? 'Grip: Closed' : 'Grip: Open';
+
+      // Slow museum celebration rotation once restoration hits 100%
+      if (!state.running && state.cycleTime >= 26.0) {
+        turntableRotor.rotation.y += dt * 0.35;
+        shards.forEach(s => {
+          const st = getSeatedWorldTransform(s);
+          s.mesh.position.copy(st.pos); s.mesh.quaternion.copy(st.quat);
+        });
+      }
+
+      // Sync Teach Pendant Sliders & Live Telemetry
+      for (let i = 0; i < 6; i++) {
+        const deg = Math.round(THREE.MathUtils.radToDeg(state.jointsCur[i]));
+        if (state.mode !== 'manual') document.getElementById(sliderIds[i]).value = String(deg);
+        document.getElementById(`v-j${i+1}`).textContent = `${deg}°`;
+      }
+      tcpMarker.getWorldPosition(tcpWorld);
+      document.getElementById('t-tcp').textContent = `${Math.round(tcpWorld.x*100)}, ${Math.round(tcpWorld.y*100)}`;
+
+      // Torque model: static gravity load on J2/J3 + dynamic servo inertia
+      const gravityTorque = 3.2 + Math.abs(Math.sin(state.jointsCur[1])) * 4.8 + (state.heldShard >= 0 ? 1.6 : 0);
+      const dynTorque = Math.min(9.5, speedSum * 8.2);
+      drawTorqueScope(gravityTorque + dynTorque);
+
+      // Update Web Audio servo acoustics
+      audio.update(speedSum, laserFan.visible, state.running && state.cycleTime >= 19.5 && state.cycleTime < 26.0);
+
+      // Record sparse trajectory waypoints for JSON export
+      logTick += dt;
+      if (logTick > 0.4) {
+        logTick = 0;
+        state.recordedLog.push({
+          t: Number(state.cycleTime.toFixed(2)),
+          tcp_mm: [Math.round(tcpWorld.x*100), Math.round(tcpWorld.y*100), Math.round(tcpWorld.z*100)],
+          joints_deg: state.jointsCur.map(r => Math.round(THREE.MathUtils.radToDeg(r))),
+        });
+        if (state.recordedLog.length > 120) state.recordedLog.shift();
+      }
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.03) state.camLerp = false;
+      }
+
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>
