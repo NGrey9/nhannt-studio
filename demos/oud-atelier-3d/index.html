@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER OUD &amp; OBJET — Bespoke 3D Luxury Fragrance Flacon Configurator</title>
+  <meta name="description" content="Interactive Three.js WebGL 2.0 luxury fragrance showroom with real-time planar Reflector marble reflections, AgX filmic tone mapping, physical refractive crystal flacon, live monogram engraving, magnetic cap lift, and Dubai / Seoul / Riyadh editions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0A0807;
+      --surface: rgba(16, 13, 11, 0.78);
+      --ink: #F8F2E8;
+      --muted: rgba(248, 242, 232, 0.70);
+      --faint: rgba(248, 242, 232, 0.44);
+      --line: rgba(218, 178, 108, 0.28);
+      --line-soft: rgba(248, 242, 232, 0.12);
+      --accent: #DFB56C;
+      --btn-bg: rgba(255, 248, 236, 0.05);
+      --btn-hover: rgba(223, 181, 108, 0.16);
+      --scrim: linear-gradient(90deg, rgba(10,8,7,0.82) 0%, rgba(10,8,7,0.26) 34%, rgba(10,8,7,0) 60%);
+    }
+    body.light {
+      --bg: #F3EFE9;
+      --surface: rgba(252, 250, 246, 0.86);
+      --ink: #1C1815;
+      --muted: rgba(28, 24, 21, 0.70);
+      --faint: rgba(28, 24, 21, 0.46);
+      --line: rgba(140, 102, 48, 0.26);
+      --line-soft: rgba(28, 24, 21, 0.12);
+      --accent: #9C6F2E;
+      --btn-bg: rgba(28, 24, 21, 0.045);
+      --btn-hover: rgba(156, 111, 46, 0.14);
+      --scrim: linear-gradient(90deg, rgba(243,239,233,0.84) 0%, rgba(243,239,233,0.24) 34%, rgba(243,239,233,0) 60%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.5s ease, color 0.4s ease;
+    }
+    #stage-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 1; cursor: grab; }
+    #stage-canvas:active { cursor: grabbing; }
+    .scrim { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: var(--scrim); transition: background 0.5s ease; }
+
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+    .brand-gem {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFF2C9, #C89643 68%, #473010);
+      border: 1px solid var(--accent);
+    }
+    .brand-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-left: 12px; border-left: 1px solid var(--line); }
+
+    .top-actions { pointer-events: auto; display: flex; gap: 8px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(14px); color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .pill-btn.active { border-color: var(--accent); background: var(--btn-hover); color: var(--accent); }
+
+    .left-rail {
+      position: fixed; top: 82px; left: 28px; bottom: 24px;
+      width: min(350px, calc(100vw - 44px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .kicker::before { content: ''; width: 18px; height: 1px; background: var(--accent); }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(34px, 3.8vw, 50px); font-weight: 600; line-height: 1.02; margin-bottom: 11px; }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { font-size: 13px; line-height: 1.58; color: var(--muted); max-width: 324px; }
+
+    .notes-card {
+      margin-top: 16px; background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px; max-width: 332px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .note-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 11.5px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); }
+    .note-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .note-tier { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); flex-shrink: 0; }
+    .note-val { color: var(--ink); text-align: right; }
+
+    .cam-presets { pointer-events: auto; display: flex; gap: 6px; }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .cam-btn:hover, .cam-btn.active { color: var(--ink); border-color: var(--accent); background: var(--btn-hover); }
+
+    .dock {
+      position: fixed; top: 78px; right: 28px; width: 320px; max-height: calc(100vh - 104px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .sec-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .sec-val { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--accent); }
+
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--btn-bg); padding: 3px; border-radius: 10px; border: 1px solid var(--line-soft); }
+    .seg-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 7px 4px;
+      border-radius: 7px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .seg-btn.active { background: var(--btn-hover); border-color: var(--line); color: var(--ink); }
+
+    .swatch-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .sw-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      border-radius: 10px; padding: 7px 4px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; cursor: pointer; color: var(--muted); font-size: 9px; transition: all 0.2s ease;
+    }
+    .sw-btn.active { border-color: var(--accent); background: var(--btn-hover); color: var(--ink); }
+    .sw-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
+
+    .engrave-input {
+      width: 100%; background: var(--btn-bg); border: 1px solid var(--line-soft);
+      border-radius: 9px; padding: 9px 11px; color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; letter-spacing: 0.14em;
+      text-transform: uppercase; outline: none; transition: border-color 0.2s;
+    }
+    .engrave-input:focus { border-color: var(--accent); }
+
+    .slider-wrap input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .primary-btn {
+      appearance: none; border: 1px solid var(--accent);
+      background: linear-gradient(135deg, rgba(223,181,108,0.34), rgba(160,108,38,0.22));
+      color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 9.2px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 8px; border-radius: 10px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .primary-btn:hover { background: var(--accent); color: #16110B; }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 8.8px; color: var(--faint); }
+    .dock-footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 10px 14px; }
+      .brand-sub, .kicker, .lead, .notes-card, .cam-presets { display: none; }
+      .left-rail { top: 54px; left: 14px; bottom: auto; }
+      h1 { font-size: 26px; }
+      .dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 36vh; padding: 12px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-gem"></div>
+      <div class="brand-mark" id="brand-mark">Atelier Oud</div>
+      <div class="brand-sub" id="brand-sub">Dubai · Seoul · Riyadh · 3D Flacon Studio</div>
+    </div>
+    <div class="top-actions">
+      <button id="mist-btn" class="pill-btn" type="button">✦ Test Atomizer Spray</button>
+      <button id="theme-btn" class="pill-btn" type="button">☀ Gallery Light</button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker" id="hero-kicker">HAUTE PARFUMERIE · INTERACTIVE 3D WEBGL</div>
+      <h1 id="hero-title"><em>Extrait 971</em><br>Royal Oud</h1>
+      <p class="lead" id="hero-lead">
+        Inspect 16-facet optical crystal refraction, sloshing amber elixir physics, live magnetic cap lift, real-time mirror marble reflections, and bespoke brass plaque engraving directly in the browser.
+      </p>
+      <div class="notes-card">
+        <div class="note-row"><span class="note-tier">Top Notes</span><span class="note-val" id="n-top">Saffron · Calabrian Bergamot</span></div>
+        <div class="note-row"><span class="note-tier">Heart Notes</span><span class="note-val" id="n-heart">Damascus Rose · Smoked Incense</span></div>
+        <div class="note-row"><span class="note-tier">Base Notes</span><span class="note-val" id="n-base">Aged Cambodian Oud · Ambergris</span></div>
+      </div>
+    </div>
+    <div class="cam-presets">
+      <button class="cam-btn active" data-cam="hero" type="button">Hero 3/4</button>
+      <button class="cam-btn" data-cam="plaque" type="button">Engraving</button>
+      <button class="cam-btn" data-cam="collar" type="button">Atomizer</button>
+      <button class="cam-btn" data-cam="low" type="button">Marble Reflection</button>
+    </div>
+  </aside>
+
+  <section class="dock" aria-label="Bespoke Fragrance Configurator">
+    <div>
+      <div class="sec-head"><span class="sec-title">Maison Edition</span><span class="sec-val" id="ed-lbl">Dubai Royal Oud</span></div>
+      <div class="seg-3" id="ed-group">
+        <button class="seg-btn active" data-ed="dubai" type="button">Dubai Oud</button>
+        <button class="seg-btn" data-ed="seoul" type="button">Seoul Minimal</button>
+        <button class="seg-btn" data-ed="riyadh" type="button">Riyadh Gold</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-head"><span class="sec-title">Cap &amp; Collar Finish</span><span class="sec-val" id="fin-lbl">24K Satin Brass</span></div>
+      <div class="swatch-row" id="fin-group">
+        <button class="sw-btn active" data-fin="brass" type="button"><span class="sw-dot" style="background:linear-gradient(135deg,#F6DC9D,#B38232)"></span>Brass</button>
+        <button class="sw-btn" data-fin="obsidian" type="button"><span class="sw-dot" style="background:linear-gradient(135deg,#3A3D42,#111214)"></span>Obsidian</button>
+        <button class="sw-btn" data-fin="rose" type="button"><span class="sw-dot" style="background:linear-gradient(135deg,#F2C1B6,#B56B5B)"></span>Rose Gold</button>
+        <button class="sw-btn" data-fin="bronze" type="button"><span class="sw-dot" style="background:linear-gradient(135deg,#997954,#473422)"></span>Bronze</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-head"><span class="sec-title">Bespoke Monogram Engraving</span><span class="sec-val">Live 3D Plaque</span></div>
+      <input id="engrave-in" class="engrave-input" type="text" maxlength="14" value="EXTRAIT 971" aria-label="Custom plaque engraving">
+    </div>
+
+    <div class="slider-wrap">
+      <div class="sec-head"><span class="sec-title">Magnetic Cap &amp; Explode View</span><span class="sec-val" id="exp-lbl">0%</span></div>
+      <input id="exp-slider" type="range" min="0" max="100" value="0" aria-label="Explode bottle assembly">
+    </div>
+
+    <div class="cta-row">
+      <button id="cap-btn" class="primary-btn" type="button">Lift Cap</button>
+      <button id="spray-btn" class="primary-btn" type="button">Spray Mist</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>AgX · Real-Time Reflector</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { Reflector } from 'three/jsm/objects/Reflector.js';
+
+    // =========================================================================
+    // CUSTOM STUDIO SOFTBOX PMREM ENVIRONMENT (TRUE LUXURY GLASS REFLECTIONS!)
+    // =========================================================================
+    function createBoutiqueSoftboxEnv(renderer, warm = true) {
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(warm ? '#0A0807' : '#DCD5CA');
+      const addStrip = (col, w, h, pos, rotY = 0) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }));
+        m.position.set(...pos); m.rotation.y = rotY; m.lookAt(0, 1.5, 0);
+        envScene.add(m);
+      };
+      // Overhead champagne strip softbox + tall vertical bottle-edge rim strips (classic Chanel/Tom Ford glass lighting!)
+      addStrip(warm ? 0xfff0d4 : 0xffffff, 10, 3.2, [0, 9.5, 1.5]);
+      addStrip(warm ? 0xffd594 : 0xfff6e6, 2.2, 12, [7.5, 4.0, 2.5]);
+      addStrip(warm ? 0xaec8f0 : 0xeef4ff, 1.8, 12, [-7.8, 4.2, 1.8]);
+      addStrip(warm ? 0xffbb66 : 0xfce9cc, 3.5, 6, [0, 3.5, -8.5]);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const tex = pmrem.fromScene(envScene, 0.032).texture;
+      pmrem.dispose();
+      return tex;
+    }
+
+    // =========================================================================
+    // RENDERER (AgX FILMIC TONE MAPPING + SOFT SHADOWS!), SCENE & CAMERA
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0A0807');
+    scene.fog = new THREE.FogExp2('#0A0807', 0.042);
+
+    const darkEnv = createBoutiqueSoftboxEnv(renderer, true);
+    const lightEnv = createBoutiqueSoftboxEnv(renderer, false);
+    scene.environment = darkEnv;
+    scene.environmentIntensity = 1.25;
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(1.85, 2.55, isMob ? 9.2 : 7.15);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055;
+    controls.minDistance = 2.8; controls.maxDistance = 12.5;
+    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.target.set(0.0, 1.62, 0.0);
+
+    // Sculpted Key + Backlit Elixir Glow + Rim
+    const keyLight = new THREE.SpotLight(0xffe7c2, 36, 22, Math.PI / 4.2, 0.65, 1.2);
+    keyLight.position.set(4.2, 8.2, 4.8);
+    keyLight.castShadow = true; keyLight.shadow.mapSize.set(2048, 2048); keyLight.shadow.bias = -0.0004;
+    scene.add(keyLight);
+    const elixirBackLight = new THREE.PointLight(0xffb44c, 10, 9, 1.6);
+    elixirBackLight.position.set(0, 1.35, -1.65); scene.add(elixirBackLight);
+    const rimSpot = new THREE.DirectionalLight(0xc2d8ff, 0.9);
+    rimSpot.position.set(-5, 4.5, -3); scene.add(rimSpot);
+
+    // =========================================================================
+    // REAL-TIME PLANAR MIRROR MARBLE FLOOR (Three.js Reflector + Veined Marble!)
+    // =========================================================================
+    function createMarbleVeinTex(dark = true) {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = dark ? '#0D0B0A' : '#ECE5DA'; ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = dark ? 'rgba(218,178,108,0.16)' : 'rgba(130,104,76,0.14)';
+      for (let i = 0; i < 18; i++) {
+        ctx.lineWidth = 0.6 + (i % 3) * 0.6;
+        ctx.beginPath();
+        let x = (i * 47) % 512, y = 0;
+        ctx.moveTo(x, y);
+        for (let step = 0; step < 12; step++) {
+          x += Math.sin(step * 0.9 + i) * 28; y += 45;
+          ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    const mirrorFloor = new Reflector(new THREE.CircleGeometry(14, 64), {
+      clipBias: 0.003,
+      textureWidth: 1024,
+      textureHeight: 1024,
+      color: 0x443a32,
+    });
+    mirrorFloor.rotation.x = -Math.PI / 2;
+    mirrorFloor.position.y = -0.002;
+    scene.add(mirrorFloor);
+
+    const darkMarbleTex = createMarbleVeinTex(true);
+    const lightMarbleTex = createMarbleVeinTex(false);
+    const marbleOverlayMat = new THREE.MeshPhysicalMaterial({
+      map: darkMarbleTex, color: 0x161210, roughness: 0.14, metalness: 0.06,
+      transparent: true, opacity: 0.72, clearcoat: 0.6,
+    });
+    const marbleTop = new THREE.Mesh(new THREE.CircleGeometry(14, 64), marbleOverlayMat);
+    marbleTop.rotation.x = -Math.PI / 2;
+    marbleTop.receiveShadow = true;
+    scene.add(marbleTop);
+
+    // Subtle Brushed Brass Vanity Ring Encircling the Flacon
+    const vanityRingMat = new THREE.MeshStandardMaterial({ color: 0xdfb56c, metalness: 0.92, roughness: 0.24 });
+    const vanityRing = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.016, 12, 72), vanityRingMat);
+    vanityRing.rotation.x = Math.PI / 2; vanityRing.position.y = 0.012;
+    scene.add(vanityRing);
+
+    // =========================================================================
+    // SCULPTED 16-FACET ARCHITECTURAL CRYSTAL PERFUME FLACON + LIVE MONOGRAM
+    // =========================================================================
+    const bottleRoot = new THREE.Group();
+    scene.add(bottleRoot);
+
+    const metalMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe3bd73, metalness: 0.94, roughness: 0.20, clearcoat: 0.25,
+    });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xfffaf2, transmission: 0.92, opacity: 1.0, transparent: true,
+      ior: 1.46, thickness: 0.42, roughness: 0.05, metalness: 0.0,
+      clearcoat: 1.0, clearcoatRoughness: 0.04, attenuationColor: new THREE.Color('#F2CA82'), attenuationDistance: 3.4,
+    });
+
+    // 1) Heavy Sculpted Faceted Crystal Bottle Body (16 crisp chamfered architectural flutes!)
+    const bottlePts = [
+      new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.84, 0.0), new THREE.Vector2(0.92, 0.10),
+      new THREE.Vector2(0.92, 1.78), new THREE.Vector2(0.82, 1.98), new THREE.Vector2(0.36, 2.08),
+      new THREE.Vector2(0.34, 2.28), new THREE.Vector2(0.30, 2.28),
+    ];
+    const outerCrystal = new THREE.Mesh(new THREE.LatheGeometry(bottlePts, 16), glassMat);
+    outerCrystal.castShadow = true; outerCrystal.receiveShadow = true;
+    bottleRoot.add(outerCrystal);
+
+    // Sculpted Thick Crystal Punt Pedestal Ring inside base
+    const basePunt = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.89, 0.22, 16), glassMat);
+    basePunt.position.y = 0.11;
+    bottleRoot.add(basePunt);
+
+    // 2) Glowing Amber / Matcha / Lapis Elixir Inside with Custom GLSL Meniscus Ripple!
+    const liquidUniforms = {
+      uTime: { value: 0 },
+      uColBot: { value: new THREE.Color('#7C3B08') },
+      uColTop: { value: new THREE.Color('#F2AE3B') },
+    };
+    const liquidMat = new THREE.ShaderMaterial({
+      uniforms: liquidUniforms,
+      transparent: false,
+      vertexShader: `
+        uniform float uTime; varying vec3 vPos; varying vec3 vNormal;
+        void main() {
+          vec3 p = position;
+          if (p.y > 1.45) {
+            p.y += sin(p.x * 5.2 + uTime * 2.1) * 0.018 + cos(p.z * 4.8 - uTime * 1.7) * 0.014;
+          }
+          vPos = p; vNormal = normalize(normalMatrix * normal);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColBot, uColTop; varying vec3 vPos; varying vec3 vNormal;
+        void main() {
+          float h = clamp((vPos.y - 0.24) / 1.38, 0.0, 1.0);
+          vec3 col = mix(uColBot, uColTop, pow(h, 0.72));
+          float fres = pow(1.0 - abs(vNormal.z), 2.2);
+          col += uColTop * fres * 0.45;
+          gl_FragColor = vec4(col, 0.88);
+        }
+      `,
+    });
+    const liquidMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.77, 1.42, 16, 8), liquidMat);
+    liquidMesh.position.y = 0.96;
+    bottleRoot.add(liquidMesh);
+
+    // Delicate Curved Glass Atomizer Dip Tube Inside Elixir
+    const tubeCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 2.22, 0), new THREE.Vector3(0.03, 1.25, 0.02), new THREE.Vector3(0.18, 0.30, 0.14),
+    ]);
+    const dipTube = new THREE.Mesh(new THREE.TubeGeometry(tubeCurve, 24, 0.024, 10, false), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 0.7, opacity: 0.65, transparent: true, roughness: 0.1 }));
+    bottleRoot.add(dipTube);
+
+    // 3) Live-Engraved Metal Front Monogram Plaque (Curved cleanly onto front facet!)
+    const plaqueCanvas = document.createElement('canvas'); plaqueCanvas.width = 512; plaqueCanvas.height = 320;
+    const pctx = plaqueCanvas.getContext('2d');
+    const plaqueTex = new THREE.CanvasTexture(plaqueCanvas);
+    plaqueTex.colorSpace = THREE.SRGBColorSpace;
+    function renderPlaque(mainText, subText, accentHex = '#DFB56C', darkBg = '#120F0C') {
+      pctx.fillStyle = darkBg; pctx.fillRect(0, 0, 512, 320);
+      pctx.strokeStyle = accentHex; pctx.lineWidth = 6; pctx.strokeRect(18, 18, 476, 284);
+      pctx.lineWidth = 1.5; pctx.strokeRect(30, 30, 452, 260);
+      pctx.fillStyle = accentHex; pctx.textAlign = 'center';
+      pctx.font = '600 18px "JetBrains Mono", monospace';
+      pctx.fillText('HAUTE PARFUMERIE · 100 ML', 256, 84);
+      pctx.fillStyle = darkBg === '#120F0C' ? '#FAF4E8' : '#1A1613';
+      pctx.font = '600 46px Georgia, serif';
+      pctx.fillText((mainText || 'EXTRAIT 971').toUpperCase(), 256, 168);
+      pctx.fillStyle = accentHex;
+      pctx.fillRect(186, 198, 140, 2);
+      pctx.font = '500 16px "JetBrains Mono", monospace';
+      pctx.fillText(subText.toUpperCase(), 256, 238);
+      plaqueTex.needsUpdate = true;
+    }
+    renderPlaque('EXTRAIT 971', 'DUBAI · ROYAL OUD');
+
+    const plaqueGroup = new THREE.Group();
+    const plaqueFrame = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.58, 0.045), metalMat);
+    plaqueFrame.position.set(0, 1.08, 0.935);
+    const plaqueFace = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.52), new THREE.MeshStandardMaterial({ map: plaqueTex, roughness: 0.32, metalness: 0.25, transparent: true, opacity: 0.999 }));
+    plaqueFace.position.set(0, 1.08, 0.960);
+    plaqueGroup.add(plaqueFrame, plaqueFace);
+    bottleRoot.add(plaqueGroup);
+
+    // 4) Machined Precision Atomizer Collar + Spray Nozzle
+    const collarGroup = new THREE.Group();
+    const neckCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.30, 32), metalMat);
+    neckCollar.position.y = 2.22;
+    const nozzleHead = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.21, 0.28, 28), metalMat);
+    nozzleHead.position.y = 2.48;
+    const sprayOrifice = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.5 }));
+    sprayOrifice.rotation.x = Math.PI / 2; sprayOrifice.position.set(0, 2.50, 0.20);
+    collarGroup.add(neckCollar, nozzleHead, sprayOrifice);
+    bottleRoot.add(collarGroup);
+
+    // 5) Sculpted Weighted Architectural Magnetic Cap (Fluted Tiered Crown + Brass Finial)
+    const capGroup = new THREE.Group();
+    const capMain = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.68, 16), metalMat);
+    capMain.position.y = 2.66; capMain.castShadow = true;
+    const capGroove = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.022, 12, 32), vanityRingMat);
+    capGroove.rotation.x = Math.PI / 2; capGroove.position.y = 2.42;
+    const capCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.41, 0.14, 16), metalMat);
+    capCrown.position.y = 3.06; capCrown.castShadow = true;
+    const capGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshPhysicalMaterial({ color: 0xffe4a0, transmission: 0.85, ior: 1.7, roughness: 0.05 }));
+    capGem.position.y = 3.19; capGem.scale.set(1.2, 0.65, 1.2);
+    capGroup.add(capMain, capGroove, capCrown, capGem);
+    bottleRoot.add(capGroup);
+
+    // 6) Interactive Fine Golden Fragrance Atomizer Mist Particles
+    const mistCount = 180;
+    const mistPos = new Float32Array(mistCount * 3);
+    const mistVel = [];
+    for (let i = 0; i < mistCount; i++) {
+      mistPos[i*3] = 0; mistPos[i*3+1] = -99; mistPos[i*3+2] = 0;
+      mistVel.push({ x: 0, y: 0, z: 0, life: 0 });
+    }
+    const mistGeo = new THREE.BufferGeometry();
+    mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
+    // Radial soft circular particle sprite (NO square pixels!)
+    const spCanvas = document.createElement('canvas'); spCanvas.width = 64; spCanvas.height = 64;
+    const sctx = spCanvas.getContext('2d');
+    const sg = sctx.createRadialGradient(32,32,2,32,32,30);
+    sg.addColorStop(0,'rgba(255,236,184,0.95)'); sg.addColorStop(0.5,'rgba(232,188,108,0.45)'); sg.addColorStop(1,'rgba(232,188,108,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0,0,64,64);
+    const mistMat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(spCanvas), size: 0.18, transparent: true, opacity: 0.82, depthWrite: false, blending: THREE.AdditiveBlending });
+    const mistPoints = new THREE.Points(mistGeo, mistMat);
+    scene.add(mistPoints);
+
+    function triggerSpray() {
+      if (state.explodeGoal < 0.55) {
+        state.explodeGoal = 0.72;
+        document.getElementById('exp-slider').value = '72';
+        document.getElementById('exp-lbl').textContent = '72%';
+        document.getElementById('cap-btn').textContent = 'Seat Cap';
+      }
+      for (let i = 0; i < mistCount; i++) {
+        mistPos[i*3] = (Math.random() - 0.5) * 0.04;
+        mistPos[i*3+1] = 2.50 + state.explodeCur * 0.12 + (Math.random() - 0.5) * 0.04;
+        mistPos[i*3+2] = 0.24;
+        mistVel[i] = {
+          x: (Math.random() - 0.5) * 0.9,
+          y: 0.15 + (Math.random() - 0.35) * 0.65,
+          z: 1.45 + Math.random() * 1.4,
+          life: 0.7 + Math.random() * 0.9,
+        };
+      }
+      mistGeo.attributes.position.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // REGIONAL MAISON EDITIONS (DUBAI / SEOUL / RIYADH) + FINISHES + CONTROLS
+    // =========================================================================
+    const EDITIONS = {
+      dubai:  { label: 'Dubai Royal Oud', brand: 'Atelier Oud', kicker: 'DUBAI · HAUTE PARFUMERIE 3D', title: '<em>Extrait 971</em><br>Royal Oud', plaqueSub: 'DUBAI · ROYAL OUD', defaultEng: 'EXTRAIT 971', top: 'Saffron · Calabrian Bergamot', heart: 'Damascus Rose · Smoked Incense', base: 'Aged Cambodian Oud · Ambergris', lBot: '#7C3B08', lTop: '#F2AE3B', att: '#E8C078', fin: 'brass', light: false },
+      seoul:  { label: 'Seoul Minimal',   brand: 'Atelier Seongsu', kicker: 'SEOUL · SCULPTURAL OBJET 3D', title: '<em>Yuja &amp; Hinoki</em><br>No. 04', plaqueSub: 'SEOUL · SEONGSU-DONG', defaultEng: 'SEONGSU 04', top: 'Jeju Yuja · Green Fig Leaf', heart: 'Kyoto Matcha · White Iris', base: 'Smoked Hinoki · Cedarwood', lBot: '#4D5C34', lTop: '#C9D68A', att: '#D4DFB4', fin: 'obsidian', light: true },
+      riyadh: { label: 'Riyadh Gold',     brand: 'Maison Al-Dhahab', kicker: 'RIYADH · IMPERIAL EXTRAIT 3D', title: '<em>Mahd Al-Dhahab</em><br>Reserve', plaqueSub: 'RIYADH · IMPERIAL EXTRAIT', defaultEng: 'AL DHAHAB', top: 'Taif Rose · Cardamom Spice', heart: 'Omani Frankincense · Myrrh', base: 'Pure Assam Oud · Golden Musk', lBot: '#6B1C12', lTop: '#FFB84D', att: '#F5C469', fin: 'rose', light: false },
+    };
+    const FINISHES = {
+      brass:    { label: '24K Satin Brass',  col: 0xe3bd73, metal: 0.94, rough: 0.20 },
+      obsidian: { label: 'Matte Obsidian',   col: 0x1b1d20, metal: 0.42, rough: 0.34 },
+      rose:     { label: 'Brushed Rose Gold',col: 0xe3a496, metal: 0.92, rough: 0.22 },
+      bronze:   { label: 'Smoked Bronze',    col: 0x7a5c3d, metal: 0.88, rough: 0.28 },
+    };
+
+    const state = { ed: 'dubai', fin: 'brass', light: false, explodeGoal: 0, explodeCur: 0, camGoalPos: camera.position.clone(), camGoalTarget: controls.target.clone(), camLerp: false };
+
+    function setTheme(light) {
+      state.light = light;
+      document.body.classList.toggle('light', light);
+      scene.background.set(light ? '#F3EFE9' : '#0A0807');
+      scene.fog.color.set(light ? '#F3EFE9' : '#0A0807');
+      scene.environment = light ? lightEnv : darkEnv;
+      marbleOverlayMat.map = light ? lightMarbleTex : darkMarbleTex;
+      marbleOverlayMat.color.set(light ? 0xf2ece2 : 0x161210);
+      marbleOverlayMat.needsUpdate = true;
+      document.getElementById('theme-btn').textContent = light ? '☾ Boutique Night' : '☀ Gallery Light';
+    }
+
+    function applyFinish(k) {
+      const f = FINISHES[k]; if (!f) return;
+      state.fin = k;
+      metalMat.color.setHex(f.col); metalMat.metalness = f.metal; metalMat.roughness = f.rough;
+      document.getElementById('fin-lbl').textContent = f.label;
+      document.querySelectorAll('#fin-group .sw-btn').forEach(b => b.classList.toggle('active', b.dataset.fin === k));
+    }
+
+    function applyEdition(k) {
+      const e = EDITIONS[k]; if (!e) return;
+      state.ed = k;
+      document.getElementById('ed-lbl').textContent = e.label;
+      document.getElementById('brand-mark').textContent = e.brand;
+      document.getElementById('hero-kicker').textContent = e.kicker;
+      document.getElementById('hero-title').innerHTML = e.title;
+      document.getElementById('n-top').textContent = e.top;
+      document.getElementById('n-heart').textContent = e.heart;
+      document.getElementById('n-base').textContent = e.base;
+      document.getElementById('engrave-in').value = e.defaultEng;
+      liquidUniforms.uColBot.value.set(e.lBot);
+      liquidUniforms.uColTop.value.set(e.lTop);
+      glassMat.attenuationColor.set(e.att);
+      elixirBackLight.color.set(e.lTop);
+      renderPlaque(e.defaultEng, e.plaqueSub, e.light ? '#9C6F2E' : '#DFB56C', e.light ? '#F7F3EC' : '#120F0C');
+      applyFinish(e.fin);
+      setTheme(e.light);
+      document.querySelectorAll('#ed-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.ed === k));
+    }
+
+    document.querySelectorAll('#ed-group .seg-btn').forEach(b => b.addEventListener('click', () => applyEdition(b.dataset.ed)));
+    document.querySelectorAll('#fin-group .sw-btn').forEach(b => b.addEventListener('click', () => applyFinish(b.dataset.fin)));
+    document.getElementById('engrave-in').addEventListener('input', e => {
+      const ed = EDITIONS[state.ed];
+      renderPlaque(e.target.value || ed.defaultEng, ed.plaqueSub, state.light ? '#9C6F2E' : '#DFB56C', state.light ? '#F7F3EC' : '#120F0C');
+    });
+    document.getElementById('exp-slider').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      state.explodeGoal = v / 100;
+      document.getElementById('exp-lbl').textContent = `${v}%`;
+      document.getElementById('cap-btn').textContent = v > 35 ? 'Seat Cap' : 'Lift Cap';
+    });
+    document.getElementById('cap-btn').addEventListener('click', () => {
+      const open = state.explodeGoal < 0.4;
+      state.explodeGoal = open ? 0.72 : 0;
+      document.getElementById('exp-slider').value = open ? '72' : '0';
+      document.getElementById('exp-lbl').textContent = open ? '72%' : '0%';
+      document.getElementById('cap-btn').textContent = open ? 'Seat Cap' : 'Lift Cap';
+    });
+    document.getElementById('spray-btn').addEventListener('click', triggerSpray);
+    document.getElementById('mist-btn').addEventListener('click', triggerSpray);
+    document.getElementById('theme-btn').addEventListener('click', () => setTheme(!state.light));
+
+    const CAMS = {
+      hero:   { pos: new THREE.Vector3(1.85, 2.55, isMob ? 9.2 : 7.15), tgt: new THREE.Vector3(0, 1.62, 0) },
+      plaque: { pos: new THREE.Vector3(0.15, 1.25, 3.65), tgt: new THREE.Vector3(0, 1.08, 0.65) },
+      collar: { pos: new THREE.Vector3(1.85, 3.15, 2.85), tgt: new THREE.Vector3(0, 2.45, 0) },
+      low:    { pos: new THREE.Vector3(-2.35, 0.92, 5.25), tgt: new THREE.Vector3(0, 1.25, 0) },
+    };
+    document.querySelectorAll('.cam-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.cam-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+      const p = CAMS[b.dataset.cam];
+      if (p) { state.camGoalPos.copy(p.pos); state.camGoalTarget.copy(p.tgt); state.camLerp = true; }
+    }));
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    // Query params (?edition=dubai|seoul|riyadh&open=1)
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('edition') && EDITIONS[qs.get('edition')]) applyEdition(qs.get('edition'));
+    if (qs.get('open') === '1') { state.explodeGoal = 0.72; document.getElementById('exp-slider').value = '72'; document.getElementById('exp-lbl').textContent = '72%'; }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      liquidUniforms.uTime.value = t;
+
+      // Smooth magnetic cap & assembly elevation
+      state.explodeCur = THREE.MathUtils.lerp(state.explodeCur, state.explodeGoal, Math.min(1, dt * 6));
+      capGroup.position.y = state.explodeCur * 1.15;
+      capGroup.rotation.y = state.explodeCur * 0.45;
+      collarGroup.position.y = state.explodeCur * 0.14;
+      plaqueGroup.position.z = state.explodeCur * 0.18;
+
+      // Gentle ambient gallery turntable float
+      bottleRoot.rotation.y = Math.sin(t * 0.28) * 0.32;
+
+      // Update atomizer mist particles
+      let anyMist = false;
+      for (let i = 0; i < mistCount; i++) {
+        const mv = mistVel[i];
+        if (mv.life > 0) {
+          anyMist = true;
+          mv.life -= dt;
+          mistPos[i*3] += mv.x * dt;
+          mistPos[i*3+1] += mv.y * dt;
+          mistPos[i*3+2] += mv.z * dt;
+          mv.z *= 0.96; mv.y += 0.12 * dt;
+          if (mv.life <= 0) mistPos[i*3+1] = -99;
+        }
+      }
+      if (anyMist) mistGeo.attributes.position.needsUpdate = true;
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.5));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.5));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.04) state.camLerp = false;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
