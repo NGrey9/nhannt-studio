@@ -252,6 +252,7 @@
       <div class="brand-sub">Đông Sơn Bronze-Drum Tabletop &amp; 3D-Print Studio</div>
     </div>
     <div class="top-actions">
+      <button id="finish-btn" class="pill-btn" type="button">◈ <span class="hide-sm">Mini: </span><span id="finish-lbl">2K PBR</span></button>
       <button id="audio-btn" class="pill-btn" type="button">♪ <span class="hide-sm">Trống Đồng </span>Audio: Off</button>
       <button id="theme-btn" class="pill-btn" type="button">☀ <span class="hide-sm">Gallery </span>Light</button>
     </div>
@@ -486,8 +487,8 @@
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -554,10 +555,10 @@
     drumBody.receiveShadow = true; drumBody.castShadow = true;
     scene.add(drumBody);
 
-    // Sculpted Bronze Drum Tympanum Face (12-Ray Sunburst Relief Texture)
+    // Sculpted Bronze Drum Tympanum Face (12-Ray Sunburst Relief Texture + Micro Bump Relief!)
     const drumTop = new THREE.Mesh(
       new THREE.CylinderGeometry(4.88, 4.88, 0.04, 64),
-      new THREE.MeshStandardMaterial({ map: drumTex, metalness: 0.76, roughness: 0.34 })
+      new THREE.MeshStandardMaterial({ map: drumTex, bumpMap: drumTex, bumpScale: 0.042, metalness: 0.78, roughness: 0.30 })
     );
     drumTop.position.y = 0.50; drumTop.receiveShadow = true; scene.add(drumTop);
 
@@ -634,10 +635,30 @@
     // BESPOKE SCULPTED 3D TABLETOP MINIATURES (+ MESHY AI .GLB HOOKS!)
     // =========================================================================
     const UNIT_SPECS = {
-      sovereign: { name: 'Lạc Bird Sovereign', maxHp: 4, move: 1, range: 1, desc: 'Sacred Commander. Grants +1 combat die bonus to adjacent allies; losing your Sovereign forfeits the match.' },
-      elephant:  { name: 'Bronze War Elephant', maxHp: 4, move: 1, range: 1, desc: 'Armored Vanguard with ceremonial howdah turret. Resilient frontline bruiser built to hold the Sun Sanctum.' },
-      archer:    { name: 'Đông Sơn Spirit Archer', maxHp: 2, move: 2, range: 2, desc: 'Swift ranged skirmisher firing bronze-tipped arrows up to 2 hexes away across the drum face.' },
+      sovereign: { name: 'Lạc Bird Sovereign', maxHp: 4, move: 1, range: 1, desc: 'Meshy 6 Lite Sculpt (210K faces). Grants +1 combat die bonus to adjacent allies; losing your Sovereign forfeits the match.' },
+      elephant:  { name: 'Thủy Long Dragon Vanguard', maxHp: 4, move: 1, range: 1, desc: 'Meshy 6 Lite Sculpt (371K faces). Armored coiled river dragon champion built to claim and hold the central Sun Sanctum.' },
+      archer:    { name: 'Chim Lạc Firebird Skirmisher', maxHp: 2, move: 2, range: 2, desc: 'Meshy 6 Lite Sculpt (272K faces). Swift winged mythical skirmisher striking up to 2 hexes across the bronze drum face.' },
     };
+
+    const meshyUnitEntries = [];
+    const slaResinMatBronze = new THREE.MeshStandardMaterial({ color: 0xd4cfc5, roughness: 0.44, metalness: 0.05, side: THREE.DoubleSide });
+    const slaResinMatJade   = new THREE.MeshStandardMaterial({ color: 0x9aa8a4, roughness: 0.44, metalness: 0.05, side: THREE.DoubleSide });
+    const wireMiniMatBronze = new THREE.MeshBasicMaterial({ color: 0xf2c968, wireframe: true, transparent: true, opacity: 0.65 });
+    const wireMiniMatJade   = new THREE.MeshBasicMaterial({ color: 0x4ae3b5, wireframe: true, transparent: true, opacity: 0.65 });
+    const FINISH_MODES = ['2K PBR', 'SLA Resin', 'Wireframe'];
+    let finishModeIdx = 0;
+
+    function applyFinishMode(idx) {
+      finishModeIdx = idx % FINISH_MODES.length;
+      document.getElementById('finish-lbl').textContent = FINISH_MODES[finishModeIdx];
+      document.getElementById('finish-btn').classList.toggle('active', finishModeIdx !== 0);
+      meshyUnitEntries.forEach(entry => {
+        if (finishModeIdx === 0) entry.mesh.material = entry.origMat;
+        else if (finishModeIdx === 1) entry.mesh.material = entry.faction === 'bronze' ? slaResinMatBronze : slaResinMatJade;
+        else entry.mesh.material = entry.faction === 'bronze' ? wireMiniMatBronze : wireMiniMatJade;
+      });
+    }
+    document.getElementById('finish-btn').addEventListener('click', () => applyFinishMode(finishModeIdx + 1));
 
     function buildSculptedMiniature(role, faction) {
       const root = new THREE.Group();
@@ -732,33 +753,67 @@
       hpGroup.name = 'hp-pips';
       root.add(hpGroup);
 
-      // Authentic Meshy AI Sculpted Sovereign 32mm Miniature (.glb cached & faction-patinated!)
+      // 100% Authentic Meshy 6 Lite Sculpted 32mm Miniatures across ALL 3 Unit Classes (Game-Optimized ~45K-85K PBR Meshes!)
       window.__MESHY_ASSETS__ = window.__MESHY_ASSETS__ || {
-        sovereign: './assets/meshy_lacviet_sovereign.glb',
+        sovereign: './assets/mini_sovereign.glb',
+        elephant:  './assets/mini_dragon.glb',
+        archer:    './assets/mini_phoenix.glb',
       };
+      const ROLE_HEIGHT = { sovereign: 1.66, elephant: 1.46, archer: 1.38 };
       if (window.__MESHY_ASSETS__ && window.__MESHY_ASSETS__[role]) {
         const mountMeshy = (srcScene) => {
           const m = srcScene.clone(true);
           const b = new THREE.Box3().setFromObject(m);
           const sz = b.getSize(new THREE.Vector3());
-          m.scale.setScalar(1.62 / Math.max(sz.x, sz.y, sz.z, 0.001));
+          const targetH = ROLE_HEIGHT[role] || 1.48;
+          m.scale.setScalar(targetH / Math.max(sz.x, sz.y, sz.z, 0.001));
           b.setFromObject(m);
           const ctr = b.getCenter(new THREE.Vector3());
-          m.position.set(-ctr.x, 0.02 - b.min.y, -ctr.z);
+          const yBase = (role === 'sovereign') ? 0.02 : 0.14;
+          m.position.set(-ctr.x, yBase - b.min.y, -ctr.z);
           m.traverse(o => {
             if (!o.isMesh) return;
+            if (o.geometry) {
+              o.geometry = o.geometry.clone();
+              o.geometry.computeVertexNormals();
+              // Lift dark raw vertex colors into crisp crevice-AO range [0.42 .. 1.0] so cast bronze & jade gleam!
+              const colAttr = o.geometry.attributes.color;
+              if (colAttr) {
+                for (let ci = 0; ci < colAttr.count; ci++) {
+                  const r = colAttr.getX(ci), g = colAttr.getY(ci), b = colAttr.getZ(ci);
+                  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                  const lift = Math.min(1.0, 0.46 + lum * 0.72);
+                  colAttr.setXYZ(ci,
+                    Math.min(1.0, r * 0.55 + lift * 0.62),
+                    Math.min(1.0, g * 0.55 + lift * 0.62),
+                    Math.min(1.0, b * 0.55 + lift * 0.62)
+                  );
+                }
+                colAttr.needsUpdate = true;
+              }
+            }
             o.castShadow = true; o.receiveShadow = true;
             o.userData = { type: 'unit', unitId: root.userData.unitId };
-            if (faction === 'jade' && o.material) {
-              o.material = o.material.clone();
-              o.material.color = new THREE.Color(0x52e0b4);
-              o.material.emissive = new THREE.Color(0x0b3326);
-              o.material.emissiveIntensity = 0.25;
-            }
+            const hasVC = !!(o.geometry && o.geometry.attributes && o.geometry.attributes.color);
+            const mat = new THREE.MeshPhysicalMaterial({
+              vertexColors: hasVC,
+              color: faction === 'jade' ? 0x56ebb8 : 0xf6c96c,
+              emissive: faction === 'jade' ? 0x07291e : 0x241404,
+              emissiveIntensity: 0.18,
+              metalness: faction === 'jade' ? 0.34 : 0.74,
+              roughness: faction === 'jade' ? 0.24 : 0.28,
+              clearcoat: faction === 'jade' ? 0.62 : 0.24,
+              clearcoatRoughness: 0.22,
+              envMapIntensity: 1.35,
+              side: THREE.DoubleSide,
+            });
+            o.material = mat;
+            meshyUnitEntries.push({ mesh: o, origMat: mat, faction });
           });
           fig.visible = false;
-          ped.visible = false;
+          if (role === 'sovereign') ped.visible = false;
           root.add(m);
+          applyFinishMode(finishModeIdx);
         };
         if (!window.__MESHY_GLB_CACHE__) window.__MESHY_GLB_CACHE__ = {};
         const url = window.__MESHY_ASSETS__[role];
