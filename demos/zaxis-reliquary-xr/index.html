@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE Z-AXIS RELIQUARY XR — Living Three-Element WebXR Sculpture Cathedral</title>
+  <meta name="description" content="Z-Axis Awards XR Track Grand-Prize Contender: Living WebXR cathedral showcasing 1.15M faces of Meshy AI museum sculptures (Solar Phoenix Sentinel, Abyssal Jade Dragon, Astrolabe Clockwork Owl) over a real-time planar Reflector obsidian mirror-water floor with live AI Genesis Shader Inspector (2K PBR / Wireframe / Raw Clay / Gold X-Ray) and interactive studio relighting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050608;
+      --surface: rgba(11, 13, 18, 0.78);
+      --ink: #F9F4EA;
+      --muted: rgba(249, 244, 234, 0.70);
+      --faint: rgba(249, 244, 234, 0.44);
+      --line: rgba(232, 185, 102, 0.28);
+      --line-soft: rgba(249, 244, 234, 0.12);
+      --accent: #E8B966;
+      --btn-bg: rgba(255, 248, 235, 0.05);
+      --btn-hover: rgba(232, 185, 102, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 1; cursor: grab; }
+    #stage-canvas:active { cursor: grabbing; }
+    .scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(90deg, rgba(5,6,8,0.82) 0%, rgba(5,6,8,0.22) 32%, rgba(5,6,8,0) 58%);
+    }
+
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px; pointer-events: none;
+    }
+    .brand { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #FFF2C4, #D99B38 66%, #3D2408);
+      box-shadow: 0 0 16px rgba(232, 185, 102, 0.48);
+    }
+    .brand-mark { font-family: 'Cinzel', Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-left: 12px; border-left: 1px solid var(--line); }
+
+    .top-actions { pointer-events: auto; display: flex; gap: 8px; }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line); background: var(--surface);
+      backdrop-filter: blur(14px); color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .pill-btn.active { border-color: #4AD6A8; color: #4AD6A8; }
+    .pill-btn.xr-btn { background: linear-gradient(135deg, #D98B2B, #E6B75C); color: #120D07; font-weight: 700; border-color: rgba(255,235,190,0.6); }
+
+    .left-rail {
+      position: fixed; top: 80px; left: 28px; bottom: 24px;
+      width: min(352px, calc(100vw - 44px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 9px; display: flex; align-items: center; gap: 8px; }
+    .kicker::before { content: ''; width: 16px; height: 1px; background: var(--accent); }
+    h1 { font-family: 'Cinzel', Georgia, serif; font-size: clamp(28px, 3.1vw, 41px); font-weight: 600; line-height: 1.08; margin-bottom: 10px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 12.6px; line-height: 1.56; color: var(--muted); max-width: 332px; }
+
+    .relic-card {
+      margin-top: 14px; background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px; max-width: 340px;
+    }
+    .r-kicker { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .r-title { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 600; margin-bottom: 5px; }
+    .r-body { font-size: 11.8px; line-height: 1.5; color: var(--muted); margin-bottom: 9px; }
+    .r-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .r-stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 8px; }
+    .r-lbl { font-family: 'JetBrains Mono', monospace; font-size: 7.5px; text-transform: uppercase; color: var(--faint); display: block; }
+    .r-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink); font-weight: 500; }
+
+    .alcove-tabs { pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 6px; }
+    .alcove-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--surface);
+      backdrop-filter: blur(12px); color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 7px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .alcove-btn:hover, .alcove-btn.active { color: var(--ink); border-color: var(--accent); background: var(--btn-hover); }
+
+    .dock {
+      position: fixed; top: 76px; right: 28px; width: 316px; max-height: calc(100vh - 100px);
+      overflow-y: auto; z-index: 10; background: var(--surface);
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 16px;
+      padding: 17px 18px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .sec-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+    .sec-val { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--accent); }
+
+    .shader-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .sh-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9.2px;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 7px; border-radius: 9px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .sh-btn:hover { border-color: var(--line); color: var(--ink); }
+    .sh-btn.active { border-color: var(--accent); background: var(--btn-hover); color: var(--ink); }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mini-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 6px; border-radius: 9px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mini-btn:hover, .mini-btn.active { border-color: var(--accent); background: var(--btn-hover); color: var(--ink); }
+
+    .hint { font-family: 'JetBrains Mono', monospace; font-size: 8.8px; line-height: 1.5; color: var(--faint); background: var(--btn-bg); border-radius: 9px; padding: 8px 10px; }
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 8.8px; color: var(--faint); }
+    .dock-footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 10px 14px; }
+      .brand-sub, .kicker, .lead, .relic-card { display: none; }
+      .left-rail { top: 54px; left: 14px; bottom: auto; }
+      h1 { font-size: 24px; margin-bottom: 6px; }
+      .alcove-tabs { flex-wrap: wrap; }
+      .dock { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 36vh; padding: 12px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest"></div>
+      <div class="brand-mark">The Z-Axis Reliquary</div>
+      <div class="brand-sub">1.15M-Face Meshy AI WebXR Sculpture Cathedral</div>
+    </div>
+    <div class="top-actions">
+      <button id="audio-btn" class="pill-btn" type="button">♪ Cathedral Audio: Off</button>
+      <button id="xr-btn" class="pill-btn xr-btn" type="button">🥽 <span id="xr-lbl">Enter WebXR VR</span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker">Z-Axis Awards XR · Real-Time Mirror Cathedral</div>
+      <h1><em>Three-Element</em><br>Reliquary XR</h1>
+      <p class="lead">
+        Walk across a real-time obsidian mirror-water sanctuary uniting three 1:1 museum sculptures sculpted in Meshy 6 Lite — peel live between 2K PBR, wireframe topology, and raw AI clay.
+      </p>
+
+      <div class="relic-card">
+        <div class="r-kicker" id="r-kicker">ALCOVE I · SOLAR FORGE CITADEL</div>
+        <div class="r-title" id="r-title">The Solar Phoenix Sentinel</div>
+        <div class="r-body" id="r-body">Articulated gilt-bronze mechanical phoenix rising over incandescent magma fissures, sculpted with 272,748 triangles and full 2K PBR maps in Meshy 6 Lite.</div>
+        <div class="r-specs">
+          <div class="r-stat"><span class="r-lbl">Meshy Faces</span><span class="r-val" id="r-faces">272,748</span></div>
+          <div class="r-stat"><span class="r-lbl">Element</span><span class="r-val" id="r-elem">Solar Gold</span></div>
+          <div class="r-stat"><span class="r-lbl">Engine</span><span class="r-val">AgX + Reflector</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alcove-tabs" role="group" aria-label="Teleport alcoves">
+      <button class="alcove-btn active" data-alcove="phoenix" type="button">I · Solar Phoenix</button>
+      <button class="alcove-btn" data-alcove="dragon" type="button">II · Jade Dragon</button>
+      <button class="alcove-btn" data-alcove="owl" type="button">III · Clockwork Owl</button>
+      <button class="alcove-btn" data-alcove="grand" type="button">Grand Hall</button>
+    </div>
+  </aside>
+
+  <section class="dock" aria-label="AI Genesis Inspector & Spatial Controls">
+    <div>
+      <div class="sec-head">
+        <span class="sec-title">AI Genesis Shader Inspector</span>
+        <span class="sec-val" id="sh-lbl">2K PBR Sculpt</span>
+      </div>
+      <div class="shader-grid" id="shader-grid">
+        <button class="sh-btn active" data-sh="pbr" type="button">2K PBR Sculpt</button>
+        <button class="sh-btn" data-sh="wire" type="button">Wireframe Mesh</button>
+        <button class="sh-btn" data-sh="clay" type="button">Meshy Raw Clay</button>
+        <button class="sh-btn" data-sh="xray" type="button">Gold Holo X-Ray</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-head">
+        <span class="sec-title">Studio Softbox Relight Angle</span>
+        <span class="sec-val" id="lit-lbl">35° Key</span>
+      </div>
+      <input id="lit-slider" type="range" min="0" max="360" value="35" aria-label="Rotate museum key light">
+    </div>
+
+    <div class="btn-row">
+      <button id="tour-btn" class="mini-btn" type="button">Cinematic Orbit</button>
+      <button id="spin-btn" class="mini-btn active" type="button">Plinth Spin: On</button>
+    </div>
+
+    <div class="hint">
+      <strong>Spatial Navigation:</strong> Click alcove tabs to teleport · Drag to orbit · <strong>WASD</strong> to walk across the mirror cathedral · Switch shaders live to inspect raw Meshy geometry.
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>1,151,692 Meshy Tris · WebXR</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+    import { GLTFLoader } from 'three/jsm/loaders/GLTFLoader.js';
+    import { Reflector } from 'three/jsm/objects/Reflector.js';
+
+    // =========================================================================
+    // PROCEDURAL ELEMENTAL CATHEDRAL AMBIENCE WEB AUDIO
+    // =========================================================================
+    class CathedralAudio {
+      constructor() { this.on = false; this.ctx = null; this.oscA = null; this.oscB = null; this.gain = null; }
+      toggle() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          this.oscA = this.ctx.createOscillator(); this.oscA.type = 'sine'; this.oscA.frequency.value = 110;
+          this.oscB = this.ctx.createOscillator(); this.oscB.type = 'triangle'; this.oscB.frequency.value = 164.81;
+          this.gain = this.ctx.createGain(); this.gain.gain.value = 0;
+          this.oscA.connect(this.gain); this.oscB.connect(this.gain); this.gain.connect(this.ctx.destination);
+          this.oscA.start(); this.oscB.start();
+        }
+        this.on = !this.on;
+        if (this.on && this.ctx.state === 'suspended') this.ctx.resume();
+        this.gain.gain.setTargetAtTime(this.on ? 0.032 : 0, this.ctx.currentTime, 0.25);
+        return this.on;
+      }
+      chime(freq = 528) {
+        if (!this.on || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+        o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + 1.85);
+      }
+    }
+    const audio = new CathedralAudio();
+
+    // =========================================================================
+    // RENDERER (AgX + WEBXR + SOFT SHADOWS + SELECTIVE HDR BLOOM!)
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.xr.enabled = true;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#050608');
+    scene.fog = new THREE.FogExp2('#050608', 0.036);
+
+    // Custom Museum Cathedral Softbox PMREM Environment
+    function createCathedralSoftboxEnv(r) {
+      const es = new THREE.Scene();
+      es.background = new THREE.Color('#06080C');
+      const strip = (c, w, h, p) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+        m.position.set(...p); m.lookAt(0, 2, 0); es.add(m);
+      };
+      strip(0xffe9c2, 16, 2.5, [0, 12, 2]);
+      strip(0xffb454, 2.5, 11, [11, 5, 4]);
+      strip(0x66e0c2, 2.5, 11, [-11, 5, 2]);
+      strip(0x88b4ff, 4.0, 9, [0, 5, -12]);
+      const pGen = new THREE.PMREMGenerator(r);
+      const tex = pGen.fromScene(es, 0.035).texture;
+      pGen.dispose();
+      return tex;
+    }
+    scene.environment = createCathedralSoftboxEnv(renderer);
+    scene.environmentIntensity = 1.25;
+
+    const isMob = window.innerWidth < 768;
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0.0, 2.55, isMob ? 7.8 : 5.7);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055;
+    controls.minDistance = 2.4; controls.maxDistance = 19.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.target.set(0, 1.9, 0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.30, 0.48, 1.06);
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // =========================================================================
+    // REAL-TIME PLANAR OBSIDIAN MIRROR-WATER FLOOR (Three.js Reflector!)
+    // =========================================================================
+    const mirrorFloor = new Reflector(new THREE.CircleGeometry(28, 72), {
+      clipBias: 0.003,
+      textureWidth: 1024,
+      textureHeight: 1024,
+      color: 0x3b3e46,
+    });
+    mirrorFloor.rotation.x = -Math.PI / 2;
+    mirrorFloor.position.y = -0.002;
+    scene.add(mirrorFloor);
+
+    // Subtle Dark Tinted Water Film Over Mirror
+    const floorVeil = new THREE.Mesh(
+      new THREE.CircleGeometry(28, 72),
+      new THREE.MeshPhysicalMaterial({ color: 0x07090d, roughness: 0.12, metalness: 0.15, transparent: true, opacity: 0.56, clearcoat: 0.85 })
+    );
+    floorVeil.rotation.x = -Math.PI / 2;
+    floorVeil.receiveShadow = true;
+    scene.add(floorVeil);
+
+    // Architectural Cathedral Brass Floor Rings & Subtle Fluted Obsidian Columns in Distance
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xe3b862, metalness: 0.94, roughness: 0.22 });
+    const darkStoneMat = new THREE.MeshStandardMaterial({ color: 0x15181e, roughness: 0.58, metalness: 0.28 });
+
+    const cathedralOuterRing = new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.03, 12, 96), brassMat);
+    cathedralOuterRing.rotation.x = Math.PI / 2; cathedralOuterRing.position.y = 0.015;
+    scene.add(cathedralOuterRing);
+
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + Math.PI / 12;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 11.5, 16), darkStoneMat);
+      col.position.set(Math.cos(a) * 12.2, 5.75, Math.sin(a) * 12.2);
+      scene.add(col);
+      const cap = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 8, 24), brassMat);
+      cap.rotation.x = Math.PI / 2; cap.position.set(Math.cos(a) * 12.2, 0.35, Math.sin(a) * 12.2);
+      scene.add(cap);
+    }
+
+    // Dynamic Relighting Rig (Rotates smoothly via Studio Softbox Relight Slider!)
+    const hemi = new THREE.HemisphereLight(0xdbe8ff, 0x1a120a, 0.48); scene.add(hemi);
+    const orbitKeyLight = new THREE.SpotLight(0xffe6bd, 62, 34, Math.PI / 3.5, 0.6, 1.2);
+    orbitKeyLight.position.set(5.5, 10.5, 6.2);
+    orbitKeyLight.castShadow = true; orbitKeyLight.shadow.mapSize.set(2048, 2048); orbitKeyLight.shadow.bias = -0.0004;
+    scene.add(orbitKeyLight);
+
+    // =========================================================================
+    // THREE ELEMENTAL ALCOVES HOLDING 1.15 MILLION FACES OF REAL MESHY SCULPTURES!
+    // =========================================================================
+    const ALCOVE_CFG = {
+      phoenix: {
+        pos: new THREE.Vector3(0, 0, 0),
+        camPos: new THREE.Vector3(0.0, 2.55, isMob ? 7.8 : 5.7),
+        camTgt: new THREE.Vector3(0.0, 1.95, 0.0),
+        file: './assets/phoenix.glb',
+        scaleH: 3.1,
+        accentHex: 0xffa838,
+        kicker: 'ALCOVE I · SOLAR FORGE CITADEL',
+        title: 'The Solar Phoenix Sentinel',
+        body: 'Articulated gilt-bronze mechanical phoenix rising over incandescent magma fissures, sculpted with 272,748 triangles and full 2K PBR maps in Meshy 6 Lite.',
+        faces: '272,748', elem: 'Solar Gold', note: 523.25,
+      },
+      dragon: {
+        pos: new THREE.Vector3(-6.4, 0, -3.4),
+        camPos: new THREE.Vector3(-4.2, 2.45, 2.2),
+        camTgt: new THREE.Vector3(-6.4, 1.85, -3.4),
+        file: './assets/dragon.glb',
+        scaleH: 2.95,
+        accentHex: 0x3ee6ba,
+        kicker: 'ALCOVE II · ABYSSAL JADE SANCTUARY',
+        title: 'The Abyssal Jade Dragon',
+        body: 'Imperial celadon-jade sea dragon coiling amid bioluminescent abyssal currents and an optical crystal orb, sculpted with 371,520 triangles in Meshy 6 Lite.',
+        faces: '371,520', elem: 'Abyssal Jade', note: 440.00,
+      },
+      owl: {
+        pos: new THREE.Vector3(6.4, 0, -3.4),
+        camPos: new THREE.Vector3(4.2, 2.45, 2.2),
+        camTgt: new THREE.Vector3(6.4, 1.85, -3.4),
+        file: './assets/owl.glb',
+        scaleH: 2.95,
+        accentHex: 0x7cb8ff,
+        kicker: 'ALCOVE III · ASTRAL CLOCKWORK OBSERVATORY',
+        title: 'The Astrolabe Sentinel',
+        body: 'Ornate brass and obsidian clockwork owl framed by rotating celestial armillary rings under volumetric starlight shafts — 507,424 Meshy 6 Lite triangles.',
+        faces: '507,424', elem: 'Astral Brass', note: 587.33,
+      },
+      grand: {
+        camPos: new THREE.Vector3(0.0, 4.4, isMob ? 15.8 : 12.6),
+        camTgt: new THREE.Vector3(0.0, 1.9, -1.6),
+        kicker: 'THE Z-AXIS RELIQUARY · GRAND HALL',
+        title: 'Complete 1.15M-Tri Meshy Trilogy',
+        body: 'All three elemental museum sculptures united inside one real-time obsidian mirror-water WebXR cathedral with live PBR / Wireframe / Raw Clay / Gold Holo inspection.',
+        faces: '1,151,692', elem: 'Tri-Element', note: 392.00,
+      },
+    };
+
+    // Volumetric God-Ray Cone Shader (Soft Fresnel Atmospheric Shafts!)
+    function makeGodRay(colorHex) {
+      return new THREE.Mesh(
+        new THREE.ConeGeometry(2.6, 8.8, 32, 1, true),
+        new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+          uniforms: { uColor: { value: new THREE.Color(colorHex) } },
+          vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+          fragmentShader: `uniform vec3 uColor; varying vec2 vUv; varying vec3 vN; void main(){ float fadeY = smoothstep(0.0, 0.35, vUv.y) * (1.0 - smoothstep(0.6, 1.0, vUv.y)); float edge = pow(abs(vN.z), 1.6); gl_FragColor = vec4(uColor, fadeY * edge * 0.13); }`,
+        })
+      );
+    }
+
+    // Soft Circular Radial Glow Sprite Texture (ZERO square pixels!)
+    const pCan = document.createElement('canvas'); pCan.width = 64; pCan.height = 64;
+    const pCtx = pCan.getContext('2d');
+    const pg = pCtx.createRadialGradient(32,32,2,32,32,30);
+    pg.addColorStop(0,'rgba(255,244,210,1)'); pg.addColorStop(0.45,'rgba(255,204,112,0.5)'); pg.addColorStop(1,'rgba(255,180,80,0)');
+    pCtx.fillStyle = pg; pCtx.fillRect(0,0,64,64);
+    const sparkTex = new THREE.CanvasTexture(pCan);
+
+    // Inspector Materials (for live AI Genesis Shader Switcher!)
+    const clayMat = new THREE.MeshStandardMaterial({ color: 0xd9d4cc, roughness: 0.72, metalness: 0.04 });
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0x4ad6a8, wireframe: true });
+    const xrayMat = new THREE.MeshPhysicalMaterial({ color: 0xf7c95c, emissive: 0xd98b2b, emissiveIntensity: 0.65, transparent: true, opacity: 0.32, roughness: 0.15, metalness: 0.9, depthWrite: false });
+
+    const allMeshyMeshes = [];
+    const plinthPivots = [];
+    const armillaryRings = [];
+    const gltfLoader = new GLTFLoader();
+
+    function applyShaderMode(mode) {
+      allMeshyMeshes.forEach(item => {
+        if (mode === 'pbr') item.mesh.material = item.origMat;
+        else if (mode === 'wire') item.mesh.material = wireMat;
+        else if (mode === 'clay') item.mesh.material = clayMat;
+        else if (mode === 'xray') item.mesh.material = xrayMat;
+      });
+    }
+
+    // Build all 3 Elemental Sanctuary Plinths & Stream Real Meshy Sculptures!
+    for (const key of ['phoenix', 'dragon', 'owl']) {
+      const cfg = ALCOVE_CFG[key];
+      const grp = new THREE.Group();
+      grp.position.copy(cfg.pos);
+      scene.add(grp);
+
+      // Stepped Obsidian & Brass Museum Pedestal
+      const p1 = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.56, 0.22, 48), darkStoneMat);
+      p1.position.y = 0.11; p1.receiveShadow = true; grp.add(p1);
+      const p2 = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.26, 0.24, 48), darkStoneMat);
+      p2.position.y = 0.34; p2.receiveShadow = true; grp.add(p2);
+      const ringGlow = new THREE.Mesh(
+        new THREE.TorusGeometry(1.22, 0.024, 12, 64),
+        new THREE.MeshStandardMaterial({ color: cfg.accentHex, emissive: cfg.accentHex, emissiveIntensity: 1.85, roughness: 0.2 })
+      );
+      ringGlow.rotation.x = Math.PI / 2; ringGlow.position.y = 0.46; grp.add(ringGlow);
+
+      // Dedicated Elemental Accent Light + Volumetric God-Ray Shaft
+      const alcLight = new THREE.PointLight(cfg.accentHex, 18, 12, 1.5);
+      alcLight.position.set(0, 3.8, 1.4); grp.add(alcLight);
+      const ray = makeGodRay(cfg.accentHex);
+      ray.position.set(0, 4.4, 0); grp.add(ray);
+
+      // Elemental Signature Halo Accents (Brass Armillary on Owl, Crystal Pearl on Dragon, Solar Ring on Phoenix)
+      if (key === 'owl') {
+        for (let r = 0; r < 2; r++) {
+          const arm = new THREE.Mesh(new THREE.TorusGeometry(1.85 + r * 0.22, 0.022, 12, 72), brassMat);
+          arm.position.y = 2.05; arm.rotation.x = 0.6 + r * 0.9;
+          grp.add(arm); armillaryRings.push(arm);
+        }
+      } else if (key === 'phoenix') {
+        const halo = new THREE.Mesh(
+          new THREE.TorusGeometry(1.88, 0.018, 10, 72),
+          new THREE.MeshStandardMaterial({ color: 0xffc864, emissive: 0xff8c24, emissiveIntensity: 1.65 })
+        );
+        halo.position.set(0, 2.25, -0.45); grp.add(halo);
+        armillaryRings.push(halo);
+      }
+
+      const pivot = new THREE.Group();
+      pivot.position.y = 0.46;
+      grp.add(pivot);
+      plinthPivots.push(pivot);
+
+      // Stream Real Meshy AI Sculpted PBR GLB!
+      gltfLoader.load(cfg.file, gltf => {
+        const m = gltf.scene;
+        const box = new THREE.Box3().setFromObject(m);
+        const sz = box.getSize(new THREE.Vector3());
+        const sc = cfg.scaleH / Math.max(sz.x, sz.y, sz.z, 0.001);
+        m.scale.setScalar(sc);
+        box.setFromObject(m);
+        const ctr = box.getCenter(new THREE.Vector3());
+        m.position.set(-ctr.x, -box.min.y, -ctr.z);
+        m.traverse(o => {
+          if (!o.isMesh) return;
+          o.castShadow = true; o.receiveShadow = true;
+          allMeshyMeshes.push({ mesh: o, origMat: o.material });
+        });
+        pivot.add(m);
+        if (state.shader !== 'pbr') applyShaderMode(state.shader);
+      }, undefined, () => {});
+    }
+
+    // Floating Elemental Gold & Cyan Dust Motes Throughout the Cathedral
+    const ptN = 220;
+    const ptPos = new Float32Array(ptN * 3);
+    for (let i = 0; i < ptN; i++) {
+      ptPos[i*3] = (Math.random() - 0.5) * 20;
+      ptPos[i*3+1] = 0.4 + Math.random() * 6.5;
+      ptPos[i*3+2] = (Math.random() - 0.5) * 16 - 1.5;
+    }
+    const ptGeo = new THREE.BufferGeometry();
+    ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
+    const dust = new THREE.Points(ptGeo, new THREE.PointsMaterial({ map: sparkTex, size: 0.14, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(dust);
+
+    // =========================================================================
+    // INTERACTIVE TELEPORT, AI GENESIS SHADER INSPECTOR, RELIGHT & WEBXR VR
+    // =========================================================================
+    const state = {
+      alcove: 'phoenix', shader: 'pbr', spin: true, tour: false,
+      lightDeg: 35, keys: {},
+      camGoalPos: camera.position.clone(), camGoalTarget: controls.target.clone(), camLerp: false,
+    };
+
+    function teleportTo(key) {
+      const c = ALCOVE_CFG[key]; if (!c) return;
+      state.alcove = key; state.tour = false;
+      document.getElementById('tour-btn').classList.remove('active');
+      document.getElementById('tour-btn').textContent = 'Cinematic Orbit';
+      state.camGoalPos.copy(c.camPos); state.camGoalTarget.copy(c.camTgt); state.camLerp = true;
+      document.getElementById('r-kicker').textContent = c.kicker;
+      document.getElementById('r-title').textContent = c.title;
+      document.getElementById('r-body').textContent = c.body;
+      document.getElementById('r-faces').textContent = c.faces;
+      document.getElementById('r-elem').textContent = c.elem;
+      document.querySelectorAll('.alcove-btn').forEach(b => b.classList.toggle('active', b.dataset.alcove === key));
+      audio.chime(c.note);
+    }
+
+    document.querySelectorAll('.alcove-btn').forEach(b => b.addEventListener('click', () => teleportTo(b.dataset.alcove)));
+
+    const SH_NAMES = { pbr: '2K PBR Sculpt', wire: 'Wireframe Mesh', clay: 'Meshy Raw Clay', xray: 'Gold Holo X-Ray' };
+    document.querySelectorAll('#shader-grid .sh-btn').forEach(b => b.addEventListener('click', () => {
+      state.shader = b.dataset.sh;
+      document.getElementById('sh-lbl').textContent = SH_NAMES[state.shader];
+      document.querySelectorAll('#shader-grid .sh-btn').forEach(x => x.classList.toggle('active', x === b));
+      applyShaderMode(state.shader);
+    }));
+
+    document.getElementById('lit-slider').addEventListener('input', e => {
+      state.lightDeg = Number(e.target.value);
+      document.getElementById('lit-lbl').textContent = `${state.lightDeg}° Key`;
+      const rad = THREE.MathUtils.degToRad(state.lightDeg);
+      orbitKeyLight.position.set(Math.sin(rad) * 8.5, 10.5, Math.cos(rad) * 8.5);
+    });
+
+    document.getElementById('spin-btn').addEventListener('click', e => {
+      state.spin = !state.spin;
+      e.target.classList.toggle('active', state.spin);
+      e.target.textContent = `Plinth Spin: ${state.spin ? 'On' : 'Off'}`;
+    });
+    document.getElementById('tour-btn').addEventListener('click', e => {
+      state.tour = !state.tour;
+      e.target.classList.toggle('active', state.tour);
+      e.target.textContent = state.tour ? 'Stop Orbit' : 'Cinematic Orbit';
+    });
+    document.getElementById('audio-btn').addEventListener('click', e => {
+      const on = audio.toggle();
+      e.target.classList.toggle('active', on);
+      e.target.textContent = `♪ Cathedral Audio: ${on ? 'On' : 'Off'}`;
+      if (on) audio.chime(523.25);
+    });
+
+    controls.addEventListener('start', () => { state.camLerp = false; state.tour = false; });
+    window.addEventListener('keydown', e => { state.keys[e.code] = true; });
+    window.addEventListener('keyup', e => { state.keys[e.code] = false; });
+
+    // Real WebXR VR Session Launcher
+    let xrSess = null;
+    document.getElementById('xr-btn').addEventListener('click', async () => {
+      if (xrSess) { await xrSess.end(); return; }
+      if (navigator.xr && await navigator.xr.isSessionSupported('immersive-vr').catch(() => false)) {
+        try {
+          xrSess = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+          renderer.xr.setSession(xrSess);
+          document.getElementById('xr-lbl').textContent = 'Exit VR';
+          xrSess.addEventListener('end', () => { xrSess = null; document.getElementById('xr-lbl').textContent = 'Enter WebXR VR'; });
+          return;
+        } catch (err) {}
+      }
+      state.tour = !state.tour;
+      document.getElementById('tour-btn').classList.toggle('active', state.tour);
+      document.getElementById('tour-btn').textContent = state.tour ? 'Stop Orbit' : 'Cinematic Orbit';
+    });
+
+    // URL query params (?alcove=grand|dragon|owl&sh=wire|clay|xray)
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('alcove') && ALCOVE_CFG[qs.get('alcove')]) {
+      const c = ALCOVE_CFG[qs.get('alcove')];
+      camera.position.copy(c.camPos); controls.target.copy(c.camTgt);
+      teleportTo(qs.get('alcove')); state.camLerp = false;
+    }
+    if (qs.get('sh') && SH_NAMES[qs.get('sh')]) {
+      document.querySelector(`#shader-grid [data-sh="${qs.get('sh')}"]`)?.click();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    const fwd = new THREE.Vector3(), rgt = new THREE.Vector3();
+    renderer.setAnimationLoop(() => {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (state.spin) plinthPivots.forEach((p, idx) => { p.rotation.y += dt * (0.24 + idx * 0.04); });
+      armillaryRings.forEach((r, idx) => { r.rotation.z += dt * (0.35 + idx * 0.15); r.rotation.y += dt * 0.18; });
+      dust.rotation.y = t * 0.025;
+
+      // WASD spatial walking
+      const spd = 4.8 * dt;
+      if (state.keys.KeyW || state.keys.ArrowUp || state.keys.KeyS || state.keys.ArrowDown || state.keys.KeyA || state.keys.ArrowLeft || state.keys.KeyD || state.keys.ArrowRight) {
+        state.camLerp = false; state.tour = false;
+        camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+        rgt.crossVectors(fwd, THREE.Object3D.DEFAULT_UP).normalize();
+        const d = new THREE.Vector3();
+        if (state.keys.KeyW || state.keys.ArrowUp) d.addScaledVector(fwd, spd);
+        if (state.keys.KeyS || state.keys.ArrowDown) d.addScaledVector(fwd, -spd);
+        if (state.keys.KeyD || state.keys.ArrowRight) d.addScaledVector(rgt, spd);
+        if (state.keys.KeyA || state.keys.ArrowLeft) d.addScaledVector(rgt, -spd);
+        camera.position.add(d); controls.target.add(d);
+      }
+
+      if (state.tour) {
+        const ang = t * 0.22;
+        camera.position.set(Math.sin(ang) * 11.2, 3.2 + Math.sin(t * 0.4) * 0.8, Math.cos(ang) * 10.2 - 1.2);
+        controls.target.set(0, 1.9, -1.6);
+      } else if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.04) state.camLerp = false;
+      }
+
+      controls.update();
+      if (renderer.xr.isPresenting) renderer.render(scene, camera);
+      else composer.render();
+    });
+  </script>
+</body>
+</html>

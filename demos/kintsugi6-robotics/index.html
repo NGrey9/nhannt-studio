@@ -296,6 +296,7 @@
       <div class="brand-sub">Autonomous 6-DOF Heritage Restoration Robotics Sim</div>
     </div>
     <div class="top-actions">
+      <button id="shader-btn" class="pill-btn" type="button">◈ <span class="hide-sm">Meshy: </span>2K PBR</button>
       <button id="audio-btn" class="pill-btn" type="button">♪ <span class="hide-sm">Servo </span>Audio: Off</button>
       <button id="room-btn" class="pill-btn" type="button"><span id="room-dot">☾</span> <span id="room-lbl">Lab<span class="hide-sm"> Dusk</span></span></button>
       <button id="spec-btn" class="pill-btn primary" type="button"><span class="hide-sm">URDF &amp; </span>Spec</button>
@@ -598,20 +599,35 @@
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.06;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    const bgCur = new THREE.Color('#0D1014');
-    const bgGoal = new THREE.Color('#0D1014');
+    const bgCur = new THREE.Color('#0B0E12');
+    const bgGoal = new THREE.Color('#0B0E12');
     scene.background = bgCur;
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    scene.environment = pmrem.fromScene(roomEnv, 0.035).texture;
-    scene.environmentIntensity = 1.05;
-    roomEnv.dispose(); pmrem.dispose();
+    // Custom Sculpted Conservation Studio Softbox PMREM (crisp specular highlights, zero flat ambient wash!)
+    function buildConservationSoftboxEnv(r) {
+      const es = new THREE.Scene();
+      es.background = new THREE.Color('#0A0D12');
+      const strip = (col, w, h, p) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide }));
+        m.position.set(...p); m.lookAt(0.5, 1.0, 0); es.add(m);
+      };
+      strip(0xfff4e0, 12, 2.6, [0.5, 9.5, 2.0]);    // Overhead conservation gantry softbox
+      strip(0xffd796, 2.4, 8.0, [8.5, 3.8, 3.2]);   // Warm brass-accent key strip
+      strip(0x8bc6f8, 2.2, 8.5, [-8.5, 4.2, -2.8]); // Cool cleanroom rim strip
+      const pGen = new THREE.PMREMGenerator(r);
+      const tex = pGen.fromScene(es, 0.032).texture;
+      pGen.dispose();
+      return tex;
+    }
+    scene.environment = buildConservationSoftboxEnv(renderer);
+    scene.environmentIntensity = 1.15;
 
     const isMob = window.innerWidth < 768;
     const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
@@ -625,7 +641,8 @@
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.48, 0.94);
+    // Selective HDR Bloom (>1.08) so ONLY laser LiDAR & molten 24K gold bloom — zero milky halo on ceramic shells!
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.24, 0.42, 1.08);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
 
@@ -644,10 +661,17 @@
       })
     ));
 
-    const hemiLight = new THREE.HemisphereLight(0xf6f0e4, 0x12161d, 0.58); scene.add(hemiLight);
-    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.05); keyLight.position.set(5.2, 7.5, 5.8); scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x7fb4e8, 1.20); rimLight.position.set(-5.8, 3.8, -4.5); scene.add(rimLight);
-    const goldAccentLight = new THREE.PointLight(0xe5b964, 3.8, 10, 1.6); goldAccentLight.position.set(1.4, 2.2, 1.8); scene.add(goldAccentLight);
+    const hemiLight = new THREE.HemisphereLight(0xf6f0e4, 0x10141b, 0.52); scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.25);
+    keyLight.position.set(4.8, 8.2, 5.4);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -5.2; keyLight.shadow.camera.right = 5.2;
+    keyLight.shadow.camera.top = 4.5; keyLight.shadow.camera.bottom = -4.5;
+    keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x7fb4e8, 1.25); rimLight.position.set(-5.8, 3.8, -4.5); scene.add(rimLight);
+    const goldAccentLight = new THREE.PointLight(0xe5b964, 4.2, 10, 1.5); goldAccentLight.position.set(1.4, 2.2, 1.8); scene.add(goldAccentLight);
 
     // =========================================================================
     // MATERIALS (CERAMIC ROBOT SHELL, HARMONIC GOLD, CELADON, 24K KINTSUGI GOLD)
@@ -682,7 +706,19 @@
     const tableMat = new THREE.MeshStandardMaterial({ map: createOpticalTableTex(), roughness: 0.42, metalness: 0.65 });
     const workbench = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.26, 4.6), tableMat);
     workbench.position.set(0.25, -0.13, 0);
+    workbench.receiveShadow = true;
     labGroup.add(workbench);
+
+    // Architectural Conservation Cleanroom Backdrop Pillars & Overhead Linear LED Softbox Gantry
+    const gantryMat = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.48, metalness: 0.78 });
+    for (const gx of [-3.35, 3.85]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.9, 0.14), gantryMat);
+      post.position.set(gx, 1.95, -2.18); labGroup.add(post);
+    }
+    const gantryBeam = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.14, 0.22), gantryMat);
+    gantryBeam.position.set(0.25, 3.86, -2.18); labGroup.add(gantryBeam);
+    const gantryStrip = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.03, 0.08), new THREE.MeshBasicMaterial({ color: 0xffe8be }));
+    gantryStrip.position.set(0.25, 3.78, -2.14); labGroup.add(gantryStrip);
 
     // Subtle brass bevel perimeter trim apron BELOW top plane (never obscures optical breadboard grid!)
     const tableFrame = new THREE.Mesh(new THREE.BoxGeometry(7.68, 0.14, 4.68), brassGearMat);
@@ -815,21 +851,22 @@
       return geo;
     }
 
-    // Main Vessel Body (Intact Base + Back + Neck Rim, leaving 4 clear fracture windows on front/sides!)
+    // Main Vessel Body Container (Holds the REAL Python-fractured 54,523-face Meshy Dragon Vase!)
     const vesselGroup = new THREE.Group();
     vesselGroup.position.y = 0.04;
     turntableRotor.add(vesselGroup);
 
-    // Intact Lower Base [y=0..0.46] + Upper Neck [y=1.18..1.65] + Back Arc [phi=1.25*PI .. 2.0*PI + 0.05]
-    const baseCap = new THREE.Mesh(new THREE.CylinderGeometry(vaseRadius(0.02), vaseRadius(0.0), 0.05, 48), porcelainMat);
-    baseCap.position.y = 0.025; vesselGroup.add(baseCap);
-    vesselGroup.add(new THREE.Mesh(createCurvedVesselPatch(0, Math.PI * 2, 0.02, 0.48, 56, 12), porcelainMat));
-    vesselGroup.add(new THREE.Mesh(createCurvedVesselPatch(0, Math.PI * 2, 1.18, 1.65, 56, 12), porcelainMat));
-    vesselGroup.add(new THREE.Mesh(createCurvedVesselPatch(Math.PI * 1.15, Math.PI * 2.05, 0.46, 1.20, 32, 16), porcelainMat));
+    const proceduralVesselFallback = new THREE.Group();
+    vesselGroup.add(proceduralVesselFallback);
 
-    // Gold-rimmed top lip
+    // Fallback proxy while fractured Meshy GLBs stream in (~0.3s)
+    const baseCap = new THREE.Mesh(new THREE.CylinderGeometry(vaseRadius(0.02), vaseRadius(0.0), 0.05, 48), porcelainMat);
+    baseCap.position.y = 0.025; proceduralVesselFallback.add(baseCap);
+    proceduralVesselFallback.add(new THREE.Mesh(createCurvedVesselPatch(0, Math.PI * 2, 0.02, 0.48, 56, 12), porcelainMat));
+    proceduralVesselFallback.add(new THREE.Mesh(createCurvedVesselPatch(0, Math.PI * 2, 1.18, 1.65, 56, 12), porcelainMat));
+    proceduralVesselFallback.add(new THREE.Mesh(createCurvedVesselPatch(Math.PI * 1.15, Math.PI * 2.05, 0.46, 1.20, 32, 16), porcelainMat));
     const lipRing = new THREE.Mesh(new THREE.TorusGeometry(vaseRadius(1.65), 0.018, 12, 56), brassGearMat);
-    lipRing.rotation.x = Math.PI / 2; lipRing.position.y = 1.65; vesselGroup.add(lipRing);
+    lipRing.rotation.x = Math.PI / 2; lipRing.position.y = 1.65; proceduralVesselFallback.add(lipRing);
 
     // 4 Fractured Porcelain Shards spanning phi in [0.05*PI .. 1.15*PI], y in [0.46 .. 1.20]
     const SHARD_SPECS = [
@@ -897,27 +934,78 @@
       kintsugiSeams.push(seamMesh);
     });
 
-    // Optional Meshy AI GLB Hot-Swap Hook (zero 404 console noise; activates automatically once ./assets/meshy_manifest.json lists GLBs!)
+    // Track all loaded Meshy PBR meshes for live Clay / Wireframe / 2K PBR Inspector mode!
+    const meshyInspectMeshes = [];
+    const meshyClayMat = new THREE.MeshStandardMaterial({ color: 0xd2cec6, roughness: 0.72, metalness: 0.04, side: THREE.DoubleSide });
+    const meshyWireMat = new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true });
+
+    function registerMeshyMesh(rootObj) {
+      rootObj.traverse(o => {
+        if (!o.isMesh) return;
+        o.castShadow = true; o.receiveShadow = true;
+        if (o.material) { o.material.side = THREE.DoubleSide; }
+        meshyInspectMeshes.push({ mesh: o, origMat: o.material });
+      });
+    }
+
+    // Load the REAL Python Voronoi-Fractured 70,036-Face Meshy Song-Dynasty Dragon Celadon Vase & 4 Shards!
     const gltfLoader = new GLTFLoader();
+    fetch('./assets/fractured/kintsugi_manifest.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(manifest => {
+        if (!manifest || !manifest.shards || manifest.shards.length < 4) return;
+        // 1) Mount 54,523-face fractured real Meshy Dragon Vase main body on rotary turntable
+        gltfLoader.load('./assets/fractured/vase_body.glb', gltf => {
+          const bodyObj = gltf.scene;
+          registerMeshyMesh(bodyObj);
+          vesselGroup.add(bodyObj);
+          proceduralVesselFallback.visible = false;
+        }, undefined, () => {});
+
+        // 2) Swap each of the 4 shards + its 24K liquid-gold Kintsugi fracture boundary spline!
+        manifest.shards.forEach((ms, idx) => {
+          const sh = shards[idx];
+          if (!sh) return;
+          sh.localAnchor.set(ms.anchor[0], ms.anchor[1], ms.anchor[2]);
+          sh.outward = new THREE.Vector3(ms.outward[0], ms.outward[1], ms.outward[2]);
+          sh.midPhi = Math.atan2(ms.anchor[2], ms.anchor[0]);
+
+          // Replace thick procedural tube with refined, proud jagged Voronoi 24K molten-gold filament!
+          if (ms.seam && ms.seam.length >= 6) {
+            const realSeamPts = ms.seam.map(pt => {
+              const r = Math.hypot(pt[0], pt[2]) || 1;
+              return new THREE.Vector3(pt[0] + (pt[0] / r) * 0.014, pt[1], pt[2] + (pt[2] / r) * 0.014);
+            });
+            sh.seamPts = realSeamPts;
+            const newGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(realSeamPts, true), 112, 0.0115, 8, true);
+            sh.seamMesh.geometry.dispose();
+            sh.seamMesh.geometry = newGeo;
+          }
+
+          // Load real Voronoi Meshy porcelain shard GLB into shard container
+          gltfLoader.load(ms.file, gltf => {
+            const sObj = gltf.scene;
+            registerMeshyMesh(sObj);
+            // Replace mesh geometry inside world-managed shard wrapper cleanly
+            const wrapper = new THREE.Group();
+            wrapper.add(sObj);
+            wrapper.position.copy(sh.mesh.position);
+            wrapper.quaternion.copy(sh.mesh.quaternion);
+            scene.remove(sh.mesh);
+            scene.add(wrapper);
+            sh.mesh = wrapper;
+            if (sh.seated) {
+              const st = getSeatedWorldTransform(sh);
+              sh.mesh.position.copy(st.pos); sh.mesh.quaternion.copy(st.quat);
+            }
+          }, undefined, () => {});
+        });
+      })
+      .catch(() => {});
+
     function tryLoadMeshyGLB(url, parent, targetScale, yOffset, label) {
       if (!window.__MESHY_ASSETS__ || !window.__MESHY_ASSETS__.includes(url)) return;
-      gltfLoader.load(
-        url,
-        (gltf) => {
-          const obj = gltf.scene;
-          const box = new THREE.Box3().setFromObject(obj);
-          const sz = box.getSize(new THREE.Vector3());
-          const maxDim = Math.max(sz.x, sz.y, sz.z) || 1;
-          obj.scale.setScalar(targetScale / maxDim);
-          const ctr = box.getCenter(new THREE.Vector3()).multiplyScalar(targetScale / maxDim);
-          obj.position.set(-ctr.x, yOffset - ctr.y, -ctr.z);
-          parent.add(obj);
-          document.getElementById('meshy-badge').textContent = `Meshy AI GLB · ${label}`;
-          document.getElementById('m-asset-mode').textContent = `Live Meshy AI .GLB Assets Mounted (${label})`;
-        },
-        undefined,
-        () => {}
-      );
+      gltfLoader.load(url, gltf => { parent.add(gltf.scene); }, undefined, () => {});
     }
 
     // 3D LiDAR Point-Cloud Reconstruction Markers (populated dynamically during Phase 1 scan!)
@@ -1340,18 +1428,34 @@
         });
         document.getElementById('t-shards').textContent = '4 / 4';
 
-        // Progressively illuminate & trace each shard's 24K gold fracture perimeter!
+        // Progressively illuminate & trace each shard's 24K gold fracture perimeter with ZERO forearm clipping!
         const sIdx = Math.min(3, Math.floor(u * 4));
         const subU = (u * 4) - sIdx;
         const sh = shards[sIdx];
+        // Keep fractured dragon face oriented front-left toward BOTH robot arm AND viewer so every 24K gold seam shines!
+        const desiredRot = -0.35 + sIdx * 0.14;
+        turntableRotor.rotation.y = THREE.MathUtils.lerp(turntableRotor.rotation.y, desiredRot, Math.min(1, dt * 4.5));
+        shards.forEach(s => {
+          const st = getSeatedWorldTransform(s);
+          s.mesh.position.copy(st.pos); s.mesh.quaternion.copy(st.quat);
+        });
         for (let i = 0; i <= sIdx; i++) {
           shards[i].seamMesh.visible = true;
-          shards[i].seamMesh.material.emissiveIntensity = (i === sIdx) ? 1.65 : 0.72;
+          // Molten orange-gold cooling into hammered 24K metallic gold!
+          const isHot = (i === sIdx);
+          shards[i].seamMesh.material.emissive.setHex(isHot ? 0xff9224 : 0xd99b26);
+          shards[i].seamMesh.material.emissiveIntensity = isHot ? 2.15 : 0.78;
         }
         const ptIdx = Math.min(sh.seamPts.length - 1, Math.floor(subU * sh.seamPts.length));
         vesselGroup.updateWorldMatrix(true, false);
-        const worldSeamPt = sh.seamPts[ptIdx].clone().applyMatrix4(vesselGroup.matrixWorld);
-        state.jointsGoal = solveIK(worldSeamPt, -0.25);
+        const localPt = sh.seamPts[ptIdx].clone();
+        // Push nozzle target cleanly +0.16 radially outside the ceramic glaze so arm NEVER clips into vase!
+        const rXZ = Math.hypot(localPt.x, localPt.z) || 1;
+        localPt.x += (localPt.x / rXZ) * 0.16;
+        localPt.z += (localPt.z / rXZ) * 0.16;
+        const worldSeamPt = localPt.applyMatrix4(vesselGroup.matrixWorld);
+        worldSeamPt.x = Math.min(worldSeamPt.x, VESSEL_POS.x - 0.56);
+        state.jointsGoal = solveIK(worldSeamPt, -0.18);
 
         // Fade LiDAR cloud softly as gold restoration completes
         lidarMat.opacity = Math.max(0.12, 0.9 * (1 - u));
@@ -1485,6 +1589,35 @@
       }
     });
 
+    // Enable castShadow across entire articulated 6-DOF robot arm + Dynamic Braided Umbilical Cable Conduit!
+    robotRoot.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const cableMat = new THREE.MeshStandardMaterial({ color: 0x16191e, roughness: 0.65, metalness: 0.35 });
+    const flexCableMesh = new THREE.Mesh(new THREE.BufferGeometry(), cableMat);
+    flexCableMesh.castShadow = true;
+    scene.add(flexCableMesh);
+    const pJ2 = new THREE.Vector3(), pJ3 = new THREE.Vector3(), pJ5 = new THREE.Vector3(), pMid = new THREE.Vector3();
+
+    // Live Meshy Shader Inspector Mode (2K PBR -> Wireframe -> Raw Clay)
+    const SHADER_MODES = ['2K PBR', 'Wireframe', 'Raw Clay'];
+    let shaderIdx = 0;
+    document.getElementById('shader-btn').addEventListener('click', (e) => {
+      shaderIdx = (shaderIdx + 1) % SHADER_MODES.length;
+      const mode = SHADER_MODES[shaderIdx];
+      e.currentTarget.classList.toggle('active', shaderIdx > 0);
+      e.currentTarget.innerHTML = `◈ <span class="hide-sm">Meshy: </span>${mode}`;
+      meshyInspectMeshes.forEach(item => {
+        item.mesh.material = shaderIdx === 0 ? item.origMat : (shaderIdx === 1 ? meshyWireMat : meshyClayMat);
+      });
+    });
+
+    // Register side reference vase into inspector too
+    const origRefCheck = setInterval(() => {
+      if (meshyRefPivot.children.length > 0) {
+        registerMeshyMesh(meshyRefPivot);
+        clearInterval(origRefCheck);
+      }
+    }, 300);
+
     // Web Audio Toggle
     document.getElementById('audio-btn').addEventListener('click', (e) => {
       const on = audio.toggle();
@@ -1608,6 +1741,15 @@
       j4Pivot.rotation.x = state.jointsCur[3];
       j5Pivot.rotation.z = state.jointsCur[4];
       j6Pivot.rotation.x = state.jointsCur[5];
+
+      // Update live braided black umbilical flex-cable conduit along Shoulder -> Elbow -> Wrist!
+      robotRoot.updateWorldMatrix(true, true);
+      j2Pivot.getWorldPosition(pJ2); j3Pivot.getWorldPosition(pJ3); j5Pivot.getWorldPosition(pJ5);
+      pMid.lerpVectors(pJ2, pJ3, 0.52).add(new THREE.Vector3(-0.26, 0.08, 0.24));
+      const pWristArc = new THREE.Vector3().lerpVectors(pJ3, pJ5, 0.5).add(new THREE.Vector3(0, 0.22, 0.20));
+      const cCurve = new THREE.CatmullRomCurve3([pJ2.clone().add(new THREE.Vector3(-0.14, 0.05, 0.22)), pMid, pJ3.clone().add(new THREE.Vector3(0, 0.14, 0.24)), pWristArc, pJ5.clone().add(new THREE.Vector3(0, 0.10, 0.12))]);
+      if (flexCableMesh.geometry) flexCableMesh.geometry.dispose();
+      flexCableMesh.geometry = new THREE.TubeGeometry(cCurve, 22, 0.026, 8, false);
 
       // Spin internal copper stator coils proportionally to joint activity (visible in X-Ray!)
       internalActuators.forEach((coil, idx) => {
