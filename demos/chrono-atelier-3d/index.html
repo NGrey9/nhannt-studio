@@ -192,31 +192,84 @@
     );
     glassVeil.rotation.x = -Math.PI / 2; glassVeil.position.y = -2.17; glassVeil.receiveShadow = true; scene.add(glassVeil);
 
-    // Procedural Hammered Fumé Enamel Dial Canvas Texture
+    // Procedural Hammered Fumé Enamel & Bespoke Client Dial Canvas Texture
+    const CLIENTS = {
+      default: {
+        brand: 'Chrono Atelier', sub: 'Bespoke Horology · 3D WebGL Showroom',
+        kick: 'Calibre CA-01 · Vitreous Fumé Enamel', h1: '<em>Sculpted</em> Light<br>on the Wrist',
+        lead: 'Orbit the chamfered case, tilt the translucent fumé enamel dial under dynamic studio rim lighting, and inspect the oscillating mechanical movement through the sapphire exhibition caseback.',
+        dialTitle: 'CHRONO ATELIER', dialSub: 'VITREOUS ENAMEL · GENÈVE', dialFoot: 'CALIBRE CA-01 · 28,800 VPH',
+        defaultDial: 'cobalt', defaultMetal: 'ti', style: 'fume'
+      },
+      kuoe: {
+        brand: 'KUOE KYOTO', sub: 'Old Smith 90-002 · Interactive 3D Preview',
+        kick: 'Kyoto Heritage · 35mm Vintage Field Watch', h1: '<em>Old Smith</em><br>90-002 Bronze',
+        lead: 'Bespoke interactive 3D showroom preview crafted for Kuoe Kyoto — inspect the warm textured ivory dial, crisp vintage Arabic numerals, domed crystal refraction, and bronze patina case.',
+        dialTitle: 'KUOE', dialSub: 'KYOTO · AUTOMATIC', dialFoot: 'OLD SMITH 90-002 · JAPAN',
+        defaultDial: 'ivory', defaultMetal: 'gold', style: 'arabic'
+      },
+      laine: {
+        brand: 'LAINE · LE LOCLE', sub: 'Triple-Guilloché · Bespoke 3D Configurator',
+        kick: 'Haute Horlogerie · Engine-Turned Guilloché', h1: '<em>Bespoke</em><br>Triple Guilloché',
+        lead: 'Interactive 3D dial studio preview crafted for LAINE Watches — tilt real-time studio rim lighting across Clous de Paris & Barleycorn engine-turned guilloché facets and inspect the tungsten rotor.',
+        dialTitle: 'LAINE', dialSub: 'LE LOCLE · SWISS MADE', dialFoot: 'TRIPLE GUILLOCHÉ · V38',
+        defaultDial: 'salmon', defaultMetal: 'ti', style: 'guilloche'
+      }
+    };
+    const qs = new URLSearchParams(window.location.search);
+    const activeClient = CLIENTS[qs.get('client')] || CLIENTS.default;
+    document.querySelector('.bm').textContent = activeClient.brand;
+    document.querySelector('.bs').textContent = activeClient.sub;
+    document.querySelector('.kick').textContent = activeClient.kick;
+    document.querySelector('h1').innerHTML = activeClient.h1;
+    document.querySelector('.lead').textContent = activeClient.lead;
+
     const DIAL_THEMES = {
-      cobalt:  { lbl: 'Fumé Cobalt',   c0: '#3B7DD8', c1: '#143466', c2: '#050C1B', ink: '#F5EFE2', hand: '#E8C57B' },
-      emerald: { lbl: 'Fumé Emerald',  c0: '#2DA683', c1: '#0D4B3A', c2: '#041410', ink: '#F5EFE2', hand: '#E8C57B' },
-      slate:   { lbl: 'Motorsport Slate', c0: '#6D7A8E', c1: '#28303D', c2: '#0E1218', ink: '#FAF7F0', hand: '#F26B3A' },
-      ivory:   { lbl: 'Grand Feu Ivory', c0: '#FAF6EC', c1: '#E5DEC9', c2: '#C7BEA5', ink: '#161A22', hand: '#1E4C9A' },
+      cobalt:  { lbl: 'Fumé Cobalt',       c0: '#3B7DD8', c1: '#143466', c2: '#050C1B', ink: '#F5EFE2', hand: '#E8C57B' },
+      emerald: { lbl: 'Fumé Emerald',      c0: '#2DA683', c1: '#0D4B3A', c2: '#041410', ink: '#F5EFE2', hand: '#E8C57B' },
+      slate:   { lbl: 'Motorsport Slate',  c0: '#6D7A8E', c1: '#28303D', c2: '#0E1218', ink: '#FAF7F0', hand: '#F26B3A' },
+      ivory:   { lbl: 'Vintage Ivory',     c0: '#FAF5E8', c1: '#EDE4CE', c2: '#D5C7A8', ink: '#1E2420', hand: '#C68B3C' },
+      salmon:  { lbl: 'Bespoke Salmon',    c0: '#F2B495', c1: '#D68663', c2: '#8B4A32', ink: '#161A22', hand: '#1D428A' },
     };
 
     function buildDialTexture(key) {
-      const th = DIAL_THEMES[key];
+      const th = DIAL_THEMES[key] || DIAL_THEMES.cobalt;
       const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
       const ctx = c.getContext('2d');
       const g = ctx.createRadialGradient(512, 512, 40, 512, 512, 512);
       g.addColorStop(0, th.c0); g.addColorStop(0.62, th.c1); g.addColorStop(1, th.c2);
       ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 1024);
 
-      // Hammered silver guilloché micro-facets under enamel
-      for (let i = 0; i < 650; i++) {
-        const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 470;
-        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.032)' : 'rgba(0,0,0,0.038)';
-        ctx.beginPath(); ctx.arc(512 + Math.cos(a) * r, 512 + Math.sin(a) * r, 8 + Math.random() * 14, 0, Math.PI * 2); ctx.fill();
+      if (activeClient.style === 'guilloche') {
+        // Engine-turned Clous de Paris & Barleycorn concentric guilloché engraving
+        ctx.save(); ctx.translate(512, 512);
+        for (let r = 80; r <= 440; r += 16) {
+          ctx.strokeStyle = r % 32 === 0 ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.11)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const a = (i / 180) * Math.PI * 2;
+            const wave = Math.sin(a * (r > 290 ? 60 : 36)) * (r > 290 ? 4.5 : 6.5);
+            const px = Math.cos(a) * (r + wave), py = Math.sin(a) * (r + wave);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.stroke();
+        }
+        // Guilloché chapter divider ring
+        ctx.strokeStyle = th.ink; ctx.globalAlpha = 0.45; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 290, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      } else {
+        // Hammered silver / grain micro-facets under enamel
+        for (let i = 0; i < 650; i++) {
+          const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 470;
+          ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.032)' : 'rgba(0,0,0,0.038)';
+          ctx.beginPath(); ctx.arc(512 + Math.cos(a) * r, 512 + Math.sin(a) * r, 8 + Math.random() * 14, 0, Math.PI * 2); ctx.fill();
+        }
       }
-      // Precision railway minute track & Arabic/baton indices
+      // Precision railway minute track
       ctx.strokeStyle = th.ink; ctx.fillStyle = th.ink;
-      ctx.globalAlpha = 0.72; ctx.lineWidth = 3;
+      ctx.globalAlpha = 0.78; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(512, 512, 464, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.arc(512, 512, 446, 0, Math.PI * 2); ctx.stroke();
       for (let i = 0; i < 60; i++) {
@@ -228,13 +281,24 @@
         ctx.lineTo(512 + Math.cos(a) * 464, 512 + Math.sin(a) * 464);
         ctx.stroke();
       }
+      // Vintage Arabic numerals for Kuoe Kyoto / Breguet numerals for LAINE
+      if (activeClient.style === 'arabic' || activeClient.style === 'guilloche') {
+        ctx.globalAlpha = 0.92;
+        ctx.font = activeClient.style === 'arabic' ? '700 62px Georgia, serif' : 'italic 600 58px Georgia, serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let n = 1; n <= 12; n++) {
+          const a = (n / 12) * Math.PI * 2 - Math.PI / 2;
+          ctx.fillText(String(n), 512 + Math.cos(a) * 356, 512 + Math.sin(a) * 356);
+        }
+        ctx.textBaseline = 'alphabetic';
+      }
       // Brand & Chronometer typography
-      ctx.globalAlpha = 0.94;
-      ctx.font = '600 40px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('CHRONO ATELIER', 512, 336);
-      ctx.font = '500 20px monospace'; ctx.globalAlpha = 0.68;
-      ctx.fillText('VITREOUS ENAMEL · GENÈVE', 512, 372);
-      ctx.fillText('CALIBRE CA-01 · 28,800 VPH', 512, 742);
+      ctx.globalAlpha = 0.95;
+      ctx.font = '600 44px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(activeClient.dialTitle, 512, 344);
+      ctx.font = '500 20px monospace'; ctx.globalAlpha = 0.72;
+      ctx.fillText(activeClient.dialSub, 512, 380);
+      ctx.fillText(activeClient.dialFoot, 512, 718);
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
       return tex;
     }
@@ -273,7 +337,7 @@
     crown.rotation.z = Math.PI / 2; crown.position.set(1.62, 0, 0); watch.add(crown);
 
     // Vitreous Enamel Dial + Applied Gold Indices
-    const dialMat = new THREE.MeshPhysicalMaterial({ map: buildDialTexture('cobalt'), roughness: 0.14, metalness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.06 });
+    const dialMat = new THREE.MeshPhysicalMaterial({ map: buildDialTexture(activeClient.defaultDial), roughness: 0.14, metalness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.06 });
     const dial = new THREE.Mesh(new THREE.CircleGeometry(1.36, 72), dialMat);
     dial.position.z = 0.08; watch.add(dial);
     for (let i = 0; i < 12; i++) {
@@ -284,7 +348,7 @@
     }
 
     // Sweeping Syringe Hands (Hour, Minute, Live Sweeping Second)
-    const handMat = new THREE.MeshStandardMaterial({ color: 0xe8c57b, metalness: 0.92, roughness: 0.18 });
+    const handMat = new THREE.MeshStandardMaterial({ color: DIAL_THEMES[activeClient.defaultDial].hand, metalness: 0.92, roughness: 0.18 });
     function makeHand(len, w, z) {
       const g = new THREE.Group(); g.position.z = z;
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.02), handMat);
@@ -318,19 +382,27 @@
     // Interactions
     const METALS = {
       ti:   { lbl: 'Brushed Titanium', col: 0xd0d5de, rough: 0.22 },
-      gold: { lbl: '18K Rose Gold',    col: 0xe3ad88, rough: 0.16 },
+      gold: { lbl: activeClient.style === 'arabic' ? 'Brushed Bronze' : '18K Rose Gold', col: activeClient.style === 'arabic' ? 0xd29c60 : 0xe3ad88, rough: 0.20 },
       dlc:  { lbl: 'Obsidian DLC',     col: 0x262b35, rough: 0.26 },
     };
-    document.querySelectorAll('#dialGrid .sw').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#dialGrid .sw').forEach(x => x.classList.remove('on')); b.classList.add('on');
-      const k = b.dataset.d; dialMat.map = buildDialTexture(k); dialMat.needsUpdate = true;
+    function setDial(k) {
+      document.querySelectorAll('#dialGrid .sw').forEach(x => x.classList.toggle('on', x.dataset.d === k));
+      dialMat.map = buildDialTexture(k); dialMat.needsUpdate = true;
       handMat.color.set(DIAL_THEMES[k].hand); document.getElementById('dialLbl').textContent = DIAL_THEMES[k].lbl;
-    }));
-    document.querySelectorAll('#caseSeg .sb').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#caseSeg .sb').forEach(x => x.classList.remove('on')); b.classList.add('on');
-      const m = METALS[b.dataset.m]; caseMat.color.setHex(m.col); caseMat.roughness = m.rough; bezelMat.color.setHex(m.col);
+    }
+    function setMetal(k) {
+      document.querySelectorAll('#caseSeg .sb').forEach(x => x.classList.toggle('on', x.dataset.m === k));
+      const m = METALS[k]; caseMat.color.setHex(m.col); caseMat.roughness = m.rough; bezelMat.color.setHex(m.col);
       document.getElementById('caseLbl').textContent = m.lbl;
-    }));
+    }
+    document.querySelectorAll('#dialGrid .sw').forEach(b => b.addEventListener('click', () => setDial(b.dataset.d)));
+    document.querySelectorAll('#caseSeg .sb').forEach(b => b.addEventListener('click', () => setMetal(b.dataset.m)));
+    if (activeClient.defaultDial !== 'cobalt') setDial(activeClient.defaultDial);
+    if (activeClient.defaultMetal !== 'ti') setMetal(activeClient.defaultMetal);
+    if (activeClient.style === 'arabic') {
+      document.querySelector('#caseSeg .sb[data-m="gold"]').textContent = 'Bronze';
+      strapMat.color.setHex(0x3a4734); // Iconic Kyoto Olive Field Strap!
+    }
     const az = document.getElementById('azSlider');
     az.addEventListener('input', () => {
       const r = (+az.value) * Math.PI / 180;

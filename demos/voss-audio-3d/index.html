@@ -244,17 +244,36 @@
       hole.rotation.x = Math.PI / 2; hole.position.set(rx, 0.64, -1.56); amp.add(hole);
     }
 
-    // Controls
+    // Controls + Bespoke Client Preview Mode (?client=octave|trilogy)
     const MATS = {
       bronze: { lbl: 'Foundry Bronze', col: 0x8f6b47, rough: 0.28 },
       alu:    { lbl: 'Machined Silver CNC', col: 0xd6dae2, rough: 0.22 },
       black:  { lbl: 'Anodized Obsidian', col: 0x20232a, rough: 0.30 },
     };
-    document.querySelectorAll('#matSeg .sb').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#matSeg .sb').forEach(x => x.classList.remove('on')); b.classList.add('on');
-      const m = MATS[b.dataset.m]; chassisMat.color.setHex(m.col); chassisMat.roughness = m.rough;
+    function setMat(k) {
+      document.querySelectorAll('#matSeg .sb').forEach(x => x.classList.toggle('on', x.dataset.m === k));
+      const m = MATS[k]; if (!m) return;
+      chassisMat.color.setHex(m.col); chassisMat.roughness = m.rough;
       document.getElementById('matLbl').textContent = m.lbl;
-    }));
+    }
+    document.querySelectorAll('#matSeg .sb').forEach(b => b.addEventListener('click', () => setMat(b.dataset.m)));
+
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('client') === 'octave') {
+      document.querySelector('.bm').textContent = 'OCTAVE AUDIO';
+      document.querySelector('.bs').textContent = 'Karlsbad · Reference Tube 3D Preview';
+      document.querySelector('.kick').textContent = 'V 70 SE · Made in Germany · KT88 Push-Pull';
+      document.querySelector('h1').innerHTML = '<em>Precision</em> Tube<br>Engineering in 3D';
+      document.querySelector('.lead').textContent = 'Bespoke interactive 3D showroom preview crafted for OCTAVE Audio — inspect the machined German aluminum chassis, glowing KT88 bias stages, and rear balanced XLR/RCA terminal layout at 60fps.';
+      setMat('alu');
+    } else if (qs.get('client') === 'trilogy') {
+      document.querySelector('.bm').textContent = 'TRILOGY AUDIO';
+      document.querySelector('.bs').textContent = 'London · Reference Hybrid 3D Preview';
+      document.querySelector('.kick').textContent = 'Model 925 · Engineered in London';
+      document.querySelector('h1').innerHTML = '<em>British</em> Audio<br>Sculpture in 3D';
+      document.querySelector('.lead').textContent = 'Interactive 3D audiophile showcase crafted for Trilogy Audio Systems — orbit the anodized chassis, inspect the glowing vacuum stage, and examine every rear binding post & XLR terminal.';
+      setMat('black');
+    }
     const gs = document.getElementById('gainSlider');
     let gain = 0.68;
     gs.addEventListener('input', () => {

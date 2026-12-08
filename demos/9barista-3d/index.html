@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9BARISTA PRO — Interactive 3D Twin-Boiler 9-Bar Stovetop Espresso Cutaway</title>
+  <meta name="description" content="Interactive Three.js WebGL 3D engineering showcase built for 9Barista Cambridge — inspect the patented twin-boiler 9-bar stovetop jet-engine espresso architecture with live X-Ray cutaway, exploded precision brass internals, and real-time 0 to 9 bar brew simulation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#0E0C0A; --surf:rgba(20,17,15,0.82); --ink:#F6F0E6; --muted:rgba(246,240,230,0.72);
+      --faint:rgba(246,240,230,0.46); --line:rgba(216,166,92,0.28); --line-soft:rgba(246,240,230,0.12);
+      --brass:#D8A65C; --crema:#E68B35; --steam:#7CC9F2; --btn:rgba(255,248,236,0.05); --btn-h:rgba(216,166,92,0.18);
+      --scrim:linear-gradient(90deg, rgba(14,12,10,0.86) 0%, rgba(14,12,10,0.34) 36%, rgba(14,12,10,0) 64%);
+    }
+    body.day {
+      --bg:#F0ECE4; --surf:rgba(251,248,243,0.88); --ink:#191613; --muted:rgba(25,22,19,0.70);
+      --faint:rgba(25,22,19,0.46); --line:rgba(154,106,42,0.30); --line-soft:rgba(25,22,19,0.12);
+      --brass:#9A6A2A; --crema:#C46A1B; --steam:#1D75A8; --btn:rgba(25,22,19,0.045); --btn-h:rgba(154,106,42,0.14);
+      --scrim:linear-gradient(90deg, rgba(240,236,228,0.88) 0%, rgba(240,236,228,0.30) 35%, rgba(240,236,228,0) 62%);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased;transition:background .45s,color .35s;}
+    #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1;cursor:grab;}
+    #c:active{cursor:grabbing;}
+    .scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:var(--scrim);}
+    .top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 30px;pointer-events:none;}
+    .brand{pointer-events:auto;display:flex;align-items:center;gap:14px;}
+    .bm{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;}
+    .bm span{color:var(--brass);}
+    .bs{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--brass);padding-left:14px;border-left:1px solid var(--line);}
+    .acts{pointer-events:auto;display:flex;gap:8px;}
+    .pill{border:1px solid var(--line);background:var(--surf);backdrop-filter:blur(14px);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap;}
+    .pill:hover,.pill.on{border-color:var(--brass);background:var(--btn-h);color:var(--brass);}
+
+    .left{position:fixed;top:84px;left:30px;bottom:26px;width:min(365px,calc(100vw - 44px));z-index:10;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;}
+    .copy{pointer-events:auto;}
+    .kick{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+    .kick::before{content:'';width:18px;height:1px;background:var(--brass);}
+    h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.8vw,50px);font-weight:600;line-height:1.02;margin-bottom:11px;}
+    h1 em{font-style:italic;color:var(--brass);}
+    .lead{font-size:13px;line-height:1.6;color:var(--muted);max-width:340px;}
+
+    .telemetry{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:346px;}
+    .tcell{background:var(--surf);backdrop-filter:blur(14px);border:1px solid var(--line-soft);border-radius:10px;padding:9px 10px;}
+    .tlbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:0.11em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:3px;}
+    .tval{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--ink);}
+    .tval.hot{color:var(--crema);}
+    .tval.cool{color:var(--steam);}
+
+    .legend{margin-top:11px;background:var(--surf);backdrop-filter:blur(14px);border:1px solid var(--line-soft);border-radius:11px;padding:10px 12px;max-width:346px;display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);}
+    .lrow{display:flex;align-items:center;gap:8px;}
+    .ldot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+    .cams{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap;}
+    .cam{border:1px solid var(--line-soft);background:var(--surf);backdrop-filter:blur(12px);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.07em;text-transform:uppercase;padding:7px 10px;border-radius:8px;cursor:pointer;transition:.2s;}
+    .cam:hover,.cam.on{color:var(--ink);border-color:var(--brass);background:var(--btn-h);}
+
+    .dock{position:fixed;top:80px;right:30px;width:324px;max-height:calc(100vh - 104px);overflow-y:auto;z-index:10;background:var(--surf);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,0.40);}
+    .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+    .st{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);}
+    .sv{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--brass);}
+
+    .brew-btn{width:100%;border:1px solid var(--brass);background:linear-gradient(135deg,rgba(216,166,92,0.34),rgba(230,139,53,0.18));color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:12px;border-radius:10px;cursor:pointer;transition:.2s;}
+    .brew-btn:hover{background:var(--brass);color:#14100C;}
+    .brew-btn.active{background:var(--crema);border-color:var(--crema);color:#14100C;}
+
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--btn);padding:3px;border-radius:10px;border:1px solid var(--line-soft);}
+    .sb{border:1px solid transparent;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9px;padding:7px 4px;border-radius:7px;cursor:pointer;transition:.2s;}
+    .sb.on{background:var(--btn-h);border-color:var(--line);color:var(--ink);}
+
+    input[type=range]{width:100%;accent-color:var(--brass);cursor:pointer;}
+    .div{height:1px;background:var(--line-soft);}
+    .ftr{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:8.8px;color:var(--faint);}
+    .ftr a{color:var(--brass);text-decoration:none;}
+    @media(max-width:960px){.bs,.lead,.legend{display:none;}.dock{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:36vh;padding:12px;gap:10px;}.left{top:56px;left:14px;bottom:auto;}}
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="scrim"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="bm"><span>9</span>BARISTA</div>
+      <div class="bs">Cambridge · Patented Twin-Boiler 3D Engineering Preview</div>
+    </div>
+    <div class="acts">
+      <button id="xrayBtn" class="pill" type="button">◈ X-Ray Boiler Cutaway</button>
+      <button id="themeBtn" class="pill" type="button">☀ Kitchen Daylight</button>
+    </div>
+  </header>
+
+  <aside class="left">
+    <div class="copy">
+      <div class="kick">Patented Jet-Engine Thermodynamics · Zero Electronics</div>
+      <h1><em>9 Bar</em> Espresso<br>From a Stovetop</h1>
+      <p class="lead">Inspect the CNC-machined nickel-plated brass lower boiler, helical coil heat exchanger, spring-calibrated valve, and finned black anodized chimney — live in 60fps WebGL.</p>
+      <div class="telemetry">
+        <div class="tcell"><span class="tlbl">Boiler Press.</span><span class="tval hot" id="tPress">0.0 BAR</span></div>
+        <div class="tcell"><span class="tlbl">Lower / Brew</span><span class="tval" id="tTemp">22° / 22°C</span></div>
+        <div class="tcell"><span class="tlbl">Stage</span><span class="tval cool" id="tStage">STANDBY</span></div>
+      </div>
+      <div class="legend">
+        <div class="lrow"><span class="ldot" style="background:#E66235"></span><span><strong>Lower Boiler (179°C · 9 Bar):</strong> Spring valve holds exact 9-bar pressure</span></div>
+        <div class="lrow"><span class="ldot" style="background:#7CC9F2"></span><span><strong>Coil Heat Exchanger (93°C):</strong> Cools brew water on ascent to puck</span></div>
+        <div class="lrow"><span class="ldot" style="background:#D8A65C"></span><span><strong>Upper Chimney &amp; Group:</strong> Precision 53mm basket extracts rich crema</span></div>
+      </div>
+    </div>
+    <div class="cams">
+      <button class="cam on" data-cam="hero" type="button">Hero 3/4</button>
+      <button class="cam" data-cam="cutaway" type="button">Boiler Internals</button>
+      <button class="cam" data-cam="group" type="button">Group &amp; Puck</button>
+      <button class="cam" data-cam="top" type="button">Chimney Pour</button>
+    </div>
+  </aside>
+
+  <section class="dock">
+    <button id="brewBtn" class="brew-btn" type="button">▶ Simulate 9-Bar Stovetop Brew</button>
+
+    <div>
+      <div class="sh"><span class="st">Exploded Twin-Boiler Assembly</span><span class="sv" id="expLbl">0%</span></div>
+      <input id="expSlider" type="range" min="0" max="100" value="0">
+    </div>
+
+    <div>
+      <div class="sh"><span class="st">Inspection Mode</span><span class="sv" id="modeLbl">Solid Machined</span></div>
+      <div class="seg" id="modeSeg">
+        <button class="sb on" data-m="solid" type="button">Solid</button>
+        <button class="sb" data-m="xray" type="button">X-Ray Shell</button>
+        <button class="sb" data-m="exploded" type="button">Exploded</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sh"><span class="st">Chassis &amp; Fin Finish</span><span class="sv" id="finLbl">Mk.2 Signature</span></div>
+      <div class="seg" id="finSeg">
+        <button class="sb on" data-f="sig" type="button">Signature</button>
+        <button class="sb" data-f="raw" type="button">Raw Brass</button>
+        <button class="sb" data-f="stealth" type="button">Pro Stealth</button>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="ftr">
+      <span>Shopify-Ready WebGL · &lt;1.5MB</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">Built by NhanNT ↗</a>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { Reflector } from 'three/jsm/objects/Reflector.js';
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0E0C0A');
+    scene.fog = new THREE.FogExp2('#0E0C0A', 0.032);
+
+    // High-contrast studio PMREM for CNC machined brass + anodized aluminum
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    function makeEnv(day) {
+      const es = new THREE.Scene();
+      es.background = new THREE.Color(day ? '#D7D0C4' : '#12100E');
+      const cards = day
+        ? [[[-8,10,8],[16,9],[4.6,4.4,4.0]], [[9,7,-6],[14,8],[3.2,3.4,3.8]], [[0,14,0],[18,18],[3.4,3.2,3.0]]]
+        : [[[-8,10,8],[15,8],[4.8,4.1,3.3]], [[10,6,-5],[12,8],[2.2,2.7,3.5]], [[0,12,0],[16,16],[2.8,2.5,2.2]], [[0,-4,8],[14,5],[1.6,1.0,0.5]]];
+      cards.forEach(([p,s,col]) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(s[0], s[1]), new THREE.MeshBasicMaterial({ color: new THREE.Color(...col), side: THREE.DoubleSide }));
+        m.position.set(...p); m.lookAt(0,0,0); es.add(m);
+      });
+      return pmrem.fromScene(es, 0.035).texture;
+    }
+    const darkEnv = makeEnv(false), lightEnv = makeEnv(true);
+    scene.environment = darkEnv;
+    pmrem.dispose();
+
+    const isMob = window.innerWidth < 960;
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 90);
+    camera.position.set(3.2, 3.05, isMob ? 11.4 : 8.8);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.055;
+    controls.minDistance = 3.2; controls.maxDistance = 14.5;
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.target.set(0, 1.85, 0);
+
+    // Studio Lighting Rig
+    const keyLight = new THREE.SpotLight(0xfff1dc, 58, 30, Math.PI / 4, 0.58, 1.25);
+    keyLight.position.set(5.5, 9.2, 6.2); keyLight.castShadow = true; keyLight.shadow.mapSize.set(2048, 2048); keyLight.shadow.bias = -0.0004;
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x8ec5ff, 1.35); rimLight.position.set(-6.5, 5.5, -5.5); scene.add(rimLight);
+    const hemiLight = new THREE.HemisphereLight(0xf6ede0, 0x241d17, 0.58); scene.add(hemiLight);
+    const burnerGlow = new THREE.PointLight(0xff5e1a, 0.0, 6.0, 1.6); burnerGlow.position.set(0, 0.18, 0); scene.add(burnerGlow);
+
+    // Polished Kitchen Countertop Reflector Mirror
+    const mirror = new Reflector(new THREE.CircleGeometry(12, 64), { clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: 0x45413c });
+    mirror.rotation.x = -Math.PI / 2; mirror.position.y = 0; scene.add(mirror);
+    const counterMat = new THREE.MeshPhysicalMaterial({ color: 0x171411, roughness: 0.18, metalness: 0.18, clearcoat: 0.55, transparent: true, opacity: 0.62 });
+    const counter = new THREE.Mesh(new THREE.CircleGeometry(12, 64), counterMat);
+    counter.rotation.x = -Math.PI / 2; counter.position.y = 0.008; counter.receiveShadow = true; scene.add(counter);
+
+    // Induction / Heat Transfer Plate Base Ring (Iconic 9Barista Stovetop Disc)
+    const root = new THREE.Group();
+    scene.add(root);
+
+    const brassMat = new THREE.MeshPhysicalMaterial({ color: 0xdca859, metalness: 0.94, roughness: 0.20, clearcoat: 0.2 });
+    const nickelBrassMat = new THREE.MeshPhysicalMaterial({ color: 0xd4ccb8, metalness: 0.95, roughness: 0.18, clearcoat: 0.25 });
+    const blackAnodMat = new THREE.MeshPhysicalMaterial({ color: 0x1a1c20, metalness: 0.72, roughness: 0.30, clearcoat: 0.18 });
+    const steelMat = new THREE.MeshPhysicalMaterial({ color: 0xd8dce4, metalness: 0.96, roughness: 0.16 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x4e2d1a, roughness: 0.52, metalness: 0.05 });
+    const copperCoilMat = new THREE.MeshPhysicalMaterial({ color: 0xd97542, metalness: 0.95, roughness: 0.22 });
+    const valveRedMat = new THREE.MeshStandardMaterial({ color: 0xc93a24, roughness: 0.35, metalness: 0.25 });
+
+    // Stovetop induction burner ring glow
+    const heatRingMat = new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.0 });
+    const heatPlate = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.54, 0.07, 48), new THREE.MeshStandardMaterial({ color: 0x22201e, metalness: 0.8, roughness: 0.42 }));
+    heatPlate.position.y = 0.04; heatPlate.receiveShadow = true; root.add(heatPlate);
+    const heatRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.032, 12, 48), heatRingMat);
+    heatRing.rotation.x = Math.PI / 2; heatRing.position.y = 0.085; root.add(heatRing);
+
+    // =========================================================================
+    // ASSEMBLY 1: LOWER HEXAGONAL BOILER (Iconic 9Barista CNC Faceted Base)
+    // =========================================================================
+    const lowerGroup = new THREE.Group();
+    root.add(lowerGroup);
+
+    // Outer hexagonal machined brass boiler shell (toggles to X-Ray glass!)
+    const lowerShellMat = brassMat.clone();
+    const lowerBody = new THREE.Mesh(new THREE.CylinderGeometry(1.16, 1.24, 1.15, 6), lowerShellMat);
+    lowerBody.position.y = 0.68; lowerBody.castShadow = true; lowerBody.receiveShadow = true;
+    lowerGroup.add(lowerBody);
+
+    // Machined chamfer collar + brass safety valve protrusion
+    const lowerFlange = new THREE.Mesh(new THREE.CylinderGeometry(1.20, 1.18, 0.14, 36), nickelBrassMat);
+    lowerFlange.position.y = 1.28; lowerFlange.castShadow = true; lowerGroup.add(lowerFlange);
+    const safetyValve = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.32, 16), brassMat);
+    safetyValve.rotation.z = Math.PI / 2; safetyValve.position.set(-1.18, 0.92, 0); lowerGroup.add(safetyValve);
+    const safetyRing = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 10, 24), valveRedMat);
+    safetyRing.position.set(-1.35, 0.92, 0); safetyRing.rotation.y = Math.PI / 2; lowerGroup.add(safetyRing);
+
+    // INTERNAL LOWER BOILER WATER & CALIBRATED 9-BAR SPRING VALVE (Visible in X-Ray / Exploded!)
+    const lowerWaterMat = new THREE.MeshPhysicalMaterial({ color: 0xff6229, emissive: 0x802006, emissiveIntensity: 0.45, roughness: 0.12, metalness: 0.05, transparent: true, opacity: 0.85 });
+    const lowerWater = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.96, 0.72, 32), lowerWaterMat);
+    lowerWater.position.y = 0.56; lowerGroup.add(lowerWater);
+
+    // Central calibrated brass 9-bar spring-loaded valve shaft
+    const valveShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.92, 24), steelMat);
+    valveShaft.position.y = 0.82; lowerGroup.add(valveShaft);
+    // Helical calibration spring around valve shaft
+    const springPts = [];
+    for (let i = 0; i <= 72; i++) {
+      const a = (i / 72) * Math.PI * 12;
+      springPts.push(new THREE.Vector3(Math.cos(a) * 0.24, 0.48 + (i / 72) * 0.65, Math.sin(a) * 0.24));
+    }
+    const springGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(springPts), 96, 0.024, 8, false);
+    const valveSpring = new THREE.Mesh(springGeo, steelMat);
+    lowerGroup.add(valveSpring);
+
+    // Silicone thermal bayonet seal ring (iconic crimson gasket!)
+    const sealGasket = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.048, 14, 48), valveRedMat);
+    sealGasket.rotation.x = Math.PI / 2; sealGasket.position.y = 1.36; lowerGroup.add(sealGasket);
+
+    // =========================================================================
+    // ASSEMBLY 2: MIDDLE HEAT EXCHANGER & FINNED BLACK ANODIZED CHIMNEY
+    // =========================================================================
+    const midGroup = new THREE.Group();
+    root.add(midGroup);
+
+    // Iconic 9Barista matte black radial cooling fins + core sleeve
+    const midShellMat = blackAnodMat.clone();
+    const midCore = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.06, 1.24, 36), midShellMat);
+    midCore.position.y = 1.98; midCore.castShadow = true; midGroup.add(midCore);
+
+    const finMeshes = [];
+    for (let i = 0; i < 8; i++) {
+      const fin = new THREE.Mesh(new THREE.CylinderGeometry(1.16, 1.16, 0.045, 36), midShellMat);
+      fin.position.y = 1.56 + i * 0.125; fin.castShadow = true;
+      midGroup.add(fin); finMeshes.push(fin);
+    }
+
+    // INTERNAL HELICAL COPPER HEAT-EXCHANGER COIL (179°C -> 93°C cooling spiral!)
+    const coilPts = [];
+    for (let i = 0; i <= 140; i++) {
+      const t = i / 140;
+      const a = t * Math.PI * 14;
+      const rad = 0.56 + Math.sin(t * Math.PI) * 0.14;
+      coilPts.push(new THREE.Vector3(Math.cos(a) * rad, 1.44 + t * 1.06, Math.sin(a) * rad));
+    }
+    const hxCoil = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coilPts), 160, 0.052, 12, false), copperCoilMat);
+    midGroup.add(hxCoil);
+
+    // Cooling jacket 93°C brew water cylinder (glows cyan-blue in X-Ray!)
+    const coolWaterMat = new THREE.MeshPhysicalMaterial({ color: 0x56b9f0, emissive: 0x165585, emissiveIntensity: 0.38, roughness: 0.1, transparent: true, opacity: 0.52 });
+    const coolWater = new THREE.Mesh(new THREE.CylinderGeometry(0.80, 0.80, 1.04, 32), coolWaterMat);
+    coolWater.position.y = 1.98; midGroup.add(coolWater);
+
+    // Ergonomic sculpted walnut side handle + brass collar lug
+    const handleGroup = new THREE.Group();
+    const handleLug = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 0.22), brassMat);
+    handleLug.position.set(1.24, 2.38, 0); handleLug.castShadow = true;
+    const handleGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.145, 1.55, 20), woodMat);
+    handleGrip.rotation.z = -Math.PI / 2 - 0.16; handleGrip.position.set(2.14, 2.26, 0); handleGrip.castShadow = true;
+    const handleCap = new THREE.Mesh(new THREE.SphereGeometry(0.145, 18, 12), brassMat);
+    handleCap.position.set(2.90, 2.13, 0);
+    handleGroup.add(handleLug, handleGrip, handleCap);
+    midGroup.add(handleGroup);
+
+    // =========================================================================
+    // ASSEMBLY 3: 53MM PORTAFILTER BASKET, GROUP HEAD & UPPER ESPRESSO CHIMNEY
+    // =========================================================================
+    const topGroup = new THREE.Group();
+    root.add(topGroup);
+
+    // Brass bayonet locking collar + precision 53mm basket + dark roasted espresso puck
+    const groupCollar = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.02, 0.24, 36), nickelBrassMat);
+    groupCollar.position.y = 2.72; groupCollar.castShadow = true; topGroup.add(groupCollar);
+
+    const basketWall = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.70, 0.44, 36, 1, true), steelMat);
+    basketWall.position.y = 2.86; topGroup.add(basketWall);
+
+    // Tamped Espresso Coffee Puck
+    const puck = new THREE.Mesh(new THREE.CylinderGeometry(0.71, 0.69, 0.26, 36), new THREE.MeshStandardMaterial({ color: 0x3b2214, roughness: 0.92, metalness: 0.02 }));
+    puck.position.y = 2.86; topGroup.add(puck);
+
+    // Upper Espresso Collector Cup & Central Chimney Spout (Iconic 9Barista top!)
+    const upperShellMat = blackAnodMat.clone();
+    const upperBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.92, 0.72, 36, 1, true), upperShellMat);
+    upperBowl.position.y = 3.22; upperBowl.castShadow = true; topGroup.add(upperBowl);
+    const upperRim = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.042, 14, 48), nickelBrassMat);
+    upperRim.rotation.x = Math.PI / 2; upperRim.position.y = 3.58; topGroup.add(upperRim);
+    const upperFloor = new THREE.Mesh(new THREE.CircleGeometry(0.91, 36), steelMat);
+    upperFloor.rotation.x = -Math.PI / 2; upperFloor.position.y = 2.89; topGroup.add(upperFloor);
+
+    // Central stainless steel espresso extraction chimney
+    const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.20, 0.76, 24), steelMat);
+    chimney.position.y = 3.26; chimney.castShadow = true; topGroup.add(chimney);
+    const chimneyTip = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.028, 12, 24), brassMat);
+    chimneyTip.rotation.x = Math.PI / 2; chimneyTip.position.y = 3.64; topGroup.add(chimneyTip);
+
+    // Extracted Tiger-Striped Golden Crema Espresso Pool (Rises during Brew!)
+    const cremaCanvas = document.createElement('canvas'); cremaCanvas.width = 512; cremaCanvas.height = 512;
+    const cctx = cremaCanvas.getContext('2d');
+    const cg = cctx.createRadialGradient(256, 256, 20, 256, 256, 256);
+    cg.addColorStop(0, '#E39A48'); cg.addColorStop(0.55, '#B66424'); cg.addColorStop(1, '#5A2A0E');
+    cctx.fillStyle = cg; cctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 42; i++) {
+      cctx.strokeStyle = i % 2 ? 'rgba(255,212,140,0.22)' : 'rgba(62,24,8,0.28)';
+      cctx.lineWidth = 4 + Math.random() * 8;
+      cctx.beginPath(); cctx.arc(256, 256, 30 + Math.random() * 210, Math.random() * 6, Math.random() * 6 + 1.5); cctx.stroke();
+    }
+    const cremaTex = new THREE.CanvasTexture(cremaCanvas); cremaTex.colorSpace = THREE.SRGBColorSpace;
+    const cremaPool = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.90, 0.89, 0.04, 36),
+      new THREE.MeshPhysicalMaterial({ map: cremaTex, roughness: 0.22, clearcoat: 0.85, clearcoatRoughness: 0.14 })
+    );
+    cremaPool.position.y = 2.91; cremaPool.scale.set(0.001, 1, 0.001);
+    topGroup.add(cremaPool);
+
+    // Twin golden espresso fountain arcs pouring out of chimney top
+    const streamMat = new THREE.MeshPhysicalMaterial({ color: 0xc97328, emissive: 0x3b1a06, emissiveIntensity: 0.3, roughness: 0.12, clearcoat: 0.9, transparent: true, opacity: 0.0 });
+    const streams = [];
+    for (const s of [-1, 1]) {
+      const pts = [
+        new THREE.Vector3(s * 0.12, 3.63, 0),
+        new THREE.Vector3(s * 0.32, 3.55, 0),
+        new THREE.Vector3(s * 0.44, 3.16, 0),
+      ];
+      const st = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.026, 8, false), streamMat);
+      topGroup.add(st); streams.push(st);
+    }
+
+    // Soft thermal steam particles rising above chimney (radial sprite, zero squares)
+    const stCount = 90;
+    const stPos = new Float32Array(stCount * 3);
+    const stLife = new Float32Array(stCount);
+    for (let i = 0; i < stCount; i++) { stPos[i*3+1] = -99; stLife[i] = 0; }
+    const spC = document.createElement('canvas'); spC.width = 64; spC.height = 64;
+    const spCtx = spC.getContext('2d');
+    const sg = spCtx.createRadialGradient(32,32,2,32,32,30);
+    sg.addColorStop(0,'rgba(255,244,228,0.65)'); sg.addColorStop(0.55,'rgba(240,224,205,0.22)'); sg.addColorStop(1,'rgba(240,224,205,0)');
+    spCtx.fillStyle = sg; spCtx.fillRect(0,0,64,64);
+    const stGeo = new THREE.BufferGeometry();
+    stGeo.setAttribute('position', new THREE.BufferAttribute(stPos, 3));
+    const steamPts = new THREE.Points(stGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(spC), size: 0.48, transparent: true, opacity: 0.65, depthWrite: false }));
+    scene.add(steamPts);
+
+    // =========================================================================
+    // INTERACTIONS: X-RAY CUTAWAY, EXPLODED SLIDER, 0->9 BAR BREW CYCLE, FINISH
+    // =========================================================================
+    const state = {
+      xray: false, expGoal: 0, expCur: 0, brewing: false, brewT: 0,
+      day: false, camGoal: null, tgtGoal: new THREE.Vector3(0, 1.85, 0)
+    };
+
+    function applyXray(on) {
+      state.xray = on;
+      [lowerShellMat, midShellMat, upperShellMat].forEach(m => {
+        m.transparent = on;
+        m.opacity = on ? 0.22 : 1.0;
+        m.depthWrite = !on;
+        m.needsUpdate = true;
+      });
+      document.getElementById('xrayBtn').classList.toggle('on', on);
+      document.getElementById('xrayBtn').textContent = on ? '◈ Solid Machined Shell' : '◈ X-Ray Boiler Cutaway';
+    }
+
+    function setMode(mode) {
+      document.querySelectorAll('#modeSeg .sb').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      if (mode === 'solid') {
+        applyXray(false); state.expGoal = 0;
+        document.getElementById('expSlider').value = '0'; document.getElementById('expLbl').textContent = '0%';
+        document.getElementById('modeLbl').textContent = 'Solid Machined';
+      } else if (mode === 'xray') {
+        applyXray(true); state.expGoal = 0.14;
+        document.getElementById('expSlider').value = '14'; document.getElementById('expLbl').textContent = '14%';
+        document.getElementById('modeLbl').textContent = 'X-Ray Cutaway';
+      } else {
+        applyXray(true); state.expGoal = 1.0;
+        document.getElementById('expSlider').value = '100'; document.getElementById('expLbl').textContent = '100%';
+        document.getElementById('modeLbl').textContent = 'Full Exploded';
+      }
+    }
+
+    document.getElementById('xrayBtn').addEventListener('click', () => setMode(state.xray ? 'solid' : 'xray'));
+    document.querySelectorAll('#modeSeg .sb').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+    document.getElementById('expSlider').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      state.expGoal = v / 100;
+      document.getElementById('expLbl').textContent = `${v}%`;
+      if (v > 25 && !state.xray) applyXray(true);
+    });
+
+    const FINISHES = {
+      sig:     { lbl: 'Mk.2 Signature', lower: 0xdca859, mid: 0x1a1c20, top: 0x1a1c20, rough: 0.20 },
+      raw:     { lbl: 'Machined Raw Brass', lower: 0xe6b865, mid: 0xcf9b4a, top: 0xd9a756, rough: 0.16 },
+      stealth: { lbl: 'Pro Stealth DLC', lower: 0x262930, mid: 0x15171b, top: 0x15171b, rough: 0.24 },
+    };
+    document.querySelectorAll('#finSeg .sb').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#finSeg .sb').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      const f = FINISHES[b.dataset.f];
+      lowerShellMat.color.setHex(f.lower); lowerShellMat.roughness = f.rough;
+      midShellMat.color.setHex(f.mid); upperShellMat.color.setHex(f.top);
+      document.getElementById('finLbl').textContent = f.lbl;
+    }));
+
+    document.getElementById('brewBtn').addEventListener('click', () => {
+      state.brewing = !state.brewing;
+      if (state.brewing) { state.brewT = 0; if (!state.xray) applyXray(true); }
+      const btn = document.getElementById('brewBtn');
+      btn.classList.toggle('active', state.brewing);
+      btn.textContent = state.brewing ? '■ Reset Thermal Cycle' : '▶ Simulate 9-Bar Stovetop Brew';
+    });
+
+    const CAMS = {
+      hero:    { pos: new THREE.Vector3(3.2, 3.05, isMob ? 11.4 : 8.8), tgt: new THREE.Vector3(0, 1.85, 0) },
+      cutaway: { pos: new THREE.Vector3(0.4, 2.05, 5.4), tgt: new THREE.Vector3(0, 1.65, 0) },
+      group:   { pos: new THREE.Vector3(2.8, 3.65, 3.8), tgt: new THREE.Vector3(0, 2.85, 0) },
+      top:     { pos: new THREE.Vector3(0.6, 5.85, 3.2), tgt: new THREE.Vector3(0, 3.15, 0) },
+    };
+    document.querySelectorAll('.cam').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.cam').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      const c = CAMS[b.dataset.cam]; state.camGoal = c.pos.clone(); state.tgtGoal = c.tgt.clone();
+      if (b.dataset.cam === 'cutaway' && !state.xray) setMode('xray');
+    }));
+    controls.addEventListener('start', () => { state.camGoal = null; });
+
+    document.getElementById('themeBtn').addEventListener('click', e => {
+      state.day = !state.day; document.body.classList.toggle('day', state.day);
+      scene.background.set(state.day ? '#F0ECE4' : '#0E0C0A'); scene.fog.color.set(state.day ? '#F0ECE4' : '#0E0C0A');
+      scene.environment = state.day ? lightEnv : darkEnv;
+      counterMat.color.setHex(state.day ? 0xdbd5ca : 0x171411); counterMat.opacity = state.day ? 0.52 : 0.62;
+      e.target.textContent = state.day ? '☾ Evening Bar' : '☀ Kitchen Daylight';
+    });
+
+    // Optional URL query params (?mode=xray|exploded&brew=1)
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('mode')) setMode(qs.get('mode'));
+    if (qs.get('brew') === '1') document.getElementById('brewBtn').click();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    const clk = new THREE.Clock();
+    (function loop() {
+      requestAnimationFrame(loop);
+      const dt = Math.min(clk.getDelta(), 0.05);
+      const t = clk.elapsedTime;
+
+      // Exploded assembly smooth separation
+      state.expCur = THREE.MathUtils.lerp(state.expCur, state.expGoal, Math.min(1, dt * 5.5));
+      midGroup.position.y = state.expCur * 1.15;
+      topGroup.position.y = state.expCur * 2.35;
+      sealGasket.position.y = 1.36 + state.expCur * 0.42;
+
+      // Brew thermodynamic cycle (0 -> 14s loop: Heat -> 9-Bar Valve Open -> 93°C Extraction -> Crema Full)
+      if (state.brewing) {
+        state.brewT = (state.brewT + dt) % 13.5;
+        const p = state.brewT;
+        const heatFrac = Math.min(1, p / 4.2);
+        const bar = p < 4.2 ? heatFrac * 9.0 : (p < 10.5 ? 9.0 + Math.sin(t * 9) * 0.08 : Math.max(0, 9.0 * (1 - (p - 10.5) / 3.0)));
+        const lowerC = Math.round(22 + Math.min(1, p / 4.2) * 157);
+        const brewC = p < 4.0 ? Math.round(22 + (p / 4.0) * 68) : 93;
+        const extracting = p >= 4.2 && p < 10.2;
+        const cremaFrac = p < 4.4 ? 0 : Math.min(1, (p - 4.4) / 5.4);
+
+        document.getElementById('tPress').textContent = `${bar.toFixed(1)} BAR`;
+        document.getElementById('tTemp').textContent = `${lowerC}° / ${brewC}°C`;
+        document.getElementById('tStage').textContent = p < 4.2 ? 'HEATING' : (extracting ? '9-BAR BREW' : 'SHOT READY');
+
+        heatRingMat.opacity = Math.min(0.95, heatFrac * 0.95);
+        burnerGlow.intensity = heatFrac * 8.0;
+        lowerWaterMat.emissiveIntensity = 0.35 + heatFrac * 1.1;
+        streamMat.opacity = extracting ? 0.94 : 0.0;
+        cremaPool.scale.set(Math.max(0.001, cremaFrac), 1, Math.max(0.001, cremaFrac));
+        cremaPool.position.y = 2.91 + cremaFrac * 0.30;
+
+        // Emit soft rising steam above chimney during extraction
+        for (let i = 0; i < stCount; i++) {
+          if (stLife[i] <= 0 && (extracting || p > 9.5) && Math.random() < 0.16) {
+            stPos[i*3] = (Math.random() - 0.5) * 0.32;
+            stPos[i*3+1] = 3.65 + topGroup.position.y;
+            stPos[i*3+2] = (Math.random() - 0.5) * 0.32;
+            stLife[i] = 1.2 + Math.random() * 1.1;
+          } else if (stLife[i] > 0) {
+            stLife[i] -= dt;
+            stPos[i*3] += Math.sin(t * 2 + i) * 0.08 * dt;
+            stPos[i*3+1] += 0.65 * dt;
+            if (stLife[i] <= 0) stPos[i*3+1] = -99;
+          }
+        }
+        stGeo.attributes.position.needsUpdate = true;
+      } else {
+        heatRingMat.opacity = THREE.MathUtils.lerp(heatRingMat.opacity, 0, dt * 4);
+        burnerGlow.intensity = THREE.MathUtils.lerp(burnerGlow.intensity, 0, dt * 4);
+        streamMat.opacity = THREE.MathUtils.lerp(streamMat.opacity, 0, dt * 6);
+        cremaPool.scale.lerp(new THREE.Vector3(0.001, 1, 0.001), dt * 4);
+        document.getElementById('tPress').textContent = '0.0 BAR';
+        document.getElementById('tTemp').textContent = '22° / 22°C';
+        document.getElementById('tStage').textContent = 'STANDBY';
+      }
+
+      root.rotation.y = Math.sin(t * 0.24) * 0.28;
+      if (state.camGoal) {
+        camera.position.lerp(state.camGoal, Math.min(1, dt * 5));
+        controls.target.lerp(state.tgtGoal, Math.min(1, dt * 5));
+        if (camera.position.distanceTo(state.camGoal) < 0.05) state.camGoal = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>

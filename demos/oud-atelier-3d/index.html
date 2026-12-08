@@ -455,7 +455,7 @@
       pctx.fillStyle = accentHex; pctx.textAlign = 'center';
       pctx.font = '600 18px "JetBrains Mono", monospace';
       pctx.fillText('HAUTE PARFUMERIE · 100 ML', 256, 84);
-      pctx.fillStyle = darkBg === '#120F0C' ? '#FAF4E8' : '#1A1613';
+      pctx.fillStyle = darkBg !== '#F7F3EC' ? '#FAF4E8' : '#1A1613';
       pctx.font = '600 46px Georgia, serif';
       pctx.fillText((mainText || 'EXTRAIT 971').toUpperCase(), 256, 168);
       pctx.fillStyle = accentHex;
@@ -633,9 +633,68 @@
     }));
     controls.addEventListener('start', () => { state.camLerp = false; });
 
-    // Query params (?edition=dubai|seoul|riyadh&open=1)
+    // Query params (?edition=dubai|seoul|riyadh&client=tauer|areabeige|birkholz&open=1)
     const qs = new URLSearchParams(window.location.search);
     if (qs.get('edition') && EDITIONS[qs.get('edition')]) applyEdition(qs.get('edition'));
+
+    const clientParam = qs.get('client');
+    if (clientParam === 'tauer') {
+      // Iconic 5-sided PENTAGONAL deep cobalt-blue flacon crafted for Andy Tauer (Zurich)!
+      outerCrystal.geometry.dispose();
+      outerCrystal.geometry = new THREE.LatheGeometry(bottlePts, 5);
+      outerCrystal.rotation.y = Math.PI / 5;
+      basePunt.geometry.dispose();
+      basePunt.geometry = new THREE.CylinderGeometry(0.86, 0.89, 0.22, 5);
+      basePunt.rotation.y = Math.PI / 5;
+      liquidMesh.geometry.dispose();
+      liquidMesh.geometry = new THREE.CylinderGeometry(0.68, 0.69, 1.42, 5, 8);
+      liquidMesh.rotation.y = Math.PI / 5;
+      plaqueFrame.position.z = 0.752;
+      plaqueFace.position.z = 0.778;
+      plaqueFrame.scale.set(0.86, 0.88, 1);
+      plaqueFace.scale.set(0.86, 0.88, 1);
+      glassMat.color.setHex(0x1644a8);
+      glassMat.attenuationColor.set('#1446C8');
+      glassMat.attenuationDistance = 1.65;
+      liquidUniforms.uColBot.value.set('#0B1E54');
+      liquidUniforms.uColTop.value.set('#3E7BFF');
+      elixirBackLight.color.set('#4D8BFF');
+      applyFinish('obsidian');
+      setTheme(false);
+      document.getElementById('brand-mark').textContent = 'TAUER · ZURICH';
+      document.getElementById('brand-sub').textContent = 'Pentagonal Cobalt Flacon · Live 3D Preview';
+      document.getElementById('hero-kicker').textContent = 'SWISS ARTISANAL PARFUMERIE · 5-FACET GLASS';
+      document.getElementById('hero-title').innerHTML = "<em>02 L'Air du</em><br>Désert Marocain";
+      document.getElementById('hero-lead').textContent = 'Bespoke interactive 3D pentagonal cobalt glass flacon preview crafted for Andy Tauer in Zurich — orbit the five sculpted faces, lift the magnetic cap, and inspect optical cobalt refraction at 60fps.';
+      document.getElementById('n-top').textContent = 'Coriander · Cumin · Petitgrain';
+      document.getElementById('n-heart').textContent = 'Rockrose · Moroccan Jasmine';
+      document.getElementById('n-base').textContent = 'Cedarwood · Vetiver · Ambergris';
+      document.getElementById('engrave-in').value = "02 L'AIR DU DÉSERT";
+      renderPlaque('TAUER · NO. 02', 'ZURICH · SWITZERLAND', '#A8C5FF', '#0A1328');
+    } else if (clientParam === 'areabeige') {
+      applyEdition('dubai');
+      setTheme(true);
+      applyFinish('brass');
+      document.getElementById('brand-mark').textContent = 'AREA BEIGE';
+      document.getElementById('brand-sub').textContent = 'Dubai · Sculptural 3D Flacon Preview';
+      document.getElementById('hero-kicker').textContent = 'DUBAI · CONTEMPORARY NICHE PARFUMERIE';
+      document.getElementById('hero-title').innerHTML = '<em>Warm Sand</em><br>&amp; Burnished Oud';
+      document.getElementById('hero-lead').textContent = 'Interactive 3D fragrance showroom built specifically for Area Beige — explore optical glass refraction, live plaque personalization, magnetic cap lift, and daylight travertine reflections.';
+      document.getElementById('engrave-in').value = 'AREA BEIGE';
+      renderPlaque('AREA BEIGE', 'DUBAI · EXTRAIT', '#9C6F2E', '#F7F3EC');
+    } else if (clientParam === 'birkholz') {
+      applyEdition('dubai');
+      applyFinish('brass');
+      setTheme(false);
+      document.getElementById('brand-mark').textContent = 'BIRKHOLZ';
+      document.getElementById('brand-sub').textContent = 'Berlin · Perfume Manufacture 3D Preview';
+      document.getElementById('hero-kicker').textContent = 'BERLIN · SOMMELIER COLLECTION 3D';
+      document.getElementById('hero-title').innerHTML = '<em>Bespoke</em><br>Berlin Flacon';
+      document.getElementById('hero-lead').textContent = 'Interactive 3D fragrance customizer crafted for Birkholz Perfume Manufacture — test custom cap metallurgy, live bottle engraving, magnetic cap lift, and atomizer spray directly in Shopify.';
+      document.getElementById('engrave-in').value = 'BIRKHOLZ BERLIN';
+      renderPlaque('BIRKHOLZ', 'BERLIN · SOMMELIER', '#DFB56C', '#120F0C');
+    }
+
     if (qs.get('open') === '1') { state.explodeGoal = 0.72; document.getElementById('exp-slider').value = '72'; document.getElementById('exp-lbl').textContent = '72%'; }
 
     window.addEventListener('resize', () => {
