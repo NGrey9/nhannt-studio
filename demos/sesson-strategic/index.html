@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sesson Strategic Solutions LLC — Mission-Focused. Results-Driven.</title>
+  <meta name="description" content="Veteran-owned federal and enterprise consulting firm delivering Military Training, Section 508 Compliance, Leadership Development, Workforce Development, and Professional Seminars.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-deep: #071528;
+      --fed: #004E92;
+      --gold: #C89B3C;
+      --gold-light: #DFB55B;
+      --gray: #F3F5F7;
+      --white: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --line: #DDE3EA;
+    }
+    body.hc {
+      --gray: #FFFFFF; --line: #0B1F3A; --muted: #111827; --fed: #003366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--white); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--gold); color: var(--navy); padding: 10px 16px; font-weight: 700; z-index: 999; }
+    .skip-link:focus { left: 16px; top: 12px; }
+
+    /* Top Federal Utility Bar */
+    .util-bar { background: var(--navy-deep); color: rgba(255,255,255,0.84); font-size: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .util-in { max-width: 1240px; margin: 0 auto; padding: 9px 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .util-left { display: flex; align-items: center; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; }
+    .util-dot { color: var(--gold); font-weight: 600; }
+    .hc-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(200,155,60,0.55); color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+    .hc-btn:hover, body.hc .hc-btn { background: var(--gold); color: var(--navy); font-weight: 700; }
+
+    /* Main Header */
+    .hdr { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+    .hdr-in { max-width: 1240px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+    .b-txt { display: flex; flex-direction: column; }
+    .b-name { font-family: 'IBM Plex Serif', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--navy); letter-spacing: 0.01em; line-height: 1.1; }
+    .b-sub { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fed); margin-top: 2px; }
+
+    nav { display: flex; align-items: center; gap: 8px; }
+    .nav-btn { background: transparent; border: none; padding: 9px 15px; font-size: 14px; font-weight: 600; color: #334155; cursor: pointer; border-radius: 6px; transition: .18s; position: relative; }
+    .nav-btn:hover { color: var(--navy); background: var(--gray); }
+    .nav-btn.on { color: var(--navy); }
+    .nav-btn.on::after { content: ''; position: absolute; left: 15px; right: 15px; bottom: 2px; height: 2.5px; background: var(--gold); }
+
+    .cta-nav { background: var(--navy); color: var(--white); border: none; padding: 11px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: .18s; }
+    .cta-nav:hover { background: var(--fed); }
+
+    .page { display: none; }
+    .page.on { display: block; }
+
+    /* HERO — Booz Allen / Lockheed Executive Split Architecture */
+    .hero { position: relative; background: linear-gradient(135deg, #071528 0%, #0B1F3A 55%, #0E2B52 100%); color: var(--white); overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: radial-gradient(circle at 82% 24%, rgba(0,78,146,0.42) 0%, transparent 52%), radial-gradient(circle at 18% 85%, rgba(200,155,60,0.12) 0%, transparent 45%), linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px); background-size: auto, auto, 56px 56px, 56px 56px; }
+    .hero-in { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 72px 32px 76px; display: grid; grid-template-columns: 1.25fr 0.92fr; gap: 48px; align-items: center; }
+    .hero-copy { max-width: 650px; }
+    .hero-panel { background: rgba(7,21,40,0.78); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-top: 4px solid var(--gold); border-radius: 10px; overflow: hidden; box-shadow: 0 26px 60px rgba(0,0,0,0.34); }
+    .hp-img { width: 100%; height: 224px; object-fit: cover; object-position: center 22%; display: block; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .hp-body { padding: 22px 24px 24px; }
+    .hp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .hp-stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); border-radius: 6px; padding: 11px 13px; }
+    .hp-k { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); display: block; margin-bottom: 3px; }
+    .hp-v { font-size: 13px; font-weight: 600; color: #FFFFFF; line-height: 1.3; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; }
+    .kicker::before { content: ''; width: 26px; height: 2px; background: var(--gold); }
+    .hero h1 { font-family: 'IBM Plex Serif', Georgia, serif; font-size: clamp(36px, 4.2vw, 52px); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 20px; }
+    .hero p { font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.86); margin-bottom: 32px; max-width: 590px; }
+    .hero-acts { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-gold { background: var(--gold); color: var(--navy); border: 1px solid var(--gold); padding: 14px 26px; border-radius: 6px; font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: .18s; }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.38); padding: 14px 24px; border-radius: 6px; font-size: 14.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: .18s; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.16); border-color: var(--white); }
+
+    /* Sector Strip */
+    .sectors { background: var(--gray); border-bottom: 1px solid var(--line); }
+    .sectors-in { max-width: 1240px; margin: 0 auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .sec-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fed); }
+    .sec-list { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; font-weight: 600; color: var(--navy); }
+    .sec-list span { display: inline-flex; align-items: center; gap: 7px; }
+    .sec-list span::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 1px; }
+
+    /* Sections */
+    .section { max-width: 1240px; margin: 0 auto; padding: 76px 32px; }
+    .section.tinted { max-width: none; background: var(--gray); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section.tinted > .inner { max-width: 1240px; margin: 0 auto; padding: 76px 32px; }
+    .sh-k { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fed); margin-bottom: 10px; }
+    .sh-t { font-family: 'IBM Plex Serif', Georgia, serif; font-size: 34px; font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
+    .sh-s { font-size: 16px; color: var(--muted); max-width: 680px; margin-bottom: 42px; }
+
+    /* 3-Column Practice Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--fed); border-radius: 8px; padding: 30px 28px; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow .2s; }
+    .card:hover { box-shadow: 0 14px 34px rgba(11,31,58,0.08); }
+    .card.gold-top { border-top-color: var(--gold); }
+    .card.navy-top { border-top-color: var(--navy); }
+    .c-num { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--fed); letter-spacing: 0.1em; margin-bottom: 12px; }
+    .card h3 { font-family: 'IBM Plex Serif', Georgia, serif; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+    .card p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+    .clist { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 22px; }
+    .clist li { font-size: 13.5px; color: var(--ink); padding-left: 16px; position: relative; font-weight: 500; }
+    .clist li::before { content: '▪'; position: absolute; left: 0; color: var(--gold); font-size: 13px; }
+    .clink { font-size: 13.5px; font-weight: 700; color: var(--fed); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; background: none; border: none; padding: 0; }
+    .clink:hover { color: var(--navy); }
+
+    /* Federal Capability Statement Band */
+    .cap-band { background: var(--navy); color: var(--white); border-radius: 10px; padding: 48px 50px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+    .cap-band h2 { font-family: 'IBM Plex Serif', Georgia, serif; font-size: 30px; line-height: 1.2; margin: 10px 0 14px; }
+    .cap-band p { color: rgba(255,255,255,0.82); font-size: 15px; margin-bottom: 24px; }
+    .cap-meta { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 24px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .cm-l { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); display: block; margin-bottom: 4px; }
+    .cm-v { font-size: 14px; font-weight: 600; color: var(--white); }
+
+    /* About & Subpage Banner */
+    .sub-banner { background: var(--navy); color: var(--white); padding: 62px 32px; border-bottom: 4px solid var(--gold); }
+    .sub-in { max-width: 1240px; margin: 0 auto; }
+    .sub-banner h1 { font-family: 'IBM Plex Serif', Georgia, serif; font-size: 40px; font-weight: 700; margin: 10px 0 12px; }
+    .sub-banner p { font-size: 16.5px; color: rgba(255,255,255,0.84); max-width: 680px; }
+
+    .about-split { display: grid; grid-template-columns: 1.08fr 1fr; gap: 52px; align-items: center; }
+    .about-photo { width: 100%; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 20px 44px rgba(11,31,58,0.12); display: block; }
+    .values-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 32px; }
+    .vbox { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 8px; padding: 20px 18px; }
+    .vbox h4 { font-family: 'IBM Plex Serif', Georgia, serif; font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .vbox p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Services Detailed Rows */
+    .svc-block { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 36px 40px; margin-bottom: 24px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
+    .svc-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .spill { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--fed); padding: 14px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; color: var(--navy); }
+
+    /* Contact Split */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: start; }
+    .cinfo-card { background: var(--navy); color: var(--white); border-radius: 10px; padding: 36px; display: flex; flex-direction: column; gap: 22px; }
+    .cinfo-row { border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 16px; }
+    .cinfo-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .form-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 36px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .frow .fg { margin-bottom: 0; }
+    label { font-size: 13px; font-weight: 600; color: var(--navy); }
+    input, select, textarea { width: 100%; border: 1.5px solid #CBD5E1; border-radius: 6px; padding: 12px 14px; font-family: inherit; font-size: 14.5px; color: var(--ink); background: var(--white); }
+    input:focus, select:focus, textarea:focus { border-color: var(--fed); outline: none; box-shadow: 0 0 0 3px rgba(0,78,146,0.16); }
+    .form-ok { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 6px; background: #ECFDF5; border: 1px solid #10B981; color: #065F46; font-size: 14px; font-weight: 600; }
+
+    /* Footer */
+    footer { background: var(--navy-deep); color: rgba(255,255,255,0.78); padding: 48px 32px 32px; border-top: 4px solid var(--gold); }
+    .ft-in { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .ft-bot { max-width: 1240px; margin: 20px auto 0; display: flex; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.58); flex-wrap: wrap; gap: 12px; }
+
+    /* Capability Statement Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(7,21,40,0.74); backdrop-filter: blur(4px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-bg.open { display: flex; }
+    .cap-sheet { background: var(--white); width: min(820px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 8px; box-shadow: 0 28px 70px rgba(0,0,0,0.45); overflow-x: hidden; }
+    .cap-top { background: var(--navy); color: var(--white); padding: 28px 34px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--gold); }
+    .cap-body { padding: 28px 34px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; }
+    .cap-body h4 { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fed); border-bottom: 2px solid var(--gold); padding-bottom: 6px; margin-bottom: 10px; }
+
+    @media (max-width: 900px) {
+      .util-in, .hdr-in { padding: 12px 18px; }
+      .util-left { font-size: 9.5px; gap: 8px; }
+      .b-name { font-size: 15px; }
+      nav { display: none; }
+      .hero-in { padding: 44px 20px 48px; grid-template-columns: 1fr; gap: 28px; }
+      .section, .section.tinted > .inner { padding: 48px 20px; }
+      .grid-3, .cap-band, .about-split, .values-5, .svc-block, .svc-pills, .contact-grid, .frow, .cap-body { grid-template-columns: 1fr; }
+      .cap-band { padding: 30px 24px; }
+      .cap-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="util-bar" role="region" aria-label="Federal Credentials & Accessibility">
+    <div class="util-in">
+      <div class="util-left">
+        <span class="util-dot">VETERAN-OWNED SMALL BUSINESS</span>
+        <span>·</span>
+        <span>SECTION 508 / WCAG 2.1 AA+ COMPLIANT</span>
+      </div>
+      <button id="hcToggle" class="hc-btn" type="button" aria-pressed="false">508 High-Contrast</button>
+    </div>
+  </div>
+
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="brand" data-go="home" tabindex="0" role="button" aria-label="Sesson Strategic Solutions Home">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="6" fill="#0B1F3A"/>
+          <rect x="3" y="3" width="42" height="42" rx="4" stroke="#C89B3C" stroke-width="1.5" stroke-opacity="0.7"/>
+          <path d="M13 17L24 11L35 17V21.5L24 15.5L13 21.5V17Z" fill="#C89B3C"/>
+          <path d="M13 24.5L24 18.5L35 24.5V29L24 23L13 29V24.5Z" fill="#FFFFFF"/>
+          <path d="M13 32L24 26L35 32V36.5L24 30.5L13 36.5V32Z" fill="#004E92"/>
+        </svg>
+        <div class="b-txt">
+          <span class="b-name">Sesson Strategic Solutions</span>
+          <span class="b-sub">Mission-Focused · Results-Driven</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Navigation">
+        <button class="nav-btn on" data-go="home" type="button">Home</button>
+        <button class="nav-btn" data-go="about" type="button">About Us</button>
+        <button class="nav-btn" data-go="services" type="button">Services</button>
+        <button class="nav-btn" data-go="contact" type="button">Contact</button>
+      </nav>
+
+      <button class="cta-nav" data-go="contact" type="button">Request Consultation</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <div class="page on" id="page-home">
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-in">
+          <div class="hero-copy">
+            <div class="kicker">Mission-Focused. Results-Driven.</div>
+            <h1>Mission-Ready Training and Compliance Solutions</h1>
+            <p>Sesson Strategic Solutions LLC is a veteran-owned consulting firm delivering disciplined military training, Section 508 accessibility compliance, leadership development, and executive seminars for federal agencies, DoD organizations, prime contractors, and enterprise teams.</p>
+            <div class="hero-acts">
+              <button class="btn-gold" data-go="contact" type="button">Request Consultation →</button>
+              <button class="btn-ghost" data-cap="open" type="button">Download Capability Statement</button>
+            </div>
+          </div>
+          <aside class="hero-panel" aria-label="Executive Readiness Snapshot">
+            <img class="hp-img" src="./seminar-exec.jpg" alt="Sesson Strategic Solutions executive advisory briefing">
+            <div class="hp-body">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#DFB55B;text-transform:uppercase;">Federal &amp; Enterprise Advisory</div>
+              <div style="font-family:'IBM Plex Serif',serif;font-size:19px;font-weight:600;color:#FFFFFF;margin-top:4px;">Contracting Officer Readiness Brief</div>
+              <div class="hp-grid">
+                <div class="hp-stat"><span class="hp-k">Ownership</span><span class="hp-v">Veteran-Owned Business</span></div>
+                <div class="hp-stat"><span class="hp-k">Compliance</span><span class="hp-v">Section 508 / WCAG 2.1</span></div>
+                <div class="hp-stat"><span class="hp-k">Core Focus</span><span class="hp-v">DoD &amp; Federal Readiness</span></div>
+                <div class="hp-stat"><span class="hp-k">Teaming</span><span class="hp-v">Prime &amp; Subcontractor</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="sectors" aria-label="Sectors Served">
+        <div class="sectors-in">
+          <span class="sec-lbl">Trusted Across Sectors</span>
+          <div class="sec-list">
+            <span>Federal Agencies</span>
+            <span>Department of Defense</span>
+            <span>Military Units</span>
+            <span>Prime Contractors</span>
+            <span>State &amp; Local Government</span>
+            <span>Education &amp; Commercial</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sh-k">Core Practice Areas</div>
+        <h2 class="sh-t">Strategic Capabilities Built for Operational Readiness</h2>
+        <p class="sh-s">Structured methodologies designed for contracting officers, unit commanders, and executive decision-makers who demand measurable outcomes without administrative friction.</p>
+
+        <div class="grid-3">
+          <article class="card navy-top">
+            <div>
+              <div class="c-num">PRACTICE 01 · READINESS</div>
+              <h3>Military Training &amp; Workforce</h3>
+              <p>Doctrine-aligned training programs engineered to sharpen command readiness, mission planning, and cross-functional staff execution.</p>
+              <ul class="clist">
+                <li>Leadership &amp; Staff Training</li>
+                <li>Mission Planning &amp; Exercise Development</li>
+                <li>Operational &amp; Workforce Readiness</li>
+              </ul>
+            </div>
+            <button class="clink" data-go="services" type="button">Explore Military Training →</button>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="c-num">PRACTICE 02 · ACCESSIBILITY</div>
+              <h3>Section 508 Compliance</h3>
+              <p>End-to-end federal digital accessibility auditing, document remediation, and agency compliance training built to Revised Section 508 &amp; WCAG 2.1 AA standards.</p>
+              <ul class="clist">
+                <li>PDF, Office &amp; Digital Document Remediation</li>
+                <li>Website &amp; Web App Accessibility Reviews</li>
+                <li>Agency Compliance Training &amp; Consulting</li>
+              </ul>
+            </div>
+            <button class="clink" data-go="services" type="button">Explore 508 Compliance →</button>
+          </article>
+
+          <article class="card gold-top">
+            <div>
+              <div class="c-num">PRACTICE 03 · LEADERSHIP</div>
+              <h3>Professional Seminars</h3>
+              <p>High-impact executive workshops translating proven leadership discipline into stronger communication, team alignment, and organizational effectiveness.</p>
+              <ul class="clist">
+                <li>Executive Leadership Development</li>
+                <li>Strategic Communication &amp; Team Building</li>
+                <li>Organizational Effectiveness Programs</li>
+              </ul>
+            </div>
+            <button class="clink" data-go="services" type="button">Explore Seminars →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="cap-band">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Contracting Officer Resources</div>
+            <h2>Federal &amp; Prime Contractor Capability Statement</h2>
+            <p>Review our core competencies, veteran-owned credentials, NAICS alignment, and Section 508 delivery framework in a single executive-ready summary.</p>
+            <button class="btn-gold" data-cap="open" type="button">View &amp; Download Capability Statement ↓</button>
+          </div>
+          <div class="cap-meta">
+            <div><span class="cm-l">Business Status</span><span class="cm-v">Veteran-Owned LLC</span></div>
+            <div><span class="cm-l">Compliance Standard</span><span class="cm-v">Revised Section 508 / WCAG 2.1</span></div>
+            <div><span class="cm-l">Engagement Model</span><span class="cm-v">Prime · Subcontractor · Direct</span></div>
+            <div><span class="cm-l">Delivery Scope</span><span class="cm-v">On-Site · Nationwide · Remote</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: ABOUT US ==================== -->
+    <div class="page" id="page-about">
+      <section class="sub-banner">
+        <div class="sub-in">
+          <div class="kicker">About Sesson Strategic Solutions LLC</div>
+          <h1>Veteran-Owned Discipline. Enterprise Execution.</h1>
+          <p>Founded on decades of operational leadership, we bridge strategic vision and measurable day-to-day execution for government and commercial organizations.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="about-split">
+          <div>
+            <div class="sh-k">Our Mission &amp; Heritage</div>
+            <h2 class="sh-t">Built on Accountability, Precision, and Measurable Impact</h2>
+            <p style="font-size:15.5px;color:var(--muted);margin-bottom:16px;">Sesson Strategic Solutions LLC was established to give federal agencies, Department of Defense units, prime contractors, and private-sector organizations a dependable advisory partner grounded in real operational experience.</p>
+            <p style="font-size:15.5px;color:var(--muted);margin-bottom:24px;">Whether developing complex mission-readiness exercises, bringing high-stakes government digital properties into full Section 508 compliance, or leading executive leadership seminars, our standard never wavers: clear planning, rigorous execution, and verifiable results.</p>
+            <button class="btn-gold" data-cap="open" type="button">Download Capability Statement →</button>
+          </div>
+          <div>
+            <img class="about-photo" src="./seminar-exec.jpg" alt="Senior advisor leading an executive leadership workshop in a sunlit conference room">
+          </div>
+        </div>
+
+        <div style="margin-top:64px;">
+          <div class="sh-k">Guiding Principles</div>
+          <h2 class="sh-t">Five Pillars That Define Every Engagement</h2>
+          <div class="values-5">
+            <div class="vbox"><h4>Trust</h4><p>Transparent communication, ethical governance, and steadfast reliability with every contracting officer.</p></div>
+            <div class="vbox"><h4>Leadership</h4><p>Decisive veteran-led facilitation that develops confident, accountable leaders at every tier.</p></div>
+            <div class="vbox"><h4>Readiness</h4><p>Practical preparation engineered to withstand operational pressure and evolving mission demands.</p></div>
+            <div class="vbox"><h4>Professionalism</h4><p>Executive-grade deliverables, rigorous QA, and full alignment with federal contracting standards.</p></div>
+            <div class="vbox"><h4>Results</h4><p>Clear metrics, documented compliance, and sustainable workforce performance improvements.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3: SERVICES ==================== -->
+    <div class="page" id="page-services">
+      <section class="sub-banner">
+        <div class="sub-in">
+          <div class="kicker">Consulting &amp; Training Capabilities</div>
+          <h1>Comprehensive Solutions Across Three Core Practices</h1>
+          <p>Tailored engagements engineered for Federal Agencies, DoD Commands, Prime Contractors, Educational Institutions, and Commercial Enterprises.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <article class="svc-block">
+          <div>
+            <div class="sh-k">01 · Operational &amp; Force Readiness</div>
+            <h2 class="sh-t" style="font-size:28px;">Military Training</h2>
+            <p style="color:var(--muted);font-size:15px;">Structured training design and operational advisory built to strengthen mission planning, staff synchronization, and unit readiness across complex environments.</p>
+          </div>
+          <div class="svc-pills">
+            <div class="spill">Leadership Development</div>
+            <div class="spill">Mission Planning</div>
+            <div class="spill">Readiness Training</div>
+            <div class="spill">Staff Training</div>
+            <div class="spill">Exercise Development</div>
+            <div class="spill">Workforce Development</div>
+          </div>
+        </article>
+
+        <article class="svc-block">
+          <div>
+            <div class="sh-k">02 · Federal Digital Accessibility</div>
+            <h2 class="sh-t" style="font-size:28px;">Section 508 Compliance</h2>
+            <p style="color:var(--muted);font-size:15px;">Defensible compliance services protecting agency mandates and ensuring universal access across public-facing portals, internal applications, and official PDF/Office documents.</p>
+          </div>
+          <div class="svc-pills">
+            <div class="spill">Document Remediation</div>
+            <div class="spill">Compliance Training</div>
+            <div class="spill">Website Accessibility Reviews</div>
+            <div class="spill">Accessibility Consulting</div>
+          </div>
+        </article>
+
+        <article class="svc-block">
+          <div>
+            <div class="sh-k">03 · Executive &amp; Organizational Growth</div>
+            <h2 class="sh-t" style="font-size:28px;">Professional Seminars</h2>
+            <p style="color:var(--muted);font-size:15px;">Actionable, facilitator-led workshops tailored to senior leaders, project teams, and growing public or commercial workforces.</p>
+          </div>
+          <div class="svc-pills">
+            <div class="spill">Leadership Development</div>
+            <div class="spill">Team Building</div>
+            <div class="spill">Strategic Communication</div>
+            <div class="spill">Workforce Readiness</div>
+            <div class="spill">Organizational Effectiveness</div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
+    <div class="page" id="page-contact">
+      <section class="sub-banner">
+        <div class="sub-in">
+          <div class="kicker">Start a Strategic Conversation</div>
+          <h1>Request a Consultation or Teaming Discussion</h1>
+          <p>Connect directly with Sesson Strategic Solutions LLC regarding federal contracting, prime/subcontractor teaming, Section 508 assessments, or executive training programs.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact-grid">
+          <div class="cinfo-card">
+            <div>
+              <div class="kicker" style="margin-bottom:6px;">Direct Advisory Desk</div>
+              <h2 style="font-family:'IBM Plex Serif',serif;font-size:26px;">Sesson Strategic Solutions LLC</h2>
+            </div>
+            <div class="cinfo-row">
+              <span class="cm-l">Telephone</span>
+              <div class="cm-v">(XXX) XXX-XXXX · Mon–Fri, 08:00–17:00 EST</div>
+            </div>
+            <div class="cinfo-row">
+              <span class="cm-l">Business Email</span>
+              <div class="cm-v">info@sessonstrategic.com</div>
+            </div>
+            <div class="cinfo-row">
+              <span class="cm-l">Service Coverage</span>
+              <div class="cm-v">Federal · DoD · State/Local · Nationwide &amp; Remote</div>
+            </div>
+            <div>
+              <button class="btn-gold" style="width:100%;justify-content:center;" data-cap="open" type="button">Download Capability Statement ↓</button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2 style="font-family:'IBM Plex Serif',serif;font-size:26px;color:var(--navy);margin-bottom:6px;">Request Consultation</h2>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">All inquiries route directly to our leadership desk with guaranteed next-business-day response.</p>
+            <form id="consultForm">
+              <div class="frow">
+                <div class="fg"><label for="fn">Full Name *</label><input id="fn" type="text" required placeholder="e.g., Col. Jordan Vance / Contracting Officer"></div>
+                <div class="fg"><label for="org">Agency / Organization *</label><input id="org" type="text" required placeholder="Agency, Command, or Company"></div>
+              </div>
+              <div class="frow">
+                <div class="fg"><label for="em">Work Email *</label><input id="em" type="email" required placeholder="name@agency.gov"></div>
+                <div class="fg"><label for="ph">Telephone</label><input id="ph" type="tel" placeholder="(555) 234-5678"></div>
+              </div>
+              <div class="fg">
+                <label for="sv">Primary Service Area *</label>
+                <select id="sv" required>
+                  <option value="">Select practice area…</option>
+                  <option>Military Training &amp; Exercise Development</option>
+                  <option>Section 508 Compliance &amp; Remediation</option>
+                  <option>Executive Leadership &amp; Professional Seminars</option>
+                  <option>Prime / Subcontractor Federal Teaming</option>
+                </select>
+              </div>
+              <div class="fg"><label for="msg">Mission Requirements &amp; Timeline *</label><textarea id="msg" rows="4" required placeholder="Share scope, target dates, or solicitation reference…"></textarea></div>
+              <button class="btn-gold" type="submit">Request Consultation →</button>
+              <div class="form-ok" id="formOk" role="status">Thank you. Your consultation request has been logged for direct leadership follow-up.</div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="ft-in">
+      <div>
+        <div style="font-family:'IBM Plex Serif',serif;font-size:20px;font-weight:700;color:#FFFFFF;">Sesson Strategic Solutions LLC</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--gold-light);margin-top:4px;">MISSION-FOCUSED. RESULTS-DRIVEN.</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:13.5px;font-weight:500;">
+        <a href="#home" data-go="home">Home</a>
+        <a href="#about" data-go="about">About Us</a>
+        <a href="#services" data-go="services">Services</a>
+        <a href="#contact" data-go="contact">Contact</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 Sesson Strategic Solutions LLC. Veteran-Owned Business. All Rights Reserved.</span>
+      <span>Built to Revised Section 508 &amp; WCAG 2.1 AA+ Standards · Native Wix Transfer Ready</span>
+    </div>
+  </footer>
+
+  <!-- Capability Statement Executive Modal -->
+  <div class="modal-bg" id="capModal" role="dialog" aria-modal="true" aria-labelledby="capTitle">
+    <div class="cap-sheet">
+      <div class="cap-top">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.16em;color:var(--gold-light);">CAPABILITY STATEMENT · VETERAN-OWNED SMALL BUSINESS</div>
+          <h3 id="capTitle" style="font-family:'IBM Plex Serif',serif;font-size:24px;margin-top:4px;">Sesson Strategic Solutions LLC</h3>
+        </div>
+        <button id="capClose" class="btn-ghost" style="padding:8px 14px;font-size:12px;" type="button">Close ✕</button>
+      </div>
+      <div class="cap-body">
+        <div>
+          <h4>Core Competencies</h4>
+          <ul class="clist" style="margin-bottom:18px;">
+            <li>Military Readiness, Mission Planning &amp; Exercise Development</li>
+            <li>Section 508 Document Remediation &amp; Web Accessibility Audits</li>
+            <li>Executive Leadership Development &amp; Workforce Readiness Seminars</li>
+            <li>Organizational Effectiveness &amp; Strategic Communication</li>
+          </ul>
+          <h4>Differentiators</h4>
+          <p style="font-size:13.5px;color:var(--muted);">Veteran-owned discipline paired with direct senior-practitioner execution, defensible Revised Section 508 methodology, and agile teaming readiness for Prime Contractors and Federal Contracting Officers.</p>
+        </div>
+        <div>
+          <h4>Company Snapshot</h4>
+          <p style="font-size:13px;color:var(--ink);line-height:1.85;font-family:'JetBrains Mono',monospace;">
+            <strong>Entity:</strong> Sesson Strategic Solutions LLC<br>
+            <strong>Status:</strong> Veteran-Owned Business<br>
+            <strong>UEI / CAGE:</strong> Ready on Final Handover<br>
+            <strong>Primary NAICS:</strong> 541611 · 611430 · 541519<br>
+            <strong>Email:</strong> info@sessonstrategic.com
+          </p>
+          <button onclick="window.print()" class="btn-gold" style="margin-top:18px;width:100%;justify-content:center;padding:11px;" type="button">Print / Save as PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pages = ['home', 'about', 'services', 'contact'];
+    function showPage(p) {
+      if (!pages.includes(p)) p = 'home';
+      pages.forEach(k => document.getElementById('page-' + k).classList.toggle('on', k === p));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('on', b.dataset.go === p));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+      e.preventDefault(); showPage(el.dataset.go);
+    }));
+    const modal = document.getElementById('capModal');
+    document.querySelectorAll('[data-cap="open"]').forEach(b => b.addEventListener('click', () => modal.classList.add('open')));
+    document.getElementById('capClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('hcToggle').addEventListener('click', e => {
+      const on = document.body.classList.toggle('hc');
+      e.target.setAttribute('aria-pressed', String(on));
+    });
+    document.getElementById('consultForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formOk').style.display = 'block';
+    });
+
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('page')) showPage(qs.get('page'));
+    if (qs.get('cap') === '1') modal.classList.add('open');
+  </script>
+</body>
+</html>
