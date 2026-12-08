@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Wireless Vibration Sensor — 35×68mm 3D CAD Industrial Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg:#EAECEF; --ink:#171B21; --muted:#525B66; --accent:#1B77BC; --card:rgba(255,255,255,0.88); --line:rgba(23,27,33,0.12); }
+    body.dark { --bg:#12151A; --ink:#F2F4F8; --muted:#9AA4B2; --card:rgba(22,26,33,0.84); --line:rgba(255,255,255,0.12); }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+    #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1;cursor:grab;}
+    #c:active{cursor:grabbing;}
+    body.shot .ui{display:none!important;}
+    .top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;pointer-events:none;}
+    .brand{pointer-events:auto;display:flex;align-items:center;gap:12px;}
+    .bm{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;}
+    .bm span{color:var(--accent);}
+    .bs{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;color:var(--muted);padding-left:12px;border-left:1px solid var(--line);}
+    .dock{position:fixed;top:76px;right:26px;width:292px;z-index:10;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.08);}
+    .st{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block;}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(128,138,150,0.10);padding:3px;border-radius:9px;}
+    .seg.s4{grid-template-columns:repeat(4,1fr);}
+    .btn{border:1px solid transparent;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;padding:7px 6px;border-radius:7px;cursor:pointer;transition:.18s;}
+    .btn.on,.btn:hover{background:#FFFFFF;color:var(--ink);border-color:var(--line);box-shadow:0 2px 6px rgba(0,0,0,0.06);}
+    body.dark .btn.on,body.dark .btn:hover{background:rgba(27,119,188,0.22);color:#FFFFFF;border-color:var(--accent);}
+    .spec{font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;}
+    .spec strong{color:var(--ink);}
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <header class="top ui">
+    <div class="brand">
+      <div class="bm"><span>VX</span> · WIRELESS VIBRATION SENSOR</div>
+      <div class="bs">35 × 68 mm · 10 mm 316L Stainless Base · Real 3D CAD (.STL / .OBJ / .GLB)</div>
+    </div>
+  </header>
+  <aside class="dock ui">
+    <div>
+      <span class="st">Crown Architecture (EDIT2 Compliant)</span>
+      <div class="seg" id="optSeg">
+        <button class="btn on" data-opt="A" type="button">A · Flat Center LED</button>
+        <button class="btn" data-opt="B" type="button">B · Angled No-LED</button>
+      </div>
+    </div>
+    <div>
+      <span class="st">Studio Camera Views</span>
+      <div class="seg s4" id="camSeg">
+        <button class="btn on" data-cam="hero" type="button">3/4</button>
+        <button class="btn" data-cam="side" type="button">Side</button>
+        <button class="btn" data-cam="top" type="button">Top</button>
+        <button class="btn" data-cam="rear" type="button">Rear</button>
+      </div>
+    </div>
+    <div>
+      <span class="st">Inspection &amp; Backdrop</span>
+      <div class="seg">
+        <button class="btn" id="wireBtn" type="button">CAD Wireframe</button>
+        <button class="btn" id="bgBtn" type="button">Dark Studio</button>
+      </div>
+    </div>
+    <div class="spec">
+      <strong>Materials &amp; Finishes:</strong><br>
+      • Base (10 mm): 316L Brushed Stainless Steel<br>
+      • Body: Matte Graphite PA6-GF30 Polymer<br>
+      • Accent &amp; Symbol: Moulded Blue (#1B77BC) &amp; Satin Silver (zero stickers)
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { GLTFLoader } from 'three/jsm/loaders/GLTFLoader.js';
+
+    const qs = new URLSearchParams(window.location.search);
+    const shotMode = qs.get('shot'); // hero | side | top | rear | wire | front
+    const initOpt = (qs.get('opt') || 'A').toUpperCase();
+    if (shotMode) document.body.classList.add('shot');
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.AgXToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#EAECEF');
+
+    // KeyShot-Style Industrial Softbox Studio PMREM Environment
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = new THREE.Scene();
+    env.background = new THREE.Color('#D4D8DF');
+    const softboxes = [
+      [[-9, 10, 9],  [14, 10], [3.6, 3.7, 3.9]],  // crisp key left-front softbox
+      [[10, 8, 5],   [12, 12], [2.8, 2.9, 3.1]],  // right bevel highlight strip
+      [[0, 15, -2],  [18, 14], [3.2, 3.2, 3.3]],  // overhead crown softbox
+      [[-10, 4, -8], [14, 9],  [1.9, 2.2, 2.6]],  // cool blue-tinted rim card
+      [[9, 2, -9],   [12, 8],  [2.4, 2.4, 2.5]],  // stainless base rim catchlight
+      [[0, -8, 0],   [24, 24], [0.85, 0.87, 0.90]], // studio floor bounce
+    ];
+    softboxes.forEach(([p, s, col]) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(s[0], s[1]),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(...col), side: THREE.DoubleSide })
+      );
+      m.position.set(...p); m.lookAt(0, 3.4, 0); env.add(m);
+    });
+    scene.environment = pmrem.fromScene(env, 0.025).texture;
+    pmrem.dispose();
+
+    // Soft Shadow-Catcher Cyclorama Floor (exact KeyShot floating industrial look!)
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60),
+      new THREE.ShadowMaterial({ opacity: 0.24 })
+    );
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -0.45; floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Subtle soft contact shadow disc right under the 10mm steel base
+    const sc = document.createElement('canvas'); sc.width = 256; sc.height = 256;
+    const sctx = sc.getContext('2d');
+    const sg = sctx.createRadialGradient(128,128,18,128,128,124);
+    sg.addColorStop(0,'rgba(18,22,28,0.34)'); sg.addColorStop(0.55,'rgba(18,22,28,0.12)'); sg.addColorStop(1,'rgba(18,22,28,0)');
+    sctx.fillStyle = sg; sctx.fillRect(0,0,256,256);
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(6.8, 6.8),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })
+    );
+    contactShadow.rotation.x = -Math.PI / 2; contactShadow.position.y = -0.44;
+    scene.add(contactShadow);
+
+    // Lighting Rig
+    const key = new THREE.DirectionalLight(0xffffff, 2.35);
+    key.position.set(7.5, 13.5, 9.5); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005;
+    key.shadow.camera.left = -6; key.shadow.camera.right = 6; key.shadow.camera.top = 9; key.shadow.camera.bottom = -4;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xdce8fa, 0.95); fill.position.set(-8, 6, 4); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xeef5ff, 1.35); rim.position.set(-3, 9, -9); scene.add(rim);
+    scene.add(new THREE.HemisphereLight(0xf6f8fc, 0xb8c0cc, 0.65));
+
+    // Procedural fine horizontal brushed metal bump for 316L stainless steel base
+    const bCan = document.createElement('canvas'); bCan.width = 512; bCan.height = 128;
+    const bCtx = bCan.getContext('2d');
+    bCtx.fillStyle = '#808080'; bCtx.fillRect(0,0,512,128);
+    for (let y = 0; y < 128; y++) {
+      const v = 108 + Math.floor(Math.random() * 44);
+      bCtx.fillStyle = `rgb(${v},${v},${v})`;
+      bCtx.fillRect(0, y, 512, 1);
+    }
+    const brushedBump = new THREE.CanvasTexture(bCan);
+    brushedBump.wrapS = brushedBump.wrapT = THREE.RepeatWrapping; brushedBump.repeat.set(3, 6);
+
+    // Procedural subtle fine bead-blast texture for PA6-GF30 matte industrial polymer
+    const pCan = document.createElement('canvas'); pCan.width = 256; pCan.height = 256;
+    const pCtx = pCan.getContext('2d');
+    const pImg = pCtx.createImageData(256, 256);
+    for (let i = 0; i < pImg.data.length; i += 4) {
+      const v = 118 + Math.floor(Math.random() * 20);
+      pImg.data[i] = pImg.data[i+1] = pImg.data[i+2] = v; pImg.data[i+3] = 255;
+    }
+    pCtx.putImageData(pImg, 0, 0);
+    const polymerBump = new THREE.CanvasTexture(pCan);
+    polymerBump.wrapS = polymerBump.wrapT = THREE.RepeatWrapping; polymerBump.repeat.set(6, 6);
+
+    const camera = new THREE.PerspectiveCamera(28, window.innerWidth / window.innerHeight, 0.1, 100);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.dampingFactor = 0.06;
+    controls.target.set(0, 3.35, 0);
+
+    const CAMS = {
+      hero:  { pos: new THREE.Vector3(7.6, 7.6, 17.2),   tgt: new THREE.Vector3(0, 3.25, 0) },
+      front: { pos: new THREE.Vector3(0.0, 3.4, 19.5),   tgt: new THREE.Vector3(0, 3.25, 0) },
+      side:  { pos: new THREE.Vector3(19.5, 3.25, 0.0),  tgt: new THREE.Vector3(0, 3.25, 0) },
+      top:   { pos: new THREE.Vector3(0.0, 17.5, 0.35),  tgt: new THREE.Vector3(0, 3.35, 0) },
+      rear:  { pos: new THREE.Vector3(-8.8, 7.2, -16.8), tgt: new THREE.Vector3(0, 3.25, 0) },
+      wire:  { pos: new THREE.Vector3(7.6, 7.6, 17.2),   tgt: new THREE.Vector3(0, 3.25, 0) },
+    };
+
+    function snapCam(k) {
+      const c = CAMS[k] || CAMS.hero;
+      camera.position.copy(c.pos);
+      controls.target.copy(c.tgt);
+      controls.update();
+    }
+
+    const loader = new GLTFLoader();
+    const models = { A: null, B: null };
+    let activeOpt = initOpt;
+    let wireOn = shotMode === 'wire';
+
+    function enhanceMaterials(root) {
+      root.traverse(obj => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true; obj.receiveShadow = true;
+        // CRITICAL: Recompute crisp outward vertex normals cleanly from GLB triangle winding!
+        obj.geometry.deleteAttribute('normal');
+        obj.geometry.computeVertexNormals();
+        const nm = (obj.name || '').toLowerCase();
+        const pn = (obj.parent && obj.parent.name || '').toLowerCase();
+        const mn = ((obj.material && obj.material.name) || '').toLowerCase();
+        const k = nm + ' ' + pn + ' ' + mn;
+
+        if (k.includes('stainless_base') || k.includes('stud_thread') || k.includes('led_center_bezel')) {
+          obj.material = new THREE.MeshPhysicalMaterial({
+            color: 0xcfd6df, metalness: 0.94, roughness: 0.22, clearcoat: 0.14, envMapIntensity: 1.05
+          });
+        } else if (k.includes('m6_mounting_stud') || k.includes('groove')) {
+          obj.material = new THREE.MeshStandardMaterial({ color: 0x7e8794, metalness: 0.90, roughness: 0.36, envMapIntensity: 0.9 });
+        } else if (k.includes('blue') || k.includes('1b77bc')) {
+          obj.material = new THREE.MeshPhysicalMaterial({
+            color: 0x0e62a8, metalness: 0.12, roughness: 0.22, clearcoat: 0.55, clearcoatRoughness: 0.16, envMapIntensity: 0.65
+          });
+        } else if (k.includes('silver')) {
+          obj.material = new THREE.MeshPhysicalMaterial({
+            color: 0x9aa4b0, metalness: 0.42, roughness: 0.28, clearcoat: 0.22, envMapIntensity: 0.75
+          });
+        } else if (k.includes('led_center_diffuser') || k.includes('led_diffuser')) {
+          obj.material = new THREE.MeshPhysicalMaterial({
+            color: 0xc2e9ff, emissive: 0x1b88e5, emissiveIntensity: 2.2,
+            roughness: 0.08, metalness: 0.04, clearcoat: 1.0
+          });
+        } else if (k.includes('recess') || k.includes('shadow_gap') || k.includes('rear_bar')) {
+          obj.material = new THREE.MeshStandardMaterial({ color: 0x161a20, metalness: 0.12, roughness: 0.56, envMapIntensity: 0.45 });
+        } else {
+          // Deep tactile industrial dark charcoal PA6-GF30 polymer!
+          obj.material = new THREE.MeshPhysicalMaterial({
+            color: 0x22272f, metalness: 0.10, roughness: 0.44, clearcoat: 0.08, clearcoatRoughness: 0.44, envMapIntensity: 0.52
+          });
+        }
+        if (wireOn) obj.material.wireframe = true;
+      });
+    }
+
+    function applyWire(on) {
+      wireOn = on;
+      Object.values(models).forEach(m => {
+        if (!m) return;
+        m.traverse(o => { if (o.isMesh && o.material) o.material.wireframe = on; });
+      });
+      document.getElementById('wireBtn').classList.toggle('on', on);
+    }
+
+    function showOption(opt) {
+      activeOpt = opt;
+      if (models.A) models.A.visible = (opt === 'A');
+      if (models.B) models.B.visible = (opt === 'B');
+      document.querySelectorAll('#optSeg .btn').forEach(b => b.classList.toggle('on', b.dataset.opt === opt));
+    }
+
+    let loaded = 0;
+    ['A', 'B'].forEach(opt => {
+      loader.load(`./sensor_option${opt}.glb`, gltf => {
+        const root = gltf.scene;
+        enhanceMaterials(root);
+        root.visible = (opt === activeOpt);
+        scene.add(root);
+        models[opt] = root;
+        loaded++;
+        if (loaded === 2) {
+          snapCam(shotMode || 'hero');
+          if (wireOn) applyWire(true);
+          window.__SENSOR_READY = true;
+        }
+      });
+    });
+
+    document.querySelectorAll('#optSeg .btn').forEach(b => b.addEventListener('click', () => showOption(b.dataset.opt)));
+    document.querySelectorAll('#camSeg .btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#camSeg .btn').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      snapCam(b.dataset.cam);
+    }));
+    document.getElementById('wireBtn').addEventListener('click', () => applyWire(!wireOn));
+    let dark = false;
+    document.getElementById('bgBtn').addEventListener('click', e => {
+      dark = !dark; document.body.classList.toggle('dark', dark);
+      scene.background.set(dark ? '#12151A' : '#EAECEF');
+      e.target.textContent = dark ? 'Light Studio' : 'Dark Studio';
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    (function loop() {
+      requestAnimationFrame(loop);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>
