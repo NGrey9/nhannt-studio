@@ -951,6 +951,15 @@
       renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    // Bespoke Client Preset (?client=strietman)
+    const _eqs = new URLSearchParams(window.location.search);
+    if (_eqs.get('client') === 'strietman') {
+      const bm = document.querySelector('.brand-mark'); if (bm) bm.textContent = 'STRIETMAN';
+      const bs = document.querySelector('.brand-sub'); if (bs) bs.textContent = 'Netherlands · CT2 Wall-Mounted Lever 3D Studio';
+      const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'STRIETMAN CT2 · DUTCH ARCHITECTURAL ESPRESSO';
+      const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Strietman <em>CT2</em><br>Direct Lever 3D';
+      const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'Bespoke interactive 3D configurator built for Strietman (Netherlands) — compare Aged Brass vs. Brushed Chrome & European walnut handles, pull the 9-bar direct manual lever live, and inspect the open boiler assembly.';
+    }
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);

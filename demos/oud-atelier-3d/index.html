@@ -693,6 +693,23 @@
       document.getElementById('hero-lead').textContent = 'Interactive 3D fragrance customizer crafted for Birkholz Perfume Manufacture — test custom cap metallurgy, live bottle engraving, magnetic cap lift, and atomizer spray directly in Shopify.';
       document.getElementById('engrave-in').value = 'BIRKHOLZ BERLIN';
       renderPlaque('BIRKHOLZ', 'BERLIN · SOMMELIER', '#DFB56C', '#120F0C');
+    } else if (clientParam === 'arcadia') {
+      applyEdition('dubai');
+      liquidUniforms.uColBot.value.set('#4A0B18');
+      liquidUniforms.uColTop.value.set('#B82644');
+      elixirBackLight.color.set('#E04260');
+      applyFinish('obsidian');
+      setTheme(false);
+      document.getElementById('brand-mark').textContent = 'ARCADIA BY AMNA';
+      document.getElementById('brand-sub').textContent = 'Dubai · Ruby Oud & Parfum 3D Studio';
+      document.getElementById('hero-kicker').textContent = 'DUBAI · INDEPENDENT LUXURY PARFUMERIE';
+      document.getElementById('hero-title').innerHTML = '<em>Ruby Oud</em><br>&amp; Tokyo Parfum';
+      document.getElementById('hero-lead').textContent = 'Interactive 3D luxury fragrance showcase crafted for Arcadia by Amna in Dubai — orbit the sculpted ruby elixir glass, lift the magnetic cap, test custom bottle engraving, and spray mist live in Shopify.';
+      document.getElementById('n-top').textContent = 'Saffron · Red Berries · Bergamot';
+      document.getElementById('n-heart').textContent = 'Damask Rose · Smoked Incense';
+      document.getElementById('n-base').textContent = 'Cambodian Oud · Amber · Musk';
+      document.getElementById('engrave-in').value = 'ARCADIA DUBAI';
+      renderPlaque('ARCADIA', 'RUBY OUD · DUBAI', '#E8C57B', '#18090D');
     }
 
     if (qs.get('open') === '1') { state.explodeGoal = 0.72; document.getElementById('exp-slider').value = '72'; document.getElementById('exp-lbl').textContent = '72%'; }

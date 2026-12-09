@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mimic Proxy Trading VPS — Ultra-Low Latency Equinix Hosting (Elementor Pro Blueprint)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070B14;
+    --surface: #0F172A;
+    --surface-2: #162238;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #10B981;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --blue: #38BDF8;
+    --amber: #F59E0B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: inherit; text-decoration: none; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; background: var(--accent); color: #04130D;
+    padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 999;
+  }
+  .skip-link:focus { left: 12px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top Announcement + Status Bar */
+  .status-bar {
+    background: #0B1222; border-bottom: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); padding: 8px 0;
+  }
+  .status-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; box-shadow: 0 0 8px var(--accent); }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 11, 20, 0.90); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #10B981, #0284C7);
+    display: grid; place-items: center; font-weight: 800; color: #04130D; font-size: 14px;
+  }
+  nav { display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: #CBD5E1; }
+  nav a:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    cursor: pointer; border: none; transition: 0.18s;
+  }
+  .btn-primary { background: var(--accent); color: #04130D; }
+  .btn-primary:hover { background: #34D399; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: #F8FAFC; border: 1px solid rgba(148,163,184,0.35); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 54px;
+    background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.14), transparent 45%),
+                radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.12), transparent 45%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; background: var(--accent-soft); color: #6EE7B7;
+    border: 1px solid rgba(16,185,129,0.3); margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(34px, 4.3vw, 50px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 16px; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 16px; color: var(--muted); max-width: 580px; margin-bottom: 24px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+  .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .trust-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .trust-item strong { display: block; font-size: 20px; color: #fff; }
+  .trust-item span { font-size: 12px; color: var(--muted); }
+
+  /* Live Broker Latency Widget */
+  .latency-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .lc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .lc-head h2 { font-size: 15px; font-weight: 700; }
+  .hub-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .hub-tab {
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    background: var(--surface-2); color: var(--muted); border: 1px solid transparent; cursor: pointer;
+  }
+  .hub-tab.active { background: var(--accent-soft); color: #6EE7B7; border-color: rgba(16,185,129,0.4); }
+  .broker-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(148,163,184,0.1); margin-bottom: 8px; font-size: 13px;
+  }
+  .ping-badge { color: #34D399; font-weight: 700; background: rgba(16,185,129,0.14); padding: 3px 9px; border-radius: 999px; font-size: 12px; }
+
+  /* Pricing Section */
+  section { padding: 60px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  .sec-title { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+  .sec-sub { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+  .billing-toggle {
+    display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 4px; gap: 4px;
+  }
+  .bt-btn {
+    padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: transparent; border: none; cursor: pointer;
+  }
+  .bt-btn.active { background: var(--accent); color: #04130D; }
+
+  .plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .plan {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; display: flex; flex-direction: column; position: relative;
+  }
+  .plan.featured { border: 2px solid var(--accent); background: linear-gradient(180deg, #112238 0%, var(--surface) 100%); }
+  .plan-tag {
+    position: absolute; top: -11px; right: 16px; background: var(--accent); color: #04130D;
+    font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  }
+  .plan h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .plan .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+  .price { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .price small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .specs { list-style: none; display: grid; gap: 9px; margin-bottom: 22px; flex: 1; font-size: 13px; color: #CBD5E1; }
+  .specs li { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(148,163,184,0.1); padding-bottom: 6px; }
+  .specs li strong { color: #fff; }
+
+  /* Comparison Table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 700; color: #fff; }
+  td { color: #CBD5E1; }
+  .check { color: var(--accent); font-weight: 800; }
+
+  /* WP + WHMCS Architecture Strip */
+  .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .arch-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .arch-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .arch-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none;
+    align-items: center; justify-content: center; z-index: 200; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    max-width: 480px; width: 100%; padding: 26px;
+  }
+  .modal h3 { font-size: 20px; margin-bottom: 8px; }
+  .modal p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+  .summary-box { background: #09101E; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; margin-bottom: 16px; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 980px) {
+    .hero-grid, .plans-grid, .arch-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="status-bar">
+  <div class="container status-inner">
+    <div><span class="live-dot"></span><strong>All 5 Equinix Trading Nodes Operational</strong> · NY4 · LD4 · FR5 · TY3 · SG1 (99.995% SLA)</div>
+    <div class="mono">Elementor Pro + WHMCS Ready · WCAG 2.1 AA · Core Web Vitals 99</div>
+  </div>
+</div>
+
+<header>
+  <div class="container nav-inner">
+    <a href="#" class="brand"><span class="brand-icon">MP</span><span>Mimic Proxy <span style="color:var(--accent)">Trading VPS</span></span></a>
+    <nav aria-label="Primary">
+      <a href="#pricing">VPS Plans</a>
+      <a href="#compare">Spec Comparison</a>
+      <a href="#locations">Equinix Hubs</a>
+      <a href="#wp-ready">WHMCS &amp; WP Build</a>
+    </nav>
+    <a href="#pricing" class="btn btn-primary">Deploy Trading VPS</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">SUB-MILLISECOND EXECUTION · MT4 / MT5 / NINJATRADER / CTRADER</div>
+        <h1>Institutional Trading VPS Built for <span>0.38ms Execution</span></h1>
+        <p class="lead">Cross-connected inside Equinix NY4, LD4, and TY3 datacenters with dedicated AMD EPYC NVMe cores, 10Gbps DDoS-protected uplinks, and zero noisy-neighbor throttling during NFP and FOMC spikes.</p>
+        <div class="hero-ctas">
+          <a href="#pricing" class="btn btn-primary">Compare Trading Plans →</a>
+          <a href="#compare" class="btn btn-outline">Full Hardware Matrix</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item"><strong class="mono">0.38ms</strong><span>Equinix NY4/LD4 Cross-Connect</span></div>
+          <div class="trust-item"><strong class="mono">99.995%</strong><span>Market-Hours Uptime SLA</span></div>
+          <div class="trust-item"><strong class="mono">&lt; 60s</strong><span>Instant WHMCS Provisioning</span></div>
+        </div>
+      </div>
+
+      <div class="latency-card" id="locations" aria-label="Live Datacenter Broker Latency">
+        <div class="lc-head">
+          <h2>Live Broker Latency Telemetry</h2>
+          <span class="mono" style="font-size:11.5px;color:#38BDF8;">EQUINIX CROSS-CONNECT</span>
+        </div>
+        <div class="hub-tabs" role="tablist">
+          <button class="hub-tab active" onclick="setHub('ny4', this)">New York (NY4)</button>
+          <button class="hub-tab" onclick="setHub('ld4', this)">London (LD4)</button>
+          <button class="hub-tab" onclick="setHub('ty3', this)">Tokyo (TY3)</button>
+          <button class="hub-tab" onclick="setHub('fr5', this)">Frankfurt (FR5)</button>
+        </div>
+        <div id="brokerList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Dedicated Trading VPS Plans</h2>
+          <p class="sec-sub">Pre-configured Windows Server 2022 RDP with direct WHMCS / WooCommerce instant deployment.</p>
+        </div>
+        <div class="billing-toggle" role="group" aria-label="Billing Cycle">
+          <button class="bt-btn active" id="btnMo" onclick="setBilling('mo')">Monthly</button>
+          <button class="bt-btn" id="btnYr" onclick="setBilling('yr')">Annual (Save 20%)</button>
+        </div>
+      </div>
+      <div class="plans-grid" id="plansGrid"></div>
+    </div>
+  </section>
+
+  <section id="compare" style="padding-top:10px;">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Technical Plan Comparison Matrix</h2>
+          <p class="sec-sub">Built for fast trader qualification across MT4/MT5 instances, NinjaTrader strategies, and HFT FIX APIs.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Starter Algo</th>
+              <th>Pro Execution</th>
+              <th>Desk Dedicated</th>
+              <th>Prop Firm Bare-Metal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Recommended Terminals</strong></td><td>1–2 MT4/MT5</td><td>4–6 MT4/MT5 / cTrader</td><td>10+ Multi-Broker</td><td>Unlimited / FIX API</td></tr>
+            <tr><td><strong>CPU Allocation</strong></td><td>2 vCPU EPYC 4.2GHz</td><td>4 vCPU Dedicated</td><td>8 vCPU Dedicated</td><td>16 Physical Cores</td></tr>
+            <tr><td><strong>ECC RAM / NVMe RAID-10</strong></td><td>4 GB / 60 GB NVMe</td><td>8 GB / 120 GB NVMe</td><td>16 GB / 240 GB NVMe</td><td>64 GB / 1 TB NVMe</td></tr>
+            <tr><td><strong>Equinix Cross-Connect (NY4/LD4/TY3)</strong></td><td class="check">✓ Included</td><td class="check">✓ Included</td><td class="check">✓ Priority VLAN</td><td class="check">✓ Dedicated 10G Port</td></tr>
+            <tr><td><strong>Dedicated Clean Residential/DC IP</strong></td><td class="check">✓ 1 IPv4</td><td class="check">✓ 1 Static IPv4</td><td class="check">✓ 2 Static IPv4</td><td class="check">✓ /29 Subnet</td></tr>
+            <tr><td><strong>WHMCS Instant Provisioning</strong></td><td class="check">✓ 45 Seconds</td><td class="check">✓ 45 Seconds</td><td class="check">✓ 45 Seconds</td><td class="check">✓ 15 Minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="wp-ready" style="padding-top:10px;">
+    <div class="container">
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>Elementor Pro Modular Theme</h3>
+          <p>Zero bloat: custom Elementor Pro global tokens, responsive pricing cards, and reusable datacenter widgets editable without touching code.</p>
+        </div>
+        <div class="arch-card">
+          <h3>WHMCS / WooCommerce Integration</h3>
+          <p>Direct plan-to-cart deep links (`cart.php?a=add&amp;pid=...&amp;billingcycle=...`) plus clean SSL checkout handoff and automated invoice sync.</p>
+        </div>
+        <div class="arch-card">
+          <h3>WCAG 2.1 AA + Core Web Vitals</h3>
+          <p>High-contrast trader readability, keyboard skip-links, strict security hardening, schema markup, and sub-second LCP on desktop &amp; mobile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg" id="checkoutModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle">WHMCS Checkout Handoff Preview</h3>
+    <p>In your live WordPress + Elementor Pro build, this CTA routes directly into your WHMCS or WooCommerce billing cart with datacenter &amp; billing cycle pre-selected.</p>
+    <div class="summary-box mono" id="mSummary"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="closeModal()">Proceed to WHMCS Cart →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div><strong>Mimic Proxy Trading VPS</strong> · Concept Prototype by Thanh Nhan Nguyen</div>
+    <div class="mono">WordPress + Elementor Pro + WHMCS Ready Blueprint</div>
+  </div>
+</footer>
+
+<script>
+const HUBS = {
+  ny4: [
+    { broker: 'IC Markets (NY4 Live)', ping: '0.38 ms', route: 'Direct Equinix Cross-Connect' },
+    { broker: 'Pepperstone US/NY4', ping: '0.44 ms', route: '10Gbps Dedicated Fiber' },
+    { broker: 'OANDA / Interactive Brokers', ping: '0.62 ms', route: 'NY4 -> NJ2 Low-Hop' },
+    { broker: 'FTMO / Prop Firm Liquidity', ping: '0.51 ms', route: 'Direct Equinix NY4' }
+  ],
+  ld4: [
+    { broker: 'LMAX Exchange London', ping: '0.35 ms', route: 'Direct Equinix LD4' },
+    { broker: 'Pepperstone UK (LD4)', ping: '0.41 ms', route: 'Direct Equinix LD4' },
+    { broker: 'Tickmill / FxPro UK', ping: '0.49 ms', route: '10Gbps Dedicated Fiber' },
+    { broker: 'IG / CMC Markets London', ping: '0.72 ms', route: 'London Metro Low-Hop' }
+  ],
+  ty3: [
+    { broker: 'Axi / Titan FX Tokyo', ping: '0.42 ms', route: 'Direct Equinix TY3' },
+    { broker: 'Rakuten / GMO Liquidity', ping: '0.58 ms', route: 'Tokyo Financial Ring' },
+    { broker: 'IC Markets Asia Hub', ping: '0.46 ms', route: 'Direct Equinix TY3' },
+    { broker: 'Binance / Crypto Perps Tokyo', ping: '0.64 ms', route: 'Dedicated AWS Direct' }
+  ],
+  fr5: [
+    { broker: 'Eurex / Xetra Frankfurt', ping: '0.40 ms', route: 'Equinix FR5 Cross-Connect' },
+    { broker: 'Admiral Markets EU', ping: '0.55 ms', route: 'Frankfurt Core Ring' },
+    { broker: 'Darwinex / RoboForex EU', ping: '0.61 ms', route: '10Gbps Dedicated Fiber' },
+    { broker: 'Interactive Brokers DE', ping: '0.48 ms', route: 'Direct Equinix FR5' }
+  ]
+};
+
+const PLANS = [
+  { id: 'pid=101', name: 'Starter Algo', sub: '1–2 MT4/MT5 Terminals', mo: 29, yr: 23, specs: [['CPU','2 vCPU 4.2GHz'],['RAM','4 GB DDR5 ECC'],['Storage','60 GB NVMe'],['Port','10 Gbps Shared'],['Locations','NY4 / LD4 / TY3']] },
+  { id: 'pid=102', name: 'Pro Execution', sub: '4–6 Active EA Terminals', mo: 59, yr: 47, featured: true, specs: [['CPU','4 vCPU Dedicated'],['RAM','8 GB DDR5 ECC'],['Storage','120 GB NVMe'],['Port','10 Gbps Priority'],['Locations','All 5 Equinix Hubs']] },
+  { id: 'pid=103', name: 'Desk Dedicated', sub: '10+ Multi-Broker EAs', mo: 119, yr: 95, specs: [['CPU','8 vCPU Dedicated'],['RAM','16 GB DDR5 ECC'],['Storage','240 GB NVMe'],['Port','10 Gbps Dedicated'],['Locations','All 5 Equinix Hubs']] },
+  { id: 'pid=104', name: 'Prop Bare-Metal', sub: 'Institutional / FIX API', mo: 249, yr: 199, specs: [['CPU','16 Physical Cores'],['RAM','64 GB DDR5 ECC'],['Storage','1 TB RAID-10 NVMe'],['Port','Dedicated 10G Port'],['Locations','NY4 / LD4 / TY3']] }
+];
+
+let billing = 'mo';
+let activeHub = 'ny4';
+
+function setHub(hub, btn) {
+  activeHub = hub;
+  document.querySelectorAll('.hub-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('brokerList').innerHTML = HUBS[hub].map(b => `
+    <div class="broker-row">
+      <div><strong>${b.broker}</strong><div style="font-size:11.5px;color:var(--muted);">${b.route}</div></div>
+      <span class="ping-badge mono">${b.ping}</span>
+    </div>
+  `).join('');
+}
+
+function setBilling(b) {
+  billing = b;
+  document.getElementById('btnMo').classList.toggle('active', b === 'mo');
+  document.getElementById('btnYr').classList.toggle('active', b === 'yr');
+  renderPlans();
+}
+
+function renderPlans() {
+  document.getElementById('plansGrid').innerHTML = PLANS.map(p => {
+    const price = billing === 'mo' ? p.mo : p.yr;
+    return `
+      <div class="plan ${p.featured ? 'featured' : ''}">
+        ${p.featured ? '<span class="plan-tag">MOST POPULAR</span>' : ''}
+        <h3>${p.name}</h3>
+        <div class="sub">${p.sub}</div>
+        <div class="price mono">$${price}<small> / mo</small></div>
+        <ul class="specs">${p.specs.map(([k,v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('')}</ul>
+        <button class="btn ${p.featured ? 'btn-primary' : 'btn-outline'}" onclick="openCheckout('${p.name}','${p.id}',${price})">Deploy in ${activeHub.toUpperCase()} →</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function openCheckout(name, pid, price) {
+  document.getElementById('mSummary').textContent =
+    `Plan: ${name}\nBilling: ${billing === 'mo' ? 'Monthly' : 'Annually (20% Off)'} ($${price}/mo)\nDatacenter: Equinix ${activeHub.toUpperCase()}\nWHMCS Deep Link: /billing/cart.php?a=add&${pid}&billingcycle=${billing === 'mo' ? 'monthly' : 'annually'}&configoption[dc]=${activeHub}`;
+  document.getElementById('checkoutModal').classList.add('open');
+}
+function closeModal() { document.getElementById('checkoutModal').classList.remove('open'); }
+
+setHub('ny4', document.querySelector('.hub-tab'));
+renderPlans();
+</script>
+</body>
+</html>

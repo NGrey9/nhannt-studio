@@ -273,6 +273,13 @@
       document.querySelector('h1').innerHTML = '<em>British</em> Audio<br>Sculpture in 3D';
       document.querySelector('.lead').textContent = 'Interactive 3D audiophile showcase crafted for Trilogy Audio Systems — orbit the anodized chassis, inspect the glowing vacuum stage, and examine every rear binding post & XLR terminal.';
       setMat('black');
+    } else if (qs.get('client') === 'boenicke') {
+      document.querySelector('.bm').textContent = 'BOENICKE AUDIO';
+      document.querySelector('.bs').textContent = 'Basel · Solid Wood & Reference 3D Studio';
+      document.querySelector('.kick').textContent = 'Swiss Acoustic Craft · W5 / W8 Series';
+      document.querySelector('h1').innerHTML = '<em>Sculpted</em> Swiss<br>Audio in 3D';
+      document.querySelector('.lead').textContent = 'Interactive 3D audiophile product explorer built for Boenicke Audio in Basel — orbit sculptural solid-wood & bronze finishes, inspect rear WBT binding terminals, and preview listening-room lighting right inside WordPress.';
+      setMat('bronze');
     }
     const gs = document.getElementById('gainSlider');
     let gain = 0.68;
