@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAOF 2026 Annual Impact Report — Interactive Webflow &amp; Bilingual Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Exact Official MAOF Webflow Brand Palette (maof.org) */
+    --crimson: #CD3433;
+    --firebrick: #BD423B;
+    --blue: #167EB9;
+    --upk-blue: #4F6DB5;
+    --gold: #DBC231;
+    --warm-gold: #FED16D;
+    --coral: #EE907B;
+    --charcoal: #2B2A2B;
+    --dark-grey: #434243;
+    --muted: #5C5B5C;
+    --canvas: #FAF9F7;
+    --white: #FFFFFF;
+    --border: #E2E2E2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--canvas);
+    color: var(--charcoal);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: 'Merriweather', Georgia, serif; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; background: var(--crimson); color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 999;
+  }
+  .skip-link:focus { left: 12px; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top Prototype & Bilingual Bar */
+  .topbar { background: var(--charcoal); color: #F5F5F5; font-size: 12.5px; padding: 8px 0; }
+  .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .lang-pill { display: inline-flex; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 2px; }
+  .lang-btn {
+    border: none; background: transparent; color: #E5E7EB; font-weight: 700; font-size: 12px;
+    padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--gold); color: var(--charcoal); }
+
+  header {
+    position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px); border-bottom: 3px solid var(--crimson);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .brand-badge {
+    width: 46px; height: 46px; border-radius: 10px; background: var(--crimson); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; letter-spacing: 0.04em;
+    border-bottom: 4px solid var(--gold);
+  }
+  .brand strong { display: block; font-size: 15px; color: var(--charcoal); }
+  .brand span { font-size: 11.5px; color: var(--muted); }
+  nav { display: flex; gap: 18px; font-size: 13.5px; font-weight: 700; }
+  nav a { color: var(--dark-grey); text-decoration: none; }
+  nav a:hover { color: var(--crimson); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; cursor: pointer; border: none; text-decoration: none; transition: 0.18s;
+  }
+  .btn-crimson { background: var(--crimson); color: #fff; }
+  .btn-crimson:hover { background: #A92524; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-outline { background: #fff; color: var(--charcoal); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--crimson); color: var(--crimson); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(125deg, #24191A 0%, #7C1E1E 54%, #124C70 100%);
+    color: #fff; padding: 66px 0 58px; position: relative; overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+  .kicker {
+    display: inline-block; background: rgba(219,194,49,0.22); border: 1px solid rgba(254,209,109,0.55);
+    color: var(--warm-gold); font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.14; margin-bottom: 16px; }
+  .hero p { font-size: 15.5px; color: rgba(255,255,255,0.88); margin-bottom: 24px; max-width: 600px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .stat-card {
+    background: rgba(255,255,255,0.10); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.20); border-radius: 14px; padding: 18px;
+  }
+  .stat-card strong { display: block; font-size: 32px; font-weight: 800; color: var(--warm-gold); line-height: 1.1; }
+  .stat-card span { font-size: 12.5px; color: rgba(255,255,255,0.9); display: block; margin-top: 4px; }
+
+  section { padding: 58px 0; }
+  section.white { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.09em; color: var(--crimson); text-transform: uppercase; margin-bottom: 6px; }
+  .sec-title { font-size: clamp(24px, 3vw, 34px); color: var(--charcoal); margin-bottom: 10px; }
+  .sec-lead { font-size: 15px; color: var(--muted); max-width: 680px; margin-bottom: 30px; }
+
+  /* 4 Pillars */
+  .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .pillar {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; border-top: 5px solid var(--crimson); box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  }
+  .pillar.p2 { border-top-color: var(--blue); }
+  .pillar.p3 { border-top-color: var(--gold); }
+  .pillar.p4 { border-top-color: var(--upk-blue); }
+  .pillar-num { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; }
+  .pillar h3 { font-size: 18px; margin: 6px 0 8px; color: var(--charcoal); }
+  .pillar p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+  .pillar ul { list-style: none; display: grid; gap: 6px; font-size: 12.5px; color: var(--dark-grey); }
+  .pillar ul li::before { content: "▸ "; color: var(--crimson); font-weight: 800; }
+
+  /* Interactive Data Visualizations (4 of 8 Custom SVG Infographics) */
+  .viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .viz-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px; box-shadow: 0 8px 26px rgba(0,0,0,0.04);
+  }
+  .viz-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 10px; }
+  .viz-head h3 { font-size: 17px; font-weight: 800; color: var(--charcoal); }
+  .viz-badge { font-size: 11px; font-weight: 800; color: var(--blue); background: #EBF5FB; padding: 3px 9px; border-radius: 999px; }
+  .viz-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  /* Stories + Shared-Asset Deliverables */
+  .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .story {
+    background: var(--canvas); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+  }
+  .story-tag { font-size: 11px; font-weight: 800; color: var(--crimson); text-transform: uppercase; letter-spacing: 0.07em; }
+  .story blockquote { font-size: 14.5px; color: var(--charcoal); font-weight: 600; margin: 10px 0 12px; line-height: 1.55; }
+  .story footer { font-size: 12.5px; color: var(--muted); border: none; padding: 0; }
+
+  .rfq-strip {
+    background: #1B2838; color: #F8FAFC; border-radius: 18px; padding: 28px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px;
+  }
+  .rfq-strip h4 { color: var(--warm-gold); font-size: 15px; margin-bottom: 6px; }
+  .rfq-strip p { font-size: 13px; color: #CBD5E1; }
+
+  footer.site-footer { background: var(--charcoal); color: #D4D4D8; padding: 32px 0; font-size: 13px; }
+  @media print {
+    .topbar, header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .hero { background: #7C1E1E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 28px 0; }
+    section { padding: 22px 0; }
+  }
+  @media (max-width: 960px) {
+    .hero-grid, .pillars-grid, .viz-grid, .stories-grid, .rfq-strip { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="topbar no-print">
+  <div class="container topbar-inner">
+    <div><strong>RFQ – MAOF 2026 Annual Impact Report</strong> · Webflow-Ready &amp; WCAG 2.1 AA Interactive Concept Prototype</div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="lang-pill" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btnEs" onclick="setLang('es')">Español</button>
+      </div>
+      <button class="btn btn-outline" style="padding:4px 12px;font-size:11.5px;" onclick="window.print()">Print 1-Page Executive PDF</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container nav-inner">
+    <a href="#main" class="brand">
+      <div class="brand-badge">MAOF</div>
+      <div>
+        <strong>Mexican American Opportunity Foundation</strong>
+        <span data-en="63 Years Empowering California Families · Est. 1963" data-es="63 Años Impulsando a las Familias de California · Est. 1963">63 Years Empowering California Families · Est. 1963</span>
+      </div>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#pillars" data-en="4 Pillars" data-es="4 Pilares">4 Pillars</a>
+      <a href="#dataviz" data-en="Impact Data" data-es="Datos de Impacto">Impact Data</a>
+      <a href="#stories" data-en="Community Stories" data-es="Historias">Community Stories</a>
+      <a href="#deliverables" data-en="Shared-Asset Scope" data-es="Entregables">Shared-Asset Scope</a>
+    </nav>
+    <button class="btn btn-crimson no-print" onclick="window.print()" data-en="Executive Summary PDF" data-es="Resumen PDF">Executive Summary PDF</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker" data-en="2026 ANNUAL IMPACT REPORT · 1963–2026" data-es="INFORME ANUAL DE IMPACTO 2026 · 1963–2026">2026 ANNUAL IMPACT REPORT · 1963–2026</span>
+        <h1 class="serif" data-en="Building Opportunity Across Generations in California" data-es="Construyendo Oportunidades Entre Generaciones en California">Building Opportunity Across Generations in California</h1>
+        <p data-en="Founded in East Los Angeles in 1963 by Dionicio Morales, MAOF advances the socio-economic betterment of the greater Latino community through early education, workforce training, senior services, and partnerships across 7 California counties." data-es="Fundada en el Este de Los Ángeles en 1963 por Dionicio Morales, MAOF impulsa el progreso socioeconómico de la comunidad latina mediante educación temprana, capacitación laboral, servicios para adultos mayores y alianzas en 7 condados de California.">
+          Founded in East Los Angeles in 1963 by Dionicio Morales, MAOF advances the socio-economic betterment of the greater Latino community through early education, workforce training, senior services, and partnerships across 7 California counties.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;" class="no-print">
+          <a href="#dataviz" class="btn btn-crimson" style="background:var(--gold);color:var(--charcoal);" data-en="Explore 2026 Data Visuals →" data-es="Explorar Gráficos 2026 →">Explore 2026 Data Visuals →</a>
+          <a href="#deliverables" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.35);" data-en="Webflow + 5-Page PDF Architecture" data-es="Arquitectura Webflow + PDF">Webflow + 5-Page PDF Architecture</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Headline Annual Impact Metrics">
+        <div class="stat-card"><strong>125,000+</strong><span data-en="Individuals Served Annually Across California" data-es="Personas Atendidas Cada Año en California">Individuals Served Annually Across California</span></div>
+        <div class="stat-card"><strong>7 Counties</strong><span data-en="LA, San Bernardino, Orange, San Diego, Ventura, Kern, Monterey" data-es="LA, San Bernardino, Orange, San Diego, Ventura, Kern y Monterey">LA, San Bernardino, Orange, San Diego, Ventura, Kern, Monterey</span></div>
+        <div class="stat-card"><strong>34 Centers</strong><span data-en="27 Regional + 7 Monterey Early Care &amp; Education Sites" data-es="27 Centros Regionales + 7 Centros en el Condado de Monterey">27 Regional + 7 Monterey Early Care &amp; Education Sites</span></div>
+        <div class="stat-card"><strong>$100M+</strong><span data-en="Annual Operating Impact &amp; Multi-Generational Programs" data-es="Escala Operativa Anual en Programas Multigeneracionales">Annual Operating Impact &amp; Multi-Generational Programs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="container">
+      <div class="sec-kicker" data-en="MULTI-GENERATIONAL IMPACT FRAMEWORK" data-es="MARCO DE IMPACTO MULTIGENERACIONAL">MULTI-GENERATIONAL IMPACT FRAMEWORK</div>
+      <h2 class="sec-title serif" data-en="Four Core Pillars Serving Families from Infancy to Senior Years" data-es="Cuatro Pilares Fundamentales Desde la Infancia Hasta la Tercera Edad">Four Core Pillars Serving Families from Infancy to Senior Years</h2>
+      <p class="sec-lead" data-en="Guided by MAOF's six core values — Education, Excellence, Innovation, Advocacy, Integrity, and Partnerships — every dollar reinvested strengthens California households." data-es="Guiados por seis valores fundamentales — Educación, Excelencia, Innovación, Abogacía, Integridad y Alianzas — cada programa fortalece directamente a los hogares de California.">
+        Guided by MAOF's six core values — Education, Excellence, Innovation, Advocacy, Integrity, and Partnerships — every dollar reinvested strengthens California households.
+      </p>
+
+      <div class="pillars-grid">
+        <article class="pillar">
+          <div class="pillar-num">PILLAR 01</div>
+          <h3>Early Care &amp; Education</h3>
+          <p>34 Early Care Centers delivering Head Start, Early Head Start, UPK, and CalWORKs family support.</p>
+          <ul>
+            <li>Head Start &amp; Early Head Start</li>
+            <li>27 Regional + 7 Monterey Sites</li>
+            <li>Creciendo Juntos &amp; UPK</li>
+          </ul>
+        </article>
+        <article class="pillar p2">
+          <div class="pillar-num">PILLAR 02</div>
+          <h3>Community Development</h3>
+          <p>Workforce training, financial capability, free tax/ITIN preparation, and immigration services.</p>
+          <ul>
+            <li>MAOF Skill Center – Bakersfield</li>
+            <li>Financial Opportunity Center</li>
+            <li>Latina Women's Conference</li>
+          </ul>
+        </article>
+        <article class="pillar p3">
+          <div class="pillar-num">PILLAR 03</div>
+          <h3>Senior Lifestyle Services</h3>
+          <p>Dignified aging support through nutrition, dining centers, benefits enrollment, and transportation.</p>
+          <ul>
+            <li>Meals &amp; Dining Centers</li>
+            <li>Food Bank &amp; Case Management</li>
+            <li>Evidence-Based Wellness</li>
+          </ul>
+        </article>
+        <article class="pillar p4">
+          <div class="pillar-num">PILLAR 04</div>
+          <h3>Community Partnerships</h3>
+          <p>Collaborative regional pipelines multiplying scholarships, public health, and career mobility.</p>
+          <ul>
+            <li>Becas Alas Scholarships</li>
+            <li>¡Vive Tu Vida! Health Initiatives</li>
+            <li>EDD Corner Career Access</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="white" id="dataviz">
+    <div class="container">
+      <div class="sec-kicker" data-en="SHARED-ASSET DATA VISUALIZATION SUITE (SVG VECTOR READY FOR WEB + 5-PAGE PRINT PDF)" data-es="GRÁFICOS VECTORIALES SVG PARA WEB Y PDF IMPRESO">SHARED-ASSET DATA VISUALIZATION SUITE (SVG VECTOR READY FOR WEB + 5-PAGE PRINT PDF)</div>
+      <h2 class="sec-title serif" data-en="Transparent Reach &amp; Program Impact Across California" data-es="Alcance Transparente e Impacto Programático en California">Transparent Reach &amp; Program Impact Across California</h2>
+      <p class="sec-lead" data-en="Sample custom vector charts styled natively in MAOF's official Webflow palette (#CD3433, #167EB9, #DBC231) — engineered once to render crisply on mobile Webflow and 300-DPI print PDFs." data-es="Gráficos vectoriales diseñados con la paleta oficial de MAOF (#CD3433, #167EB9, #DBC231) — reutilizables tanto en Webflow móvil como en PDF de impresión.">
+        Sample custom vector charts styled natively in MAOF's official Webflow palette (#CD3433, #167EB9, #DBC231) — engineered once to render crisply on mobile Webflow and 300-DPI print PDFs.
+      </p>
+
+      <div class="viz-grid">
+        <!-- Chart 1: Early Care Site Distribution -->
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>Early Care &amp; Education Footprint (34 Sites)</h3>
+            <span class="viz-badge">Chart 1 of 8 · SVG</span>
+          </div>
+          <svg viewBox="0 0 480 210" width="100%" role="img" aria-label="Donut chart showing 27 regional child care centers and 7 Monterey County early care centers totaling 34 sites">
+            <g transform="translate(105,105)">
+              <circle r="70" fill="none" stroke="#EAECEF" stroke-width="26"/>
+              <circle r="70" fill="none" stroke="#CD3433" stroke-width="26" stroke-dasharray="349.1 90.7" transform="rotate(-90)"/>
+              <circle r="70" fill="none" stroke="#167EB9" stroke-width="26" stroke-dasharray="90.7 349.1" stroke-dashoffset="-349.1" transform="rotate(-90)"/>
+              <text y="-4" text-anchor="middle" font-size="28" font-weight="800" fill="#2B2A2B">34</text>
+              <text y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#5C5B5C">TOTAL SITES</text>
+            </g>
+            <g transform="translate(215,48)">
+              <rect width="14" height="14" rx="3" fill="#CD3433"/>
+              <text x="22" y="12" font-size="13.5" font-weight="700" fill="#2B2A2B">27 Regional Centers (79.4%)</text>
+              <text x="22" y="30" font-size="11.5" fill="#5C5B5C">LA · Orange · Kern · Ventura · SD · SB</text>
+
+              <rect y="58" width="14" height="14" rx="3" fill="#167EB9"/>
+              <text x="22" y="70" font-size="13.5" font-weight="700" fill="#2B2A2B">7 Monterey County Centers (20.6%)</text>
+              <text x="22" y="88" font-size="11.5" fill="#5C5B5C">3 Infant Care (6 wks–K) · 4 Ages 2–5</text>
+
+              <rect y="114" width="245" height="28" rx="8" fill="#FFF9E6" stroke="#DBC231"/>
+              <text x="12" y="132" font-size="11.5" font-weight="700" fill="#7A6500">Serving Agricultural &amp; Working Families</text>
+            </g>
+          </svg>
+          <div class="viz-note">Verified live from maof.org/locations. Final audited FY2026 child-slot figures plug directly into this JSON/SVG template.</div>
+        </div>
+
+        <!-- Chart 2: 7 California Counties Service Footprint -->
+        <div class="viz-card">
+          <div class="viz-head">
+            <h3>7-County California Regional Coverage</h3>
+            <span class="viz-badge">Chart 2 of 8 · SVG</span>
+          </div>
+          <svg viewBox="0 0 480 210" width="100%" role="img" aria-label="Horizontal bar chart of 7 California counties served by MAOF">
+            <g font-size="12" font-weight="700" fill="#2B2A2B">
+              <text x="0" y="22">Los Angeles County (HQ)</text><rect x="175" y="10" width="275" height="16" rx="8" fill="#CD3433"/><text x="456" y="22" font-size="11" fill="#CD3433">HQ</text>
+              <text x="0" y="50">Monterey County</text><rect x="175" y="38" width="215" height="16" rx="8" fill="#167EB9"/><text x="398" y="50" font-size="11" fill="#167EB9">7 Sites</text>
+              <text x="0" y="78">Kern County (Skill Ctr)</text><rect x="175" y="66" width="190" height="16" rx="8" fill="#4F6DB5"/><text x="373" y="78" font-size="11" fill="#4F6DB5">Vocational</text>
+              <text x="0" y="106">San Bernardino County</text><rect x="175" y="94" width="165" height="16" rx="8" fill="#BD423B"/>
+              <text x="0" y="134">Orange County</text><rect x="175" y="122" width="150" height="16" rx="8" fill="#DBC231"/>
+              <text x="0" y="162">San Diego County</text><rect x="175" y="150" width="142" height="16" rx="8" fill="#167EB9"/>
+              <text x="0" y="190">Ventura County</text><rect x="175" y="178" width="128" height="16" rx="8" fill="#EE907B"/>
+            </g>
+          </svg>
+          <div class="viz-note">Illustrative visual layout showing all 7 verified counties served by MAOF; populates automatically from FY2026 audited county totals.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="container">
+      <div class="sec-kicker">PARTICIPANT IMPACT STORIES · 3 TO 5 FEATURED PROFILES</div>
+      <h2 class="sec-title serif" data-en="Human-Centered Storytelling Across Every Generation" data-es="Historias Humanas en Cada Generación">Human-Centered Storytelling Across Every Generation</h2>
+      <p class="sec-lead" data-en="Structured editorial layouts designed for real stakeholder interviews conducted during Weeks 2–4 (zero fabricated participant quotes — placeholders labeled cleanly for MAOF review)." data-es="Diseño editorial estructurado para entrevistas reales durante las semanas 2 a 4 del proyecto.">
+        Structured editorial layouts designed for real stakeholder interviews conducted during Weeks 2–4 (placeholders clearly marked for MAOF-approved participant interviews).
+      </p>
+
+      <div class="stories-grid">
+        <div class="story">
+          <span class="story-tag">Story Slot 01 · Early Care &amp; Education</span>
+          <blockquote>“[Participant Story Placeholder — Head Start / Monterey Agricultural Family Parent Interview Conducted Week 2]”</blockquote>
+          <footer>Layout Ready: Portrait crop + Pull-quote + Bilingual EN/ES caption + Verified Program Outcome Badge</footer>
+        </div>
+        <div class="story">
+          <span class="story-tag" style="color:var(--blue)">Story Slot 02 · Bakersfield Skill Center</span>
+          <blockquote>“[Participant Story Placeholder — No-Cost Vocational Training Graduate &amp; Wage Mobility Outcome]”</blockquote>
+          <footer>Layout Ready: Before/After Career Metric + Video/Audio Embed Option + Print PDF Pull-Out Box</footer>
+        </div>
+        <div class="story">
+          <span class="story-tag" style="color:#8F7500">Story Slot 03 · Senior Lifestyle &amp; Nutrition</span>
+          <blockquote>“[Participant Story Placeholder — Senior Dining Center &amp; Benefits Navigation Impact Story]”</blockquote>
+          <footer>Layout Ready: Accessible Large-Print Readability (WCAG AA) + Donor Call-to-Action Card</footer>
+        </div>
+      </div>
+
+      <div class="rfq-strip" id="deliverables">
+        <div>
+          <h4>1. Scrollable Webflow Report</h4>
+          <p>Native responsive Webflow architecture matching MAOF's live stylesheet (`#CD3433`/`#167EB9`), WCAG 2.1 AA contrast, keyboard navigation, and optional EN/ES toggle.</p>
+        </div>
+        <div>
+          <h4>2. 5-Page Print &amp; 1-Page Summary PDFs</h4>
+          <p>Single shared-asset design system exporting crisp 300-DPI print PDFs and screen-ready 1-page board/funder executive summaries with up to 8 vector infographics.</p>
+        </div>
+        <div>
+          <h4>3. 8-Week Milestone Cadence</h4>
+          <p>Weekly stakeholder check-ins, 3–5 interviewed impact stories, 2 consolidated revision rounds per deliverable, and 100% editable source-file handover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div><strong>MAOF 2026 Annual Impact Report Prototype</strong> · Prepared for MAOF Procurement Department (`RFQ – MAOF 2026 Annual Impact Report`)</div>
+    <div>Designed &amp; Engineered by Thanh Nhan Nguyen · GitHub: NGrey9</div>
+  </div>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  document.getElementById('btnEs').classList.toggle('active', lang === 'es');
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute(lang === 'es' ? 'data-es' : 'data-en');
+  });
+}
+</script>
+</body>
+</html>
