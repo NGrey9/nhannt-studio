@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AFG Applied AI — MCA Underwriting & Guardrail Workbench (Concept Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1628;
+    --navy-2: #13233D;
+    --slate-900: #0F172A;
+    --slate-700: #334155;
+    --slate-500: #64748B;
+    --slate-300: #CBD5E1;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --green: #0F766E;
+    --green-soft: #F0FDFA;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --red: #BE123C;
+    --red-soft: #FFF1F2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--slate-900);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* Top Bar */
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB, #0D9488);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; letter-spacing: -0.5px; color: #fff;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+  .brand p { font-size: 12px; color: #94A3B8; }
+  .top-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.12);
+  }
+  .pill.live { background: rgba(16,185,129,0.16); color: #6EE7B7; border-color: rgba(16,185,129,0.35); }
+
+  /* Main Layout */
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 22px 24px 48px; }
+
+  /* Concept Banner */
+  .concept-bar {
+    background: linear-gradient(90deg, #EFF6FF, #F0FDFA);
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 13px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--navy);
+  }
+  .concept-bar strong { color: var(--blue); }
+  .deal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .deal-btn {
+    border: 1px solid var(--slate-300);
+    background: #fff;
+    color: var(--slate-700);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .deal-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .deal-btn.active {
+    background: var(--navy); color: #fff; border-color: var(--navy);
+    box-shadow: 0 4px 12px rgba(11,22,40,0.18);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.green { background: #10B981; }
+  .dot.red { background: #F43F5E; }
+  .dot.amber { background: #F59E0B; }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 1024px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 15px 16px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--slate-500); margin-bottom: 6px; }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; }
+  .kpi-sub { font-size: 11.5px; color: var(--slate-500); margin-top: 4px; }
+  .kpi.ok .kpi-val { color: var(--green); }
+  .kpi.warn .kpi-val { color: var(--amber); }
+  .kpi.risk .kpi-val { color: var(--red); }
+
+  /* Grid 2-col */
+  .grid {
+    display: grid;
+    grid-template-columns: 1.32fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .card-hd {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--slate-200);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #FCFDFE;
+  }
+  .card-hd h2 { font-size: 14px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .card-bd { padding: 16px 18px; }
+
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px; letter-spacing: 0.2px;
+  }
+  .badge.green { background: var(--green-soft); color: var(--green); border: 1px solid #99F6E4; }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+  .badge.red { background: var(--red-soft); color: var(--red); border: 1px solid #FECDD3; }
+  .badge.blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #BFDBFE; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.4px; color: var(--slate-500); padding: 9px 10px;
+    border-bottom: 1px solid var(--slate-200); background: var(--slate-100);
+  }
+  td { padding: 10px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; }
+  .cite {
+    font-size: 10.5px; padding: 2px 6px; border-radius: 4px;
+    background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .flag-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  }
+  .flag-tag.mca { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+  .flag-tag.xfer { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+  .flag-tag.nsf { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .flag-tag.rev { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+
+  /* Guardrail Engine */
+  .guardrail-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: #F8FAFC; border: 1px solid var(--slate-200); border-radius: 10px; padding: 11px 14px;
+    margin-bottom: 14px;
+  }
+  .btn {
+    border: none; border-radius: 8px; padding: 8px 13px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+  }
+  .btn-danger { background: #FFF1F2; color: #BE123C; border: 1px solid #FDA4AF; }
+  .btn-danger:hover { background: #FFE4E6; }
+  .btn-danger.active { background: #BE123C; color: #fff; border-color: #BE123C; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #1E40AF; }
+
+  .rule-list { display: flex; flex-direction: column; gap: 9px; }
+  .rule-item {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding: 10px 12px; border-radius: 9px; border: 1px solid var(--slate-200); background: #fff;
+    font-size: 12.5px;
+  }
+  .rule-item.pass { border-left: 3.5px solid #0F766E; }
+  .rule-item.warn { border-left: 3.5px solid #D97706; background: #FFFDF7; }
+  .rule-item.fail { border-left: 3.5px solid #BE123C; background: #FFF5F6; }
+  .rule-title { font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .rule-desc { font-size: 11.8px; color: var(--slate-500); }
+
+  /* Offer Calculator */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--slate-700); margin-bottom: 5px; }
+  .field input[type="range"] { width: 100%; accent-color: var(--blue); }
+  .offer-box {
+    background: var(--navy); color: #fff; border-radius: 12px; padding: 15px 16px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  .offer-box .ol { font-size: 10.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.4px; }
+  .offer-box .ov { font-size: 17px; font-weight: 800; margin-top: 2px; }
+
+  /* CRM JSON Payload */
+  pre {
+    background: #0B1628; color: #E2E8F0; border-radius: 10px; padding: 13px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.3px; line-height: 1.55;
+    overflow-x: auto; max-height: 410px;
+  }
+  .k { color: #93C5FD; }
+  .s { color: #6EE7B7; }
+  .n { color: #FCD34D; }
+
+  /* Bar Chart SVG */
+  .chart-wrap { width: 100%; padding-top: 6px; }
+  footer {
+    text-align: center; font-size: 12px; color: var(--slate-500);
+    margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--slate-200);
+  }
+  footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">AFG</div>
+    <div>
+      <h1>AFG Applied AI — MCA Underwriting &amp; Guardrail Workbench</h1>
+      <p>Deterministic Bank-Statement Ledger Parser · Citation-Anchored LLM Verifier · CRM &amp; Google Workspace Sync</p>
+    </div>
+  </div>
+  <div class="top-badges">
+    <span class="pill live">● Guardrails Active (Zero-Hallucination Math)</span>
+    <span class="pill mono">Stack: Python · TS · Supabase · MCP · Claude</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="concept-bar">
+    <div>
+      <strong>Custom Live Prototype for Alternative Funding Group (AFG)</strong> — Built by Thanh Nhan Nguyen (@NGrey9) to demonstrate deterministic MCA statement parsing, stacking detection, and anti-hallucination guardrails before day one.
+    </div>
+    <div class="deal-tabs" id="dealTabs"></div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div class="kpis" id="kpiStrip"></div>
+
+  <div class="grid">
+    <!-- Left Column: Statement Ledger & Stacking Audit -->
+    <div>
+      <div class="card">
+        <div class="card-hd">
+          <h2>1. Deterministic 3-Month Bank Statement Audit (Zero LLM Arithmetic)</h2>
+          <span class="badge blue mono" id="stmtSource">PDF -> Structured Ledger</span>
+        </div>
+        <div class="card-bd">
+          <div class="chart-wrap" id="revenueChart"></div>
+          <div style="margin-top:14px; overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Counterparty / Memo</th>
+                  <th>Classification</th>
+                  <th>Citation</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <h2>2. Anti-Hallucination Guardrail Engine &amp; Human-in-the-Loop Gate</h2>
+          <span class="badge" id="guardrailBadge">VERIFIED</span>
+        </div>
+        <div class="card-bd">
+          <div class="guardrail-controls">
+            <div style="font-size:12.5px; color:var(--slate-700);">
+              <strong>Stress-Test the Guardrail:</strong> Inject a synthetic ungrounded LLM revenue inflation to see deterministic verification block it instantly.
+            </div>
+            <button class="btn btn-danger" id="hallucinateBtn" onclick="toggleHallucination()">Simulate LLM Hallucination</button>
+          </div>
+          <div class="rule-list" id="ruleList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Offer Structuring + CRM/Email Dispatch -->
+    <div>
+      <div class="card">
+        <div class="card-hd">
+          <h2>3. Underwriter Deal Structuring &amp; Holdback Stress-Test</h2>
+          <span class="badge" id="decisionBadge">APPROVE</span>
+        </div>
+        <div class="card-bd">
+          <div style="font-size:12.5px; color:var(--slate-700); margin-bottom:14px;" id="dealSummary"></div>
+          <div class="calc-grid">
+            <div class="field">
+              <label><span>Advance Amount</span><strong class="mono" id="lblAdv">$95,000</strong></label>
+              <input type="range" id="inAdv" min="20000" max="250000" step="5000" value="95000" oninput="recalcOffer()">
+            </div>
+            <div class="field">
+              <label><span>Factor Rate</span><strong class="mono" id="lblFac">1.24x</strong></label>
+              <input type="range" id="inFac" min="1.15" max="1.42" step="0.01" value="1.24" oninput="recalcOffer()">
+            </div>
+            <div class="field">
+              <label><span>Term (Business Days)</span><strong class="mono" id="lblTerm">180 d</strong></label>
+              <input type="range" id="inTerm" min="90" max="260" step="10" value="180" oninput="recalcOffer()">
+            </div>
+            <div class="field">
+              <label><span>Position Priority</span><strong class="mono" id="lblPos">2nd Position</strong></label>
+              <div style="font-size:11.5px; color:var(--slate-500); margin-top:4px;" id="existingPosNote"></div>
+            </div>
+          </div>
+
+          <div class="offer-box">
+            <div>
+              <div class="ol">Total Payback</div>
+              <div class="ov mono" id="outPayback">$117,800</div>
+            </div>
+            <div>
+              <div class="ol">Est. Daily ACH</div>
+              <div class="ov mono" id="outDaily">$654</div>
+            </div>
+            <div>
+              <div class="ol">Combined Holdback</div>
+              <div class="ov mono" id="outHoldback">15.1%</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <span style="font-size:11.5px; color:var(--slate-500);" id="holdbackHint">Safe threshold: &lt;= 18.0% combined daily holdback</span>
+            <button class="btn btn-primary" onclick="copyPayload()">Copy CRM + Gmail Webhook JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <h2>4. CRM, Email &amp; Google Workspace Dispatch Payload</h2>
+          <span class="badge blue mono">MCP / Webhook Ready</span>
+        </div>
+        <div class="card-bd">
+          <div style="font-size:12px; color:var(--slate-500); margin-bottom:10px;">
+            Verified output synced atomically to Supabase Deal Store, CRM pipeline stage, Google Sheets underwriting log, and underwriter Gmail approval draft:
+          </div>
+          <pre id="jsonOut"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Built by <strong>Thanh Nhan Nguyen</strong> (<a href="https://ngrey9.github.io/nhannt-studio/portfolio-rush/" target="_blank">Portfolio Hub</a> · <a href="https://github.com/NGrey9" target="_blank">GitHub @NGrey9</a>) — Concept sandbox using synthetic SMB bank-statement test data for Alternative Funding Group.
+  </footer>
+</div>
+
+<script>
+const DEALS = [
+  {
+    id: 'apex',
+    name: 'Apex Coastal HVAC LLC',
+    loc: 'Miami, FL · 6 yrs in business',
+    status: 'APPROVE',
+    statusClass: 'green',
+    dot: 'green',
+    grossMonthly: 184200,
+    trueNetMonthly: 168900,
+    transfersExcluded: 15300,
+    adb: 44850,
+    nsfs: 0,
+    negDays: 0,
+    existingDailyMCA: 540,
+    existingFunders: ['Kapitus ($540/day · 1st Pos)'],
+    defaultAdv: 95000,
+    defaultFac: 1.24,
+    defaultTerm: 180,
+    positionLabel: '2nd Position (Clean)',
+    monthlySeries: [
+      { m: 'Sep 2026', gross: 176400, net: 162100 },
+      { m: 'Oct 2026', gross: 184800, net: 169500 },
+      { m: 'Nov 2026', gross: 191400, net: 175100 }
+    ],
+    summary: 'Consistent seasonal commercial HVAC receivables across 48 monthly deposits. Zero NSFs, zero negative-balance days, and strong $44.9k Average Daily Balance. Eligible for clean Tier-1 2nd position offer.',
+    ledger: [
+      { date: '2026-11-28', memo: 'ACH CREDIT — STRIPE MERCHANT PAYOUT', cat: 'True Revenue', cls: 'rev', cite: 'Nov-P2:L14', amt: 18450 },
+      { date: '2026-11-26', memo: 'WIRE — SOUTH DADE COMMERCIAL PROP', cat: 'True Revenue', cls: 'rev', cite: 'Nov-P2:L09', amt: 24900 },
+      { date: '2026-11-24', memo: 'INTERNAL TRANSFER FROM CHASE SAV #8812', cat: 'Excluded Transfer', cls: 'xfer', cite: 'Nov-P1:L31', amt: 15300 },
+      { date: '2026-11-21', memo: 'ACH DEBIT — KAPITUS SERVICING DAILY', cat: 'Existing MCA', cls: 'mca', cite: 'Nov-P1:L19', amt: -540 },
+      { date: '2026-11-18', memo: 'CHECK DEP — CORAL GABLES HOA MAINT', cat: 'True Revenue', cls: 'rev', cite: 'Nov-P1:L08', amt: 14200 }
+    ]
+  },
+  {
+    id: 'harborline',
+    name: 'Harborline Bistro Group',
+    loc: 'Fort Lauderdale, FL · 3 yrs in business',
+    status: 'DECLINE — STACKING RISK',
+    statusClass: 'red',
+    dot: 'red',
+    grossMonthly: 112400,
+    trueNetMonthly: 83900,
+    transfersExcluded: 28500,
+    adb: 2140,
+    nsfs: 4,
+    negDays: 6,
+    existingDailyMCA: 985,
+    existingFunders: ['OnDeck ($340/d)', 'Credibly ($365/d)', 'Forward Fin. ($280/d)'],
+    defaultAdv: 40000,
+    defaultFac: 1.36,
+    defaultTerm: 120,
+    positionLabel: '4th Pos (BLOCKED)',
+    monthlySeries: [
+      { m: 'Sep 2026', gross: 118000, net: 91200 },
+      { m: 'Oct 2026', gross: 111200, net: 84100 },
+      { m: 'Nov 2026', gross: 108000, net: 76400 }
+    ],
+    summary: 'Headline gross deposits appear healthy ($112.4k/mo), but deterministic parsing exposed $28.5k/mo in circular inter-account transfers, 3 stacked daily MCA ACH debits consuming 24.6% of true net revenue, 4 NSFs, and 6 negative-balance days.',
+    ledger: [
+      { date: '2026-11-27', memo: 'ONLINE XFER FROM OWNER PERSONAL #4401', cat: 'Excluded Transfer', cls: 'xfer', cite: 'Nov-P3:L04', amt: 14500 },
+      { date: '2026-11-26', memo: 'NSF RETURNED ITEM FEE — ACH REJECT', cat: 'NSF Event', cls: 'nsf', cite: 'Nov-P2:L28', amt: -35 },
+      { date: '2026-11-25', memo: 'ACH DEBIT — ONDECK CAPITAL DAILY', cat: 'Existing MCA', cls: 'mca', cite: 'Nov-P2:L21', amt: -340 },
+      { date: '2026-11-25', memo: 'ACH DEBIT — CREDIBLY SERVICING ACH', cat: 'Existing MCA', cls: 'mca', cite: 'Nov-P2:L20', amt: -365 },
+      { date: '2026-11-25', memo: 'ACH DEBIT — FORWARD FINANCING LLC', cat: 'Existing MCA', cls: 'mca', cite: 'Nov-P2:L19', amt: -280 }
+    ]
+  },
+  {
+    id: 'sunbelt',
+    name: 'SunBelt Logistics & Fleet',
+    loc: 'Tampa, FL · 5 yrs in business',
+    status: 'CONDITIONAL REVIEW',
+    statusClass: 'amber',
+    dot: 'amber',
+    grossMonthly: 226500,
+    trueNetMonthly: 204800,
+    transfersExcluded: 21700,
+    adb: 18900,
+    nsfs: 2,
+    negDays: 1,
+    existingDailyMCA: 420,
+    existingFunders: ['Everest Business Funding ($420/day · 1st Pos)'],
+    defaultAdv: 120000,
+    defaultFac: 1.28,
+    defaultTerm: 160,
+    positionLabel: '2nd Position (Stips Needed)',
+    monthlySeries: [
+      { m: 'Sep 2026', gross: 219000, net: 198400 },
+      { m: 'Oct 2026', gross: 208500, net: 189200 },
+      { m: 'Nov 2026', gross: 252000, net: 226800 }
+    ],
+    summary: 'Strong freight volume ($204.8k true net/mo), but 2 Oct NSF spikes tied to a delayed enterprise brokerage wire. Automated stip request queued for Month-to-Date bank activity + AR aging before final funding sign-off.',
+    ledger: [
+      { date: '2026-11-29', memo: 'ACH CREDIT — C.H. ROBINSON FREIGHT', cat: 'True Revenue', cls: 'rev', cite: 'Nov-P1:L12', amt: 46800 },
+      { date: '2026-11-24', memo: 'SBA EIDL REBATE / TAX REFUND ADJUST', cat: 'Excluded Non-Rev', cls: 'xfer', cite: 'Nov-P1:L06', amt: 11200 },
+      { date: '2026-11-22', memo: 'ACH DEBIT — EVEREST BUS FUNDING', cat: 'Existing MCA', cls: 'mca', cite: 'Nov-P1:L04', amt: -420 },
+      { date: '2026-10-19', memo: 'OVERDRAFT / NSF FEE — FUEL CARD ACH', cat: 'NSF Event', cls: 'nsf', cite: 'Oct-P2:L17', amt: -35 },
+      { date: '2026-10-14', memo: 'ACH CREDIT — XPO LOGISTICS SETTLE', cat: 'True Revenue', cls: 'rev', cite: 'Oct-P1:L22', amt: 38400 }
+    ]
+  }
+];
+
+let currentDealIdx = 0;
+let hallucinateMode = false;
+
+const fmtUSD = v => (v < 0 ? '-' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
+
+function selectDeal(idx) {
+  currentDealIdx = idx;
+  hallucinateMode = false;
+  const d = DEALS[idx];
+  document.getElementById('inAdv').value = d.defaultAdv;
+  document.getElementById('inFac').value = d.defaultFac;
+  document.getElementById('inTerm').value = d.defaultTerm;
+  renderAll();
+}
+
+function toggleHallucination() {
+  hallucinateMode = !hallucinateMode;
+  renderAll();
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('dealTabs');
+  wrap.innerHTML = DEALS.map((d, i) => `
+    <button class="deal-btn ${i === currentDealIdx ? 'active' : ''}" onclick="selectDeal(${i})">
+      <span class="dot ${d.dot}"></span>${d.name}
+    </button>
+  `).join('');
+}
+
+function renderKPIs(d) {
+  const existingMonthlyMCA = d.existingDailyMCA * 21;
+  const existingHoldback = (existingMonthlyMCA / d.trueNetMonthly) * 100;
+  const kpis = [
+    { label: 'True Net Monthly Rev', val: fmtUSD(d.trueNetMonthly), sub: `Excluded ${fmtUSD(d.transfersExcluded)} transfers`, cls: 'ok' },
+    { label: 'Average Daily Balance', val: fmtUSD(d.adb), sub: `${d.loc.split('·')[0].trim()}`, cls: d.adb > 15000 ? 'ok' : d.adb > 5000 ? 'warn' : 'risk' },
+    { label: 'NSFs / Neg-Bal Days', val: `${d.nsfs} / ${d.negDays}d`, sub: d.nsfs === 0 ? 'Zero overdraft risk' : 'Flagged in ledger citations', cls: d.nsfs === 0 ? 'ok' : d.nsfs <= 2 ? 'warn' : 'risk' },
+    { label: 'Existing MCA Burden', val: `${fmtUSD(d.existingDailyMCA)}/d`, sub: `${existingHoldback.toFixed(1)}% of true net rev`, cls: existingHoldback < 10 ? 'ok' : existingHoldback < 16 ? 'warn' : 'risk' },
+    { label: 'Guardrail Integrity', val: hallucinateMode ? 'BLOCKED' : '100% PASS', sub: hallucinateMode ? 'Hallucinated +$22.4k caught' : 'All totals match raw PDF lines', cls: hallucinateMode ? 'risk' : 'ok' }
+  ];
+  document.getElementById('kpiStrip').innerHTML = kpis.map(k => `
+    <div class="kpi ${k.cls}">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-val mono">${k.val}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join('');
+}
+
+function renderChart(d) {
+  const maxV = Math.max(...d.monthlySeries.map(x => x.gross)) * 1.12;
+  const w = 560, h = 135, padL = 62, padR = 20, padT = 18, padB = 26;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const colW = plotW / d.monthlySeries.length;
+  let bars = '';
+  d.monthlySeries.forEach((s, i) => {
+    const x = padL + i * colW + 24;
+    const gH = (s.gross / maxV) * plotH;
+    const nH = (s.net / maxV) * plotH;
+    bars += `
+      <rect x="${x}" y="${padT + plotH - gH}" width="34" height="${gH}" rx="4" fill="#CBD5E1" />
+      <rect x="${x + 38}" y="${padT + plotH - nH}" width="34" height="${nH}" rx="4" fill="#0F766E" />
+      <text x="${x + 36}" y="${h - 7}" text-anchor="middle" font-size="11" fill="#475569" font-family="Inter">${s.m}</text>
+      <text x="${x + 55}" y="${padT + plotH - nH - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E" font-family="JetBrains Mono">${fmtUSD(s.net)}</text>
+    `;
+  });
+  document.getElementById('revenueChart').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:11.5px; color:var(--slate-500);">
+      <span><strong>3-Month Revenue Trend</strong> (Gross vs. Verified True Net)</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:#CBD5E1;border-radius:2px;margin-right:4px;"></span>Gross &nbsp;&nbsp;<span style="display:inline-block;width:10px;height:10px;background:#0F766E;border-radius:2px;margin-right:4px;"></span>True Net Revenue</span>
+    </div>
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#CBD5E1" />
+      <text x="${padL - 8}" y="${padT + 8}" text-anchor="end" font-size="10" fill="#64748B" font-family="JetBrains Mono">${fmtUSD(maxV)}</text>
+      <text x="${padL - 8}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#64748B" font-family="JetBrains Mono">$0</text>
+      ${bars}
+    </svg>
+  `;
+}
+
+function renderLedger(d) {
+  document.getElementById('stmtSource').textContent = `${d.id.toUpperCase()}_3MO_OCR.json`;
+  document.getElementById('ledgerBody').innerHTML = d.ledger.map(r => `
+    <tr>
+      <td class="mono" style="color:var(--slate-500); white-space:nowrap;">${r.date}</td>
+      <td style="font-weight:500;">${r.memo}</td>
+      <td><span class="flag-tag ${r.cls}">${r.cat}</span></td>
+      <td><span class="cite">${r.cite}</span></td>
+      <td class="num mono" style="font-weight:700; color:${r.amt < 0 ? 'var(--red)' : 'var(--navy)'};">${fmtUSD(r.amt)}</td>
+    </tr>
+  `).join('');
+}
+
+function renderGuardrails(d) {
+  const btn = document.getElementById('hallucinateBtn');
+  btn.classList.toggle('active', hallucinateMode);
+  btn.textContent = hallucinateMode ? 'Reset Clean Verification' : 'Simulate LLM Hallucination';
+
+  const gBadge = document.getElementById('guardrailBadge');
+  const existingHoldback = ((d.existingDailyMCA * 21) / d.trueNetMonthly) * 100;
+
+  const rules = [
+    {
+      title: 'Deterministic Balance Reconciliation Check',
+      status: hallucinateMode ? 'fail' : 'pass',
+      tag: hallucinateMode ? 'BLOCKED' : 'PASS',
+      desc: hallucinateMode
+        ? `GUARDRAIL TRIPPED: LLM summary claimed ${fmtUSD(d.trueNetMonthly + 22400)}/mo revenue (+$22,400 ungrounded delta vs. deterministic Python sum ${fmtUSD(d.trueNetMonthly)}). Auto-dispatch halted; human review required.`
+        : `Beginning balance + sum(credits) - sum(debits) matches closing PDF statement balance to $0.00 across all 3 months.`
+    },
+    {
+      title: 'Non-Revenue & Inter-Account Transfer Stripping',
+      status: 'pass',
+      tag: 'VERIFIED',
+      desc: `Deterministically stripped ${fmtUSD(d.transfersExcluded)}/mo in owner transfers / non-operating credits before revenue scoring.`
+    },
+    {
+      title: 'ACH Stacking & Daily Holdback Detection',
+      status: existingHoldback > 18 ? 'fail' : existingHoldback > 10 ? 'warn' : 'pass',
+      tag: existingHoldback > 18 ? 'STACKING ALERT' : 'CLEAR',
+      desc: `Detected ${d.existingFunders.length} active ACH position(s): ${d.existingFunders.join(', ')} (${existingHoldback.toFixed(1)}% existing holdback).`
+    },
+    {
+      title: 'NSF & Negative-Balance Policy Gate (Max 3 NSFs / 4 Neg Days)',
+      status: d.nsfs > 3 || d.negDays > 4 ? 'fail' : d.nsfs > 0 ? 'warn' : 'pass',
+      tag: d.nsfs > 3 ? 'AUTO-DECLINE' : d.nsfs > 0 ? 'STIP REQUIRED' : 'CLEAN',
+      desc: `Observed ${d.nsfs} NSF events and ${d.negDays} negative-balance days across 90-day statement window.`
+    }
+  ];
+
+  const hasFail = rules.some(r => r.status === 'fail');
+  gBadge.className = 'badge ' + (hasFail ? 'red' : 'green');
+  gBadge.textContent = hallucinateMode ? 'HALLUCINATION BLOCKED' : hasFail ? 'POLICY GATE TRIGGERED' : 'ALL CHECKS VERIFIED';
+
+  document.getElementById('ruleList').innerHTML = rules.map(r => `
+    <div class="rule-item ${r.status}">
+      <div>
+        <div class="rule-title">${r.title}</div>
+        <div class="rule-desc">${r.desc}</div>
+      </div>
+      <span class="badge ${r.status === 'pass' ? 'green' : r.status === 'warn' ? 'amber' : 'red'}" style="white-space:nowrap;">${r.tag}</span>
+    </div>
+  `).join('');
+}
+
+let lastPayloadStr = '';
+function recalcOffer() {
+  const d = DEALS[currentDealIdx];
+  const adv = Number(document.getElementById('inAdv').value);
+  const fac = Number(document.getElementById('inFac').value);
+  const term = Number(document.getElementById('inTerm').value);
+
+  const payback = adv * fac;
+  const newDaily = payback / term;
+  const combinedDaily = d.existingDailyMCA + newDaily;
+  const combinedHoldback = ((combinedDaily * 21) / d.trueNetMonthly) * 100;
+
+  document.getElementById('lblAdv').textContent = fmtUSD(adv);
+  document.getElementById('lblFac').textContent = fac.toFixed(2) + 'x';
+  document.getElementById('lblTerm').textContent = term + ' d';
+  document.getElementById('lblPos').textContent = d.positionLabel;
+  document.getElementById('existingPosNote').textContent = d.existingFunders.join(' + ');
+
+  document.getElementById('outPayback').textContent = fmtUSD(payback);
+  document.getElementById('outDaily').textContent = fmtUSD(newDaily);
+  const hbEl = document.getElementById('outHoldback');
+  hbEl.textContent = combinedHoldback.toFixed(1) + '%';
+  hbEl.style.color = combinedHoldback <= 18 ? '#6EE7B7' : combinedHoldback <= 22 ? '#FCD34D' : '#FDA4AF';
+
+  const dBadge = document.getElementById('decisionBadge');
+  dBadge.className = 'badge ' + (hallucinateMode ? 'red' : d.statusClass);
+  dBadge.textContent = hallucinateMode ? 'HALTED — GUARDRAIL' : d.status;
+  document.getElementById('dealSummary').textContent = d.summary;
+
+  const payload = {
+    deal_id: `AFG-2026-${d.id.toUpperCase()}`,
+    merchant: d.name,
+    guardrail_status: hallucinateMode ? "BLOCKED_HALLUCINATION_MISMATCH" : "VERIFIED_DETERMINISTIC",
+    underwriting_decision: hallucinateMode ? "HOLD_FOR_HUMAN_AUDIT" : d.status,
+    metrics: {
+      true_net_monthly_usd: d.trueNetMonthly,
+      excluded_transfers_usd: d.transfersExcluded,
+      avg_daily_balance_usd: d.adb,
+      nsf_count_90d: d.nsfs,
+      negative_days_90d: d.negDays,
+      existing_mca_positions: d.existingFunders.length,
+      proposed_advance_usd: adv,
+      factor_rate: fac,
+      est_daily_ach_usd: Math.round(newDaily),
+      combined_holdback_pct: Number(combinedHoldback.toFixed(1))
+    },
+    integrations: {
+      supabase_audit_row: "written",
+      crm_stage: hallucinateMode ? "Guardrail Exception Queue" : (d.status === "APPROVE" ? "Offer Ready — Pending Sign-off" : d.status),
+      gmail_draft_to_broker: hallucinateMode ? "BLOCKED_BY_GUARDRAIL" : "queued_for_co_founder_approval",
+      google_sheets_log: "synced"
+    }
+  };
+  lastPayloadStr = JSON.stringify(payload, null, 2);
+  document.getElementById('jsonOut').textContent = lastPayloadStr;
+}
+
+function copyPayload() {
+  navigator.clipboard?.writeText(lastPayloadStr).then(() => {
+    const btn = document.querySelector('.btn-primary');
+    const old = btn.textContent;
+    btn.textContent = 'Copied CRM JSON ✓';
+    setTimeout(() => btn.textContent = old, 1600);
+  });
+}
+
+function renderAll() {
+  const d = DEALS[currentDealIdx];
+  renderTabs();
+  renderKPIs(d);
+  renderChart(d);
+  renderLedger(d);
+  renderGuardrails(d);
+  recalcOffer();
+}
+
+renderAll();
+</script>
+</body>
+</html>
