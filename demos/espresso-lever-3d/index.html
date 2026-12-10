@@ -971,6 +971,24 @@
       const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'VETRANO 2B EVO · ITALIAN PROSUMER CRAFTSMANSHIP';
       const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Quick Mill <em>Milano</em><br>3D Configurator';
       const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'WooCommerce-ready interactive 3D espresso explorer built for Quick Mill — compare brushed steel, brass & matte finishes with olivewood/walnut levers, pull a live 9-bar shot, and inspect internal cutaway engineering.';
+    } else if (_eqs.get('client') === 'kvdw') {
+      const bm = document.querySelector('.brand-mark'); if (bm) bm.textContent = 'KEES VAN DER WESTEN';
+      const bs = document.querySelector('.brand-sub'); if (bs) bs.textContent = 'Waalre · Speedster & Spirit 3D Configurator';
+      const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'BESPOKE DUTCH ESPRESSO SCULPTURE · €15K–€35K BUILDS';
+      const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Speedster <em>Custom</em><br>3D Atelier';
+      const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'Bespoke interactive 3D configurator preview crafted for Kees van der Westen — let Speedster & Spirit clients swap custom powder-coat finishes, mirror chrome, and hardwood accents live before ordering.';
+    } else if (_eqs.get('client') === 'stone') {
+      const bm = document.querySelector('.brand-mark'); if (bm) bm.textContent = 'STONE ESPRESSO';
+      const bs = document.querySelector('.brand-sub'); if (bs) bs.textContent = 'Milan · Modular Side-Panel 3D Configurator';
+      const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'INTERCHANGEABLE MAGNETIC SLABS · MADE IN MILAN';
+      const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Stone <em>Modular</em><br>Slab Swapper 3D';
+      const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'Real-time 3D panel-swap configurator concept built for Stone Espresso — let buyers test brushed metal, brass, and wood side-slab pairings on the PDP before adding to cart.';
+    } else if (_eqs.get('client') === 'ceado') {
+      const bm = document.querySelector('.brand-mark'); if (bm) bm.textContent = 'CEADO · VENEZIA';
+      const bs = document.querySelector('.brand-sub'); if (bs) bs.textContent = 'Venice · Precision Coffee Hardware 3D Studio';
+      const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'DESIGNED & HANDMADE IN VENICE SINCE 1952';
+      const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Ceado <em>Venezia</em><br>3D Hardware Lab';
+      const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'Interactive 3D product & internal cutaway explorer crafted for Ceado Venice — inspect machined chassis finishes, exploded mechanical tolerances, and café counter lighting at 60fps.';
     }
     const clock = new THREE.Clock();
     function animate() {

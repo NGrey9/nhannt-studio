@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Central District Community Preservation &amp; Development Authority (CDCPDA) — The McKinney Center Concept Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #141A18;
+    --ink-soft: #394641;
+    --forest: #124534;
+    --forest-dark: #0A2E22;
+    --gold: #C28A20;
+    --gold-light: #FDF6E7;
+    --cream: #FAF8F4;
+    --white: #FFFFFF;
+    --border: #E2DDD3;
+    --focus: #B45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; background: var(--forest-dark); color: #fff;
+    padding: 10px 16px; border-radius: 6px; font-weight: 700; z-index: 999;
+  }
+  .skip-link:focus { left: 16px; }
+
+  /* Proposal Concept Banner */
+  .rfp-ribbon {
+    background: var(--forest-dark);
+    color: #E7F3EE;
+    font-size: 12.5px;
+    padding: 8px 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .rfp-ribbon strong { color: #F5CE7A; }
+  .wcag-pill {
+    background: rgba(245,206,122,0.16); color: #FDE7B2; border: 1px solid rgba(245,206,122,0.4);
+    padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+  .logo-seal {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--forest); color: #F5CE7A;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 17px;
+  }
+  .logo-title { font-weight: 800; font-size: 14px; line-height: 1.2; color: var(--forest-dark); }
+  .logo-sub { font-size: 11px; color: var(--ink-soft); }
+  .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .nav-links a {
+    text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .btn-donate {
+    background: var(--forest); color: #fff !important; padding: 9px 18px; border-radius: 8px;
+    font-weight: 700; font-size: 13px; text-decoration: none; transition: background .15s;
+  }
+  .btn-donate:hover { background: var(--forest-dark); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 60%, #1B5A45 100%);
+    color: #fff;
+    padding: 58px 24px 64px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+  }
+  @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } }
+  .kicker {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px;
+    text-transform: uppercase; color: #F5CE7A; margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.14; margin-bottom: 16px; color: #fff;
+  }
+  .hero p { font-size: 15.5px; color: #E2EFE9; margin-bottom: 24px; max-width: 610px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-gold {
+    background: #D99B26; color: #141A18; font-weight: 800; padding: 12px 22px; border-radius: 9px;
+    text-decoration: none; font-size: 14px; border: none; cursor: pointer;
+  }
+  .btn-gold:hover { background: #E9AE3D; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; padding: 12px 20px;
+    border-radius: 9px; text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  .hero-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card h2 { font-family: 'Fraunces', serif; font-size: 20px; color: #F5CE7A; margin-bottom: 10px; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .hstat { background: rgba(10,46,34,0.65); padding: 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+  .hstat .v { font-size: 22px; font-weight: 800; color: #fff; }
+  .hstat .l { font-size: 11.5px; color: #CBE2D8; }
+
+  /* Sections */
+  section { padding: 56px 24px; }
+  .sec-inner { max-width: 1200px; margin: 0 auto; }
+  .sec-head { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+  .sec-head .tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--forest); }
+  .sec-head h2 { font-family: 'Fraunces', serif; font-size: clamp(24px, 3vw, 34px); color: var(--ink); margin-top: 4px; }
+  .sec-head p { max-width: 640px; color: var(--ink-soft); font-size: 14.5px; margin-top: 6px; }
+
+  /* Space Rental 3D Tour */
+  .rental-grid { display: grid; grid-template-columns: 1.28fr 0.85fr; gap: 22px; align-items: stretch; }
+  @media (max-width: 960px) { .rental-grid { grid-template-columns: 1fr; } }
+  .tour-box {
+    background: #10201A; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .tour-toolbar {
+    padding: 12px 16px; background: #0B1713; color: #fff;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .room-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .room-btn {
+    background: rgba(255,255,255,0.1); color: #E2EFE9; border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .room-btn.active { background: #D99B26; color: #141A18; border-color: #D99B26; }
+  #tourCanvasWrap { position: relative; width: 100%; height: 390px; }
+  #tourCanvasWrap canvas { width: 100%; height: 100%; display: block; }
+  .tour-hud {
+    position: absolute; bottom: 14px; left: 14px; right: 14px;
+    background: rgba(10,23,19,0.86); color: #fff; padding: 12px 15px; border-radius: 10px;
+    border: 1px solid rgba(245,206,122,0.35);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-size: 12.5px;
+  }
+  .tour-hud strong { color: #F5CE7A; font-size: 14px; }
+
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    box-shadow: 0 2px 6px rgba(20,26,24,0.04);
+  }
+  .rate-row {
+    display: flex; justify-content: space-between; padding: 10px 0;
+    border-bottom: 1px solid #EFECE5; font-size: 13.5px;
+  }
+  .rate-row:last-of-type { border-bottom: none; }
+  .form-row { margin-top: 12px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #C8C1B4; border-radius: 8px;
+    font-family: inherit; font-size: 13.5px; background: #fff; color: var(--ink);
+  }
+
+  /* Doing Business Hub */
+  .biz-section { background: #F1EDE5; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .biz-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 960px) { .biz-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .biz-grid { grid-template-columns: 1fr; } }
+  .biz-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .biz-card .badge {
+    align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+    background: #E8F3EE; color: var(--forest);
+  }
+  .biz-card h3 { font-size: 16px; color: var(--ink); }
+  .biz-card p { font-size: 13px; color: var(--ink-soft); }
+  .biz-card a { font-size: 13px; font-weight: 700; color: var(--forest); text-decoration: none; }
+
+  /* Tenant Directory */
+  .dir-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .dir-controls input { flex: 1; min-width: 220px; padding: 10px 14px; border: 1px solid #C8C1B4; border-radius: 9px; font-size: 14px; }
+  .cat-btn {
+    padding: 9px 14px; border-radius: 9px; border: 1px solid #C8C1B4; background: #fff;
+    font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink-soft);
+  }
+  .cat-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+  .tenant-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .tenant-grid { grid-template-columns: 1fr; } }
+  .t-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .t-card .t-cat { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 0.6px; }
+  .t-card h3 { font-size: 16px; margin: 4px 0 6px; color: var(--forest-dark); }
+  .t-card p { font-size: 13px; color: var(--ink-soft); }
+  .t-card .suite { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--forest); }
+
+  /* Centennial Timeline + Alumni */
+  .hist-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+  @media (max-width: 900px) { .hist-grid { grid-template-columns: 1fr; } }
+  .timeline { border-left: 3px solid var(--forest); padding-left: 22px; display: flex; flex-direction: column; gap: 18px; }
+  .tl-item { position: relative; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -31px; top: 20px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--gold); border: 3px solid var(--cream);
+  }
+  .tl-yr { font-family: 'Fraunces', serif; font-weight: 700; font-size: 17px; color: var(--forest); }
+  .tl-item h3 { font-size: 15px; margin: 2px 0 4px; }
+  .tl-item p { font-size: 13px; color: var(--ink-soft); }
+
+  /* Donate & Newsletter Strip */
+  .donate-band {
+    background: var(--forest-dark); color: #fff; border-radius: 18px; padding: 34px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+  }
+  @media (max-width: 860px) { .donate-band { grid-template-columns: 1fr; } }
+  .donate-band h2 { font-family: 'Fraunces', serif; font-size: 28px; color: #F5CE7A; margin-bottom: 8px; }
+  .donate-band p { color: #D8EAE2; font-size: 14px; }
+  .amt-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+  .amt-pill {
+    padding: 8px 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; cursor: pointer;
+  }
+  .amt-pill.active { background: #D99B26; color: #141A18; border-color: #D99B26; }
+
+  footer {
+    background: #0F1714; color: #B8CBC3; padding: 34px 24px; font-size: 13px;
+  }
+  .foot-inner {
+    max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px; align-items: center;
+  }
+  footer a { color: #F5CE7A; text-decoration: none; font-weight: 600; }
+  .toast {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 8px;
+    background: #E8F3EE; color: var(--forest-dark); border: 1px solid #9BD2BA;
+    font-size: 12.5px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="rfp-ribbon">
+  <div><strong>RFP Concept Prototype</strong> — Prepared for the Central District Community Preservation &amp; Development Authority (CDCPDA) by Thanh Nhan Nguyen</div>
+  <span class="wcag-pill">WCAG 2.1 AA · Zero Elementor Bloat · Interactive 3D Tour</span>
+</div>
+
+<nav aria-label="Primary Navigation">
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <div class="logo-seal" aria-hidden="true">CD</div>
+      <div>
+        <div class="logo-title">CDCPDA · The McKinney Center</div>
+        <div class="logo-sub">2120 S Jackson St, Seattle, WA 98144</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#rentals">Space Rentals &amp; 3D Tour</a>
+      <a href="#business">Doing Business</a>
+      <a href="#tenants">Tenant Directory</a>
+      <a href="#centennial">Centennial &amp; Alumni</a>
+      <a class="btn-donate" href="#support">Donate</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="kicker">Seattle's Historic Central District · Preserving Black-Led Community Space</span>
+        <h1>The McKinney Center for Community &amp; Economic Development</h1>
+        <p>Stewarded by the <strong>Central District Community Preservation &amp; Development Authority (CDCPDA)</strong>, The McKinney Center anchors cultural heritage, affordable community event spaces, local nonprofits, and economic opportunity at 2120 S Jackson St.</p>
+        <div class="hero-actions">
+          <a class="btn-gold" href="#rentals">Launch 3D Space Tour &amp; Rates</a>
+          <a class="btn-ghost" href="#business">Doing Business &amp; Public Records</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="McKinney Center Key Facts">
+        <h2>Stewardship Built for Generations</h2>
+        <p style="font-size:13.5px; color:#D8EAE2;">Replacing heavy Elementor/Slider Revolution scripts with a clean, staff-editable WordPress experience built for accessibility, speed, and community trust.</p>
+        <div class="hero-stats">
+          <div class="hstat"><div class="v">1960s</div><div class="l">Civil Rights SOIC / SVI Roots</div></div>
+          <div class="hstat"><div class="v">2120</div><div class="l">S Jackson St, Seattle WA</div></div>
+          <div class="hstat"><div class="v">3D</div><div class="l">Interactive Space Rental Tour</div></div>
+          <div class="hstat"><div class="v">AA</div><div class="l">WCAG 2.1 Accessible Architecture</div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 1. Space Rental Hub + Live Interactive 3D Virtual Tour -->
+  <section id="rentals">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div>
+          <span class="tag">Space Rental Hub · Interactive Virtual Tour Prototype</span>
+          <h2>Explore &amp; Reserve Spaces at The McKinney Center</h2>
+          <p>Drag to orbit our interactive 3D architectural layout, switch rooms to inspect seating arrangements and AV lines, and submit an inquiry in under 60 seconds.</p>
+        </div>
+        <a class="btn-donate" href="#rental-form">Download Rental Packet (PDF Concept)</a>
+      </div>
+
+      <div class="rental-grid">
+        <div class="tour-box">
+          <div class="tour-toolbar">
+            <div class="room-pills" role="tablist" aria-label="Select McKinney Center Room">
+              <button class="room-btn active" data-room="hall" onclick="selectRoom('hall')">Community Great Hall (180 ppl)</button>
+              <button class="room-btn" data-room="board" onclick="selectRoom('board')">Board &amp; Training Suite (36 ppl)</button>
+              <button class="room-btn" data-room="gallery" onclick="selectRoom('gallery')">Heritage Exhibit Atrium (90 ppl)</button>
+            </div>
+            <span style="font-size:11.5px; color:#A7C7BA;">Drag to orbit · Scroll to zoom</span>
+          </div>
+          <div id="tourCanvasWrap">
+            <div class="tour-hud">
+              <div>
+                <strong id="hudTitle">Community Great Hall</strong>
+                <div id="hudSpec">Capacity: 180 banquet / 240 theater · Stage, projection wall &amp; catering prep</div>
+              </div>
+              <span class="wcag-pill" id="hudRate">Community Rate: $175/hr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="rental-form">
+          <h3 style="font-family:'Fraunces',serif; font-size:20px; color:var(--forest-dark); margin-bottom:10px;">Transparent Rates &amp; Inquiry</h3>
+          <div class="rate-row"><span>Central District Nonprofits</span><strong>$125 – $175 / hr</strong></div>
+          <div class="rate-row"><span>Civic / Public Agencies</span><strong>$225 / hr</strong></div>
+          <div class="rate-row"><span>Private / Corporate Events</span><strong>$300 / hr</strong></div>
+
+          <form onsubmit="handleForm(event, 'rentalToast', 'Inquiry logged! Our Events Coordinator will confirm availability & send your McKinney Center rental packet within 1 business day.')">
+            <div class="form-row">
+              <label for="r-org">Organization or Host Name</label>
+              <input id="r-org" type="text" required placeholder="e.g., Central District Arts Collective" />
+            </div>
+            <div class="form-row">
+              <label for="r-room">Preferred Space</label>
+              <select id="r-room">
+                <option>Community Great Hall (up to 180)</option>
+                <option>Board &amp; Training Suite (up to 36)</option>
+                <option>Heritage Exhibit Atrium (up to 90)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="r-date">Target Date &amp; Estimated Guests</label>
+              <input id="r-date" type="text" required placeholder="May 16, 2027 · 120 guests" />
+            </div>
+            <button class="btn-gold" type="submit" style="width:100%; margin-top:14px;">Submit Space Rental Inquiry</button>
+            <div class="toast" id="rentalToast" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Doing Business with the CDCPDA (Fixes broken elementor-16 Public Records dropdown!) -->
+  <section class="biz-section" id="business">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div>
+          <span class="tag">Public Accountability &amp; Governance · Replaces Broken Public Records Link</span>
+          <h2>Doing Business with the CDCPDA</h2>
+          <p>Structured, searchable access to active solicitations, public records requests, Board meetings, and capital project updates — with zero broken template URLs.</p>
+        </div>
+      </div>
+      <div class="biz-grid">
+        <article class="biz-card">
+          <div>
+            <span class="badge">Active Solicitations</span>
+            <h3 style="margin-top:8px;">RFPs &amp; Procurement</h3>
+            <p>Download current vendor RFPs, Q&amp;A addenda, MWBE outreach commitments, and proposal submission guidelines.</p>
+          </div>
+          <a href="#business">View Open RFPs &rarr;</a>
+        </article>
+        <article class="biz-card">
+          <div>
+            <span class="badge">WA PRA Compliant</span>
+            <h3 style="margin-top:8px;">Public Records Portal</h3>
+            <p>Dedicated public records request form, officer contact details, response timelines, and downloadable financial audits.</p>
+          </div>
+          <a href="#business">Submit Records Request &rarr;</a>
+        </article>
+        <article class="biz-card">
+          <div>
+            <span class="badge">Open Governance</span>
+            <h3 style="margin-top:8px;">Board Portal &amp; Minutes</h3>
+            <p>Upcoming Board of Directors schedule, virtual meeting links, downloadable agendas, and archived approved minutes.</p>
+          </div>
+          <a href="#business">Browse Board Archive &rarr;</a>
+        </article>
+        <article class="biz-card">
+          <div>
+            <span class="badge">Capital Renewal</span>
+            <h3 style="margin-top:8px;">McKinney Center Projects</h3>
+            <p>Live progress updates on building revitalization, energy upgrades, and affordable commercial tenant buildouts.</p>
+          </div>
+          <a href="#business">Read Project Updates &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Searchable Tenant Directory -->
+  <section id="tenants">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div>
+          <span class="tag">Resident Organizations · The McKinney Center</span>
+          <h2>Community Tenant Directory</h2>
+          <p>Discover the nonprofits, youth programs, arts organizations, and community businesses housed inside The McKinney Center.</p>
+        </div>
+      </div>
+      <div class="dir-controls">
+        <input type="search" id="tenantSearch" placeholder="Search tenants by name, mission, or service..." oninput="renderTenants()" aria-label="Search Tenant Directory" />
+        <button class="cat-btn active" data-cat="all" onclick="setCat('all')">All</button>
+        <button class="cat-btn" data-cat="Youth & Education" onclick="setCat('Youth & Education')">Youth &amp; Education</button>
+        <button class="cat-btn" data-cat="Arts & Heritage" onclick="setCat('Arts & Heritage')">Arts &amp; Heritage</button>
+        <button class="cat-btn" data-cat="Economic Dev" onclick="setCat('Economic Dev')">Economic Dev</button>
+      </div>
+      <div class="tenant-grid" id="tenantGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. McKinney Centennial Exhibit, SOIC/SVI Timeline & Alumni Story Form -->
+  <section class="biz-section" id="centennial">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <div>
+          <span class="tag">McKinney Centennial Exhibit · SOIC &amp; SVI Heritage</span>
+          <h2>Honoring Our Central District Legacy</h2>
+          <p>Tracing the lineage from Seattle Opportunities Industrialization Center (SOIC) and Seattle Vocational Institute (SVI) to the community-governed future of The McKinney Center.</p>
+        </div>
+      </div>
+      <div class="hist-grid">
+        <div class="timeline">
+          <article class="tl-item">
+            <div class="tl-yr">1966</div>
+            <h3>Founding of Seattle Opportunities Industrialization Center (SOIC)</h3>
+            <p>Born out of the Civil Rights movement, Rev. Samuel B. McKinney and community leaders launched job training and economic empowerment right in the heart of Seattle's Central District.</p>
+          </article>
+          <article class="tl-item">
+            <div class="tl-yr">1991</div>
+            <h3>Transition to Seattle Vocational Institute (SVI)</h3>
+            <p>Thousands of allied health, cosmetology, and technical graduates built generational stability at 2120 S Jackson St over three decades.</p>
+          </article>
+          <article class="tl-item">
+            <div class="tl-yr">2021 – Present</div>
+            <h3>CDCPDA Stewardship &amp; The McKinney Center Renewal</h3>
+            <p>The Central District Community Preservation &amp; Development Authority acquired and reactivated the landmark campus to protect permanent community ownership and Black-led cultural vitality.</p>
+          </article>
+        </div>
+
+        <div class="card">
+          <h3 style="font-family:'Fraunces',serif; font-size:20px; color:var(--forest-dark); margin-bottom:6px;">SOIC / SVI Alumni Story Archive</h3>
+          <p style="font-size:13px; color:var(--ink-soft); margin-bottom:12px;">Did you, a parent, or a mentor graduate from SOIC or SVI? Share a memory or photo caption for the McKinney Centennial Digital Exhibit.</p>
+          <form onsubmit="handleForm(event, 'alumniToast', 'Thank you! Your SOIC/SVI alumni story has been queued for our Centennial Exhibit curation team.')">
+            <div class="form-row">
+              <label for="a-name">Your Name</label>
+              <input id="a-name" type="text" required placeholder="Full name (or Alumni Class Year)" />
+            </div>
+            <div class="form-row">
+              <label for="a-era">Program / Era</label>
+              <select id="a-era">
+                <option>SOIC (1966–1990)</option>
+                <option>SVI (1991–2020)</option>
+                <option>Central District Community Partner</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="a-story">Your Memory or Story</label>
+              <textarea id="a-story" rows="4" required placeholder="Share a mentor, milestone, or moment from 2120 S Jackson St..."></textarea>
+            </div>
+            <button class="btn-gold" type="submit" style="width:100%; margin-top:12px;">Submit Alumni Story</button>
+            <div class="toast" id="alumniToast" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Donate Funnel (Classy + Seattle Parks Foundation) & Constant Contact Newsletter -->
+  <section id="support">
+    <div class="sec-inner">
+      <div class="donate-band">
+        <div>
+          <h2>Invest in Permanent Community Ownership</h2>
+          <p>Support the Central District Community Preservation &amp; Development Authority (CDCPDA). Seamless recurring gifts processed via <strong>Classy</strong>, or tax-deductible capital donations via our fiscal partner <strong>Seattle Parks Foundation</strong>.</p>
+          <div class="amt-row" role="group" aria-label="Select donation amount">
+            <button class="amt-pill" onclick="pickAmt(this)">$25</button>
+            <button class="amt-pill active" onclick="pickAmt(this)">$50 / mo</button>
+            <button class="amt-pill" onclick="pickAmt(this)">$100</button>
+            <button class="amt-pill" onclick="pickAmt(this)">$250</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-gold" onclick="document.getElementById('donToast').style.display='block'">Give via Classy &rarr;</button>
+            <button class="btn-ghost" onclick="document.getElementById('donToast').style.display='block'">Seattle Parks Foundation Fund</button>
+          </div>
+          <div class="toast" id="donToast" role="status" style="margin-top:12px;">Prototype demo: connects directly to CDCPDA's live Classy campaign &amp; GA4 conversion event tracking.</div>
+        </div>
+
+        <div class="card" style="color:var(--ink);">
+          <h3 style="font-family:'Fraunces',serif; font-size:19px; color:var(--forest-dark); margin-bottom:6px;">Stay Connected (Constant Contact)</h3>
+          <p style="font-size:13px; color:var(--ink-soft); margin-bottom:12px;">Monthly Central District events, space rental openings, RFP notices, and Centennial exhibit milestones.</p>
+          <form onsubmit="handleForm(event, 'newsToast', 'Subscribed! Native Constant Contact API sync ready (zero pop-up clutter).')">
+            <div class="form-row">
+              <label for="n-email">Email Address</label>
+              <input id="n-email" type="email" required placeholder="you@example.org" />
+            </div>
+            <button class="btn-donate" type="submit" style="width:100%; margin-top:12px; border:none; cursor:pointer; padding:11px;">Join the CDCPDA Newsletter</button>
+            <div class="toast" id="newsToast" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <strong>Central District Community Preservation &amp; Development Authority (CDCPDA)</strong><br />
+      The McKinney Center for Community &amp; Economic Development · 2120 S Jackson St, Seattle, WA 98144
+    </div>
+    <div>
+      Concept Prototype by <strong>Thanh Nhan Nguyen</strong> (<a href="https://ngrey9.github.io/nhannt-studio/portfolio-rush/" target="_blank">Portfolio</a> · <a href="https://github.com/NGrey9" target="_blank">@NGrey9</a>)
+    </div>
+  </div>
+</footer>
+
+<script>
+const TENANTS = [
+  { name: 'Central District Youth Tech Lab', cat: 'Youth & Education', suite: 'Suite 204', desc: 'After-school coding, robotics, and creative media mentorship for middle and high school students.' },
+  { name: 'Jackson Street Cultural Heritage Guild', cat: 'Arts & Heritage', suite: 'Atrium Level 1', desc: 'Curating rotating Black Seattle jazz, civil rights photography, and oral-history exhibitions.' },
+  { name: 'Emerald Small Business Incubator', cat: 'Economic Dev', suite: 'Suite 310', desc: 'Technical assistance, bookkeeping clinics, and procurement readiness for local minority-owned businesses.' },
+  { name: 'SOIC / SVI Workforce Pathways', cat: 'Youth & Education', suite: 'Suite 118', desc: 'Healthcare, green trades, and digital career readiness honoring the building\'s 60-year training legacy.' },
+  { name: 'Rainier Valley Creative Makers', cat: 'Arts & Heritage', suite: 'Suite 220', desc: 'Shared community design studio supporting Central District visual artists and muralists.' },
+  { name: 'CDCPDA Community Enterprise Hub', cat: 'Economic Dev', suite: 'Suite 102', desc: 'Affordable coworking and pop-up retail launchpads for neighborhood entrepreneurs.' }
+];
+
+let activeCat = 'all';
+function setCat(c) {
+  activeCat = c;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+  renderTenants();
+}
+function renderTenants() {
+  const q = (document.getElementById('tenantSearch').value || '').toLowerCase();
+  const list = TENANTS.filter(t => (activeCat === 'all' || t.cat === activeCat) &&
+    (t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)));
+  document.getElementById('tenantGrid').innerHTML = list.map(t => `
+    <article class="t-card">
+      <div class="t-cat">${t.cat}</div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <div class="suite">${t.suite} · The McKinney Center</div>
+    </article>
+  `).join('') || '<p style="color:var(--ink-soft);">No matching tenant organizations found.</p>';
+}
+renderTenants();
+
+function pickAmt(btn) {
+  document.querySelectorAll('.amt-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function handleForm(e, toastId, msg) {
+  e.preventDefault();
+  const el = document.getElementById(toastId);
+  el.textContent = msg;
+  el.style.display = 'block';
+  e.target.reset();
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const wrap = document.getElementById('tourCanvasWrap');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x13261f);
+scene.fog = new THREE.Fog(0x13261f, 14, 32);
+
+const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+camera.position.set(8.8, 6.4, 9.6);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+wrap.insertBefore(renderer.domElement, wrap.firstChild);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2.15;
+controls.minDistance = 5;
+controls.maxDistance = 18;
+controls.target.set(0, 1.1, 0);
+
+scene.add(new THREE.AmbientLight(0xfff5e4, 0.72));
+const dir = new THREE.DirectionalLight(0xffe6b8, 1.35);
+dir.position.set(7, 11, 6);
+dir.castShadow = true;
+scene.add(dir);
+const fill = new THREE.PointLight(0x4ade80, 0.55, 22);
+fill.position.set(-6, 5, -4);
+scene.add(fill);
+
+// Architectural Floor & Heritage Walls
+const floorMat = new THREE.MeshStandardMaterial({ color: 0xb98b56, roughness: 0.52, metalness: 0.06 });
+const floor = new THREE.Mesh(new THREE.BoxGeometry(12, 0.25, 8.6), floorMat);
+floor.position.y = -0.125;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.85 });
+const accentWallMat = new THREE.MeshStandardMaterial({ color: 0x124534, roughness: 0.65 });
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(12, 3.6, 0.2), accentWallMat);
+backWall.position.set(0, 1.8, -4.2);
+scene.add(backWall);
+
+const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.6, 8.6), wallMat);
+leftWall.position.set(-5.9, 1.8, 0);
+scene.add(leftWall);
+
+// Gold ceiling acoustic beams
+const beamMat = new THREE.MeshStandardMaterial({ color: 0xc28a20, roughness: 0.4, metalness: 0.35 });
+for (let x = -4.2; x <= 4.2; x += 2.1) {
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 8.2), beamMat);
+  beam.position.set(x, 3.45, 0);
+  scene.add(beam);
+}
+
+// Room Furniture Group (swaps cleanly by room!)
+const roomGroup = new THREE.Group();
+scene.add(roomGroup);
+
+const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.48 });
+const clothMat = new THREE.MeshStandardMaterial({ color: 0xfaf6ee, roughness: 0.8 });
+const chairMat = new THREE.MeshStandardMaterial({ color: 0x1b5a45, roughness: 0.6 });
+const screenMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0x5c4110, emissiveIntensity: 0.35 });
+const plinthMat = new THREE.MeshStandardMaterial({ color: 0xd99b26, roughness: 0.35, metalness: 0.25 });
+
+const ROOMS = {
+  hall: {
+    title: 'Community Great Hall',
+    spec: 'Capacity: 180 banquet / 240 theater · Stage, projection wall & catering prep',
+    rate: 'Community Rate: $175/hr',
+    cam: [8.8, 6.4, 9.6]
+  },
+  board: {
+    title: 'Board & Training Suite',
+    spec: 'Capacity: 36 conference · Dual 4K hybrid conferencing & modular acoustics',
+    rate: 'Community Rate: $125/hr',
+    cam: [6.5, 5.2, 7.2]
+  },
+  gallery: {
+    title: 'Heritage Exhibit Atrium',
+    spec: 'Capacity: 90 reception · Track lighting, Centennial display plinths & reception bar',
+    rate: 'Community Rate: $150/hr',
+    cam: [8.2, 5.0, 8.2]
+  }
+};
+
+function clearGroup(g) {
+  while (g.children.length) g.remove(g.children[0]);
+}
+
+function buildRoom(key) {
+  clearGroup(roomGroup);
+  if (key === 'hall') {
+    // Stage + Projection Screen
+    const stage = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.45, 1.9), woodMat);
+    stage.position.set(0, 0.225, -3.0);
+    roomGroup.add(stage);
+    const screen = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.9, 0.08), screenMat);
+    screen.position.set(0, 2.0, -4.05);
+    roomGroup.add(screen);
+    // 6 Round Banquet Tables
+    for (const [tx, tz] of [[-3.1, -0.3], [0, -0.3], [3.1, -0.3], [-3.1, 2.3], [0, 2.3], [3.1, 2.3]]) {
+      const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 0.08, 24), clothMat);
+      tbl.position.set(tx, 0.78, tz);
+      roomGroup.add(tbl);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.28, 0.76, 12), woodMat);
+      leg.position.set(tx, 0.38, tz);
+      roomGroup.add(leg);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const ch = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.46, 0.28), chairMat);
+        ch.position.set(tx + Math.cos(a) * 1.12, 0.34, tz + Math.sin(a) * 1.12);
+        roomGroup.add(ch);
+      }
+    }
+  } else if (key === 'board') {
+    const tbl = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.12, 2.3), woodMat);
+    tbl.position.set(0, 0.78, 0.4);
+    roomGroup.add(tbl);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.74, 1.1), accentWallMat);
+    base.position.set(0, 0.37, 0.4);
+    roomGroup.add(base);
+    const screen = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.8, 0.08), screenMat);
+    screen.position.set(0, 1.95, -4.05);
+    roomGroup.add(screen);
+    for (let x = -2.4; x <= 2.4; x += 0.96) {
+      for (const z of [-1.05, 1.85]) {
+        const ch = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.65, 0.42), chairMat);
+        ch.position.set(x, 0.45, z);
+        roomGroup.add(ch);
+      }
+    }
+  } else {
+    // Heritage Exhibit Plinths + Gallery Panels
+    for (const [px, pz] of [[-3.2, -1.2], [0, -1.2], [3.2, -1.2], [-2.0, 1.8], [2.0, 1.8]]) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.95), clothMat);
+      p.position.set(px, 0.575, pz);
+      roomGroup.add(p);
+      const art = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), plinthMat);
+      art.position.set(px, 1.52, pz);
+      roomGroup.add(art);
+    }
+    for (let x = -3.6; x <= 3.6; x += 2.4) {
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.35, 0.08), screenMat);
+      frame.position.set(x, 2.0, -4.05);
+      roomGroup.add(frame);
+    }
+  }
+}
+
+let camTargetPos = new THREE.Vector3(...ROOMS.hall.cam);
+let lerping = false;
+
+window.selectRoom = (key) => {
+  const r = ROOMS[key]; if (!r) return;
+  document.querySelectorAll('.room-btn').forEach(b => b.classList.toggle('active', b.dataset.room === key));
+  document.getElementById('hudTitle').textContent = r.title;
+  document.getElementById('hudSpec').textContent = r.spec;
+  document.getElementById('hudRate').textContent = r.rate;
+  buildRoom(key);
+  camTargetPos.set(...r.cam);
+  lerping = true;
+};
+
+controls.addEventListener('start', () => { lerping = false; });
+buildRoom('hall');
+
+window.addEventListener('resize', () => {
+  if (!wrap.clientWidth) return;
+  camera.aspect = wrap.clientWidth / wrap.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+});
+
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.008;
+  if (lerping) {
+    camera.position.lerp(camTargetPos, 0.08);
+    if (camera.position.distanceTo(camTargetPos) < 0.06) lerping = false;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

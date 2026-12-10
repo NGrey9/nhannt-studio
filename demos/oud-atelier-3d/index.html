@@ -710,6 +710,60 @@
       document.getElementById('n-base').textContent = 'Cambodian Oud · Amber · Musk';
       document.getElementById('engrave-in').value = 'ARCADIA DUBAI';
       renderPlaque('ARCADIA', 'RUBY OUD · DUBAI', '#E8C57B', '#18090D');
+    } else if (clientParam === 'moud') {
+      applyEdition('dubai');
+      liquidUniforms.uColBot.value.set('#3A210B');
+      liquidUniforms.uColTop.value.set('#C2822A');
+      elixirBackLight.color.set('#E2A94B');
+      applyFinish('brass');
+      setTheme(false);
+      document.getElementById('brand-mark').textContent = "M'OUD · SWITZERLAND";
+      document.getElementById('brand-sub').textContent = 'Geneva · Small-Batch Natural Oud Extrait 3D';
+      document.getElementById('hero-kicker').textContent = 'SWISS HAUTE PARFUMERIE · PURE NATURAL OUD';
+      document.getElementById('hero-title').innerHTML = "<em>M'OUD</em><br>Extrait de Parfum";
+      document.getElementById('hero-lead').textContent = "Interactive 3D flacon & scent-pyramid explorer crafted for M'OUD Switzerland — orbit warm golden oud refraction, lift the heavy brass cap, test custom engraving, and spray mist live in Shopify.";
+      document.getElementById('n-top').textContent = 'Cardamom · Calabrian Bergamot';
+      document.getElementById('n-heart').textContent = 'Wild Assam Oud · Turkish Rose';
+      document.getElementById('n-base').textContent = 'Aged Mysore Sandalwood · Ambergris';
+      document.getElementById('engrave-in').value = "M'OUD GENÈVE";
+      renderPlaque("M'OUD", 'EXTRAIT · SWITZERLAND', '#E8C57B', '#171009');
+    } else if (clientParam === 'btso') {
+      applyEdition('seoul');
+      glassMat.color.setHex(0xfffaf5);
+      glassMat.transmission = 0.22;
+      glassMat.roughness = 0.14;
+      liquidUniforms.uColBot.value.set('#7A0C1B');
+      liquidUniforms.uColTop.value.set('#D91E36');
+      elixirBackLight.color.set('#FF334B');
+      applyFinish('obsidian');
+      setTheme(true);
+      document.getElementById('brand-mark').textContent = 'BORNTOSTANDOUT®';
+      document.getElementById('brand-sub').textContent = 'Seoul · Joseon Porcelain Flacon 3D Studio';
+      document.getElementById('hero-kicker').textContent = 'HANNAM-DONG, SEOUL · PROVOCATIVE NICHE PARFUM';
+      document.getElementById('hero-title').innerHTML = '<em>Dirty Rice</em><br>&amp; Crimson Lacquer';
+      document.getElementById('hero-lead').textContent = 'Interactive 3D Shopify product showcase crafted for BORNTOSTANDOUT® Seoul — orbit the sculpted Joseon white-porcelain curve and crimson accent, preview custom engraving, and test scent pyramids live.';
+      document.getElementById('n-top').textContent = 'Bergamot · Almond · Basmati Rice';
+      document.getElementById('n-heart').textContent = 'Peony · Milk · White Musk';
+      document.getElementById('n-base').textContent = 'Sandalwood · Vetiver · Cedarwood';
+      document.getElementById('engrave-in').value = 'SEOUL EDITION';
+      renderPlaque('BTSO · SEOUL', 'DIRTY RICE · 50ML', '#FFFFFF', '#B91C1C');
+    } else if (clientParam === 'pesade') {
+      applyEdition('seoul');
+      liquidUniforms.uColBot.value.set('#4A2C12');
+      liquidUniforms.uColTop.value.set('#D69448');
+      elixirBackLight.color.set('#F2B86B');
+      applyFinish('obsidian');
+      setTheme(true);
+      document.getElementById('brand-mark').textContent = 'PESADE · SEOUL';
+      document.getElementById('brand-sub').textContent = 'Artisanal Korean Fragrance · Interactive 3D';
+      document.getElementById('hero-kicker').textContent = 'SEOUL · GLOBAL HEADLESS FLAGSHIP CONCEPT';
+      document.getElementById('hero-title').innerHTML = '<em>Pesade</em><br>Chapter IV in 3D';
+      document.getElementById('hero-lead').textContent = 'Bespoke interactive 3D flacon viewer crafted for Pesade Seoul — engineered for lightning-fast global Shopify Plus / Next.js expansion beyond Cafe24 with tactile cap animation and mist preview.';
+      document.getElementById('n-top').textContent = 'Bergamot · Mandarin · Pink Pepper';
+      document.getElementById('n-heart').textContent = 'Rose · Tea Leaf · Iris';
+      document.getElementById('n-base').textContent = 'Amber · Cedarwood · Soft Musk';
+      document.getElementById('engrave-in').value = 'PESADE SEOUL';
+      renderPlaque('PESADE', 'SEOUL · EAU DE PARFUM', '#F5E6D0', '#1C1612');
     }
 
     if (qs.get('open') === '1') { state.explodeGoal = 0.72; document.getElementById('exp-slider').value = '72'; document.getElementById('exp-lbl').textContent = '72%'; }

@@ -294,6 +294,27 @@
       document.querySelector('h1').innerHTML = '<em>Aavik</em> Reference<br>Chassis in 3D';
       document.querySelector('.lead').textContent = 'Interactive 3D reference hi-fi showroom built for Audio Group Denmark — inspect layered carbon/titanium-composite chassis geometry, rear terminals, and warm listening-room lighting in real time.';
       setMat('black');
+    } else if (qs.get('client') === 'stenheim') {
+      document.querySelector('.bm').textContent = 'STENHEIM SUISSE';
+      document.querySelector('.bs').textContent = 'Vétroz · Solid Aluminum Reference 3D Studio';
+      document.querySelector('.kick').textContent = 'Swiss CNC Aluminum Acoustic Architecture';
+      document.querySelector('h1').innerHTML = '<em>Stenheim</em><br>Reference 3D';
+      document.querySelector('.lead').textContent = 'Interactive 3D ultra-HiFi showroom crafted for Stenheim Suisse SA — compare machined Swiss silver, foundry bronze, and obsidian aluminum finishes under dynamic listening-room light at 60fps.';
+      setMat('alu');
+    } else if (qs.get('client') === 'acapella') {
+      document.querySelector('.bm').textContent = 'ACAPELLA AUDIO ARTS';
+      document.querySelector('.bs').textContent = 'Duisburg · Flagship Acoustic 3D Showroom';
+      document.querySelector('.kick').textContent = 'German Reference Horn & Tube Craftsmanship';
+      document.querySelector('h1').innerHTML = '<em>Acapella</em><br>Reference in 3D';
+      document.querySelector('.lead').textContent = 'Bespoke interactive 3D showcase crafted for Acapella Audio Arts in Duisburg — let global collectors inspect bespoke cabinet metals, warm stage glow, and rear balanced terminals live on the web.';
+      setMat('bronze');
+    } else if (qs.get('client') === 'brise') {
+      document.querySelector('.bm').textContent = 'BRISE AUDIO · JAPAN';
+      document.querySelector('.bs').textContent = 'Gunma · Portable Reference Amp 3D Viewer';
+      document.querySelector('.kick').textContent = 'TSURANAGI / FUGAKU · Handcrafted in Japan';
+      document.querySelector('h1').innerHTML = '<em>Brise Audio</em><br>Flagship Amp 3D';
+      document.querySelector('.lead').textContent = 'Bespoke interactive 3D Shopify product explorer built for Brise Audio Japan — orbit CNC anodized enclosures, inspect warm stage illumination, and examine precision rear balanced connectors in real time.';
+      setMat('black');
     }
     const gs = document.getElementById('gainSlider');
     let gain = 0.68;
