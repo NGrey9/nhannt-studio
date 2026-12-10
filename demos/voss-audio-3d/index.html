@@ -280,6 +280,20 @@
       document.querySelector('h1').innerHTML = '<em>Sculpted</em> Swiss<br>Audio in 3D';
       document.querySelector('.lead').textContent = 'Interactive 3D audiophile product explorer built for Boenicke Audio in Basel — orbit sculptural solid-wood & bronze finishes, inspect rear WBT binding terminals, and preview listening-room lighting right inside WordPress.';
       setMat('bronze');
+    } else if (qs.get('client') === 'enleum') {
+      document.querySelector('.bm').textContent = 'ENLEUM · SEOUL';
+      document.querySelector('.bs').textContent = 'AMP-23R / AMP-54R · Red Dot 3D Showcase';
+      document.querySelector('.kick').textContent = 'CNC Billet Aluminum · Reference Integrated';
+      document.querySelector('h1').innerHTML = '<em>Enleum</em><br>AMP-54R in 3D';
+      document.querySelector('.lead').textContent = 'Bespoke interactive 3D hardware explorer crafted for Enleum in Seoul — orbit the sculpted CNC aluminum chassis, inspect rear binding-post architecture, and adjust studio lighting at 60fps.';
+      setMat('black');
+    } else if (qs.get('client') === 'aavik') {
+      document.querySelector('.bm').textContent = 'AUDIO GROUP DENMARK';
+      document.querySelector('.bs').textContent = 'Aavik · Børresen · Ansuz 3D Explorer';
+      document.querySelector('.kick').textContent = 'Aalborg · Danish Reference Audio Engineering';
+      document.querySelector('h1').innerHTML = '<em>Aavik</em> Reference<br>Chassis in 3D';
+      document.querySelector('.lead').textContent = 'Interactive 3D reference hi-fi showroom built for Audio Group Denmark — inspect layered carbon/titanium-composite chassis geometry, rear terminals, and warm listening-room lighting in real time.';
+      setMat('black');
     }
     const gs = document.getElementById('gainSlider');
     let gain = 0.68;

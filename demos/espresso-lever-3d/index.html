@@ -959,6 +959,18 @@
       const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'STRIETMAN CT2 · DUTCH ARCHITECTURAL ESPRESSO';
       const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Strietman <em>CT2</em><br>Direct Lever 3D';
       const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'Bespoke interactive 3D configurator built for Strietman (Netherlands) — compare Aged Brass vs. Brushed Chrome & European walnut handles, pull the 9-bar direct manual lever live, and inspect the open boiler assembly.';
+    } else if (_eqs.get('client') === 'specht') {
+      const bm = document.querySelector('.brand-mark'); if (bm) bm.textContent = 'SPECHT DESIGN';
+      const bs = document.querySelector('.brand-sub'); if (bs) bs.textContent = 'Melbourne · Bespoke Espresso 3D Configurator';
+      const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'CUSTOM POWDER-COAT · AUSTRALIAN HARDWOOD · BRASS';
+      const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Specht <em>Bespoke</em><br>Commission 3D';
+      const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'Interactive 3D custom espresso machine configurator crafted for Specht Design Melbourne — let $10K-$20K commission buyers swap metallic finishes & hardwood trims live on Shopify before requesting a build quote.';
+    } else if (_eqs.get('client') === 'quickmill') {
+      const bm = document.querySelector('.brand-mark'); if (bm) bm.textContent = 'QUICK MILL · MILANO';
+      const bs = document.querySelector('.brand-sub'); if (bs) bs.textContent = 'Est. 1945 · Interactive 3D Espresso Studio';
+      const kk = document.querySelector('.kicker'); if (kk) kk.textContent = 'VETRANO 2B EVO · ITALIAN PROSUMER CRAFTSMANSHIP';
+      const h1 = document.querySelector('h1'); if (h1) h1.innerHTML = 'Quick Mill <em>Milano</em><br>3D Configurator';
+      const ld = document.querySelector('.lead'); if (ld) ld.textContent = 'WooCommerce-ready interactive 3D espresso explorer built for Quick Mill — compare brushed steel, brass & matte finishes with olivewood/walnut levers, pull a live 9-bar shot, and inspect internal cutaway engineering.';
     }
     const clock = new THREE.Clock();
     function animate() {
