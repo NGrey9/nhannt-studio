@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atelier Qasr 3D — Interactive Bilingual (EN/AR) Luxury Villa &amp; Architecture WebGL Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #0C0F14;
+    --panel: rgba(15, 20, 28, 0.78);
+    --gold: #D4AF6A;
+    --ivory: #FAF6EE;
+    --muted: rgba(250, 246, 238, 0.72);
+    --line: rgba(212, 175, 106, 0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ivory); font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif; }
+  #canvas-wrap { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+
+  .hud-top {
+    position: fixed; top: 18px; left: 22px; right: 22px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .hud-top > * { pointer-events: auto; }
+  .brand-pill {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px;
+  }
+  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  .bm { font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory); }
+  .bs { font-size: 11.5px; color: var(--muted); }
+
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--line); color: var(--ivory);
+    padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .pill-btn:hover, .pill-btn.active { background: var(--gold); color: #0C0F14; border-color: var(--gold); }
+
+  .hero-copy {
+    position: fixed; top: 90px; left: 26px; z-index: 15; max-width: 390px;
+    background: linear-gradient(155deg, rgba(12,15,20,0.82), rgba(12,15,20,0.52));
+    backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px;
+  }
+  [dir="rtl"] .hero-copy { left: auto; right: 26px; text-align: right; }
+  .kick { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .hero-copy h1 { font-family: 'Cormorant Garamond', 'Noto Sans Arabic', serif; font-size: 34px; line-height: 1.06; font-weight: 600; margin-bottom: 10px; }
+  .hero-copy h1 em { font-style: italic; color: var(--gold); }
+  .lead { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+  .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sp { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 10px; }
+  .sp .v { font-weight: 700; font-size: 14px; color: var(--gold); }
+  .sp .l { font-size: 10px; color: var(--muted); }
+
+  .ctrl-card {
+    position: fixed; top: 90px; right: 26px; z-index: 15; width: 290px;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px;
+  }
+  [dir="rtl"] .ctrl-card { right: auto; left: 26px; text-align: right; }
+  .ctrl-card h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .grp { margin-bottom: 14px; }
+  .grp label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sb {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: var(--ivory);
+    padding: 7px 6px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .sb.on { background: var(--gold); color: #0C0F14; border-color: var(--gold); }
+  input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+  .cam-bar {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px;
+  }
+  .cam-b {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .cam-b.on, .cam-b:hover { background: rgba(212,175,106,0.18); color: var(--gold); border-color: var(--line); }
+
+  @media (max-width: 860px) {
+    .hero-copy { top: auto; bottom: 72px; left: 14px; right: 14px; max-width: none; padding: 14px; }
+    .ctrl-card { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="canvas-wrap"></div>
+
+<div class="hud-top">
+  <div class="brand-pill">
+    <span class="brand-dot"></span>
+    <div>
+      <div class="bm">ATELIER QASR · 3D</div>
+      <div class="bs">Interactive Waterfront Villa &amp; Floorplan WebGL Studio</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="pill-btn active" id="langBtn" onclick="toggleLang()">العربية / EN</button>
+    <button class="pill-btn" onclick="window.open('https://ngrey9.github.io/nhannt-studio/portfolio-rush/','_blank')">NhanNT Studio ↗</button>
+  </div>
+</div>
+
+<div class="hero-copy">
+  <div class="kick" id="kicker">BESPOKE ARCHITECTURAL WEBGL · 60 FPS</div>
+  <h1 id="title"><em>Waterfront</em><br>Pavilion Q-04</h1>
+  <p class="lead" id="lead">Orbit the cantilevered travertine residence, inspect interior floor slabs via live roof lift, and shift between Gulf Golden Hour, Daylight, and Evening Pool lighting directly inside any browser.</p>
+  <div class="specs">
+    <div class="sp"><div class="v">1,420 m²</div><div class="l" id="sp1">Built-Up Area</div></div>
+    <div class="sp"><div class="v">6 Beds</div><div class="l" id="sp2">Suites + Majlis</div></div>
+    <div class="sp"><div class="v">28 m</div><div class="l" id="sp3">Infinity Pool</div></div>
+  </div>
+</div>
+
+<div class="ctrl-card">
+  <h2 id="ctrlTitle">Interactive Architectural Controls</h2>
+  <div class="grp">
+    <label><span id="lblFacade">Facade Stone</span><strong id="valFacade">Warm Travertine</strong></label>
+    <div class="seg" id="matSeg">
+      <button class="sb on" data-m="travertine" onclick="setFacade('travertine')">Travertine</button>
+      <button class="sb" data-m="limestone" onclick="setFacade('limestone')">Limestone</button>
+      <button class="sb" data-m="basalt" onclick="setFacade('basalt')">Basalt</button>
+    </div>
+  </div>
+  <div class="grp">
+    <label><span id="lblTime">Solar Lighting</span><strong id="valTime">Golden Dusk</strong></label>
+    <div class="seg" id="timeSeg">
+      <button class="sb" data-t="day" onclick="setTime('day')">Daylight</button>
+      <button class="sb on" data-t="dusk" onclick="setTime('dusk')">Dusk</button>
+      <button class="sb" data-t="night" onclick="setTime('night')">Night</button>
+    </div>
+  </div>
+  <div class="grp" style="margin-bottom:0;">
+    <label><span id="lblCut">Floorplan Cutaway Lift</span><strong id="valCut">0%</strong></label>
+    <input type="range" id="cutSlider" min="0" max="100" value="0" oninput="setCutaway(this.value)" />
+  </div>
+</div>
+
+<div class="cam-bar">
+  <button class="cam-b on" data-c="hero" onclick="setCam('hero')">Hero Perspective</button>
+  <button class="cam-b" data-c="pool" onclick="setCam('pool')">Infinity Pool Deck</button>
+  <button class="cam-b" data-c="plan" onclick="setCam('plan')">Aerial Masterplan</button>
+  <button class="cam-b" data-c="majlis" onclick="setCam('majlis')">Courtyard Lounge</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const wrap = document.getElementById('canvas-wrap');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111722);
+scene.fog = new THREE.FogExp2(0x111722, 0.018);
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 140);
+camera.position.set(17.5, 9.2, 19.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+wrap.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2.08;
+controls.minDistance = 8;
+controls.maxDistance = 42;
+controls.target.set(0, 2.2, 0);
+
+// Lights
+const hemi = new THREE.HemisphereLight(0xffdfba, 0x1b2b3b, 0.85);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffb56b, 2.1);
+sun.position.set(18, 14, 12);
+sun.castShadow = true;
+scene.add(sun);
+
+const poolLight1 = new THREE.PointLight(0x2dd4bf, 3.2, 16);
+poolLight1.position.set(-1.5, 0.6, 5.4);
+scene.add(poolLight1);
+const poolLight2 = new THREE.PointLight(0x2dd4bf, 3.2, 16);
+poolLight2.position.set(4.5, 0.6, 5.4);
+scene.add(poolLight2);
+const warmInterior = new THREE.PointLight(0xffb347, 4.5, 18);
+warmInterior.position.set(0, 2.4, -1.2);
+scene.add(warmInterior);
+const upperInterior = new THREE.PointLight(0xffc36b, 3.8, 16);
+upperInterior.position.set(1.6, 5.4, -1.5);
+scene.add(upperInterior);
+
+// Ground Plinth & Sand/Marble Landscape
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.78 });
+const ground = new THREE.Mesh(new THREE.CylinderGeometry(30, 32, 0.6, 48), groundMat);
+ground.position.y = -0.35;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const deckMat = new THREE.MeshStandardMaterial({ color: 0xd8cbb8, roughness: 0.52 });
+const deck = new THREE.Mesh(new THREE.BoxGeometry(20, 0.35, 16), deckMat);
+deck.position.set(0, 0.175, 0.5);
+deck.receiveShadow = true;
+scene.add(deck);
+
+// Infinity Pool
+const poolShellMat = new THREE.MeshStandardMaterial({ color: 0x0b3b49, roughness: 0.25 });
+const poolShell = new THREE.Mesh(new THREE.BoxGeometry(13.2, 0.38, 4.4), poolShellMat);
+poolShell.position.set(1.2, 0.2, 5.5);
+scene.add(poolShell);
+
+const waterMat = new THREE.MeshPhysicalMaterial({
+  color: 0x16a3a6, roughness: 0.08, metalness: 0.15, transmission: 0.55, opacity: 0.9, transparent: true
+});
+const water = new THREE.Mesh(new THREE.BoxGeometry(12.8, 0.12, 4.0), waterMat);
+water.position.set(1.2, 0.36, 5.5);
+scene.add(water);
+
+// Materials
+const facadeMat = new THREE.MeshStandardMaterial({ color: 0xe6d6bf, roughness: 0.62, metalness: 0.04 });
+const bronzeMat = new THREE.MeshStandardMaterial({ color: 0x9c7a44, roughness: 0.32, metalness: 0.78 });
+const glassMat = new THREE.MeshPhysicalMaterial({
+  color: 0x9bd3e6, roughness: 0.06, metalness: 0.1, transmission: 0.72, transparent: true, opacity: 0.55
+});
+const interiorFloorMat = new THREE.MeshStandardMaterial({ color: 0xc2a887, roughness: 0.45 });
+const sofaMat = new THREE.MeshStandardMaterial({ color: 0xf4eee2, roughness: 0.85 });
+
+// Ground Floor Structure
+const gfGroup = new THREE.Group();
+scene.add(gfGroup);
+
+const gfFloor = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.22, 8.2), interiorFloorMat);
+gfFloor.position.set(-0.5, 0.45, -2.1);
+gfGroup.add(gfFloor);
+
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(14.5, 3.2, 0.38), facadeMat);
+backWall.position.set(-0.5, 2.05, -6.0);
+gfGroup.add(backWall);
+
+const leftCore = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.2, 7.8), facadeMat);
+leftCore.position.set(-6.0, 2.05, -2.1);
+gfGroup.add(leftCore);
+
+// Curtain Glass & Bronze Mullions
+const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(10.6, 3.0, 0.08), glassMat);
+frontGlass.position.set(1.2, 2.0, 1.8);
+gfGroup.add(frontGlass);
+for (let x = -3.8; x <= 6.2; x += 2.5) {
+  const col = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.2, 0.18), bronzeMat);
+  col.position.set(x, 2.05, 1.82);
+  gfGroup.add(col);
+}
+
+// Interior Lounge Furniture (revealed on cutaway!)
+const sofa1 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.65, 1.3), sofaMat);
+sofa1.position.set(0.8, 0.9, -2.4);
+gfGroup.add(sofa1);
+const table = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.36, 1.1), bronzeMat);
+table.position.set(0.8, 0.75, -0.8);
+gfGroup.add(table);
+
+// Upper Cantilevered Floor + Roof Group (lifts smoothly with Cutaway slider!)
+const upperGroup = new THREE.Group();
+scene.add(upperGroup);
+
+const midSlab = new THREE.Mesh(new THREE.BoxGeometry(17.2, 0.38, 10.0), facadeMat);
+midSlab.position.set(0.6, 3.8, -1.6);
+upperGroup.add(midSlab);
+
+const upperVolume = new THREE.Mesh(new THREE.BoxGeometry(12.6, 3.0, 7.6), facadeMat);
+upperVolume.position.set(2.2, 5.45, -2.2);
+upperGroup.add(upperVolume);
+
+const upperGlass = new THREE.Mesh(new THREE.BoxGeometry(11.4, 2.5, 0.1), glassMat);
+upperGlass.position.set(2.2, 5.45, 1.64);
+upperGroup.add(upperGlass);
+
+// Architectural Bronze Louvers
+for (let x = -3.2; x <= 7.6; x += 0.9) {
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.8, 0.36), bronzeMat);
+  fin.position.set(x, 5.45, 1.82);
+  upperGroup.add(fin);
+}
+
+const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(15.2, 0.36, 9.6), facadeMat);
+roofSlab.position.set(1.6, 7.1, -1.7);
+upperGroup.add(roofSlab);
+
+// Minimalist Architectural Olive / Palm Trees
+const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4632, roughness: 0.9 });
+const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d5a3c, roughness: 0.75 });
+for (const [tx, tz] of [[-8.2, 4.6], [-8.4, -3.5], [8.8, 3.8], [8.5, -4.4]]) {
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 2.8, 10), trunkMat);
+  tr.position.set(tx, 1.6, tz);
+  scene.add(tr);
+  const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 1), leafMat);
+  crown.scale.set(1.1, 0.65, 1.1);
+  crown.position.set(tx, 3.25, tz);
+  scene.add(crown);
+}
+
+// Client Presets (?client=...)
+const CLIENTS = {
+  default: {
+    brand: 'ATELIER QASR · 3D',
+    sub: 'Interactive Waterfront Villa & Floorplan WebGL Studio',
+    kick: 'BESPOKE ARCHITECTURAL WEBGL · 60 FPS',
+    h1: '<em>Waterfront</em><br>Pavilion Q-04',
+    lead: 'Orbit the cantilevered travertine residence, inspect interior floor slabs via live roof lift, and shift between Gulf Golden Hour, Daylight, and Evening Pool lighting directly inside any browser.'
+  },
+  foster: {
+    brand: 'ARCHITECTURAL STUDIO · 3D',
+    sub: 'Interactive Pavilion & Masterplan WebGL Showcase',
+    kick: 'REAL-TIME ARCHITECTURAL WEBGL · ZERO PLUGINS',
+    h1: '<em>Cantilever</em><br>Pavilion Study',
+    lead: 'Bespoke browser-native 3D architectural study engineered for instant desktop & mobile presentation — inspect stone facades, solar lighting moods, and floorplate cutaways at 60fps.'
+  }
+};
+
+const qs = new URLSearchParams(window.location.search);
+const activeC = CLIENTS[qs.get('client')] || CLIENTS.default;
+if (qs.get('brand')) {
+  document.querySelector('.bm').textContent = qs.get('brand').toUpperCase();
+  document.querySelector('.bs').textContent = qs.get('sub') || 'Bespoke Interactive 3D Architectural Showcase';
+} else {
+  document.querySelector('.bm').textContent = activeC.brand;
+  document.querySelector('.bs').textContent = activeC.sub;
+}
+document.getElementById('kicker').textContent = activeC.kick;
+document.getElementById('title').innerHTML = activeC.h1;
+document.getElementById('lead').textContent = activeC.lead;
+
+// Controls API
+const FACADES = {
+  travertine: { lbl: 'Warm Travertine', col: 0xe6d6bf, rough: 0.62 },
+  limestone:  { lbl: 'Ivory Limestone', col: 0xf4f0e8, rough: 0.52 },
+  basalt:     { lbl: 'Obsidian Basalt', col: 0x353b44, rough: 0.44 }
+};
+window.setFacade = (k) => {
+  const f = FACADES[k]; if (!f) return;
+  facadeMat.color.setHex(f.col); facadeMat.roughness = f.rough;
+  document.getElementById('valFacade').textContent = f.lbl;
+  document.querySelectorAll('#matSeg .sb').forEach(b => b.classList.toggle('on', b.dataset.m === k));
+};
+
+const TIMES = {
+  day:   { lbl: 'Gulf Daylight', bg: 0x87b7d6, sunCol: 0xfff8eb, sunInt: 2.5, hemiInt: 1.2, intInt: 1.2 },
+  dusk:  { lbl: 'Golden Dusk',   bg: 0x111722, sunCol: 0xffb56b, sunInt: 2.1, hemiInt: 0.85, intInt: 4.5 },
+  night: { lbl: 'Evening Glow',  bg: 0x060911, sunCol: 0x4b6b9c, sunInt: 0.55, hemiInt: 0.35, intInt: 7.5 }
+};
+window.setTime = (k) => {
+  const tm = TIMES[k]; if (!tm) return;
+  scene.background.setHex(tm.bg); scene.fog.color.setHex(tm.bg);
+  sun.color.setHex(tm.sunCol); sun.intensity = tm.sunInt;
+  hemi.intensity = tm.hemiInt;
+  warmInterior.intensity = tm.intInt; upperInterior.intensity = tm.intInt * 0.85;
+  document.getElementById('valTime').textContent = tm.lbl;
+  document.querySelectorAll('#timeSeg .sb').forEach(b => b.classList.toggle('on', b.dataset.t === k));
+};
+
+let cutGoal = 0;
+window.setCutaway = (v) => {
+  cutGoal = Number(v) / 100;
+  document.getElementById('cutSlider').value = v;
+  document.getElementById('valCut').textContent = v + '%';
+};
+
+const CAMS = {
+  hero:   { p: [17.5, 9.2, 19.5], t: [0, 2.2, 0] },
+  pool:   { p: [9.5, 3.2, 14.2],  t: [0.5, 2.0, 2.2] },
+  plan:   { p: [0.2, 26.0, 12.0], t: [0, 1.0, 0] },
+  majlis: { p: [-9.5, 4.4, 12.2], t: [0.8, 2.0, -1.5] }
+};
+let camGoalP = new THREE.Vector3(...CAMS.hero.p);
+let camGoalT = new THREE.Vector3(...CAMS.hero.t);
+let lerping = false;
+window.setCam = (k) => {
+  const c = CAMS[k]; if (!c) return;
+  camGoalP.set(...c.p); camGoalT.set(...c.t); lerping = true;
+  document.querySelectorAll('.cam-b').forEach(b => b.classList.toggle('on', b.dataset.c === k));
+};
+controls.addEventListener('start', () => { lerping = false; });
+
+let isAr = false;
+window.toggleLang = () => {
+  isAr = !isAr;
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  document.documentElement.lang = isAr ? 'ar' : 'en';
+  document.getElementById('kicker').textContent = isAr ? 'عرض معماري تفاعلي ثلاثي الأبعاد · 60 إطار/ثانية' : activeC.kick;
+  document.getElementById('title').innerHTML = isAr ? '<em>فيلا الواجهة</em><br>البحرية Q-04' : activeC.h1;
+  document.getElementById('lead').textContent = isAr
+    ? 'استكشف الفيلا المعمارية التفاعلية بزوايا 360 درجة، وارفع الطابق العلوي لمعاينة المخطط الداخلي وتبديل إضاءة النهار والغروب مباشرة عبر المتصفح.'
+    : activeC.lead;
+  document.getElementById('ctrlTitle').textContent = isAr ? 'أدوات التحكم المعماري' : 'Interactive Architectural Controls';
+  document.getElementById('lblFacade').textContent = isAr ? 'حجر الواجهة' : 'Facade Stone';
+  document.getElementById('lblTime').textContent = isAr ? 'الإضاءة الشمسية' : 'Solar Lighting';
+  document.getElementById('lblCut').textContent = isAr ? 'رفع الطابق العلوي' : 'Floorplan Cutaway Lift';
+  document.getElementById('sp1').textContent = isAr ? 'المساحة المبنية' : 'Built-Up Area';
+  document.getElementById('sp2').textContent = isAr ? 'أجنحة + مجلس' : 'Suites + Majlis';
+  document.getElementById('sp3').textContent = isAr ? 'مسبح لا متناهي' : 'Infinity Pool';
+  const camLabels = isAr
+    ? { hero: 'الواجهة الرئيسية', pool: 'منصة المسبح', plan: 'المخطط العلوي', majlis: 'المجلس الخارجي' }
+    : { hero: 'Hero Perspective', pool: 'Infinity Pool Deck', plan: 'Aerial Masterplan', majlis: 'Courtyard Lounge' };
+  document.querySelectorAll('.cam-b').forEach(b => { b.textContent = camLabels[b.dataset.c] || b.textContent; });
+};
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+let cutCur = 0;
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.012;
+  cutCur += (cutGoal - cutCur) * 0.14;
+  upperGroup.position.y = cutCur * 4.4;
+  water.position.y = 0.36 + Math.sin(t * 2.2) * 0.015;
+  if (lerping) {
+    camera.position.lerp(camGoalP, 0.07);
+    controls.target.lerp(camGoalT, 0.07);
+    if (camera.position.distanceTo(camGoalP) < 0.08) lerping = false;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
