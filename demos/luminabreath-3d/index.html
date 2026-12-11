@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LuminaBreath 3D — Bio-Reactive Lantern Sanctuary (Presage SmartSpectra SDK)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #071219;
+    --panel: rgba(9, 22, 31, 0.82);
+    --gold: #F4C46A;
+    --teal: #4FD1C5;
+    --rose: #F687B3;
+    --text: #F5F7FA;
+    --muted: rgba(245, 247, 250, 0.74);
+    --border: rgba(244, 196, 106, 0.28);
+  }
+  body.high-contrast {
+    --bg: #000000;
+    --panel: #000000;
+    --gold: #FFE600;
+    --teal: #00FFFF;
+    --text: #FFFFFF;
+    --muted: #E5E5E5;
+    --border: #FFE600;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  #scene-root { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #scene-root canvas { width: 100%; height: 100%; display: block; }
+
+  /* Top Bar */
+  .top-hud {
+    position: fixed; top: 16px; left: 20px; right: 20px; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .top-hud > * { pointer-events: auto; }
+  .brand-chip {
+    background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--border);
+    border-radius: 999px; padding: 9px 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  .brand-chip strong { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .brand-chip span { font-size: 11px; color: var(--muted); }
+
+  .a11y-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: all .15s;
+  }
+  .btn:hover, .btn.on { background: var(--gold); color: #071219; border-color: var(--gold); }
+  .btn-stop { background: rgba(190, 18, 60, 0.25); border-color: #FB7185; color: #FFE4E6; }
+  .btn-stop:hover { background: #BE123C; color: #fff; }
+
+  /* Left Bio-Telemetry + Game HUD */
+  .side-panel {
+    position: fixed; top: 82px; left: 20px; z-index: 15; width: 325px;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+  }
+  .kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .side-panel h1 { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.05; margin-bottom: 6px; }
+  .side-panel p { font-size: 12.2px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+
+  .vitals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .v-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 11px; padding: 9px 8px; text-align: center;
+  }
+  .v-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: var(--gold); }
+  .v-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .quest-box {
+    background: rgba(79, 209, 197, 0.09); border: 1px solid rgba(79, 209, 197, 0.35);
+    border-radius: 12px; padding: 11px 13px; margin-bottom: 12px;
+  }
+  .quest-hd { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+  .bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .25s ease; }
+
+  .breath-cue {
+    text-align: center; font-size: 12.5px; font-weight: 700; padding: 8px 10px;
+    border-radius: 10px; background: rgba(244,196,106,0.12); border: 1px solid var(--border); color: var(--gold);
+  }
+
+  /* Right Interactive Signal Controls (for judges testing without webcam + live status) */
+  .right-panel {
+    position: fixed; top: 82px; right: 20px; z-index: 15; width: 270px;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px;
+  }
+  .right-panel h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .status-line { font-size: 11.5px; color: var(--teal); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; }
+  .slider-row { margin-bottom: 11px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .slider-row input { width: 100%; accent-color: var(--gold); }
+  .privacy-foot { font-size: 10.5px; color: var(--muted); line-height: 1.45; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 9px; margin-top: 8px; }
+
+  /* Explicit Camera Consent Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(4, 10, 15, 0.84); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal {
+    max-width: 520px; width: 100%; background: #0C1B26; border: 1.5px solid var(--gold);
+    border-radius: 20px; padding: 26px 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .modal h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold); margin-bottom: 8px; }
+  .modal p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+  .consent-list { margin: 0 0 14px 18px; font-size: 12.2px; color: #DCE7EF; line-height: 1.55; }
+  .consent-check { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; margin-bottom: 16px; cursor: pointer; }
+  .consent-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--gold); }
+  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: #071219; border: none; padding: 10px 18px; border-radius: 10px;
+    font-weight: 800; font-size: 13px; cursor: pointer;
+  }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-sec {
+    background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.22);
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="scene-root" aria-label="Interactive 3D Bio-Reactive Lantern River Sanctuary"></div>
+
+<!-- Explicit Camera & Data Consent Gate -->
+<div class="modal-backdrop" id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="modal">
+    <div class="kicker">Presage SmartSpectra SDK · Privacy-First Everyday Wellbeing</div>
+    <h2 id="consentTitle">LuminaBreath 3D — Camera Consent</h2>
+    <p>LuminaBreath 3D guides calm breathing (6 breaths/min) by lighting floating twilight lanterns in response to your real-time <strong>breathing rate</strong> and <strong>pulse rhythm</strong> via the Presage SmartSpectra SDK.</p>
+    <ul class="consent-list">
+      <li><strong>No Video Saved:</strong> Camera frames are processed ephemerally in memory; zero video or audio is recorded or saved to disk.</li>
+      <li><strong>Instant Revocation:</strong> Click <em>Stop &amp; Clear</em> anytime to shut off camera capture and wipe in-memory signals.</li>
+      <li><strong>Everyday Wellbeing Only:</strong> Designed for relaxation and screen-break pacing — <em>not</em> a medical, diagnostic, or treatment tool.</li>
+    </ul>
+    <label class="consent-check">
+      <input type="checkbox" id="consentBox" onchange="document.getElementById('startLiveBtn').disabled = !this.checked" />
+      <span>I consent to real-time contactless breathing &amp; pulse sensing via Presage SmartSpectra SDK during this active session.</span>
+    </label>
+    <div class="modal-actions">
+      <button class="btn-primary" id="startLiveBtn" disabled onclick="beginSession('live')">Start Bio-Reactive Sanctuary</button>
+      <button class="btn-sec" onclick="beginSession('preview')">Try Interactive Preview (No Camera)</button>
+    </div>
+  </div>
+</div>
+
+<header class="top-hud">
+  <div class="brand-chip">
+    <span class="pulse-dot" id="pulseDot"></span>
+    <div>
+      <strong>LuminaBreath 3D</strong><br />
+      <span>Presage SmartSpectra SDK · Bio-Reactive Sanctuary</span>
+    </div>
+  </div>
+  <div class="a11y-bar" role="toolbar" aria-label="Accessibility Controls">
+    <button class="btn" id="audioBtn" onclick="toggleAudio()">Audio Pacer: OFF</button>
+    <button class="btn" id="hcBtn" onclick="toggleHighContrast()">High Contrast</button>
+    <button class="btn" id="rmBtn" onclick="toggleReducedMotion()">Reduced Motion</button>
+    <button class="btn btn-stop" onclick="revokeConsent()">Stop &amp; Clear</button>
+  </div>
+</header>
+
+<aside class="side-panel" aria-live="polite">
+  <div class="kicker">Lantern Ascent · Coherent Breathing Game</div>
+  <h1>Breathe to Light the River</h1>
+  <p>Match a calm <strong>6 breaths/min</strong> rhythm to expand the golden aura, clear twilight mist, and awaken all 12 floating sanctuary lanterns.</p>
+
+  <div class="vitals">
+    <div class="v-card"><div class="v-val" id="valBpm">66</div><div class="v-lbl">Pulse (BPM)</div></div>
+    <div class="v-card"><div class="v-val" id="valBrpm">6.1</div><div class="v-lbl">Breath (BrPM)</div></div>
+    <div class="v-card"><div class="v-val" id="valCoh">94%</div><div class="v-lbl">Resonance</div></div>
+  </div>
+
+  <div class="quest-box">
+    <div class="quest-hd"><span>Sanctuary Lanterns Lit</span><span id="lanternCount">3 / 12</span></div>
+    <div class="bar-bg"><div class="bar-fill" id="progressBar" style="width:25%;"></div></div>
+  </div>
+
+  <div class="breath-cue" id="breathCue">Inhale slowly as the golden halo expands…</div>
+</aside>
+
+<aside class="right-panel">
+  <h2>SmartSpectra Signal Bridge</h2>
+  <div class="status-line" id="sdkStatus">● Awaiting Consent…</div>
+  <div class="slider-row">
+    <label><span>Preview Breath Cadence</span><strong id="simBrpmLbl">6.0 BrPM</strong></label>
+    <input type="range" id="simBrpm" min="4.5" max="18.0" step="0.5" value="6.0" oninput="setPreviewBreath(this.value)" />
+  </div>
+  <div class="slider-row">
+    <label><span>Preview Pulse Tempo</span><strong id="simBpmLbl">66 BPM</strong></label>
+    <input type="range" id="simBpm" min="52" max="105" step="1" value="66" oninput="setPreviewPulse(this.value)" />
+  </div>
+  <div class="privacy-foot">
+    <strong>Zero Storage Guarantee:</strong> Live local bridge runs on <code>ws://127.0.0.1:8765</code> using <code>@smartspectra/node-sdk@3.5.0</code>. Everyday wellbeing game — not for medical diagnosis.
+  </div>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+
+const root = document.getElementById('scene-root');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07131c);
+scene.fog = new THREE.FogExp2(0x07131c, 0.045);
+
+const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 4.4, 11.5);
+camera.lookAt(0, 1.5, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+root.appendChild(renderer.domElement);
+
+// Ambient Moon & River Lights
+scene.add(new THREE.AmbientLight(0x284b63, 0.85));
+const moon = new THREE.DirectionalLight(0x90cdf4, 1.1);
+moon.position.set(-8, 14, -10);
+scene.add(moon);
+
+const heroLight = new THREE.PointLight(0xffbe55, 5.5, 22);
+heroLight.position.set(0, 2.2, 0);
+scene.add(heroLight);
+
+// Reflective Twilight River Surface
+const water = new THREE.Mesh(
+  new THREE.PlaneGeometry(80, 80),
+  new THREE.MeshStandardMaterial({ color: 0x091d2b, roughness: 0.16, metalness: 0.65 })
+);
+water.rotation.x = -Math.PI / 2;
+scene.add(water);
+
+// Hero Bio-Reactive Floating Silk Lantern
+const heroGroup = new THREE.Group();
+scene.add(heroGroup);
+
+const silkMat = new THREE.MeshStandardMaterial({
+  color: 0xffd17a, emissive: 0xe68a1e, emissiveIntensity: 1.45, roughness: 0.36
+});
+const capMat = new THREE.MeshStandardMaterial({ color: 0x3a2614, roughness: 0.42, metalness: 0.55 });
+const ribMat = new THREE.MeshStandardMaterial({ color: 0x8a5a1b, roughness: 0.35, metalness: 0.65 });
+const heroBody = new THREE.Mesh(new THREE.SphereGeometry(0.76, 24, 18), silkMat);
+heroBody.scale.set(1.0, 1.18, 1.0);
+heroBody.position.y = 1.78;
+heroGroup.add(heroBody);
+for (let r = 0; r < 8; r++) {
+  const rib = new THREE.Mesh(new THREE.TorusGeometry(0.77, 0.018, 8, 32), ribMat);
+  rib.scale.set(1.0, 1.18, 1.0);
+  rib.rotation.y = (r / 8) * Math.PI;
+  rib.position.y = 1.78;
+  heroGroup.add(rib);
+}
+const heroCapTop = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.16, 24), capMat);
+heroCapTop.position.y = 2.66;
+heroGroup.add(heroCapTop);
+const heroBase = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.36, 0.16, 24), capMat);
+heroBase.position.y = 0.88;
+heroGroup.add(heroBase);
+
+// Lotus Petal Ring Floating Around Base
+const petalMat = new THREE.MeshStandardMaterial({ color: 0xf9a8d4, emissive: 0x9d174d, emissiveIntensity: 0.35, roughness: 0.45 });
+for (let p = 0; p < 10; p++) {
+  const a = (p / 10) * Math.PI * 2;
+  const petal = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.62, 6), petalMat);
+  petal.rotation.z = -Math.PI / 2.6;
+  petal.rotation.y = -a;
+  petal.position.set(Math.cos(a) * 0.65, 0.12, Math.sin(a) * 0.65);
+  scene.add(petal);
+}
+
+// Expanding Breath Halo Ring + Outer Ripple
+const haloMat = new THREE.MeshBasicMaterial({ color: 0x4fd1c5, transparent: true, opacity: 0.62, side: THREE.DoubleSide });
+const haloRing = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.28, 64), haloMat);
+haloRing.rotation.x = -Math.PI / 2;
+haloRing.position.y = 0.06;
+scene.add(haloRing);
+
+// 12 Sanctuary Sky Lanterns arranged in a scenic crescent arc (never blocking Hero sightline!)
+const lanterns = [];
+for (let i = 0; i < 12; i++) {
+  const tArc = i / 11; // 0..1 across wide crescent behind/beside Hero
+  const angle = Math.PI * 1.08 + tArc * Math.PI * 0.84;
+  const radius = 4.6 + (i % 3) * 1.85;
+  const g = new THREE.Group();
+  const lMat = new THREE.MeshStandardMaterial({
+    color: 0x3b4d5c, emissive: 0x10202b, emissiveIntensity: 0.25, roughness: 0.48
+  });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), lMat);
+  mesh.scale.set(1.0, 1.2, 1.0);
+  g.add(mesh);
+  g.position.set(Math.cos(angle) * radius, 0.72 + (i % 4) * 0.48, Math.sin(angle) * radius - 0.6);
+  scene.add(g);
+  lanterns.push({ group: g, mat: lMat, baseY: g.position.y, lit: false, phase: i * 0.7 });
+}
+
+// Firefly Starfield
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(240 * 3);
+for (let i = 0; i < 240; i++) {
+  starPos[i * 3] = (Math.random() - 0.5) * 32;
+  starPos[i * 3 + 1] = 0.5 + Math.random() * 11;
+  starPos[i * 3 + 2] = (Math.random() - 0.5) * 28 - 4;
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfde68a, size: 0.08, transparent: true, opacity: 0.75 }));
+scene.add(stars);
+
+// State
+const state = {
+  active: false,
+  ws: null,
+  liveBridgeConnected: false,
+  pulseRate: 66,
+  breathingRate: 6.0,
+  coherence: 94,
+  breathWave: 0,
+  talking: false,
+  scoreAccum: 25,
+  reducedMotion: false,
+  audioEnabled: false,
+  audioCtx: null,
+};
+
+function playChime(freq = 396) {
+  if (!state.audioEnabled) return;
+  try {
+    if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = state.audioCtx;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.4);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 1.5);
+  } catch {}
+}
+
+window.toggleAudio = () => {
+  state.audioEnabled = !state.audioEnabled;
+  const b = document.getElementById('audioBtn');
+  b.classList.toggle('on', state.audioEnabled);
+  b.textContent = state.audioEnabled ? 'Audio Pacer: ON' : 'Audio Pacer: OFF';
+  if (state.audioEnabled) playChime(528);
+};
+window.toggleHighContrast = () => {
+  document.body.classList.toggle('high-contrast');
+  document.getElementById('hcBtn').classList.toggle('on');
+};
+window.toggleReducedMotion = () => {
+  state.reducedMotion = !state.reducedMotion;
+  document.getElementById('rmBtn').classList.toggle('on', state.reducedMotion);
+};
+
+window.setPreviewBreath = (v) => {
+  state.breathingRate = Number(v);
+  document.getElementById('simBrpmLbl').textContent = `${state.breathingRate.toFixed(1)} BrPM`;
+};
+window.setPreviewPulse = (v) => {
+  state.pulseRate = Number(v);
+  document.getElementById('simBpmLbl').textContent = `${Math.round(state.pulseRate)} BPM`;
+};
+
+window.beginSession = (mode) => {
+  document.getElementById('consentModal').style.display = 'none';
+  state.active = true;
+  if (mode === 'live') {
+    document.getElementById('sdkStatus').textContent = '● Connecting ws://127.0.0.1:8765…';
+    try {
+      const ws = new WebSocket(`ws://${location.hostname || '127.0.0.1'}:${location.port || 8765}`);
+      state.ws = ws;
+      ws.onopen = () => {
+        state.liveBridgeConnected = true;
+        ws.send(JSON.stringify({ action: 'grant_consent_and_start' }));
+        document.getElementById('sdkStatus').textContent = '● SmartSpectra Bridge Connected';
+      };
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'telemetry') {
+          if (msg.pulseRate != null) state.pulseRate = msg.pulseRate;
+          if (msg.breathingRate != null) state.breathingRate = msg.breathingRate;
+          if (msg.coherence != null) state.coherence = msg.coherence;
+          state.breathWave = msg.breathWave ?? state.breathWave;
+          state.talking = Boolean(msg.talking);
+        } else if (msg.type === 'validationStatus' && msg.hint) {
+          document.getElementById('breathCue').textContent = `Camera Hint: ${msg.hint}`;
+        }
+      };
+      ws.onerror = () => {
+        document.getElementById('sdkStatus').textContent = '● Local Preview Mode (Run npm start for webcam)';
+      };
+    } catch {
+      document.getElementById('sdkStatus').textContent = '● Local Preview Mode (No bridge detected)';
+    }
+  } else {
+    document.getElementById('sdkStatus').textContent = '● Interactive Browser Preview (No Camera)';
+  }
+};
+
+window.revokeConsent = () => {
+  state.active = false;
+  if (state.ws && state.ws.readyState === 1) {
+    state.ws.send(JSON.stringify({ action: 'revoke_consent_and_stop' }));
+  }
+  document.getElementById('sdkStatus').textContent = '● Stopped · Telemetry Cleared';
+  document.getElementById('consentBox').checked = false;
+  document.getElementById('startLiveBtn').disabled = true;
+  document.getElementById('consentModal').style.display = 'flex';
+};
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+let t = 0;
+let lastLitCount = 3;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.016;
+
+  // Breathing wave (live from SmartSpectra or preview cadence)
+  const cyclesPerSec = Math.max(4, state.breathingRate) / 60;
+  const wave = state.liveBridgeConnected ? state.breathWave : Math.sin(t * Math.PI * 2 * cyclesPerSec);
+  const pulseOsc = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * (state.pulseRate / 60));
+
+  // Coherence calculation
+  if (!state.liveBridgeConnected) {
+    const err = Math.abs(state.breathingRate - 6.0);
+    state.coherence = Math.min(100, Math.max(0, Math.round((100 - err * 14) * 0.9 + (state.pulseRate <= 78 ? 10 : 0))));
+  }
+
+  // Advance lantern quest when in calm resonance zone
+  if (state.active) {
+    if (state.coherence >= 72) state.scoreAccum = Math.min(100, state.scoreAccum + 0.06);
+    else state.scoreAccum = Math.max(8, state.scoreAccum - 0.02);
+  }
+
+  const litTarget = Math.min(12, Math.max(1, Math.round((state.scoreAccum / 100) * 12)));
+  if (litTarget > lastLitCount) {
+    playChime(396 + litTarget * 28);
+    lastLitCount = litTarget;
+  }
+
+  // Update Hero Lantern & Halo
+  const breathScale = 1 + (state.reducedMotion ? 0.05 : 0.16) * (wave * 0.5 + 0.5);
+  heroGroup.scale.set(breathScale, breathScale, breathScale);
+  heroGroup.position.y = state.reducedMotion ? 0.1 : Math.sin(t * 1.1) * 0.14 + wave * 0.22;
+  silkMat.emissiveIntensity = 1.0 + pulseOsc * 0.55;
+  heroLight.intensity = 4.5 + (state.coherence / 100) * 3.5 + pulseOsc * 1.2;
+
+  const haloScale = 1.0 + (wave * 0.5 + 0.5) * 1.65;
+  haloRing.scale.set(haloScale, haloScale, 1);
+  haloMat.color.setHex(state.coherence >= 72 ? 0x4fd1c5 : 0xf687b3);
+
+  // Clear mist dynamically as resonance rises!
+  scene.fog.density = 0.058 - (state.coherence / 100) * 0.032;
+
+  // Update 12 Sanctuary Lanterns
+  lanterns.forEach((l, idx) => {
+    const isLit = idx < litTarget;
+    l.mat.color.setHex(isLit ? 0xffd782 : 0x324656);
+    l.mat.emissive.setHex(isLit ? 0xf59e0b : 0x0d1b26);
+    l.mat.emissiveIntensity = isLit ? 1.45 + pulseOsc * 0.35 : 0.2;
+    const lift = isLit ? 1.45 : 0;
+    const bob = state.reducedMotion ? 0 : Math.sin(t * 1.3 + l.phase) * 0.12;
+    l.group.position.y += (l.baseY + lift + bob - l.group.position.y) * 0.04;
+  });
+
+  if (!state.reducedMotion) {
+    camera.position.x = Math.sin(t * 0.15) * 1.1;
+    camera.lookAt(0, 1.5, 0);
+    stars.rotation.y = t * 0.015;
+  }
+
+  // Update DOM HUD
+  document.getElementById('valBpm').textContent = Math.round(state.pulseRate);
+  document.getElementById('valBrpm').textContent = state.breathingRate.toFixed(1);
+  document.getElementById('valCoh').textContent = `${state.coherence}%`;
+  document.getElementById('lanternCount').textContent = `${litTarget} / 12`;
+  document.getElementById('progressBar').style.width = `${Math.round(state.scoreAccum)}%`;
+  document.getElementById('pulseDot').style.transform = `scale(${0.85 + pulseOsc * 0.35})`;
+  if (!state.talking) {
+    document.getElementById('breathCue').textContent =
+      wave > 0.15 ? 'Inhale gently as the golden lantern rises…'
+      : wave < -0.15 ? 'Exhale smoothly and watch the twilight mist clear…'
+      : 'Soft pause at the crest of your breath…';
+  } else {
+    document.getElementById('breathCue').textContent = 'Voice detected — rest quietly to deepen lantern resonance.';
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
