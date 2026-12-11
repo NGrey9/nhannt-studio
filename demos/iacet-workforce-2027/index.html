@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IACET 50th Anniversary (2027) — Phase 2 Workforce Ecosystem &amp; AMS Concept Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "International Accreditors for Continuing Education and Training (IACET)",
+      "url": "https://www.iacet.org",
+      "description": "ANSI-accredited standards developer and global accrediting body for continuing education and training providers."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does IACET accredit individual courses or training providers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IACET accredits the organization's entire instructional design and governance engine against the ANSI/IACET Standard—not isolated individual courses."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy-deep: #071930;
+    --teal: #0D7377;
+    --teal-soft: #E6F4F4;
+    --gold: #C88A1E;
+    --gold-soft: #FDF6E7;
+    --ink: #102134;
+    --muted: #46586B;
+    --bg: #F7F9FC;
+    --white: #FFFFFF;
+    --border: #DCE4EE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.58; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .rfp-bar {
+    background: var(--navy-deep); color: #D7E4F2; font-size: 12px; padding: 8px 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .rfp-bar strong { color: #F5C76B; }
+  .pill-tag {
+    background: rgba(13,115,119,0.28); color: #99F6E4; border: 1px solid rgba(153,246,228,0.35);
+    padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-in {
+    max-width: 1220px; margin: 0 auto; padding: 13px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); }
+  .brand-sq {
+    width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: #F5C76B;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+  }
+  .brand-t { font-weight: 800; font-size: 14.5px; line-height: 1.2; }
+  .brand-s { font-size: 11px; color: var(--muted); }
+  .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .nav-links a { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600; }
+  .nav-links a:hover { color: var(--teal); }
+  .btn-cta {
+    background: var(--teal); color: #fff !important; padding: 9px 16px; border-radius: 8px;
+    font-weight: 700; font-size: 12.5px; text-decoration: none; border: none; cursor: pointer;
+  }
+  .btn-cta:hover { background: #09585B; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #0E3A5D 100%);
+    color: #fff; padding: 54px 24px 58px;
+  }
+  .hero-in {
+    max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center;
+  }
+  @media (max-width: 920px) { .hero-in { grid-template-columns: 1fr; } }
+  .kick { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #F5C76B; margin-bottom: 10px; display: inline-block; }
+  .hero h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; font-weight: 400; margin-bottom: 14px; }
+  .hero h1 em { font-style: italic; color: #F5C76B; }
+  .hero p { font-size: 15px; color: #D7E5F4; margin-bottom: 22px; max-width: 600px; }
+
+  .hero-metrics {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 22px;
+  }
+  .hm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .hm-box { background: rgba(7,25,48,0.65); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px; }
+  .hm-box .v { font-size: 21px; font-weight: 800; color: #F5C76B; }
+  .hm-box .l { font-size: 11.5px; color: #CBE0F5; }
+
+  section { padding: 50px 24px; }
+  .in { max-width: 1220px; margin: 0 auto; }
+  .sh { margin-bottom: 24px; }
+  .sh .tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--teal); }
+  .sh h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(26px, 3vw, 36px); font-weight: 400; color: var(--navy); margin-top: 3px; }
+  .sh p { font-size: 14px; color: var(--muted); max-width: 680px; margin-top: 4px; }
+
+  /* 4-Audience Guided Router */
+  .aud-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 820px) { .aud-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .aud-btn {
+    background: var(--white); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px;
+    text-align: left; cursor: pointer; transition: all .15s;
+  }
+  .aud-btn:hover { border-color: var(--teal); }
+  .aud-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .aud-btn .num { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--teal); }
+  .aud-btn.active .num { color: #F5C76B; }
+  .aud-btn strong { display: block; font-size: 14px; margin-top: 3px; }
+
+  .router-stage {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 22px; align-items: start;
+  }
+  @media (max-width: 860px) { .router-stage { grid-template-columns: 1fr; } }
+  .cross-sell {
+    background: var(--gold-soft); border: 1.5px solid #E5B95C; border-radius: 12px; padding: 16px;
+  }
+  .cross-sell h3 { font-size: 14.5px; color: #7C4D09; margin-bottom: 5px; }
+  .cross-sell p { font-size: 12.8px; color: #5C3D0E; margin-bottom: 10px; }
+
+  /* 3-Pillar Clarity Matrix */
+  .alt-bg { background: #EEF3F8; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .pillar-grid { grid-template-columns: 1fr; } }
+  .pillar { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .pillar .pb { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); margin-bottom: 8px; }
+  .pillar h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .pillar p { font-size: 13.2px; color: var(--muted); }
+
+  /* AMS Read-Only Live Directory + HubSpot Nurture */
+  .ams-grid { display: grid; grid-template-columns: 1.3fr 0.85fr; gap: 22px; }
+  @media (max-width: 900px) { .ams-grid { grid-template-columns: 1fr; } }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .search-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .search-row input, .search-row select {
+    padding: 9px 12px; border: 1px solid #C5D1DF; border-radius: 8px; font-size: 13.5px; font-family: inherit;
+  }
+  .search-row input { flex: 1; min-width: 180px; }
+  .prov-list { display: flex; flex-direction: column; gap: 10px; }
+  .prov-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .prov-item strong { color: var(--navy); font-size: 14px; }
+  .prov-item span { font-size: 12px; color: var(--muted); display: block; }
+  .badge-ok { background: var(--teal-soft); color: var(--teal); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+
+  .geo-box {
+    background: var(--navy-deep); color: #E2EEF9; border-radius: 14px; padding: 20px; margin-top: 22px;
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center;
+  }
+  @media (max-width: 820px) { .geo-box { grid-template-columns: 1fr; } }
+  pre {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+    padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; overflow-x: auto; color: #A7F3D0;
+  }
+
+  .form-row { margin-top: 10px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .form-row input, .form-row select { width: 100%; padding: 9px 11px; border: 1px solid #C5D1DF; border-radius: 8px; font-size: 13px; }
+  .toast { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--teal-soft); color: var(--teal); font-size: 12px; font-weight: 700; }
+
+  footer { background: var(--navy-deep); color: #B4C6D9; padding: 28px 24px; font-size: 12.5px; }
+  .foot-in { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: #F5C76B; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="rfp-bar">
+  <div><strong>RFP Concept Prototype (IACET-2026-MKT-01 · Phase 2 Website Rebuild)</strong> — Prepared by Thanh Nhan Nguyen (NhanNT Studio)</div>
+  <span class="pill-tag">Modern Staff-Editable CMS · ColdFusion Replacement · WCAG 2.1 AA · GEO JSON-LD</span>
+</div>
+
+<nav aria-label="Primary Navigation">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <div class="brand-sq">50</div>
+      <div>
+        <div class="brand-t">IACET · 50th Anniversary Ecosystem</div>
+        <div class="brand-s">Professional Credit for the Modern Workforce Ecosystem</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#journeys">4 Audience Pathways</a>
+      <a href="#clarity">Standards vs. Accreditation</a>
+      <a href="#ams">AMS Directory API</a>
+      <a href="#geo">SEO &amp; AI/GEO Architecture</a>
+      <a class="btn-cta" href="#discovery">Book Discovery Session</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <span class="kick">IACET 2027 · Modernizing Continuing Education &amp; Workforce Credit</span>
+      <h1>Accrediting the <em>Engine</em> Behind Trusted Workforce Learning.</h1>
+      <p>Replacing legacy 2016 ColdFusion editing bottlenecks with a crystal-clear, staff-editable web platform built for 6-person agility, 4 guided stakeholder journeys, read-only AMS directory feeds, and high-converting Discovery Session funnels.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-cta" style="background:#D99B26; color:#071930 !important; padding:11px 20px;" href="#journeys">Test 4-Audience Readiness Router &rarr;</a>
+        <a class="btn-cta" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3); padding:11px 18px;" href="#ams">Explore Live AMS API View</a>
+      </div>
+    </div>
+    <div class="hero-metrics">
+      <div style="font-size:12px; font-weight:700; color:#F5C76B; text-transform:uppercase; letter-spacing:0.8px;">Phase 2 Conversion &amp; Ops Impact</div>
+      <div class="hm-grid">
+        <div class="hm-box"><div class="v">6 Staff</div><div class="l">Zero-Dev Editing (No ColdFusion Bottleneck)</div></div>
+        <div class="hm-box"><div class="v">~650+</div><div class="l">Accredited Providers Synced via Read-Only AMS</div></div>
+        <div class="hm-box"><div class="v">18%&rarr;35%</div><div class="l">Target Webinar-to-Application Funnel Lift</div></div>
+        <div class="hm-box"><div class="v">1,000+</div><div class="l">Pages Pruned to ~150 Core + 301 SEO Map</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. 4-Audience Guided Router + Aligned Learning Cross-Sell -->
+<section id="journeys">
+  <div class="in">
+    <div class="sh">
+      <span class="tag">Conversion Fix · 4 Audience-Specific Guided Journeys</span>
+      <h2>Choose Your Path in the Workforce Ecosystem</h2>
+      <p>Directly addresses the 800-webinar-to-150-buyer drop-off by routing each visitor to plain-language next steps—and capturing early-stage teams via <strong>Aligned Learning</strong> rather than losing them.</p>
+    </div>
+
+    <div class="aud-tabs" role="tablist">
+      <button class="aud-btn active" data-aud="prospective" onclick="setAud('prospective')">
+        <span class="num">Path 01</span><strong>Prospective Providers</strong>
+      </button>
+      <button class="aud-btn" data-aud="current" onclick="setAud('current')">
+        <span class="num">Path 02</span><strong>Current Accredited (~650)</strong>
+      </button>
+      <button class="aud-btn" data-aud="learners" onclick="setAud('learners')">
+        <span class="num">Path 03</span><strong>Learners &amp; Workforce</strong>
+      </button>
+      <button class="aud-btn" data-aud="regulators" onclick="setAud('regulators')">
+        <span class="num">Path 04</span><strong>Regulators &amp; Boards</strong>
+      </button>
+    </div>
+
+    <div class="router-stage" id="routerStage"></div>
+  </div>
+</section>
+
+<!-- 2. Plain-Language Clarity: Standards vs. Certification vs. Accreditation -->
+<section class="alt-bg" id="clarity">
+  <div class="in">
+    <div class="sh">
+      <span class="tag">Plain-Language Positioning · 50th Anniversary Voice</span>
+      <h2>Standards vs. Certification vs. Accreditation — Explained Clearly</h2>
+      <p>Eliminates industry jargon so corporate L&amp;D directors, associations, and state boards immediately understand why IACET accredits the <em>organizational engine</em>.</p>
+    </div>
+    <div class="pillar-grid">
+      <article class="pillar">
+        <span class="pb">01 · THE BENCHMARK</span>
+        <h3>ANSI/IACET Standard</h3>
+        <p>The nationally recognized blueprint defining rigorous needs assessment, learning outcomes, qualified instructors, and continuous evaluation across continuing education.</p>
+      </article>
+      <article class="pillar">
+        <span class="pb">02 · INDIVIDUAL CREDENTIAL</span>
+        <h3>Certification</h3>
+        <p>Awarded to an <strong>individual person</strong> who passes an exam or assessment. IACET partners with certifying bodies—whose certificants rely on IACET CEUs to renew.</p>
+      </article>
+      <article class="pillar">
+        <span class="pb">03 · THE TRAINING ENGINE</span>
+        <h3>IACET Accreditation</h3>
+        <p>Evaluates and accredits the <strong>organization's full training process</strong>—authorizing Accredited Providers to issue globally trusted IACET CEUs across their catalog.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Read-Only ColdFusion AMS API Directory + HubSpot Discovery Form -->
+<section id="ams">
+  <div class="in">
+    <div class="sh">
+      <span class="tag">Technical Integration Proof · Read-Only AMS Feeds + Native HubSpot</span>
+      <h2>Live Accredited Provider Directory &amp; Discovery Nurture</h2>
+      <p>Clean read-only JSON/REST integration pulling verified status from IACET's existing ColdFusion AMS without disrupting backend operations, paired with native HubSpot lead capture.</p>
+    </div>
+
+    <div class="ams-grid">
+      <div class="card">
+        <div class="search-row">
+          <input id="provQ" type="search" placeholder="Search Accredited Providers or CEU Acceptors..." oninput="renderProvs()" aria-label="Search Providers" />
+          <select id="provCat" onchange="renderProvs()" aria-label="Filter by Sector">
+            <option value="all">All Sectors</option>
+            <option value="Healthcare">Healthcare &amp; Safety</option>
+            <option value="Engineering">Engineering &amp; Trades</option>
+            <option value="Leadership">Workforce &amp; Leadership</option>
+          </select>
+        </div>
+        <div class="prov-list" id="provList"></div>
+      </div>
+
+      <div class="card" id="discovery">
+        <h3 style="font-size:17px; color:var(--navy); margin-bottom:4px;">Start Your 77-Day Discovery Path</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Native HubSpot form embed syncing directly into IACET's 15-touchpoint Discovery Session &amp; Standard ($495) readiness nurture.</p>
+        <form onsubmit="event.preventDefault(); document.getElementById('hubToast').style.display='block'; this.reset();">
+          <div class="form-row">
+            <label for="h-org">Organization Name</label>
+            <input id="h-org" required placeholder="e.g., National Safety Training Institute" />
+          </div>
+          <div class="form-row">
+            <label for="h-email">Work Email</label>
+            <input id="h-email" type="email" required placeholder="director@organization.org" />
+          </div>
+          <div class="form-row">
+            <label for="h-stage">Current Readiness</label>
+            <select id="h-stage">
+              <option>Ready to purchase ANSI/IACET Standard ($495) &amp; apply</option>
+              <option>Exploring — interested in Aligned Learning / Contract Training first</option>
+              <option>Regulatory Board verifying CEU acceptance</option>
+            </select>
+          </div>
+          <button class="btn-cta" type="submit" style="width:100%; margin-top:12px; padding:11px;">Reserve Free Discovery Session &rarr;</button>
+          <div class="toast" id="hubToast" role="status">Synced cleanly to HubSpot Discovery Workflow (zero iframe jump!).</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. SEO & AI Answer Engine (GEO) Preservation Proof -->
+    <div class="geo-box" id="geo">
+      <div>
+        <span class="pill-tag" style="margin-bottom:8px; display:inline-block;">SEO + Generative Engine Optimization (GEO)</span>
+        <h3 style="font-size:20px; margin-bottom:6px;">Structured Schema.org &amp; 1,000-Page Migration Protection</h3>
+        <p style="font-size:13px; color:#CBE0F5;">This prototype embeds live <code>application/ld+json</code> (<code>Organization</code> + <code>FAQPage</code>) so ChatGPT, Perplexity, and Google AI Overviews cite IACET accurately as the authoritative CEU body—while pruning 1,000+ legacy pages down to ~150 high-value core pages guarded by 100% 301 redirects.</p>
+      </div>
+      <pre>{
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalCredential",
+  "credentialCategory": "IACET Continuing Education Unit (CEU)",
+  "recognizedBy": {
+    "@type": "Organization",
+    "name": "IACET (ANSI-Accredited Standards Developer)"
+  },
+  "amsSync": "read-only JSON cache (zero ColdFusion CMS lock-in)"
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div><strong>IACET Phase 2 Concept Prototype (IACET-2026-MKT-01)</strong> · WCAG 2.1 AA · Modern CMS Architecture</div>
+    <div>Built by <strong>Thanh Nhan Nguyen</strong> (<a href="https://ngrey9.github.io/nhannt-studio/portfolio-rush/" target="_blank">Portfolio Hub</a> · <a href="https://github.com/NGrey9" target="_blank">@NGrey9</a>)</div>
+  </div>
+</footer>
+
+<script>
+const AUDIENCES = {
+  prospective: {
+    title: 'Become an IACET Accredited Provider',
+    desc: 'Prove your training programs meet the gold-standard ANSI/IACET benchmark and gain authority to award globally recognized IACET CEUs.',
+    steps: [
+      '1. Download the 10-Point Readiness Checklist (free)',
+      '2. Join a 30-min live Discovery Session (HubSpot calendar)',
+      '3. Purchase the ANSI/IACET Standard ($495) & submit application'
+    ],
+    cta: 'Start Readiness Checklist &rarr;',
+    crossTitle: 'Not ready for full organizational accreditation yet?',
+    crossDesc: 'Many growing training teams start with IACET Aligned Learning or Contract Training to upgrade instructional design before pursuing full accreditation.',
+    crossCta: 'Explore Aligned Learning &rarr;'
+  },
+  current: {
+    title: 'Current Accredited Provider Hub (~650 Organizations)',
+    desc: 'Fast self-service access to reaccreditation timelines, annual reporting, official IACET CEU logos, and AMS profile updates—zero hunting through archived PDFs.',
+    steps: [
+      '1. Reaccreditation Milestones & Self-Audit Templates',
+      '2. Brand Usage & Accredited Provider Digital Badges',
+      '3. Direct Login to ColdFusion AMS Member Portal'
+    ],
+    cta: 'Open Provider Toolkit &rarr;',
+    crossTitle: 'Expanding into Corporate Contract Training?',
+    crossDesc: 'Showcase your accredited status inside our live searchable Provider Directory to connect directly with enterprise workforce buyers.',
+    crossCta: 'Update Directory Listing &rarr;'
+  },
+  learners: {
+    title: 'Verify Your IACET CEUs & Find Accredited Training',
+    desc: 'Ensure the continuing education hours you earn count toward licensure renewal, employer reimbursement, and career advancement.',
+    steps: [
+      '1. Search ~650 verified IACET Accredited Providers below',
+      '2. Check state boards & certifying bodies accepting IACET CEUs',
+      '3. Learn how 1 IACET CEU equals 10 contact hours of rigorous instruction'
+    ],
+    cta: 'Search Accredited Providers &darr;',
+    crossTitle: 'Does your employer sponsor training?',
+    crossDesc: 'Share our 1-page Employer Value Brief explaining why ANSI/IACET-accredited courses guarantee measurable workplace outcomes.',
+    crossCta: 'Download Learner Brief &rarr;'
+  },
+  regulators: {
+    title: 'For Licensing Boards, Regulators & Certifying Bodies',
+    desc: 'Reduce staff audit overhead by accepting CEUs exclusively from organizations independently audited against the ANSI/IACET Standard.',
+    steps: [
+      '1. Review IACET\'s ANSI-accredited third-party audit rigor',
+      '2. Browse 50+ state & international boards already recognizing IACET',
+      '3. Connect with IACET Standards & Recognition leadership'
+    ],
+    cta: 'View Recognizing Boards &rarr;',
+    crossTitle: 'Need Custom Workforce Standard Alignment?',
+    crossDesc: 'Partner with IACET to align regulatory continuing-competence mandates with modern micro-credentials and AI-era training.',
+    crossCta: 'Request Regulator Briefing &rarr;'
+  }
+};
+
+function setAud(k) {
+  const a = AUDIENCES[k];
+  document.querySelectorAll('.aud-btn').forEach(b => b.classList.toggle('active', b.dataset.aud === k));
+  document.getElementById('routerStage').innerHTML = `
+    <div>
+      <h3 style="font-size:21px; color:var(--navy); margin-bottom:8px;">${a.title}</h3>
+      <p style="font-size:13.8px; color:var(--muted); margin-bottom:14px;">${a.desc}</p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:16px; font-size:13.3px; font-weight:600; color:var(--ink);">
+        ${a.steps.map(s => `<li style="background:#F3F7FB; padding:8px 12px; border-radius:8px; border-left:3px solid var(--teal);">${s}</li>`).join('')}
+      </ul>
+      <a class="btn-cta" href="#discovery">${a.cta}</a>
+    </div>
+    <div class="cross-sell">
+      <h3>${a.crossTitle}</h3>
+      <p>${a.crossDesc}</p>
+      <a href="#discovery" style="font-size:13px; font-weight:800; color:#7C4D09; text-decoration:none;">${a.crossCta}</a>
+    </div>
+  `;
+}
+setAud('prospective');
+
+const PROVS = [
+  { name: 'National Safety & Compliance Academy', sector: 'Healthcare', loc: 'Chicago, IL · Global Online', ceu: 'Active AP #10482' },
+  { name: 'American Society of Civil Infrastructure Training', sector: 'Engineering', loc: 'Reston, VA · Hybrid', ceu: 'Active AP #10914' },
+  { name: 'Global Workforce & AI Leadership Institute', sector: 'Leadership', loc: 'London / Washington DC', ceu: 'Active AP #11205' },
+  { name: 'Clinical Continuing Competence Network', sector: 'Healthcare', loc: 'Boston, MA · Accredited CEUs', ceu: 'Active AP #10319' },
+  { name: 'Precision Grid & Renewable Trades Guild', sector: 'Engineering', loc: 'Denver, CO · Labs & Online', ceu: 'Active AP #11440' }
+];
+function renderProvs() {
+  const q = (document.getElementById('provQ').value || '').toLowerCase();
+  const c = document.getElementById('provCat').value;
+  const rows = PROVS.filter(p => (c === 'all' || p.sector === c) && (p.name.toLowerCase().includes(q) || p.loc.toLowerCase().includes(q)));
+  document.getElementById('provList').innerHTML = rows.map(p => `
+    <div class="prov-item">
+      <div><strong>${p.name}</strong><span>${p.sector} · ${p.loc}</span></div>
+      <span class="badge-ok">${p.ceu}</span>
+    </div>
+  `).join('') || '<p style="font-size:13px; color:var(--muted);">No matching providers in sample AMS feed.</p>';
+}
+renderProvs();
+</script>
+</body>
+</html>
