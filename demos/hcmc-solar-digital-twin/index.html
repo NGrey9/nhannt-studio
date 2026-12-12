@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCMC Solar Twin — Ho Chi Minh City 3D Rooftop Solar PV Map &amp; Operational Dashboard</title>
+  <meta name="description" content="Interactive Three.js r170 3D geospatial rooftop solar PV potential map and operational dashboard prototype for Ho Chi Minh City (10.82°N) — real-time solar azimuth simulation, district filtering, building-level kWp/MWh/tCO2e telemetry, bilingual EN/VI, and GeoJSON export.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #071118;
+      --surface: rgba(9, 20, 29, 0.84);
+      --surface-solid: #0B1924;
+      --ink: #EEF6FA;
+      --muted: rgba(220, 238, 248, 0.72);
+      --faint: rgba(186, 214, 232, 0.48);
+      --line: rgba(16, 185, 129, 0.28);
+      --line-soft: rgba(220, 238, 248, 0.12);
+      --emerald: #10B981;
+      --solar: #F59E0B;
+      --cyan: #38BDF8;
+      --rose: #FB7185;
+      --btn-bg: rgba(235, 248, 255, 0.05);
+      --btn-hover: rgba(16, 185, 129, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #map-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: grab;
+    }
+    #map-canvas:active { cursor: grabbing; }
+
+    .scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(90deg, rgba(7,17,24,0.82) 0%, rgba(7,17,24,0.22) 34%, rgba(7,17,24,0) 60%);
+    }
+
+    /* Top Operational Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 24px; pointer-events: none;
+    }
+    .brand {
+      pointer-events: auto; display: flex; align-items: center; gap: 11px;
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px 7px 10px;
+    }
+    .brand-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, #F59E0B, #10B981);
+      display: grid; place-items: center; color: #04120C;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    }
+    .brand-title {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+    }
+    .brand-sep { width: 1px; height: 14px; background: var(--line); }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.06em; color: var(--emerald);
+    }
+
+    .top-actions {
+      pointer-events: auto; display: flex; align-items: center; gap: 8px;
+    }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line);
+      background: var(--surface); backdrop-filter: blur(14px);
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; text-decoration: none;
+    }
+    .pill-btn:hover { border-color: var(--emerald); background: var(--btn-hover); }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #10B981, #059669);
+      border-color: #10B981; color: #04130D; font-weight: 700;
+    }
+    .pill-btn.primary:hover { filter: brightness(1.08); }
+
+    /* Left Executive KPI & District Filter Rail */
+    .left-rail {
+      position: fixed; top: 72px; left: 24px; bottom: 20px;
+      width: min(356px, calc(100vw - 44px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between;
+      pointer-events: none;
+    }
+    .panel {
+      pointer-events: auto; background: var(--surface); backdrop-filter: blur(18px);
+      border: 1px solid var(--line-soft); border-radius: 16px; padding: 16px;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.42);
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--solar);
+      display: flex; align-items: center; gap: 7px; margin-bottom: 8px;
+    }
+    .kicker::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--solar); box-shadow: 0 0 10px var(--solar);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(29px, 3vw, 39px); font-weight: 600; line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    h1 em { color: var(--emerald); font-style: italic; }
+    .lead { font-size: 12px; line-height: 1.55; color: var(--muted); margin-bottom: 13px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 13px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft);
+      border-radius: 10px; padding: 9px 10px;
+    }
+    .kpi-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint);
+      display: block; margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--ink);
+    }
+    .kpi-val.gold { color: var(--solar); }
+    .kpi-val.green { color: var(--emerald); }
+
+    .chip-title {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.11em; text-transform: uppercase; color: var(--faint);
+      margin-bottom: 7px; display: flex; justify-content: space-between;
+    }
+    .district-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .d-chip {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-size: 10.5px; font-weight: 500;
+      padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .d-chip:hover { color: var(--ink); border-color: var(--line); }
+    .d-chip.active {
+      background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: var(--ink); font-weight: 600;
+    }
+
+    /* Legend & Policy Strip at Bottom Left */
+    .legend-card {
+      pointer-events: auto; background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 13px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .legend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); }
+    .leg-sw { width: 10px; height: 10px; border-radius: 3px; }
+    .policy-note {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--emerald);
+      border-top: 1px solid var(--line-soft); padding-top: 6px;
+    }
+
+    /* Right Operational Controls & Clicked Rooftop Inspector */
+    .right-rail {
+      position: fixed; top: 72px; right: 24px; width: 304px;
+      max-height: calc(100vh - 92px); overflow-y: auto; z-index: 10;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .right-rail::-webkit-scrollbar { width: 4px; }
+    .right-rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+    .ctrl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .ctrl-lbl {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.11em; text-transform: uppercase; color: var(--faint);
+    }
+    .ctrl-val { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--solar); font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--solar); height: 4px; cursor: pointer; }
+
+    .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+    .seg-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-size: 10.5px; font-weight: 500;
+      padding: 6px 5px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .seg-btn.active { border-color: var(--emerald); background: var(--btn-hover); color: var(--ink); font-weight: 600; }
+
+    /* Building Inspector Card */
+    .insp-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16); color: var(--solar); border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 7px;
+    }
+    .insp-name { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+    .insp-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--faint); margin-bottom: 10px; }
+    .insp-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    .insp-table td { padding: 5px 0; border-bottom: 1px solid var(--line-soft); font-size: 11px; }
+    .insp-table td:first-child { color: var(--muted); }
+    .insp-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--ink); }
+    .insp-hint {
+      font-size: 10.5px; color: var(--emerald); background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 7px 9px; line-height: 1.45;
+    }
+
+    .dock-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--faint);
+      padding-top: 8px; border-top: 1px solid var(--line-soft); margin-top: 8px;
+    }
+    .dock-footer a { color: var(--emerald); text-decoration: none; }
+
+    /* Export Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 30; background: rgba(4,10,16,0.75);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(560px, 100%); background: var(--surface-solid);
+      border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+    }
+    .modal-box h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+    .modal-box p { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+    .code-pre {
+      background: rgba(0,0,0,0.34); border: 1px solid var(--line-soft); border-radius: 10px;
+      padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--emerald); max-height: 190px; overflow: auto; margin-bottom: 12px; line-height: 1.45;
+    }
+    .modal-acts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 980px) {
+      .brand-sub, .brand-sep { display: none; }
+      .left-rail { top: 64px; left: 12px; bottom: auto; width: calc(100vw - 24px); }
+      .lead, .legend-card { display: none; }
+      .right-rail { top: auto; right: 12px; left: 12px; bottom: 12px; width: auto; max-height: 35vh; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="map-canvas"></canvas>
+  <div class="scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">☀</div>
+      <span class="brand-title" id="t-brand">HCMC Solar Twin</span>
+      <span class="brand-sep"></span>
+      <span class="brand-sub" id="t-sub">10.82°N · Rooftop PV Mapping Prototype</span>
+    </div>
+    <div class="top-actions">
+      <button id="lang-btn" class="pill-btn" type="button">🌐 Tiếng Việt</button>
+      <button id="export-btn" class="pill-btn primary" type="button" data-i18n="exportBtn">GeoJSON Export</button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="panel">
+      <div class="kicker" id="t-kicker">Ho Chi Minh City Clean Energy Transition · Interactive Web GIS</div>
+      <h1 id="t-h1">Expanded HCMC <em>Rooftop Solar</em> Potential</h1>
+      <p class="lead" id="t-lead">
+        Interactive 3D geospatial PV assessment across District 1, Thu Duc Hi-Tech Park, District 7 &amp; Binh Chanh industrial zones. Slide HCMC solar hours to inspect shadows, filter zones, or click any roof for kWp &amp; CO₂ analytics.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-lbl" data-i18n="kpiCap">Technical Capacity</span>
+          <span class="kpi-val gold" id="kpi-cap">48.6 MWp</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-lbl" data-i18n="kpiGen">Annual Yield</span>
+          <span class="kpi-val green" id="kpi-gen">69.4 GWh/yr</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-lbl" data-i18n="kpiCo2">Avoided Emissions</span>
+          <span class="kpi-val" id="kpi-co2">46,980 tCO₂e</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-lbl" data-i18n="kpiRoofs">Mapped Priority Roofs</span>
+          <span class="kpi-val" id="kpi-roofs">168 Parcels</span>
+        </div>
+      </div>
+
+      <div class="chip-title">
+        <span data-i18n="zoneLbl">Jurisdiction / Zone Filter</span>
+        <span id="zone-count">All HCMC</span>
+      </div>
+      <div class="district-chips" id="district-chips">
+        <button class="d-chip active" data-zone="all" type="button" data-i18n="zAll">All Zones</button>
+        <button class="d-chip" data-zone="thuduc" type="button" data-i18n="zThuDuc">Thu Duc Hi-Tech</button>
+        <button class="d-chip" data-zone="d1" type="button" data-i18n="zD1">District 1 CBD</button>
+        <button class="d-chip" data-zone="d7" type="button" data-i18n="zD7">District 7 / Port</button>
+        <button class="d-chip" data-zone="industrial" type="button" data-i18n="zInd">Industrial Parks</button>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div class="legend-row">
+        <span class="leg-item"><span class="leg-sw" style="background:#F59E0B"></span><span data-i18n="legHigh">Prime ≥1,480 kWh/m²</span></span>
+        <span class="leg-item"><span class="leg-sw" style="background:#10B981"></span><span data-i18n="legMed">Viable 1,280–1,480</span></span>
+        <span class="leg-item"><span class="leg-sw" style="background:#475569"></span><span data-i18n="legLow">Shaded / Retrofit</span></span>
+      </div>
+      <div class="policy-note" id="t-policy">Aligned with Vietnam Decree 135/2024/ND-CP (Self-Consumption RTS) · Grid Factor 0.6766 tCO₂/MWh</div>
+    </div>
+  </aside>
+
+  <section class="right-rail" aria-label="Operational Solar Controls and Parcel Inspector">
+    <div class="panel">
+      <div class="ctrl-head">
+        <span class="ctrl-lbl" data-i18n="sunTimeLbl">HCMC Solar Time (10.82°N)</span>
+        <span class="ctrl-val" id="sun-time-readout">11:30 ICT · 74° Elev</span>
+      </div>
+      <input id="sun-slider" type="range" min="6.5" max="17.5" step="0.25" value="11.5" aria-label="HCMC solar time of day">
+
+      <div class="ctrl-head" style="margin-top:11px;">
+        <span class="ctrl-lbl" data-i18n="layerLbl">Map Analysis Layer</span>
+        <span class="ctrl-val" id="layer-readout">Irradiance</span>
+      </div>
+      <div class="seg-row" id="layer-group">
+        <button class="seg-btn active" data-layer="irradiance" type="button" data-i18n="lIrr">Irradiance</button>
+        <button class="seg-btn" data-layer="sector" type="button" data-i18n="lSec">Sector</button>
+        <button class="seg-btn" data-layer="readiness" type="button" data-i18n="lRed">PV Status</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="insp-badge" id="insp-badge">PRIME INDUSTRIAL ROOFTOP</div>
+      <div class="insp-name" id="insp-name">Saigon Hi-Tech Logistics Hub A4</div>
+      <div class="insp-meta" id="insp-meta">Thu Duc City · 10.848°N, 106.792°E</div>
+      <table class="insp-table">
+        <tr><td data-i18n="rArea">Usable Roof Footprint</td><td id="r-area">4,820 m²</td></tr>
+        <tr><td data-i18n="rIrr">Annual GHI Irradiance</td><td id="r-irr">1,594 kWh/m²/yr</td></tr>
+        <tr><td data-i18n="rCap">Est. PV Capacity (kWp)</td><td id="r-cap">795 kWp</td></tr>
+        <tr><td data-i18n="rYield">Annual Clean Generation</td><td id="r-yield">1,148 MWh/yr</td></tr>
+        <tr><td data-i18n="rCo2">Avoided CO₂ (EVN Grid)</td><td id="r-co2">777 tCO₂e/yr</td></tr>
+        <tr><td data-i18n="rPayback">Est. Payback (Decree 135)</td><td id="r-payback">4.1 yrs</td></tr>
+      </table>
+      <div class="insp-hint" id="insp-hint">
+        Click any glowing rooftop in the 3D city map to inspect parcel telemetry, PV yield, and Decree 135 readiness.
+      </div>
+      <div class="dock-footer">
+        <span>Three.js r170 · GIS Twin</span>
+        <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GeoJSON / Operational Data Export Modal -->
+  <div class="modal-bg" id="export-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2 id="m-title">HCMC Operational Rooftop PV GeoJSON</h2>
+      <p id="m-sub">Live filtered FeatureCollection ready for municipal GIS ingestion (QGIS, ArcGIS, PostGIS) and C40 clean-energy reporting.</p>
+      <pre class="code-pre" id="geojson-pre"></pre>
+      <div class="modal-acts">
+        <button id="copy-geo-btn" class="pill-btn" type="button">Copy GeoJSON</button>
+        <button id="close-geo-btn" class="pill-btn" type="button">Close</button>
+        <a class="pill-btn primary" href="mailto:nguyennhanqng123@gmail.com?subject=HCMC%20Rooftop%20Solar%20Web%20Map%20%26%20Dashboard%20Proposal">Contact NhanNT Studio</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+
+    // =========================================================================
+    // BILINGUAL ENGLISH / VIETNAMESE DICTIONARY
+    // =========================================================================
+    const I18N = {
+      en: {
+        langBtn: '🌐 Tiếng Việt',
+        exportBtn: 'GeoJSON Export',
+        sub: '10.82°N · Rooftop PV Mapping Prototype',
+        kicker: 'Ho Chi Minh City Clean Energy Transition · Interactive Web GIS',
+        h1: 'Expanded HCMC <em>Rooftop Solar</em> Potential',
+        lead: 'Interactive 3D geospatial PV assessment across District 1, Thu Duc Hi-Tech Park, District 7 & Binh Chanh industrial zones. Slide HCMC solar hours to inspect shadows, filter zones, or click any roof for kWp & CO₂ analytics.',
+        kpiCap: 'Technical Capacity', kpiGen: 'Annual Yield', kpiCo2: 'Avoided Emissions', kpiRoofs: 'Mapped Priority Roofs',
+        zoneLbl: 'Jurisdiction / Zone Filter', zAll: 'All Zones', zThuDuc: 'Thu Duc Hi-Tech', zD1: 'District 1 CBD', zD7: 'District 7 / Port', zInd: 'Industrial Parks',
+        legHigh: 'Prime ≥1,480 kWh/m²', legMed: 'Viable 1,280–1,480', legLow: 'Shaded / Retrofit',
+        policy: 'Aligned with Vietnam Decree 135/2024/ND-CP (Self-Consumption RTS) · Grid Factor 0.6766 tCO₂/MWh',
+        sunTimeLbl: 'HCMC Solar Time (10.82°N)', layerLbl: 'Map Analysis Layer',
+        lIrr: 'Irradiance', lSec: 'Sector', lRed: 'PV Status',
+        rArea: 'Usable Roof Footprint', rIrr: 'Annual GHI Irradiance', rCap: 'Est. PV Capacity (kWp)',
+        rYield: 'Annual Clean Generation', rCo2: 'Avoided CO₂ (EVN Grid)', rPayback: 'Est. Payback (Decree 135)',
+        hint: 'Click any glowing rooftop in the 3D city map to inspect parcel telemetry, PV yield, and Decree 135 readiness.',
+      },
+      vi: {
+        langBtn: '🌐 English',
+        exportBtn: 'Xuất GeoJSON',
+        sub: '10.82°B · Bản Đồ Điện Mặt Trời Mái Nhà 3D',
+        kicker: 'Chuyển Dịch Năng Lượng Sạch TP.HCM · Web GIS 3D Trực Quan',
+        h1: 'Tiềm Năng <em>Điện Mặt Trời Mái Nhà</em> TP.HCM',
+        lead: 'Đánh giá tiềm năng ĐMTMN 3D trên toàn địa bàn TP.HCM (Quận 1, Khu CNC Thủ Đức, Quận 7 & các Khu Công Nghiệp). Kéo thanh giờ nắng để xem bóng đổ thực tế, lọc theo khu vực hoặc bấm trực tiếp vào từng mái nhà.',
+        kpiCap: 'Công Suất Khả Dụng', kpiGen: 'Sản Lượng Hàng Năm', kpiCo2: 'Giảm Phát Thải CO₂', kpiRoofs: 'Số Mái Ưu Tiên',
+        zoneLbl: 'Lọc Khu Vực / Địa Bàn', zAll: 'Toàn TP.HCM', zThuDuc: 'Khu CNC Thủ Đức', zD1: 'Trung Tâm Quận 1', zD7: 'Quận 7 / Cảng', zInd: 'Khu Công Nghiệp',
+        legHigh: 'Tối Ưu ≥1.480 kWh/m²', legMed: 'Khả Thi 1.280–1.480', legLow: 'Bóng Đổ / Cải Tạo',
+        policy: 'Đồng bộ Nghị định 135/2024/NĐ-CP (ĐMTMN tự sản tự tiêu) · Hệ số phát thải lưới EVN 0,6766 tCO₂/MWh',
+        sunTimeLbl: 'Giờ Nắng TP.HCM (10.82°B)', layerLbl: 'Lớp Dữ Liệu Bản Đồ',
+        lIrr: 'Bức Xạ', lSec: 'Phân Loại', lRed: 'Hiện Trạng',
+        rArea: 'Diện Tích Mái Khả Dụng', rIrr: 'Bức Xạ Mặt Trời (GHI)', rCap: 'Công Suất Lắp Đặt (kWp)',
+        rYield: 'Sản Lượng Điện Sạch/Năm', rCo2: 'Giảm Phát Thải CO₂', rPayback: 'Hoàn Vốn Dự Kiến (NĐ 135)',
+        hint: 'Bấm trực tiếp vào bất kỳ mái nhà 3D nào trên bản đồ để xem công suất kWp, sản lượng MWh và mức độ sẵn sàng NĐ 135.',
+      }
+    };
+
+    // =========================================================================
+    // THREE.JS GEOSPATIAL SCENE, SAIGON RIVER & REAL-TIME SOLAR SUN LIGHT
+    // =========================================================================
+    const canvas = document.getElementById('map-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#071118');
+    scene.fog = new THREE.FogExp2('#071118', 0.017);
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.2, 160);
+    camera.position.set(17.5, 16.5, 22.0);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.46;
+    controls.minDistance = 8.0;
+    controls.maxDistance = 42.0;
+    controls.target.set(0, 0.5, 0);
+
+    // Lighting Rig Driven by Real HCMC Latitude Solar Angle
+    const hemiLight = new THREE.HemisphereLight(0x9bd5ff, 0x0b1a26, 0.58);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.5);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 70;
+    const sc = 22;
+    sunLight.shadow.camera.left = -sc; sunLight.shadow.camera.right = sc;
+    sunLight.shadow.camera.top = sc; sunLight.shadow.camera.bottom = -sc;
+    sunLight.shadow.bias = -0.0006;
+    scene.add(sunLight);
+
+    // Base GIS Map Plane with Crisp Coordinate Grid
+    function createGisGroundTex() {
+      const S = 1024;
+      const c = document.createElement('canvas'); c.width = S; c.height = S;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#091620';
+      ctx.fillRect(0, 0, S, S);
+      // Major arterial roads & parcel grid
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= S; i += 32) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.17)';
+      ctx.lineWidth = 2;
+      for (let i = 128; i < S; i += 256) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      return tex;
+    }
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(58, 58),
+      new THREE.MeshStandardMaterial({ map: createGisGroundTex(), roughness: 0.86, metalness: 0.14 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Sculpted Winding Saigon River Ribbon (Running NW -> S across HCMC!)
+    const riverPts = [
+      new THREE.Vector2(-24, -18), new THREE.Vector2(-12, -10), new THREE.Vector2(-3, -6),
+      new THREE.Vector2(4, -2), new THREE.Vector2(6.5, 4), new THREE.Vector2(1.5, 11),
+      new THREE.Vector2(7, 19), new THREE.Vector2(16, 26),
+    ];
+    const riverShape = new THREE.Shape();
+    const rW = 1.65;
+    riverPts.forEach((p, i) => { if (i === 0) riverShape.moveTo(p.x - rW, p.y); else riverShape.lineTo(p.x - rW, p.y); });
+    for (let i = riverPts.length - 1; i >= 0; i--) riverShape.lineTo(riverPts[i].x + rW, riverPts[i].y);
+    riverShape.closePath();
+
+    const riverMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(riverShape),
+      new THREE.MeshStandardMaterial({ color: 0x0e6b92, emissive: 0x083d56, emissiveIntensity: 0.9, roughness: 0.22, metalness: 0.35, side: THREE.DoubleSide })
+    );
+    riverMesh.rotation.x = -Math.PI / 2;
+    riverMesh.position.y = 0.04;
+    scene.add(riverMesh);
+
+    // =========================================================================
+    // PROCEDURAL HCMC 3D BUILDING PARCELS (168 MAPPED ROOFTOPS ACROSS 4 ZONES)
+    // =========================================================================
+    const ZONES = {
+      thuduc:     { name: 'Thu Duc Hi-Tech',  cx: 8.5,  cz: -7.5, spreadX: 6.5, spreadZ: 5.5, lat: 10.848, lon: 106.792, type: 'Industrial / Tech' },
+      d1:         { name: 'District 1 CBD',   cx: -4.2, cz: -1.8, spreadX: 4.5, spreadZ: 4.2, lat: 10.776, lon: 106.701, type: 'Commercial / Civic' },
+      d7:         { name: 'District 7 / Port',cx: -2.0, cz: 9.2,  spreadX: 5.8, spreadZ: 4.4, lat: 10.731, lon: 106.721, type: 'Commercial / Port' },
+      industrial: { name: 'Industrial Parks', cx: -11.5,cz: 5.5,  spreadX: 5.5, spreadZ: 6.0, lat: 10.761, lon: 106.608, type: 'Logistics / Factory' },
+    };
+
+    const LANDMARK_NAMES = {
+      thuduc:     ['Saigon Hi-Tech Logistics Hub', 'Thu Duc Semiconductor Fab', 'National Univ. Innovation Hall', 'FPT Software Campus', 'SHTP CleanTech Warehouse'],
+      d1:         ['District 1 Civic Center', 'Ben Nghe Commercial Tower', 'Saigon Opera Cultural Annex', 'Le Duan Grade-A Office', 'Children Hospital Annex'],
+      d7:         ['Tan Thuan Export Processing Roof', 'Phu My Hung Exhibition Center', 'Saigon Premier Port Depot', 'Nguyen Van Linh Retail Hub', 'District 7 Medical Complex'],
+      industrial: ['Tan Tao Industrial Block', 'Binh Chanh Cold-Chain Depot', 'Vinh Loc Manufacturing Hall', 'Hiep Phuoc Solar Factory', 'Linh Trung Textile Mill'],
+    };
+
+    // Seeded deterministic PRNG for clean, repeatable city layout
+    let seed = 1352026;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+    function createSolarPanelTex(hexColor, hasPanels) {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = hexColor;
+      ctx.fillRect(0, 0, 128, 128);
+      if (hasPanels) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+        ctx.lineWidth = 2;
+        for (let x = 8; x < 120; x += 22) {
+          for (let y = 8; y < 120; y += 30) {
+            ctx.fillStyle = 'rgba(8, 28, 48, 0.36)';
+            ctx.fillRect(x, y, 18, 24);
+            ctx.strokeRect(x, y, 18, 24);
+          }
+        }
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+
+    const ROOF_TEX = {
+      prime:  createSolarPanelTex('#F59E0B', true),
+      viable: createSolarPanelTex('#10B981', true),
+      shaded: createSolarPanelTex('#475569', false),
+      ind:    createSolarPanelTex('#38BDF8', true),
+      com:    createSolarPanelTex('#A855F7', true),
+      inst:   createSolarPanelTex('#10B981', true),
+      ready:  createSolarPanelTex('#22C55E', true),
+      exist:  createSolarPanelTex('#0EA5E9', true),
+      retro:  createSolarPanelTex('#64748B', false),
+    };
+
+    const buildingGroup = new THREE.Group();
+    scene.add(buildingGroup);
+    const parcels = [];
+    const clickableMeshes = [];
+
+    const zoneKeys = ['thuduc', 'd1', 'd7', 'industrial'];
+    const counts = { thuduc: 44, d1: 38, d7: 42, industrial: 44 };
+
+    const wallMatBase = new THREE.MeshStandardMaterial({ color: 0x162634, roughness: 0.72, metalness: 0.25 });
+    const wallMatDim  = new THREE.MeshStandardMaterial({ color: 0x0b151e, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.28 });
+
+    let parcelId = 1;
+    zoneKeys.forEach(zk => {
+      const z = ZONES[zk];
+      const names = LANDMARK_NAMES[zk];
+      for (let i = 0; i < counts[zk]; i++) {
+        // Place cleanly on grid-aligned urban blocks avoiding river strip
+        let bx = z.cx + (rand() - 0.5) * z.spreadX * 2;
+        let bz = z.cz + (rand() - 0.5) * z.spreadZ * 2;
+        if (Math.abs(bx - (bz * 0.25 + 1.5)) < 2.2) bx += (bx > 0 ? 3.2 : -3.2);
+
+        const isIndustrial = zk === 'industrial' || (zk === 'thuduc' && rand() > 0.35);
+        const isCbd = zk === 'd1';
+        const w = isIndustrial ? 1.1 + rand() * 1.45 : (isCbd ? 0.65 + rand() * 0.7 : 0.8 + rand() * 1.0);
+        const d = isIndustrial ? 0.95 + rand() * 1.2 : (isCbd ? 0.65 + rand() * 0.7 : 0.75 + rand() * 0.9);
+        const h = isCbd ? 1.4 + rand() * 3.6 : (isIndustrial ? 0.45 + rand() * 0.55 : 0.7 + rand() * 1.6);
+
+        const roofArea = Math.round(w * d * (isIndustrial ? 1850 : 1250));
+        const irradiance = Math.round(1220 + (isIndustrial ? 240 : 120) + rand() * 240 - (isCbd && h < 2.2 ? 160 : 0));
+        const tier = irradiance >= 1480 ? 'prime' : (irradiance >= 1280 ? 'viable' : 'shaded');
+        const kwp = Math.round(roofArea * (tier === 'shaded' ? 0.08 : 0.165));
+        const mwh = Math.round(kwp * (irradiance / 1000) * 0.81);
+        const co2 = Math.round(mwh * 0.6766);
+        const payback = (3.6 + (1650 - Math.min(1640, irradiance)) * 0.0055).toFixed(1);
+        const status = rand() > 0.84 ? 'installed' : (tier === 'shaded' ? 'retrofit' : 'ready');
+
+        const bMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMatBase);
+        bMesh.position.set(bx, h / 2, bz);
+        bMesh.castShadow = true;
+        bMesh.receiveShadow = true;
+        buildingGroup.add(bMesh);
+
+        const roofMat = new THREE.MeshStandardMaterial({
+          map: ROOF_TEX[tier],
+          emissive: new THREE.Color(tier === 'prime' ? '#F59E0B' : (tier === 'viable' ? '#10B981' : '#1E293B')),
+          emissiveIntensity: tier === 'shaded' ? 0.08 : 0.34,
+          roughness: 0.38, metalness: 0.25,
+        });
+        const rMesh = new THREE.Mesh(new THREE.BoxGeometry(w * 0.96, 0.06, d * 0.96), roofMat);
+        rMesh.position.set(bx, h + 0.03, bz);
+        rMesh.receiveShadow = true;
+        buildingGroup.add(rMesh);
+
+        const labelBase = names[i % names.length];
+        const parcel = {
+          id: `HCMC-${String(parcelId++).padStart(4, '0')}`,
+          name: `${labelBase} ${String.fromCharCode(65 + (i % 6))}${Math.floor(i / 6) + 1}`,
+          zone: zk,
+          zoneLabel: z.name,
+          sector: isIndustrial ? 'Industrial' : (isCbd ? 'Commercial' : 'Institutional'),
+          lat: Number((z.lat + (bz - z.cz) * 0.004).toFixed(4)),
+          lon: Number((z.lon + (bx - z.cx) * 0.004).toFixed(4)),
+          roofArea, irradiance, tier, kwp, mwh, co2, payback, status,
+          bMesh, rMesh, roofMat, x: bx, y: h, z: bz, w, d,
+        };
+        rMesh.userData.parcel = parcel;
+        bMesh.userData.parcel = parcel;
+        parcels.push(parcel);
+        clickableMeshes.push(rMesh, bMesh);
+      }
+    });
+
+    // Selection Highlight Halo Ring
+    const selectHalo = new THREE.Mesh(
+      new THREE.RingGeometry(0.9, 1.08, 32),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
+    );
+    selectHalo.rotation.x = -Math.PI / 2;
+    scene.add(selectHalo);
+
+    // =========================================================================
+    // STATE, LAYER STYLING, KPI AGGREGATION & RAYCAST CLICK INSPECTOR
+    // =========================================================================
+    const state = {
+      lang: 'en',
+      zone: 'all',
+      layer: 'irradiance',
+      sunHour: 11.5,
+      selected: parcels[0],
+      camLerp: false,
+      camGoalPos: new THREE.Vector3(),
+      camGoalTgt: new THREE.Vector3(),
+    };
+
+    function updateSun() {
+      const h = state.sunHour;
+      const norm = (h - 6.0) / 12.0; // 0 = sunrise, 0.5 = solar noon, 1 = sunset
+      const elev = Math.max(0.14, Math.sin(norm * Math.PI) * 1.32); // up to ~75 deg at HCMC 10.82°N
+      const azim = (norm - 0.5) * Math.PI * 1.15;
+      const dist = 34;
+      sunLight.position.set(
+        Math.sin(azim) * Math.cos(elev) * dist,
+        Math.sin(elev) * dist,
+        Math.cos(azim) * Math.cos(elev) * dist * 0.35 + 4
+      );
+      const warm = 1 - Math.sin(norm * Math.PI);
+      sunLight.color.setRGB(1.0, 0.95 - warm * 0.28, 0.86 - warm * 0.45);
+      sunLight.intensity = 1.15 + Math.sin(norm * Math.PI) * 1.65;
+
+      const hh = Math.floor(h);
+      const mm = Math.round((h - hh) * 60);
+      const elevDeg = Math.round(THREE.MathUtils.radToDeg(elev));
+      document.getElementById('sun-time-readout').textContent =
+        `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ICT · ${elevDeg}° Elev`;
+    }
+
+    function applyVisualLayers() {
+      let sumKwp = 0, sumMwh = 0, sumCo2 = 0, activeCount = 0;
+      parcels.forEach(p => {
+        const inZone = state.zone === 'all' || p.zone === state.zone;
+        p.bMesh.material = inZone ? wallMatBase : wallMatDim;
+        p.rMesh.visible = true;
+
+        let tex = ROOF_TEX.prime, em = '#F59E0B';
+        if (state.layer === 'irradiance') {
+          tex = ROOF_TEX[p.tier];
+          em = p.tier === 'prime' ? '#F59E0B' : (p.tier === 'viable' ? '#10B981' : '#1E293B');
+        } else if (state.layer === 'sector') {
+          tex = p.sector === 'Industrial' ? ROOF_TEX.ind : (p.sector === 'Commercial' ? ROOF_TEX.com : ROOF_TEX.inst);
+          em = p.sector === 'Industrial' ? '#38BDF8' : (p.sector === 'Commercial' ? '#A855F7' : '#10B981');
+        } else {
+          tex = p.status === 'installed' ? ROOF_TEX.exist : (p.status === 'ready' ? ROOF_TEX.ready : ROOF_TEX.retro);
+          em = p.status === 'installed' ? '#0EA5E9' : (p.status === 'ready' ? '#22C55E' : '#475569');
+        }
+        p.roofMat.map = tex;
+        p.roofMat.emissive.set(em);
+        p.roofMat.emissiveIntensity = inZone ? (p.tier === 'shaded' && state.layer === 'irradiance' ? 0.08 : 0.38) : 0.04;
+        p.roofMat.opacity = inZone ? 1.0 : 0.22;
+        p.roofMat.transparent = !inZone;
+        p.roofMat.needsUpdate = true;
+
+        if (inZone) {
+          sumKwp += p.kwp; sumMwh += p.mwh; sumCo2 += p.co2; activeCount++;
+        }
+      });
+
+      document.getElementById('kpi-cap').textContent = `${(sumKwp / 1000).toFixed(1)} MWp`;
+      document.getElementById('kpi-gen').textContent = `${(sumMwh / 1000).toFixed(1)} GWh/yr`;
+      document.getElementById('kpi-co2').textContent = `${sumCo2.toLocaleString()} tCO₂e`;
+      document.getElementById('kpi-roofs').textContent = `${activeCount} ${state.lang === 'vi' ? 'Mái' : 'Parcels'}`;
+      document.getElementById('zone-count').textContent = state.zone === 'all'
+        ? (state.lang === 'vi' ? 'Toàn TP.HCM' : 'All HCMC')
+        : ZONES[state.zone].name;
+    }
+
+    function selectParcel(p) {
+      if (!p) return;
+      state.selected = p;
+      const tierBadge = p.tier === 'prime'
+        ? (state.lang === 'vi' ? 'MÁI TỐI ƯU ƯU TIÊN CAO' : 'PRIME SOLAR ROOFTOP')
+        : (p.tier === 'viable' ? (state.lang === 'vi' ? 'MÁI KHẢ THI NĐ 135' : 'VIABLE PV ROOFTOP') : 'RETROFIT / SHADED');
+      document.getElementById('insp-badge').textContent = `${p.id} · ${tierBadge}`;
+      document.getElementById('insp-name').textContent = p.name;
+      document.getElementById('insp-meta').textContent = `${p.zoneLabel} · ${p.lat}°N, ${p.lon}°E`;
+      document.getElementById('r-area').textContent = `${p.roofArea.toLocaleString()} m²`;
+      document.getElementById('r-irr').textContent = `${p.irradiance.toLocaleString()} kWh/m²/yr`;
+      document.getElementById('r-cap').textContent = `${p.kwp.toLocaleString()} kWp`;
+      document.getElementById('r-yield').textContent = `${p.mwh.toLocaleString()} MWh/yr`;
+      document.getElementById('r-co2').textContent = `${p.co2.toLocaleString()} tCO₂e/yr`;
+      document.getElementById('r-payback').textContent = `${p.payback} ${state.lang === 'vi' ? 'năm' : 'yrs'}`;
+
+      const rad = Math.max(p.w, p.d) * 0.85;
+      selectHalo.position.set(p.x, p.y + 0.12, p.z);
+      selectHalo.scale.set(rad, rad, 1);
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const d = I18N[lang];
+      document.getElementById('lang-btn').textContent = d.langBtn;
+      document.getElementById('t-sub').textContent = d.sub;
+      document.getElementById('t-kicker').textContent = d.kicker;
+      document.getElementById('t-h1').innerHTML = d.h1;
+      document.getElementById('t-lead').textContent = d.lead;
+      document.getElementById('t-policy').textContent = d.policy;
+      document.getElementById('insp-hint').textContent = d.hint;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+      const activeLayerBtn = document.querySelector('#layer-group .seg-btn.active');
+      if (activeLayerBtn) document.getElementById('layer-readout').textContent = activeLayerBtn.textContent;
+      applyVisualLayers();
+      selectParcel(state.selected);
+    }
+
+    // Event Wiring
+    document.getElementById('sun-slider').addEventListener('input', e => {
+      state.sunHour = Number(e.target.value);
+      updateSun();
+    });
+
+    document.querySelectorAll('#district-chips .d-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#district-chips .d-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.zone = btn.dataset.zone;
+        applyVisualLayers();
+        if (state.zone === 'all') {
+          state.camGoalPos.set(17.5, 16.5, 22.0);
+          state.camGoalTgt.set(0, 0.5, 0);
+        } else {
+          const z = ZONES[state.zone];
+          state.camGoalPos.set(z.cx + 9.5, 11.5, z.cz + 11.5);
+          state.camGoalTgt.set(z.cx, 0.5, z.cz);
+          const first = parcels.find(p => p.zone === state.zone && p.tier === 'prime') || parcels.find(p => p.zone === state.zone);
+          if (first) selectParcel(first);
+        }
+        state.camLerp = true;
+      });
+    });
+
+    document.querySelectorAll('#layer-group .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#layer-group .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.layer = btn.dataset.layer;
+        document.getElementById('layer-readout').textContent = btn.textContent;
+        applyVisualLayers();
+      });
+    });
+
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      applyLanguage(state.lang === 'en' ? 'vi' : 'en');
+    });
+
+    // Raycast Building Click Inspector
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downX = 0, downY = 0;
+    canvas.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+    canvas.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.parcel) {
+        selectParcel(hits[0].object.userData.parcel);
+      }
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    // GeoJSON Operational Export Modal
+    const modal = document.getElementById('export-modal');
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const subset = parcels.filter(p => state.zone === 'all' || p.zone === state.zone).slice(0, 6);
+      const fc = {
+        type: 'FeatureCollection',
+        metadata: { city: 'Ho Chi Minh City', policy: 'Decree 135/2024/ND-CP', grid_emission_factor: 0.6766, filter_zone: state.zone },
+        features: subset.map(p => ({
+          type: 'Feature',
+          properties: {
+            parcel_id: p.id, name: p.name, zone: p.zoneLabel, sector: p.sector,
+            usable_roof_m2: p.roofArea, ghi_kwh_m2_yr: p.irradiance,
+            est_capacity_kwp: p.kwp, annual_yield_mwh: p.mwh, avoided_tco2e_yr: p.co2,
+          },
+          geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
+        })),
+      };
+      document.getElementById('geojson-pre').textContent = JSON.stringify(fc, null, 2);
+      modal.classList.add('open');
+    });
+    document.getElementById('close-geo-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('copy-geo-btn').addEventListener('click', e => {
+      navigator.clipboard?.writeText(document.getElementById('geojson-pre').textContent);
+      e.target.textContent = 'Copied ✓';
+      setTimeout(() => { e.target.textContent = 'Copy GeoJSON'; }, 1600);
+    });
+
+    // URL Parameter Support (?lang=vi&zone=thuduc)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('lang') === 'vi') applyLanguage('vi');
+    if (params.get('zone') && ZONES[params.get('zone')]) {
+      document.querySelector(`#district-chips [data-zone="${params.get('zone')}"]`)?.click();
+    }
+
+    updateSun();
+    applyVisualLayers();
+    selectParcel(parcels.find(p => p.zone === 'thuduc' && p.tier === 'prime') || parcels[0]);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      selectHalo.rotation.z = t * 0.9;
+      selectHalo.material.opacity = 0.65 + Math.sin(t * 4.0) * 0.25;
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.5));
+        controls.target.lerp(state.camGoalTgt, Math.min(1, dt * 4.5));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.05) state.camLerp = false;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
