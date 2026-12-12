@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEXTER-6X — Interactive 3D Industrial Cobot &amp; LiDAR Digital Twin</title>
+  <meta name="description" content="Interactive Three.js r170 6-DOF industrial robotics & LiDAR digital twin configurator — live kinematic trajectories, swappable EOAT modules, ISO-13849 safety envelope, exploded harmonic drives, and ROS2 JSON telemetry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #080C12;
+      --surface: rgba(13, 19, 28, 0.78);
+      --surface-solid: #0E1520;
+      --ink: #EDF3FA;
+      --muted: rgba(226, 236, 248, 0.68);
+      --faint: rgba(200, 218, 238, 0.44);
+      --line: rgba(56, 189, 248, 0.24);
+      --line-soft: rgba(226, 236, 248, 0.11);
+      --accent: #38BDF8;
+      --accent-2: #F59E0B;
+      --btn-bg: rgba(235, 245, 255, 0.05);
+      --btn-hover: rgba(56, 189, 248, 0.16);
+      --scrim: linear-gradient(90deg, rgba(8,12,18,0.86) 0%, rgba(8,12,18,0.36) 36%, rgba(8,12,18,0) 64%);
+    }
+
+    body.cleanroom {
+      --bg: #ECEAE4;
+      --surface: rgba(246, 244, 239, 0.84);
+      --surface-solid: #F4F1EA;
+      --ink: #121821;
+      --muted: rgba(18, 24, 33, 0.68);
+      --faint: rgba(18, 24, 33, 0.48);
+      --line: rgba(14, 116, 144, 0.26);
+      --line-soft: rgba(18, 24, 33, 0.12);
+      --accent: #0284C7;
+      --accent-2: #D97706;
+      --btn-bg: rgba(18, 24, 33, 0.05);
+      --btn-hover: rgba(2, 132, 199, 0.12);
+      --scrim: linear-gradient(90deg, rgba(236,234,228,0.88) 0%, rgba(236,234,228,0.34) 36%, rgba(236,234,228,0) 62%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    #stage-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      display: block; z-index: 1; cursor: grab;
+    }
+    #stage-canvas:active { cursor: grabbing; }
+
+    .editorial-scrim {
+      position: fixed; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--scrim); transition: background 0.45s ease;
+    }
+
+    /* Top Minimal Industrial Header */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 30px; pointer-events: none;
+    }
+    .brand {
+      pointer-events: auto; display: flex; align-items: center; gap: 13px;
+    }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); padding-left: 13px; border-left: 1px solid var(--line);
+    }
+
+    .top-actions {
+      pointer-events: auto; display: flex; align-items: center; gap: 10px;
+    }
+    .pill-btn {
+      appearance: none; border: 1px solid var(--line);
+      background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--ink); font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      transition: all 0.22s ease; display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap; text-decoration: none;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+    .pill-btn.primary {
+      background: var(--accent); color: #061018; border-color: var(--accent); font-weight: 600;
+    }
+    body.cleanroom .pill-btn.primary { color: #FFFFFF; }
+    .pill-btn.primary:hover { filter: brightness(1.08); }
+
+    /* Left Telemetry & Editorial Rail */
+    .left-rail {
+      position: fixed; top: 86px; left: 30px; bottom: 26px;
+      width: min(358px, calc(100vw - 48px)); z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between;
+      pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kicker::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; line-height: 1.04;
+      letter-spacing: -0.01em; margin-bottom: 11px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead {
+      font-size: 13px; line-height: 1.6; color: var(--muted); max-width: 334px;
+    }
+
+    .spec-grid {
+      margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 7px; max-width: 344px;
+    }
+    .spec-cell {
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px;
+    }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);
+      display: block; margin-bottom: 3px;
+    }
+    .spec-val {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      font-weight: 600; color: var(--ink);
+    }
+
+    .tcp-bar {
+      margin-top: 9px; max-width: 344px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    }
+    .tcp-label { color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; font-size: 8.5px; }
+    .tcp-coords { color: var(--ink); font-weight: 500; }
+
+    .cam-presets {
+      pointer-events: auto; display: flex; flex-wrap: nowrap; gap: 6px;
+    }
+    .cam-btn {
+      appearance: none; border: 1px solid var(--line-soft);
+      background: var(--surface); backdrop-filter: blur(12px);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 7px 11px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      color: var(--ink); border-color: var(--accent); background: var(--btn-hover);
+    }
+
+    /* Right Engineering Configurator Dock */
+    .config-dock {
+      position: fixed; top: 82px; right: 28px; width: 292px;
+      max-height: calc(100vh - 106px); overflow-y: auto; z-index: 10;
+      background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+    }
+    .config-dock::-webkit-scrollbar { width: 4px; }
+    .config-dock::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 7px;
+    }
+    .section-title {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint);
+    }
+    .section-val {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--accent); font-weight: 500;
+    }
+
+    .seg-group {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    }
+    .seg-group.two { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      appearance: none; border: 1px solid var(--line-soft);
+      background: var(--btn-bg); color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500;
+      padding: 7px 6px; border-radius: 9px; cursor: pointer;
+      transition: all 0.2s ease; text-align: center;
+    }
+    .seg-btn:hover { border-color: var(--line); color: var(--ink); }
+    .seg-btn.active {
+      border-color: var(--accent); background: var(--btn-hover);
+      color: var(--ink); font-weight: 600;
+    }
+
+    .swatch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .swatch-btn {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      border-radius: 9px; padding: 7px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      color: var(--muted); font-size: 10.5px; font-weight: 500; transition: all 0.2s ease;
+    }
+    .swatch-btn.active, .swatch-btn:hover {
+      border-color: var(--accent); background: var(--btn-hover); color: var(--ink);
+    }
+    .swatch-dot {
+      width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .toggle-pill {
+      appearance: none; border: 1px solid var(--line-soft); background: var(--btn-bg);
+      color: var(--muted); font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 8px; border-radius: 9px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .toggle-pill.active {
+      border-color: var(--accent); background: var(--btn-hover); color: var(--ink); font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%; accent-color: var(--accent); height: 4px; cursor: pointer;
+    }
+
+    .jog-box {
+      display: none; flex-direction: column; gap: 8px;
+      padding: 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.16);
+      border: 1px solid var(--line-soft);
+    }
+    body.cleanroom .jog-box { background: rgba(18, 24, 33, 0.04); }
+    .jog-box.open { display: flex; }
+
+    .divider { height: 1px; background: var(--line-soft); }
+    .dock-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--faint);
+    }
+    .dock-footer a { color: var(--accent); text-decoration: none; }
+    .dock-footer a:hover { text-decoration: underline; }
+
+    /* Engineering Spec & ROS2 JSON Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(5, 8, 14, 0.72); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(540px, 100%); background: var(--surface-solid);
+      border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      color: var(--ink); box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .modal-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin-bottom: 5px;
+    }
+    .modal-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    .spec-table td {
+      padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px;
+    }
+    .spec-table td:first-child {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint);
+    }
+    .spec-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .json-pre {
+      background: rgba(0,0,0,0.28); border: 1px solid var(--line-soft);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.48;
+      color: var(--accent); overflow-x: auto; max-height: 150px;
+    }
+    body.cleanroom .json-pre { background: rgba(18, 24, 33, 0.06); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 980px) {
+      .topbar { padding: 12px 14px; }
+      .brand-sub { display: none; }
+      .left-rail { top: 58px; left: 14px; bottom: auto; width: calc(100vw - 28px); }
+      .kicker, .lead, .spec-grid, .tcp-bar { display: none; }
+      h1 { font-size: 26px; margin-bottom: 6px; }
+      .cam-presets { flex-wrap: wrap; gap: 5px; }
+      .config-dock {
+        top: auto; right: 12px; left: 12px; bottom: 12px; width: auto; max-height: 36vh;
+      }
+    }
+    @media (max-width: 560px) { .hide-sm { display: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <div class="editorial-scrim"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" id="brand-badge">DX</div>
+      <div class="brand-mark" id="brand-mark">DEXTER-6X</div>
+      <div class="brand-sub" id="brand-sub">6-DOF Robotics · Interactive 3D Digital Twin</div>
+    </div>
+    <div class="top-actions">
+      <button id="room-mode-btn" class="pill-btn" type="button">
+        <span id="room-mode-dot">◐</span> <span id="room-mode-label">Lab<span class="hide-sm"> Dark</span></span>
+      </button>
+      <button id="spec-open-btn" class="pill-btn primary" type="button"><span class="hide-sm">ROS2 / </span>Spec<span class="hide-sm"> JSON</span></button>
+    </div>
+  </header>
+
+  <aside class="left-rail">
+    <div class="hero-copy">
+      <div class="kicker" id="hero-kicker">6-DOF Industrial Digital Twin · ISO 10218-1</div>
+      <h1 id="hero-title">Precision <em>Cobot</em><br>Digital Twin</h1>
+      <p class="lead" id="hero-lead">
+        Interactive Three.js r170 hardware showcase for robotics &amp; autonomous systems teams. Swap end-of-arm tooling live, inspect LiDAR safety cones &amp; kinematic reach, explode harmonic drives, or export real-time TCP telemetry.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <span class="spec-label">Max Reach</span>
+          <span class="spec-val">1,300 mm</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Payload</span>
+          <span class="spec-val" id="readout-payload">12.0 kg</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Repeatability</span>
+          <span class="spec-val">±0.02 mm</span>
+        </div>
+      </div>
+      <div class="tcp-bar">
+        <span class="tcp-label">Live TCP</span>
+        <span class="tcp-coords" id="tcp-readout">X: +412  Y: +685  Z: +104 mm</span>
+      </div>
+    </div>
+
+    <div class="cam-presets" role="group" aria-label="Camera views">
+      <button class="cam-btn active" data-cam="hero" type="button">3/4 Studio</button>
+      <button class="cam-btn" data-cam="eoat" type="button">EOAT Macro</button>
+      <button class="cam-btn" data-cam="joint" type="button">Harmonic J2</button>
+      <button class="cam-btn" data-cam="plan" type="button">Safety Plan</button>
+    </div>
+  </aside>
+
+  <section class="config-dock" aria-label="Robotics 3D Digital Twin Controls">
+    <div>
+      <div class="section-head">
+        <span class="section-title">EOAT Tooling</span>
+        <span class="section-val" id="eoat-readout">Vision Gripper</span>
+      </div>
+      <div class="seg-group" id="eoat-group">
+        <button class="seg-btn active" data-eoat="gripper" type="button">Gripper</button>
+        <button class="seg-btn" data-eoat="laser" type="button">Laser Head</button>
+        <button class="seg-btn" data-eoat="vacuum" type="button">Vacuum</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Chassis Metallurgy</span>
+        <span class="section-val" id="finish-readout">Aerospace Ti</span>
+      </div>
+      <div class="swatch-row" id="finish-group">
+        <button class="swatch-btn active" data-finish="titanium" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#DCE4EE,#6C7A8C)"></span>
+          Titanium
+        </button>
+        <button class="swatch-btn" data-finish="obsidian" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#3A414C,#12151B)"></span>
+          Obsidian
+        </button>
+        <button class="swatch-btn" data-finish="cobalt" type="button">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#3B82F6,#173366)"></span>
+          Cobalt
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Kinematic Trajectory</span>
+        <span class="section-val" id="mode-readout">Pick &amp; Place</span>
+      </div>
+      <div class="seg-group two" id="motion-group">
+        <button class="seg-btn active" data-motion="pick" type="button">Pick &amp; Place</button>
+        <button class="seg-btn" data-motion="inspect" type="button">360° Inspect</button>
+        <button class="seg-btn" data-motion="home" type="button">Calibration</button>
+        <button class="seg-btn" data-motion="manual" type="button">Manual Jog</button>
+      </div>
+    </div>
+
+    <div class="jog-box" id="jog-box">
+      <div>
+        <div class="section-head"><span class="section-title">J1 Base Yaw</span><span class="section-val" id="j1-val">0°</span></div>
+        <input id="j1-slider" type="range" min="-160" max="160" value="0">
+      </div>
+      <div>
+        <div class="section-head"><span class="section-title">J2 Shoulder</span><span class="section-val" id="j2-val">-18°</span></div>
+        <input id="j2-slider" type="range" min="-65" max="55" value="-18">
+      </div>
+      <div>
+        <div class="section-head"><span class="section-title">J3 Elbow</span><span class="section-val" id="j3-val">68°</span></div>
+        <input id="j3-slider" type="range" min="-45" max="115" value="68">
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Safety &amp; Sensor Overlays</span>
+        <span class="section-val">ISO-13849</span>
+      </div>
+      <div class="toggle-grid">
+        <button id="toggle-lidar" class="toggle-pill active" type="button">LiDAR Cone</button>
+        <button id="toggle-envelope" class="toggle-pill" type="button">Reach Sphere</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head">
+        <span class="section-title">Exploded Harmonic Drive</span>
+        <span class="section-val" id="explode-readout">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="Exploded harmonic drive view">
+    </div>
+
+    <div class="divider"></div>
+    <div class="dock-footer">
+      <span>Three.js r170 · 60fps</span>
+      <a href="../../portfolio-rush/" target="_blank" rel="noopener">NhanNT Studio ↗</a>
+    </div>
+  </section>
+
+  <!-- Live Engineering Spec & ROS2 JSON Export Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-modal-title">
+    <div class="modal-card">
+      <h2 id="spec-modal-title">Live Digital Twin Specification</h2>
+      <p class="modal-sub">Real-time kinematic snapshot exported directly from the browser 3D stage for robotics sales-engineering &amp; documentation portals.</p>
+      <table class="spec-table">
+        <tr><td>Unit Platform</td><td id="m-unit">DEXTER-6X (6-DOF Articulated Cobot)</td></tr>
+        <tr><td>Active EOAT</td><td id="m-eoat">Stereo RGB-D Parallel Vision Gripper</td></tr>
+        <tr><td>Chassis Finish</td><td id="m-finish">Aerospace Brushed Titanium</td></tr>
+        <tr><td>Safety Envelope</td><td>ISO 10218-1 · Dual-Zone 360° Solid-State LiDAR</td></tr>
+      </table>
+      <pre class="json-pre" id="json-preview"></pre>
+      <div class="modal-actions">
+        <button id="copy-json-btn" class="pill-btn" type="button">Copy JSON</button>
+        <button id="spec-close-btn" class="pill-btn" type="button">Close</button>
+        <a id="spec-enquire-btn" class="pill-btn primary" href="mailto:nguyennhanqng123@gmail.com?subject=Custom%203D%20Robotics%20Digital%20Twin%20Pilot">Commission 3D Twin</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+    import { OrbitControls } from 'three/addons/OrbitControls.js';
+    import { EffectComposer } from 'three/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/jsm/postprocessing/OutputPass.js';
+
+    // =========================================================================
+    // PROCEDURAL BRUSHED CNC ALLOY & TECHNICAL FLOOR TEXTURES
+    // =========================================================================
+    function createBrushedCncTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#9098A4';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y++) {
+        const v = 132 + Math.floor(Math.sin(y * 1.9) * 14 + ((y * 23) % 18));
+        ctx.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
+        ctx.fillRect(0, y, 512, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 3);
+      return tex;
+    }
+
+    function createMetrologyFloorTexture(cleanroom = false) {
+      const S = 1024;
+      const c = document.createElement('canvas');
+      c.width = S; c.height = S;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = cleanroom ? '#E5E2DB' : '#0B1018';
+      ctx.fillRect(0, 0, S, S);
+
+      // Architectural subtle CAD metrology grid
+      ctx.strokeStyle = cleanroom ? 'rgba(18, 28, 42, 0.08)' : 'rgba(56, 189, 248, 0.09)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= S; i += 64) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+      }
+      // Precision crosshairs & radial degree ticks
+      ctx.translate(S / 2, S / 2);
+      ctx.strokeStyle = cleanroom ? 'rgba(2, 132, 199, 0.25)' : 'rgba(56, 189, 248, 0.28)';
+      ctx.lineWidth = 2;
+      [155, 290, 420].forEach((r, idx) => {
+        ctx.setLineDash(idx === 1 ? [10, 8] : []);
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      for (let a = 0; a < 36; a++) {
+        const rad = (a / 36) * Math.PI * 2;
+        const inner = a % 3 === 0 ? 404 : 412;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(rad) * inner, Math.sin(rad) * inner);
+        ctx.lineTo(Math.cos(rad) * 428, Math.sin(rad) * 428);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // =========================================================================
+    // SCENE, RENDERER, PMREM & BLOOM
+    // =========================================================================
+    const canvas = document.getElementById('stage-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const bgCur = new THREE.Color('#080C12');
+    const bgGoal = new THREE.Color('#080C12');
+    scene.background = bgCur;
+    scene.fog = new THREE.FogExp2('#080C12', 0.036);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const env = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(env, 0.035).texture;
+    scene.environmentIntensity = 0.92;
+    env.dispose();
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 80);
+    const isMob = window.innerWidth < 768;
+    camera.position.set(isMob ? 4.8 : 3.9, isMob ? 3.2 : 2.75, isMob ? 6.8 : 5.45);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.055;
+    controls.enablePan = false;
+    controls.minDistance = 2.0;
+    controls.maxDistance = 12.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.target.set(0.1, 1.38, 0.0);
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.22, 0.48, 0.90
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // Studio Precision Lighting
+    const hemiLight = new THREE.HemisphereLight(0xdceeff, 0x0b1018, 0.65);
+    scene.add(hemiLight);
+    const keyLight = new THREE.DirectionalLight(0xfff7ec, 2.35);
+    keyLight.position.set(5.2, 8.5, 4.8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 1; keyLight.shadow.camera.far = 22;
+    keyLight.shadow.camera.left = -4.5; keyLight.shadow.camera.right = 4.5;
+    keyLight.shadow.camera.top = 4.5; keyLight.shadow.camera.bottom = -4.5;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x52c2ff, 1.45);
+    rimLight.position.set(-5.5, 4.5, -4.5);
+    scene.add(rimLight);
+
+    // =========================================================================
+    // METROLOGY STUDIO FLOOR & ISO-13849 SAFETY PERIMETER RINGS
+    // =========================================================================
+    const darkFloorTex = createMetrologyFloorTexture(false);
+    const lightFloorTex = createMetrologyFloorTexture(true);
+    const floorMat = new THREE.MeshStandardMaterial({
+      map: darkFloorTex, roughness: 0.42, metalness: 0.22,
+    });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(11.5, 72), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Safety Zone Perimeter Rings (Stop Zone + Warning Zone)
+    const safetyGroup = new THREE.Group();
+    scene.add(safetyGroup);
+    const stopRingMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.46, side: THREE.DoubleSide });
+    const stopRing = new THREE.Mesh(new THREE.RingGeometry(1.76, 1.80, 96), stopRingMat);
+    stopRing.rotation.x = -Math.PI / 2; stopRing.position.y = 0.008;
+    safetyGroup.add(stopRing);
+
+    const warnRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.36, side: THREE.DoubleSide });
+    const warnRing = new THREE.Mesh(new THREE.RingGeometry(2.86, 2.91, 96), warnRingMat);
+    warnRing.rotation.x = -Math.PI / 2; warnRing.position.y = 0.008;
+    safetyGroup.add(warnRing);
+
+    // =========================================================================
+    // MATERIALS & FINISHES
+    // =========================================================================
+    const cncTex = createBrushedCncTexture();
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: 0xd0d8e2, map: cncTex, metalness: 0.78, roughness: 0.28, clearcoat: 0.32, clearcoatRoughness: 0.2,
+    });
+    const darkMachinedMat = new THREE.MeshStandardMaterial({
+      color: 0x1e2530, metalness: 0.85, roughness: 0.34,
+    });
+    const steelTrimMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0, metalness: 0.94, roughness: 0.16,
+    });
+    const bronzeGearMat = new THREE.MeshStandardMaterial({
+      color: 0xd8a24a, metalness: 0.92, roughness: 0.24,
+    });
+    const cableMat = new THREE.MeshStandardMaterial({
+      color: 0x11151b, metalness: 0.15, roughness: 0.72,
+    });
+    const ledMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 2.4, roughness: 0.2,
+    });
+    const copperMat = new THREE.MeshStandardMaterial({
+      color: 0xc97b4b, metalness: 0.94, roughness: 0.20,
+    });
+    const lensMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b2545, metalness: 0.1, roughness: 0.05, clearcoat: 1.0, reflectivity: 1.0,
+    });
+
+    const FINISHES = {
+      titanium: { label: 'Aerospace Ti', full: 'Aerospace Brushed Titanium + Cyan Status', shell: 0xd0d8e2, dark: 0x1e2530, led: 0x38bdf8, rough: 0.28 },
+      obsidian: { label: 'Obsidian Carbon', full: 'Anodized Obsidian Anthracite + Amber Status', shell: 0x2a313c, dark: 0x12161d, led: 0xf59e0b, rough: 0.34 },
+      cobalt:   { label: 'Swiss Cobalt', full: 'Swiss Metallic Cobalt Alloy + Ice Status', shell: 0x24569e, dark: 0x162235, led: 0x67e8f9, rough: 0.24 },
+    };
+
+    // =========================================================================
+    // 6-DOF ARTICULATED ROBOTICS RIG + EXPLODED HARMONIC HOUSINGS
+    // =========================================================================
+    const explodeParts = [];
+    function registerExplode(obj, dx, dy, dz) {
+      explodeParts.push({ obj, base: obj.position.clone(), delta: new THREE.Vector3(dx, dy, dz) });
+    }
+
+    const robotRoot = new THREE.Group();
+    scene.add(robotRoot);
+
+    // 1. Heavy Cast Pedestal + 8 Stainless Anchor Bolts + Solid-State LiDAR Turret
+    const pedestalBase = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 0.14, 32), darkMachinedMat);
+    pedestalBase.position.y = 0.07; pedestalBase.castShadow = true; pedestalBase.receiveShadow = true;
+    robotRoot.add(pedestalBase);
+
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 6), steelTrimMat);
+      bolt.position.set(Math.cos(a) * 0.62, 0.15, Math.sin(a) * 0.62);
+      robotRoot.add(bolt);
+    }
+
+    const pedestalCol = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.50, 0.56, 32), shellMat);
+    pedestalCol.position.y = 0.42; pedestalCol.castShadow = true;
+    robotRoot.add(pedestalCol);
+
+    const baseLedRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.014, 12, 48), ledMat);
+    baseLedRing.rotation.x = Math.PI / 2; baseLedRing.position.y = 0.68;
+    robotRoot.add(baseLedRing);
+
+    // Front Solid-State 360° LiDAR Module mounted on Pedestal
+    const lidarMount = new THREE.Group();
+    lidarMount.position.set(0, 0.36, 0.50);
+    robotRoot.add(lidarMount);
+    const lidarBody = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.16, 24), darkMachinedMat);
+    lidarMount.add(lidarBody);
+    const lidarWindow = new THREE.Mesh(new THREE.CylinderGeometry(0.114, 0.114, 0.06, 24), lensMat);
+    lidarMount.add(lidarWindow);
+
+    // Volumetric Sweeping LiDAR Scan Cone
+    const lidarSweepGroup = new THREE.Group();
+    lidarSweepGroup.position.set(0, 0.36, 0.50);
+    robotRoot.add(lidarSweepGroup);
+    const scanFanGeo = new THREE.CircleGeometry(2.9, 32, -0.32, 0.64);
+    const scanFanMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const scanFan = new THREE.Mesh(scanFanGeo, scanFanMat);
+    scanFan.rotation.x = -Math.PI / 2;
+    lidarSweepGroup.add(scanFan);
+
+    // Helper: Build Sculpted Harmonic Drive Joint Assembly (with internal bronze gear exposed on explode!)
+    function createHarmonicJoint(radius, length, explodeSide = 1) {
+      const g = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.92, radius * 0.92, length, 32), darkMachinedMat);
+      core.rotation.x = Math.PI / 2; core.castShadow = true;
+      g.add(core);
+
+      // Internal Precision Bronze Harmonic Gear (revealed when exploded!)
+      const gear = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.72, radius * 0.72, length * 0.45, 20), bronzeGearMat);
+      gear.rotation.x = Math.PI / 2; gear.position.z = explodeSide * (length * 0.25);
+      g.add(gear);
+      registerExplode(gear, 0, 0, explodeSide * 0.24);
+
+      // Outer Protective Anodized End-Cap (slides outward on explode!)
+      const cap = new THREE.Group();
+      cap.position.z = explodeSide * (length * 0.52);
+      const capDisc = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.96, radius * 0.88, 0.07, 32), shellMat);
+      capDisc.rotation.x = Math.PI / 2; capDisc.castShadow = true;
+      cap.add(capDisc);
+      const capLed = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.76, 0.012, 10, 40), ledMat);
+      capLed.position.z = explodeSide * 0.035;
+      cap.add(capLed);
+      g.add(cap);
+      registerExplode(cap, 0, 0, explodeSide * 0.48);
+
+      return g;
+    }
+
+    // 2. JOINT J1 — Base Turret Yaw (rotates around Y)
+    const j1Group = new THREE.Group();
+    j1Group.position.y = 0.70;
+    robotRoot.add(j1Group);
+
+    const turretDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.40, 0.42, 32), shellMat);
+    turretDrum.position.y = 0.21; turretDrum.castShadow = true;
+    j1Group.add(turretDrum);
+
+    const shoulderHub = createHarmonicJoint(0.28, 0.54, 1);
+    shoulderHub.position.set(0, 0.42, 0.04);
+    j1Group.add(shoulderHub);
+
+    // 3. JOINT J2 — Shoulder Pitch (rotates around Z)
+    const j2Group = new THREE.Group();
+    j2Group.position.set(0, 0.42, 0.34);
+    j1Group.add(j2Group);
+
+    // Sculpted Twin-Ribbed Upper Arm (length = 1.28)
+    const upperArmLen = 1.28;
+    const upperTube = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.175, upperArmLen, 28), shellMat);
+    upperTube.position.y = upperArmLen / 2; upperTube.castShadow = true;
+    j2Group.add(upperTube);
+
+    const upperSpine = new THREE.Mesh(new THREE.BoxGeometry(0.11, upperArmLen * 0.86, 0.26), darkMachinedMat);
+    upperSpine.position.set(0, upperArmLen / 2, -0.06);
+    j2Group.add(upperSpine);
+
+    // Articulated Cable Conduit along Upper Arm
+    const cable1Curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.14, 0.14, -0.14),
+      new THREE.Vector3(-0.22, 0.64, -0.18),
+      new THREE.Vector3(-0.14, upperArmLen - 0.12, -0.12),
+    ]);
+    const cable1 = new THREE.Mesh(new THREE.TubeGeometry(cable1Curve, 24, 0.026, 10, false), cableMat);
+    j2Group.add(cable1);
+
+    // 4. JOINT J3 — Elbow Pitch
+    const j3Group = new THREE.Group();
+    j3Group.position.set(0, upperArmLen, 0);
+    j2Group.add(j3Group);
+
+    const elbowHub = createHarmonicJoint(0.22, 0.44, 1);
+    elbowHub.position.set(0, 0, -0.08);
+    j3Group.add(elbowHub);
+
+    // Tapered Forearm (length = 1.06, mounted forward on Z offset)
+    const forearmLen = 1.06;
+    const forearmPivot = new THREE.Group();
+    forearmPivot.position.set(0, 0, -0.26);
+    j3Group.add(forearmPivot);
+
+    const forearmTube = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.142, forearmLen, 28), shellMat);
+    forearmTube.position.y = forearmLen / 2; forearmTube.castShadow = true;
+    forearmPivot.add(forearmTube);
+
+    const forearmCollar = new THREE.Mesh(new THREE.TorusGeometry(0.122, 0.014, 10, 32), steelTrimMat);
+    forearmCollar.rotation.x = Math.PI / 2; forearmCollar.position.y = forearmLen * 0.72;
+    forearmPivot.add(forearmCollar);
+
+    // 5. WRIST ASSEMBLY (J4 / J5 / J6)
+    const wristGroup = new THREE.Group();
+    wristGroup.position.set(0, forearmLen, 0);
+    forearmPivot.add(wristGroup);
+
+    const wristHub = createHarmonicJoint(0.145, 0.30, -1);
+    wristGroup.add(wristHub);
+
+    const toolPitchGroup = new THREE.Group();
+    toolPitchGroup.position.set(0, 0, 0.16);
+    wristGroup.add(toolPitchGroup);
+
+    const flangeNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.115, 0.22, 24), darkMachinedMat);
+    flangeNeck.position.y = 0.11;
+    toolPitchGroup.add(flangeNeck);
+
+    const flangeRing = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.04, 24), steelTrimMat);
+    flangeRing.position.y = 0.24;
+    toolPitchGroup.add(flangeRing);
+    registerExplode(flangeRing, 0, 0.14, 0);
+
+    // Tool Center Point (TCP) Mount & World-Coordinate Marker
+    const eoatMount = new THREE.Group();
+    eoatMount.position.y = 0.26;
+    toolPitchGroup.add(eoatMount);
+    registerExplode(eoatMount, 0, 0.32, 0);
+
+    const tcpMarker = new THREE.Object3D();
+    tcpMarker.position.set(0, 0.36, 0);
+    eoatMount.add(tcpMarker);
+
+    // =========================================================================
+    // 3 SWAPPABLE END-OF-ARM TOOLING (EOAT) ASSEMBLIES
+    // =========================================================================
+    // EOAT 1: Parallel Vision Gripper (articulated fingers + RGB-D stereo optics)
+    const gripperGroup = new THREE.Group();
+    eoatMount.add(gripperGroup);
+    const gripBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.13, 0.16), darkMachinedMat);
+    gripBody.position.y = 0.07; gripBody.castShadow = true;
+    gripperGroup.add(gripBody);
+    const camBar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.06), shellMat);
+    camBar.position.set(0, 0.08, 0.10);
+    gripperGroup.add(camBar);
+    [-0.065, 0.065].forEach(ox => {
+      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 16), lensMat);
+      eye.rotation.x = Math.PI / 2; eye.position.set(ox, 0.08, 0.13);
+      gripperGroup.add(eye);
+    });
+    const fingerL = new THREE.Group(); fingerL.position.set(-0.09, 0.14, 0); gripperGroup.add(fingerL);
+    const fingerR = new THREE.Group(); fingerR.position.set(0.09, 0.14, 0); gripperGroup.add(fingerR);
+    [fingerL, fingerR].forEach((fg, idx) => {
+      const s = idx === 0 ? -1 : 1;
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.22, 0.06), steelTrimMat);
+      strut.position.set(0, 0.11, 0); strut.castShadow = true; fg.add(strut);
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.09, 0.068), cableMat);
+      pad.position.set(-s * 0.022, 0.17, 0); fg.add(pad);
+    });
+
+    // EOAT 2: Precision Copper Laser Welding / Optical Metrology Head
+    const laserGroup = new THREE.Group();
+    laserGroup.visible = false;
+    eoatMount.add(laserGroup);
+    const laserHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.20, 24), darkMachinedMat);
+    laserHousing.position.y = 0.10; laserGroup.add(laserHousing);
+    const laserNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.068, 0.16, 24), copperMat);
+    laserNozzle.position.y = 0.28; laserGroup.add(laserNozzle);
+    const laserBeamMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const laserBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.016, 0.58, 12), laserBeamMat);
+    laserBeam.position.y = 0.65; laserGroup.add(laserBeam);
+
+    // EOAT 3: 4-Pod Pneumatic Vacuum Pick-and-Place Array
+    const vacuumGroup = new THREE.Group();
+    vacuumGroup.visible = false;
+    eoatMount.add(vacuumGroup);
+    const vacHub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.12, 20), darkMachinedMat);
+    vacHub.position.y = 0.06; vacuumGroup.add(vacHub);
+    const bar1 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.032, 0.045), steelTrimMat);
+    bar1.position.y = 0.13; vacuumGroup.add(bar1);
+    const bar2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.032, 0.46), steelTrimMat);
+    bar2.position.y = 0.13; vacuumGroup.add(bar2);
+    [[-0.20, 0], [0.20, 0], [0, -0.20], [0, 0.20]].forEach(([px, pz]) => {
+      const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.055, 0.10, 16), cableMat);
+      pod.position.set(px, 0.19, pz); vacuumGroup.add(pod);
+    });
+
+    // =========================================================================
+    // PRECISION BILLET TEST WORKPIECE STATION + 3D KINEMATIC REACH ENVELOPE
+    // =========================================================================
+    const stationGroup = new THREE.Group();
+    stationGroup.position.set(1.38, 0, 0.45);
+    scene.add(stationGroup);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.50, 0.08, 32), darkMachinedMat);
+    pad.position.y = 0.04; pad.receiveShadow = true;
+    stationGroup.add(pad);
+    const padRing = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.01, 10, 48), ledMat);
+    padRing.rotation.x = Math.PI / 2; padRing.position.y = 0.085;
+    stationGroup.add(padRing);
+    const workpiece = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.36), steelTrimMat);
+    workpiece.position.y = 0.20; workpiece.castShadow = true;
+    stationGroup.add(workpiece);
+
+    // Translucent 3D Geodesic Kinematic Reach Envelope
+    const reachSphereMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.15,
+    });
+    const reachSphere = new THREE.Mesh(new THREE.IcosahedronGeometry(2.45, 2), reachSphereMat);
+    reachSphere.position.set(0, 1.12, 0);
+    reachSphere.visible = false;
+    scene.add(reachSphere);
+
+    // =========================================================================
+    // STATE, CAMERA PRESETS & CONTROLS WIRING
+    // =========================================================================
+    const state = {
+      eoat: 'gripper',
+      finish: 'titanium',
+      motion: 'pick',
+      cleanroom: false,
+      lidarOn: true,
+      envelopeOn: false,
+      explode: 0,
+      explodeTarget: 0,
+      manualJ1: 0,
+      manualJ2: -18,
+      manualJ3: 68,
+      camLerp: false,
+      camGoalPos: new THREE.Vector3(),
+      camGoalTarget: new THREE.Vector3(),
+    };
+
+    const EOAT_INFO = {
+      gripper: { short: 'Vision Gripper', full: 'Stereo RGB-D Parallel Vision Gripper', payload: '12.0 kg' },
+      laser:   { short: 'Laser Head',     full: 'Collimated Copper Laser / Metrology Head', payload: '10.5 kg' },
+      vacuum:  { short: 'Vacuum Array',   full: '4-Pod Pneumatic Suction Manifold', payload: '14.0 kg' },
+    };
+
+    const CAM_PRESETS = {
+      hero:  { pos: new THREE.Vector3(3.9, 2.75, 5.45), tgt: new THREE.Vector3(0.1, 1.38, 0.0) },
+      eoat:  { pos: new THREE.Vector3(2.25, 2.15, 2.55), tgt: new THREE.Vector3(0.85, 1.45, 0.25) },
+      joint: { pos: new THREE.Vector3(1.65, 2.10, 2.35), tgt: new THREE.Vector3(0.0, 1.65, 0.15) },
+      plan:  { pos: new THREE.Vector3(0.01, 7.6, 1.9),   tgt: new THREE.Vector3(0.2, 0.4, 0.0) },
+    };
+
+    function applyEoat(key) {
+      if (!EOAT_INFO[key]) return;
+      state.eoat = key;
+      gripperGroup.visible = key === 'gripper';
+      laserGroup.visible = key === 'laser';
+      vacuumGroup.visible = key === 'vacuum';
+      document.getElementById('eoat-readout').textContent = EOAT_INFO[key].short;
+      document.getElementById('readout-payload').textContent = EOAT_INFO[key].payload;
+      document.querySelectorAll('#eoat-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.eoat === key));
+    }
+
+    function applyFinish(key) {
+      const f = FINISHES[key]; if (!f) return;
+      state.finish = key;
+      shellMat.color.setHex(f.shell);
+      shellMat.roughness = f.rough;
+      darkMachinedMat.color.setHex(f.dark);
+      ledMat.color.setHex(f.led);
+      ledMat.emissive.setHex(f.led);
+      scanFanMat.color.setHex(f.led);
+      reachSphereMat.color.setHex(f.led);
+      warnRingMat.color.setHex(f.led);
+      document.getElementById('finish-readout').textContent = f.label;
+      document.querySelectorAll('#finish-group .swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.finish === key));
+    }
+
+    function applyRoomMode(isClean) {
+      state.cleanroom = isClean;
+      document.body.classList.toggle('cleanroom', isClean);
+      document.getElementById('room-mode-dot').textContent = isClean ? '☀' : '◐';
+      document.getElementById('room-mode-label').innerHTML = isClean ? 'Cleanroom' : 'Lab<span class="hide-sm"> Dark</span>';
+      bgGoal.set(isClean ? '#ECEAE4' : '#080C12');
+      scene.fog.color.set(isClean ? '#ECEAE4' : '#080C12');
+      floorMat.map = isClean ? lightFloorTex : darkFloorTex;
+      floorMat.needsUpdate = true;
+      hemiLight.intensity = isClean ? 1.25 : 0.65;
+      keyLight.intensity = isClean ? 2.65 : 2.35;
+      scene.environmentIntensity = isClean ? 1.15 : 0.92;
+      bloomPass.strength = isClean ? 0.08 : 0.22;
+    }
+
+    function applyMotion(mode) {
+      state.motion = mode;
+      const labels = { pick: 'Pick & Place', inspect: '360° Inspect', home: 'Calibration', manual: 'Manual Jog' };
+      document.getElementById('mode-readout').textContent = labels[mode] || mode;
+      document.getElementById('jog-box').classList.toggle('open', mode === 'manual');
+      document.querySelectorAll('#motion-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.motion === mode));
+    }
+
+    document.querySelectorAll('#eoat-group .seg-btn').forEach(b => b.addEventListener('click', () => applyEoat(b.dataset.eoat)));
+    document.querySelectorAll('#finish-group .swatch-btn').forEach(b => b.addEventListener('click', () => applyFinish(b.dataset.finish)));
+    document.querySelectorAll('#motion-group .seg-btn').forEach(b => b.addEventListener('click', () => applyMotion(b.dataset.motion)));
+
+    ['j1', 'j2', 'j3'].forEach(id => {
+      document.getElementById(`${id}-slider`).addEventListener('input', e => {
+        const v = Number(e.target.value);
+        state[`manual${id.toUpperCase()}`] = v;
+        document.getElementById(`${id}-val`).textContent = `${v}°`;
+      });
+    });
+
+    document.getElementById('toggle-lidar').addEventListener('click', e => {
+      state.lidarOn = !state.lidarOn;
+      lidarSweepGroup.visible = state.lidarOn;
+      safetyGroup.visible = state.lidarOn;
+      e.target.classList.toggle('active', state.lidarOn);
+    });
+    document.getElementById('toggle-envelope').addEventListener('click', e => {
+      state.envelopeOn = !state.envelopeOn;
+      reachSphere.visible = state.envelopeOn;
+      e.target.classList.toggle('active', state.envelopeOn);
+    });
+    document.getElementById('explode-slider').addEventListener('input', e => {
+      const pct = Number(e.target.value);
+      state.explodeTarget = pct / 100;
+      document.getElementById('explode-readout').textContent = `${pct}%`;
+    });
+    document.getElementById('room-mode-btn').addEventListener('click', () => applyRoomMode(!state.cleanroom));
+
+    document.querySelectorAll('.cam-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const p = CAM_PRESETS[b.dataset.cam];
+        if (p) { state.camGoalPos.copy(p.pos); state.camGoalTarget.copy(p.tgt); state.camLerp = true; }
+      });
+    });
+    controls.addEventListener('start', () => { state.camLerp = false; });
+
+    // Spec & ROS2 JSON Modal
+    const modal = document.getElementById('spec-modal');
+    const tcpVec = new THREE.Vector3();
+    function buildTelemetryJson() {
+      tcpMarker.getWorldPosition(tcpVec);
+      return JSON.stringify({
+        platform: document.getElementById('brand-mark').textContent,
+        eoat_module: state.eoat,
+        chassis_finish: state.finish,
+        trajectory_mode: state.motion,
+        lidar_safety_active: state.lidarOn,
+        joints_deg: {
+          J1: Number(THREE.MathUtils.radToDeg(j1Group.rotation.y).toFixed(1)),
+          J2: Number(THREE.MathUtils.radToDeg(j2Group.rotation.z).toFixed(1)),
+          J3: Number(THREE.MathUtils.radToDeg(j3Group.rotation.z).toFixed(1)),
+          J5: Number(THREE.MathUtils.radToDeg(toolPitchGroup.rotation.z).toFixed(1)),
+        },
+        tcp_mm: {
+          x: Math.round(tcpVec.x * 520),
+          y: Math.round(tcpVec.y * 520),
+          z: Math.round(tcpVec.z * 520),
+        },
+      }, null, 2);
+    }
+
+    document.getElementById('spec-open-btn').addEventListener('click', () => {
+      document.getElementById('m-unit').textContent = `${document.getElementById('brand-mark').textContent} (6-DOF Digital Twin)`;
+      document.getElementById('m-eoat').textContent = EOAT_INFO[state.eoat].full;
+      document.getElementById('m-finish').textContent = FINISHES[state.finish].full;
+      document.getElementById('json-preview').textContent = buildTelemetryJson();
+      modal.classList.add('open');
+    });
+    document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('copy-json-btn').addEventListener('click', e => {
+      navigator.clipboard?.writeText(document.getElementById('json-preview').textContent);
+      e.target.textContent = 'Copied ✓';
+      setTimeout(() => { e.target.textContent = 'Copy JSON'; }, 1600);
+    });
+
+    // =========================================================================
+    // BESPOKE URL PERSONALIZATION (?brand=Company&city=City&eoat=laser&finish=cobalt&mode=cleanroom)
+    // =========================================================================
+    const params = new URLSearchParams(window.location.search);
+    const customBrand = (params.get('brand') || '').trim().slice(0, 42);
+    const customCity = (params.get('city') || '').trim().slice(0, 38);
+    if (customBrand) {
+      document.title = `${customBrand} — Interactive 3D Robotics & LiDAR Digital Twin`;
+      document.getElementById('brand-mark').textContent = customBrand;
+      const initials = customBrand.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'RX';
+      document.getElementById('brand-badge').textContent = initials;
+      document.getElementById('brand-sub').textContent = customCity
+        ? `${customCity} · 3D Digital Twin Preview`
+        : 'Interactive 3D Robotics Digital Twin Preview';
+      document.getElementById('hero-kicker').textContent = customCity
+        ? `Prepared for ${customBrand} · ${customCity}`
+        : `Prepared for ${customBrand} · WebGL Digital Twin`;
+      document.getElementById('spec-enquire-btn').href = `mailto:nguyennhanqng123@gmail.com?subject=${encodeURIComponent(`Interactive 3D Robotics Digital Twin Pilot — ${customBrand}`)}`;
+    }
+    if (params.get('eoat')) applyEoat(params.get('eoat'));
+    if (params.get('finish')) applyFinish(params.get('finish'));
+    if (params.get('mode') === 'cleanroom') applyRoomMode(true);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // REAL-TIME KINEMATICS & ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    let hudTick = 0;
+    let curJ1 = 0, curJ2 = -0.32, curJ3 = -1.15, curJ5 = -0.92;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      bgCur.lerp(bgGoal, Math.min(1, dt * 4.5));
+
+      // Compute target joint angles from active kinematic trajectory
+      let tJ1 = 0, tJ2 = -0.25, tJ3 = -1.10, tJ5 = -0.95, gripOpen = 0.09;
+      if (state.motion === 'pick') {
+        const phase = (t * 0.65) % (Math.PI * 2);
+        tJ1 = Math.sin(phase) * 0.62 - 0.18;
+        tJ2 = -0.34 - Math.cos(phase * 2) * 0.22;
+        tJ3 = -1.15 + Math.cos(phase * 2) * 0.26;
+        tJ5 = -(tJ2 + tJ3) - Math.PI; // keep EOAT pointing cleanly downward!
+        gripOpen = Math.cos(phase * 2) > 0.25 ? 0.055 : 0.115;
+      } else if (state.motion === 'inspect') {
+        tJ1 = -0.30 + Math.sin(t * 0.9) * 0.35;
+        tJ2 = -0.45 + Math.cos(t * 0.9) * 0.12;
+        tJ3 = -0.95 - Math.sin(t * 1.1) * 0.14;
+        tJ5 = -1.15 + Math.cos(t * 1.4) * 0.28;
+        gripOpen = 0.085;
+      } else if (state.motion === 'home') {
+        tJ1 = 0; tJ2 = -0.05; tJ3 = -0.18; tJ5 = 0.12; gripOpen = 0.095;
+      } else {
+        tJ1 = THREE.MathUtils.degToRad(state.manualJ1);
+        tJ2 = THREE.MathUtils.degToRad(state.manualJ2);
+        tJ3 = -THREE.MathUtils.degToRad(state.manualJ3);
+        tJ5 = -(tJ2 + tJ3) - Math.PI;
+        gripOpen = 0.09;
+      }
+
+      const lerpK = Math.min(1, dt * 5.2);
+      curJ1 = THREE.MathUtils.lerp(curJ1, tJ1, lerpK);
+      curJ2 = THREE.MathUtils.lerp(curJ2, tJ2, lerpK);
+      curJ3 = THREE.MathUtils.lerp(curJ3, tJ3, lerpK);
+      curJ5 = THREE.MathUtils.lerp(curJ5, tJ5, lerpK);
+
+      j1Group.rotation.y = curJ1;
+      j2Group.rotation.z = curJ2;
+      j3Group.rotation.z = curJ3;
+      toolPitchGroup.rotation.z = curJ5;
+
+      // Parallel Servo Finger Smooth Actuation
+      fingerL.position.x = THREE.MathUtils.lerp(fingerL.position.x, -gripOpen, Math.min(1, dt * 7));
+      fingerR.position.x = THREE.MathUtils.lerp(fingerR.position.x, gripOpen, Math.min(1, dt * 7));
+
+      // Sweeping LiDAR Scan Plane + Subtle Laser Pulse
+      lidarSweepGroup.rotation.y = t * 1.9;
+      if (laserGroup.visible) {
+        laserBeamMat.opacity = 0.52 + Math.sin(t * 14.0) * 0.24;
+      }
+      if (reachSphere.visible) {
+        reachSphere.rotation.y = t * 0.12;
+      }
+
+      // Exploded Harmonic Drive Smooth Separation
+      state.explode += (state.explodeTarget - state.explode) * Math.min(1, dt * 6.0);
+      for (let i = 0; i < explodeParts.length; i++) {
+        const p = explodeParts[i];
+        p.obj.position.set(
+          p.base.x + p.delta.x * state.explode,
+          p.base.y + p.delta.y * state.explode,
+          p.base.z + p.delta.z * state.explode
+        );
+      }
+
+      // Live TCP World Coordinate HUD Readout (10Hz)
+      hudTick += dt;
+      if (hudTick > 0.10) {
+        hudTick = 0;
+        tcpMarker.getWorldPosition(tcpVec);
+        const x = Math.round(tcpVec.x * 520);
+        const y = Math.round(tcpVec.y * 520);
+        const z = Math.round(tcpVec.z * 520);
+        const fmt = n => (n >= 0 ? `+${n}` : `${n}`);
+        document.getElementById('tcp-readout').textContent = `X: ${fmt(x)}  Y: ${fmt(y)}  Z: ${fmt(z)} mm`;
+      }
+
+      if (state.camLerp) {
+        camera.position.lerp(state.camGoalPos, Math.min(1, dt * 4.2));
+        controls.target.lerp(state.camGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(state.camGoalPos) < 0.03) state.camLerp = false;
+      }
+
+      controls.update();
+      composer.render();
+    }
+    animate();
+  </script>
+</body>
+</html>
