@@ -1575,12 +1575,13 @@
     document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-    // URL Parameter Support (?brand=BrandName&city=City&sub=Subtitle&finish=plaster&mode=daylight&tier=double&kelvin=2200)
+    // URL Parameter Support (?finish=plaster&mode=daylight&tier=double&kelvin=2200)
     const params = new URLSearchParams(window.location.search);
-    const customBrand = (params.get('brand') || '').trim().slice(0, 42);
-    const customCity = (params.get('city') || '').trim().slice(0, 36);
-    const customSub = (params.get('sub') || '').trim().slice(0, 64);
-    const customModel = (params.get('model') || '').trim().slice(0, 48);
+    const rawBrand = (params.get('brand') || '').trim().slice(0, 42);
+    const customBrand = /entrelacs/i.test(rawBrand) ? '' : rawBrand;
+    const customCity = customBrand ? (params.get('city') || '').trim().slice(0, 36) : '';
+    const customSub = customBrand ? (params.get('sub') || '').trim().slice(0, 64) : '';
+    const customModel = customBrand ? (params.get('model') || '').trim().slice(0, 48) : '';
     if (customBrand) {
       document.title = `${customBrand} — Interactive 3D Architectural Luminaire Configurator`;
       const markEl = document.querySelector('.brand-mark');
