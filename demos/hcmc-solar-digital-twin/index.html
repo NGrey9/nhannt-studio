@@ -301,15 +301,15 @@
       </div>
 
       <div class="chip-title">
-        <span data-i18n="zoneLbl">Jurisdiction / Zone Filter</span>
-        <span id="zone-count">All HCMC</span>
+        <span data-i18n="zoneLbl">Expanded HCMC Jurisdiction (168 Units)</span>
+        <span id="zone-count">All 168 Units</span>
       </div>
       <div class="district-chips" id="district-chips">
-        <button class="d-chip active" data-zone="all" type="button" data-i18n="zAll">All Zones</button>
-        <button class="d-chip" data-zone="thuduc" type="button" data-i18n="zThuDuc">Thu Duc Hi-Tech</button>
-        <button class="d-chip" data-zone="d1" type="button" data-i18n="zD1">District 1 CBD</button>
-        <button class="d-chip" data-zone="d7" type="button" data-i18n="zD7">District 7 / Port</button>
-        <button class="d-chip" data-zone="industrial" type="button" data-i18n="zInd">Industrial Parks</button>
+        <button class="d-chip active" data-zone="all" type="button" data-i18n="zAll">All Expanded HCMC</button>
+        <button class="d-chip" data-zone="oldhcmc" type="button" data-i18n="zOld">Old HCMC Core</button>
+        <button class="d-chip" data-zone="binhduong" type="button" data-i18n="zBD">Binh Duong Belt</button>
+        <button class="d-chip" data-zone="brvt" type="button" data-i18n="zBRVT">Ba Ria–Vung Tau</button>
+        <button class="d-chip" data-zone="condao" type="button" data-i18n="zCD">Con Dao Zone</button>
       </div>
     </div>
 
@@ -317,9 +317,9 @@
       <div class="legend-row">
         <span class="leg-item"><span class="leg-sw" style="background:#F59E0B"></span><span data-i18n="legHigh">Prime ≥1,480 kWh/m²</span></span>
         <span class="leg-item"><span class="leg-sw" style="background:#10B981"></span><span data-i18n="legMed">Viable 1,280–1,480</span></span>
-        <span class="leg-item"><span class="leg-sw" style="background:#475569"></span><span data-i18n="legLow">Shaded / Retrofit</span></span>
+        <span class="leg-item"><span class="leg-sw" style="background:#38BDF8"></span><span data-i18n="legUtil">Ground / Floating PV</span></span>
       </div>
-      <div class="policy-note" id="t-policy">Aligned with Vietnam Decree 135/2024/ND-CP (Self-Consumption RTS) · Grid Factor 0.6766 tCO₂/MWh</div>
+      <div class="policy-note" id="t-policy">Expanded HCMC (113 Wards · 54 Communes · Con Dao) · Revised PDP VIII &amp; Decree 135/2024 · 90% PV Precision</div>
     </div>
   </aside>
 
@@ -337,8 +337,12 @@
       </div>
       <div class="seg-row" id="layer-group">
         <button class="seg-btn active" data-layer="irradiance" type="button" data-i18n="lIrr">Irradiance</button>
-        <button class="seg-btn" data-layer="sector" type="button" data-i18n="lSec">Sector</button>
-        <button class="seg-btn" data-layer="readiness" type="button" data-i18n="lRed">PV Status</button>
+        <button class="seg-btn" data-layer="sector" type="button" data-i18n="lSec">6 Typologies</button>
+        <button class="seg-btn" data-layer="readiness" type="button" data-i18n="lRed">Existing PV</button>
+      </div>
+      <div class="ctrl-head" style="margin-top:10px; margin-bottom:0;">
+        <span class="ctrl-lbl" data-i18n="utilLbl">Deliverable 3 · Ground &amp; Floating PV</span>
+        <button id="toggle-util" class="d-chip active" type="button" style="padding:3px 9px; font-size:9.5px;" data-i18n="utilOn">Visible (5)</button>
       </div>
     </div>
 
@@ -389,36 +393,38 @@
       en: {
         langBtn: '🌐 Tiếng Việt',
         exportBtn: 'GeoJSON Export',
-        sub: '10.82°N · Rooftop PV Mapping Prototype',
-        kicker: 'Ho Chi Minh City Clean Energy Transition · Interactive Web GIS',
-        h1: 'Expanded HCMC <em>Rooftop Solar</em> Potential',
-        lead: 'Interactive 3D geospatial PV assessment across District 1, Thu Duc Hi-Tech Park, District 7 & Binh Chanh industrial zones. Slide HCMC solar hours to inspect shadows, filter zones, or click any roof for kWp & CO₂ analytics.',
-        kpiCap: 'Technical Capacity', kpiGen: 'Annual Yield', kpiCo2: 'Avoided Emissions', kpiRoofs: 'Mapped Priority Roofs',
-        zoneLbl: 'Jurisdiction / Zone Filter', zAll: 'All Zones', zThuDuc: 'Thu Duc Hi-Tech', zD1: 'District 1 CBD', zD7: 'District 7 / Port', zInd: 'Industrial Parks',
-        legHigh: 'Prime ≥1,480 kWh/m²', legMed: 'Viable 1,280–1,480', legLow: 'Shaded / Retrofit',
-        policy: 'Aligned with Vietnam Decree 135/2024/ND-CP (Self-Consumption RTS) · Grid Factor 0.6766 tCO₂/MWh',
+        sub: 'Expanded HCMC (168 Units) · Phase 2 Solar GIS Twin',
+        kicker: 'Expanded Ho Chi Minh City (6,772 km²) · C40 Phase 2 Web GIS',
+        h1: 'Expanded HCMC <em>Rooftop &amp; Utility</em> Solar Twin',
+        lead: 'Interactive 3D pilot across unified Ho Chi Minh City (Old HCMC, former Binh Duong, former Ba Ria–Vung Tau & Con Dao: 168 commune-level units). Toggle 6 official building typologies, click rooftops or ground/floating solar arrays, and export GeoJSON.',
+        kpiCap: 'Technical Capacity', kpiGen: 'Annual Yield', kpiCo2: 'Avoided Emissions', kpiRoofs: 'Mapped Sample Units',
+        zoneLbl: 'Expanded HCMC Jurisdiction (168 Units)', zAll: 'All Expanded HCMC', zOld: 'Old HCMC Core', zBD: 'Binh Duong Belt', zBRVT: 'Ba Ria–Vung Tau', zCD: 'Con Dao Zone',
+        legHigh: 'Prime ≥1,480 kWh/m²', legMed: 'Viable 1,280–1,480', legUtil: 'Ground / Floating PV',
+        policy: 'Expanded HCMC (113 Wards · 54 Communes · Con Dao) · Revised PDP VIII & Decree 135/2024 · 90% PV Precision',
         sunTimeLbl: 'HCMC Solar Time (10.82°N)', layerLbl: 'Map Analysis Layer',
-        lIrr: 'Irradiance', lSec: 'Sector', lRed: 'PV Status',
-        rArea: 'Usable Roof Footprint', rIrr: 'Annual GHI Irradiance', rCap: 'Est. PV Capacity (kWp)',
-        rYield: 'Annual Clean Generation', rCo2: 'Avoided CO₂ (EVN Grid)', rPayback: 'Est. Payback (Decree 135)',
-        hint: 'Click any glowing rooftop in the 3D city map to inspect parcel telemetry, PV yield, and Decree 135 readiness.',
+        lIrr: 'Irradiance', lSec: '6 Typologies', lRed: 'Existing PV',
+        utilLbl: 'Deliverable 3 · Ground & Floating PV', utilOn: 'Visible (5)', utilOff: 'Hidden',
+        rArea: 'Usable Roof / Site Area', rIrr: 'Typology / Technology', rCap: 'Est. PV Capacity',
+        rYield: 'Annual Clean Generation', rCo2: 'Avoided CO₂ (EVN Grid)', rPayback: 'Status / PDP VIII',
+        hint: 'Click any 3D rooftop or cyan ground/floating solar site to inspect ward code, typology, kWp/MWp yield & status.',
       },
       vi: {
         langBtn: '🌐 English',
         exportBtn: 'Xuất GeoJSON',
-        sub: '10.82°B · Bản Đồ Điện Mặt Trời Mái Nhà 3D',
-        kicker: 'Chuyển Dịch Năng Lượng Sạch TP.HCM · Web GIS 3D Trực Quan',
-        h1: 'Tiềm Năng <em>Điện Mặt Trời Mái Nhà</em> TP.HCM',
-        lead: 'Đánh giá tiềm năng ĐMTMN 3D trên toàn địa bàn TP.HCM (Quận 1, Khu CNC Thủ Đức, Quận 7 & các Khu Công Nghiệp). Kéo thanh giờ nắng để xem bóng đổ thực tế, lọc theo khu vực hoặc bấm trực tiếp vào từng mái nhà.',
-        kpiCap: 'Công Suất Khả Dụng', kpiGen: 'Sản Lượng Hàng Năm', kpiCo2: 'Giảm Phát Thải CO₂', kpiRoofs: 'Số Mái Ưu Tiên',
-        zoneLbl: 'Lọc Khu Vực / Địa Bàn', zAll: 'Toàn TP.HCM', zThuDuc: 'Khu CNC Thủ Đức', zD1: 'Trung Tâm Quận 1', zD7: 'Quận 7 / Cảng', zInd: 'Khu Công Nghiệp',
-        legHigh: 'Tối Ưu ≥1.480 kWh/m²', legMed: 'Khả Thi 1.280–1.480', legLow: 'Bóng Đổ / Cải Tạo',
-        policy: 'Đồng bộ Nghị định 135/2024/NĐ-CP (ĐMTMN tự sản tự tiêu) · Hệ số phát thải lưới EVN 0,6766 tCO₂/MWh',
+        sub: 'TP.HCM Mở Rộng (168 ĐVHC) · Web GIS ĐMTMN Giai Đoạn 2',
+        kicker: 'TP.HCM Hợp Nhất (6.772 km²) · Bản Đồ Năng Lượng Mặt Trời 3D',
+        h1: 'Tiềm Năng <em>Điện Mặt Trời</em> TP.HCM Mở Rộng',
+        lead: 'Nguyên mẫu Web GIS 3D cho TP.HCM mở rộng (TP.HCM cũ, Bình Dương, Bà Rịa–Vũng Tàu & Đặc khu Côn Đảo: 168 phường/xã). Chuyển đổi 6 nhóm công trình chuẩn, bấm xem mái nhà hoặc dự án ĐMT mặt đất/nổi và xuất GeoJSON.',
+        kpiCap: 'Công Suất Khả Dụng', kpiGen: 'Sản Lượng Hàng Năm', kpiCo2: 'Giảm Phát Thải CO₂', kpiRoofs: 'Đơn Vị Mẫu Bản Đồ',
+        zoneLbl: 'Lọc Khu Vực TP.HCM Mở Rộng (168 ĐVHC)', zAll: 'Toàn TP.HCM Mới', zOld: 'TP.HCM Cũ', zBD: 'Bình Dương (KCN)', zBRVT: 'Bà Rịa–Vũng Tàu', zCD: 'Đặc Khu Côn Đảo',
+        legHigh: 'Tối Ưu ≥1.480 kWh/m²', legMed: 'Khả Thi 1.280–1.480', legUtil: 'ĐMT Mặt Đất / Nổi',
+        policy: 'TP.HCM Mở Rộng (113 Phường · 54 Xã · Côn Đảo) · QHĐ VIII ĐC & NĐ 135/2024 · Chuẩn Xác 90% PV',
         sunTimeLbl: 'Giờ Nắng TP.HCM (10.82°B)', layerLbl: 'Lớp Dữ Liệu Bản Đồ',
-        lIrr: 'Bức Xạ', lSec: 'Phân Loại', lRed: 'Hiện Trạng',
-        rArea: 'Diện Tích Mái Khả Dụng', rIrr: 'Bức Xạ Mặt Trời (GHI)', rCap: 'Công Suất Lắp Đặt (kWp)',
-        rYield: 'Sản Lượng Điện Sạch/Năm', rCo2: 'Giảm Phát Thải CO₂', rPayback: 'Hoàn Vốn Dự Kiến (NĐ 135)',
-        hint: 'Bấm trực tiếp vào bất kỳ mái nhà 3D nào trên bản đồ để xem công suất kWp, sản lượng MWh và mức độ sẵn sàng NĐ 135.',
+        lIrr: 'Bức Xạ', lSec: '6 Nhóm Mái', lRed: 'PV Hiện Hữu',
+        utilLbl: 'Hạng Mục 3 · ĐMT Mặt Đất & Nổi', utilOn: 'Hiển Thị (5)', utilOff: 'Đang Ẩn',
+        rArea: 'Diện Tích Mái / Khu Đất', rIrr: 'Loại Hình / Công Nghệ', rCap: 'Công Suất Lắp Đặt',
+        rYield: 'Sản Lượng Điện Sạch/Năm', rCo2: 'Giảm Phát Thải CO₂', rPayback: 'Hiện Trạng / QHĐ VIII',
+        hint: 'Bấm trực tiếp vào bất kỳ mái nhà 3D hoặc nhà máy ĐMT mặt đất/nổi màu xanh dương để xem đầy đủ thông số.',
       }
     };
 
@@ -519,20 +525,22 @@
     scene.add(riverMesh);
 
     // =========================================================================
-    // PROCEDURAL HCMC 3D BUILDING PARCELS (168 MAPPED ROOFTOPS ACROSS 4 ZONES)
+    // PROCEDURAL EXPANDED HCMC 3D BUILDING PARCELS (168 UNITS ACROSS 4 MERGER ZONES)
     // =========================================================================
     const ZONES = {
-      thuduc:     { name: 'Thu Duc Hi-Tech',  cx: 8.5,  cz: -7.5, spreadX: 6.5, spreadZ: 5.5, lat: 10.848, lon: 106.792, type: 'Industrial / Tech' },
-      d1:         { name: 'District 1 CBD',   cx: -4.2, cz: -1.8, spreadX: 4.5, spreadZ: 4.2, lat: 10.776, lon: 106.701, type: 'Commercial / Civic' },
-      d7:         { name: 'District 7 / Port',cx: -2.0, cz: 9.2,  spreadX: 5.8, spreadZ: 4.4, lat: 10.731, lon: 106.721, type: 'Commercial / Port' },
-      industrial: { name: 'Industrial Parks', cx: -11.5,cz: 5.5,  spreadX: 5.5, spreadZ: 6.0, lat: 10.761, lon: 106.608, type: 'Logistics / Factory' },
+      oldhcmc:   { name: 'Old HCMC Core',    cx: -3.8, cz: -1.8, spreadX: 5.0, spreadZ: 4.5, lat: 10.776, lon: 106.701, wards: 'Thu Duc / D1 / D7' },
+      binhduong: { name: 'Binh Duong Belt',  cx: 8.6,  cz: -7.6, spreadX: 6.4, spreadZ: 5.4, lat: 11.052, lon: 106.678, wards: 'VSIP / Di An / Thuan An' },
+      brvt:      { name: 'Ba Ria–Vung Tau',  cx: -9.8, cz: 7.4,  spreadX: 6.2, spreadZ: 5.2, lat: 10.511, lon: 107.072, wards: 'Phu My / Chau Duc / Vung Tau' },
+      condao:    { name: 'Con Dao Zone',     cx: 8.2,  cz: 9.8,  spreadX: 3.4, spreadZ: 3.2, lat: 8.683,  lon: 106.606, wards: 'Con Dao Special Zone' },
     };
 
+    const TYPOLOGIES = ['City Gov', 'National Gov', 'Commercial', 'Institutional', 'Industrial', 'Residential'];
+
     const LANDMARK_NAMES = {
-      thuduc:     ['Saigon Hi-Tech Logistics Hub', 'Thu Duc Semiconductor Fab', 'National Univ. Innovation Hall', 'FPT Software Campus', 'SHTP CleanTech Warehouse'],
-      d1:         ['District 1 Civic Center', 'Ben Nghe Commercial Tower', 'Saigon Opera Cultural Annex', 'Le Duan Grade-A Office', 'Children Hospital Annex'],
-      d7:         ['Tan Thuan Export Processing Roof', 'Phu My Hung Exhibition Center', 'Saigon Premier Port Depot', 'Nguyen Van Linh Retail Hub', 'District 7 Medical Complex'],
-      industrial: ['Tan Tao Industrial Block', 'Binh Chanh Cold-Chain Depot', 'Vinh Loc Manufacturing Hall', 'Hiep Phuoc Solar Factory', 'Linh Trung Textile Mill'],
+      oldhcmc:   ['Thu Duc Hi-Tech Logistics Hub', 'Ben Nghe Civic Tower', 'District 7 Export Warehouse', 'Saigon General Hospital', 'Tan Thuan Commercial Center'],
+      binhduong: ['VSIP II Manufacturing Hall', 'My Phuoc Cold-Chain Factory', 'Di An Logistics Depot', 'Thu Dau Mot Civic Complex', 'Bau Bang Industrial Park'],
+      brvt:      ['Phu My Deep-Sea Port Shed', 'Chau Duc Industrial Plant', 'Ba Ria Provincial Hospital', 'Vung Tau Commercial Plaza', 'Long Son Logistics Yard'],
+      condao:    ['Con Dao Port Admin Roof', 'Con Dao Civic Microgrid Hall', 'Co Ong Coastal Resort Roof', 'Con Dao School Campus', 'Ben Dam Fisheries Cold Store'],
     };
 
     // Seeded deterministic PRNG for clean, repeatable city layout
@@ -564,21 +572,31 @@
       prime:  createSolarPanelTex('#F59E0B', true),
       viable: createSolarPanelTex('#10B981', true),
       shaded: createSolarPanelTex('#475569', false),
-      ind:    createSolarPanelTex('#38BDF8', true),
-      com:    createSolarPanelTex('#A855F7', true),
-      inst:   createSolarPanelTex('#10B981', true),
+      'City Gov':      createSolarPanelTex('#F43F5E', true),
+      'National Gov':  createSolarPanelTex('#FB923C', true),
+      'Commercial':    createSolarPanelTex('#A855F7', true),
+      'Institutional': createSolarPanelTex('#10B981', true),
+      'Industrial':    createSolarPanelTex('#38BDF8', true),
+      'Residential':   createSolarPanelTex('#EAB308', true),
       ready:  createSolarPanelTex('#22C55E', true),
       exist:  createSolarPanelTex('#0EA5E9', true),
       retro:  createSolarPanelTex('#64748B', false),
+      utility: createSolarPanelTex('#06B6D4', true),
+    };
+    const TYPO_EM = {
+      'City Gov': '#F43F5E', 'National Gov': '#FB923C', 'Commercial': '#A855F7',
+      'Institutional': '#10B981', 'Industrial': '#38BDF8', 'Residential': '#EAB308',
     };
 
     const buildingGroup = new THREE.Group();
     scene.add(buildingGroup);
+    const utilityGroup = new THREE.Group();
+    scene.add(utilityGroup);
     const parcels = [];
     const clickableMeshes = [];
 
-    const zoneKeys = ['thuduc', 'd1', 'd7', 'industrial'];
-    const counts = { thuduc: 44, d1: 38, d7: 42, industrial: 44 };
+    const zoneKeys = ['oldhcmc', 'binhduong', 'brvt', 'condao'];
+    const counts = { oldhcmc: 52, binhduong: 50, brvt: 48, condao: 18 };
 
     const wallMatBase = new THREE.MeshStandardMaterial({ color: 0x162634, roughness: 0.72, metalness: 0.25 });
     const wallMatDim  = new THREE.MeshStandardMaterial({ color: 0x0b151e, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.28 });
@@ -588,25 +606,30 @@
       const z = ZONES[zk];
       const names = LANDMARK_NAMES[zk];
       for (let i = 0; i < counts[zk]; i++) {
-        // Place cleanly on grid-aligned urban blocks avoiding river strip
         let bx = z.cx + (rand() - 0.5) * z.spreadX * 2;
         let bz = z.cz + (rand() - 0.5) * z.spreadZ * 2;
         if (Math.abs(bx - (bz * 0.25 + 1.5)) < 2.2) bx += (bx > 0 ? 3.2 : -3.2);
 
-        const isIndustrial = zk === 'industrial' || (zk === 'thuduc' && rand() > 0.35);
-        const isCbd = zk === 'd1';
-        const w = isIndustrial ? 1.1 + rand() * 1.45 : (isCbd ? 0.65 + rand() * 0.7 : 0.8 + rand() * 1.0);
-        const d = isIndustrial ? 0.95 + rand() * 1.2 : (isCbd ? 0.65 + rand() * 0.7 : 0.75 + rand() * 0.9);
-        const h = isCbd ? 1.4 + rand() * 3.6 : (isIndustrial ? 0.45 + rand() * 0.55 : 0.7 + rand() * 1.6);
+        const rT = rand();
+        const typology = (zk === 'binhduong' || zk === 'brvt')
+          ? (rT < 0.45 ? 'Industrial' : rT < 0.62 ? 'Commercial' : rT < 0.74 ? 'Institutional' : rT < 0.84 ? 'City Gov' : rT < 0.90 ? 'National Gov' : 'Residential')
+          : (rT < 0.28 ? 'Commercial' : rT < 0.48 ? 'Residential' : rT < 0.66 ? 'Industrial' : rT < 0.80 ? 'Institutional' : rT < 0.91 ? 'City Gov' : 'National Gov');
 
-        const roofArea = Math.round(w * d * (isIndustrial ? 1850 : 1250));
-        const irradiance = Math.round(1220 + (isIndustrial ? 240 : 120) + rand() * 240 - (isCbd && h < 2.2 ? 160 : 0));
+        const isIndustrial = typology === 'Industrial';
+        const isHighRise = zk === 'oldhcmc' && (typology === 'Commercial' || typology === 'National Gov');
+        const w = isIndustrial ? 1.15 + rand() * 1.4 : (isHighRise ? 0.65 + rand() * 0.7 : 0.78 + rand() * 0.95);
+        const d = isIndustrial ? 0.95 + rand() * 1.15 : (isHighRise ? 0.65 + rand() * 0.7 : 0.72 + rand() * 0.85);
+        const h = isHighRise ? 1.5 + rand() * 3.4 : (isIndustrial ? 0.45 + rand() * 0.55 : 0.65 + rand() * 1.5);
+
+        const roofArea = Math.round(w * d * (isIndustrial ? 1900 : 1200));
+        const irradiance = Math.round(1260 + (zk === 'condao' || zk === 'brvt' ? 230 : (isIndustrial ? 210 : 110)) + rand() * 220 - (isHighRise && h < 2.2 ? 150 : 0));
         const tier = irradiance >= 1480 ? 'prime' : (irradiance >= 1280 ? 'viable' : 'shaded');
         const kwp = Math.round(roofArea * (tier === 'shaded' ? 0.08 : 0.165));
         const mwh = Math.round(kwp * (irradiance / 1000) * 0.81);
         const co2 = Math.round(mwh * 0.6766);
-        const payback = (3.6 + (1650 - Math.min(1640, irradiance)) * 0.0055).toFixed(1);
-        const status = rand() > 0.84 ? 'installed' : (tier === 'shaded' ? 'retrofit' : 'ready');
+        const hasExisting = rand() > 0.80;
+        const status = hasExisting ? 'installed' : (tier === 'shaded' ? 'retrofit' : 'ready');
+        const statusText = hasExisting ? `Existing PV (${Math.round(kwp * 0.45)} kWp)` : (tier === 'shaded' ? 'Retrofit Candidate' : 'Decree 135 Ready');
 
         const bMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMatBase);
         bMesh.position.set(bx, h / 2, bz);
@@ -627,14 +650,15 @@
 
         const labelBase = names[i % names.length];
         const parcel = {
-          id: `HCMC-${String(parcelId++).padStart(4, '0')}`,
+          kind: 'rooftop',
+          id: `HCMC-${String(parcelId++).padStart(3, '0')}`,
           name: `${labelBase} ${String.fromCharCode(65 + (i % 6))}${Math.floor(i / 6) + 1}`,
           zone: zk,
           zoneLabel: z.name,
-          sector: isIndustrial ? 'Industrial' : (isCbd ? 'Commercial' : 'Institutional'),
+          typology,
           lat: Number((z.lat + (bz - z.cz) * 0.004).toFixed(4)),
           lon: Number((z.lon + (bx - z.cx) * 0.004).toFixed(4)),
-          roofArea, irradiance, tier, kwp, mwh, co2, payback, status,
+          roofArea, irradiance, tier, kwp, mwh, co2, status, statusText,
           bMesh, rMesh, roofMat, x: bx, y: h, z: bz, w, d,
         };
         rMesh.userData.parcel = parcel;
@@ -642,6 +666,46 @@
         parcels.push(parcel);
         clickableMeshes.push(rMesh, bMesh);
       }
+    });
+
+    // =========================================================================
+    // DELIVERABLE 3 — GROUND-MOUNTED & FLOATING SOLAR INVENTORY LAYER (5 SITES)
+    // =========================================================================
+    const UTILITY_SITES = [
+      { id: 'PV-FLT-01', name: 'Ho Da Den Floating Solar PV', zone: 'brvt', tech: 'Floating Solar', statusText: 'Operating (2025) · EVNSPC 110kV', mwp: 47.5, mwh: 72400, area: 420000, x: 4.4, z: 0.2, w: 2.3, d: 1.5, lat: 10.612, lon: 107.185 },
+      { id: 'PV-FLT-02', name: 'Dau Tieng / Saigon Reservoir Floating PV', zone: 'binhduong', tech: 'Floating Solar', statusText: 'Master Plan (Revised PDP VIII)', mwp: 60.0, mwh: 91200, area: 510000, x: -3.2, z: -6.2, w: 2.5, d: 1.4, lat: 11.318, lon: 106.382 },
+      { id: 'PV-GND-03', name: 'Chau Duc Utility Ground Solar Farm', zone: 'brvt', tech: 'Ground-Mounted', statusText: 'Operating · 110kV Chau Duc Sub', mwp: 70.0, mwh: 108500, area: 780000, x: -16.8, z: 10.2, w: 3.1, d: 2.0, lat: 10.648, lon: 107.245 },
+      { id: 'PV-GND-04', name: 'Bau Bang Industrial Ground Solar', zone: 'binhduong', tech: 'Ground-Mounted', statusText: 'Approved · 2027 Commissioning', mwp: 35.0, mwh: 53100, area: 390000, x: 15.6, z: -11.4, w: 2.6, d: 1.7, lat: 11.244, lon: 106.632 },
+      { id: 'PV-GND-05', name: 'Con Dao Hybrid Solar + BESS Microgrid', zone: 'condao', tech: 'Ground-Mounted', statusText: 'Under Construction · Island Grid', mwp: 8.5, mwh: 13600, area: 92000, x: 11.4, z: 12.2, w: 1.9, d: 1.3, lat: 8.709, lon: 106.618 },
+    ];
+
+    const utilMat = new THREE.MeshStandardMaterial({
+      map: ROOF_TEX.utility, color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, roughness: 0.25, metalness: 0.55,
+    });
+    const utilFrameMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.35, metalness: 0.7 });
+
+    UTILITY_SITES.forEach(u => {
+      const g = new THREE.Group();
+      g.position.set(u.x, 0.14, u.z);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(u.w, 0.10, u.d), utilFrameMat);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(u.w * 0.94, 0.08, u.d * 0.94), utilMat);
+      panel.position.y = 0.09;
+      if (u.tech === 'Ground-Mounted') panel.rotation.x = 0.14;
+      g.add(base, panel);
+      utilityGroup.add(g);
+
+      const uParcel = {
+        kind: 'utility',
+        id: u.id, name: u.name, zone: u.zone, zoneLabel: ZONES[u.zone].name,
+        typology: u.tech, lat: u.lat, lon: u.lon,
+        roofArea: u.area, irradiance: 1620, tier: 'prime',
+        kwp: Math.round(u.mwp * 1000), mwp: u.mwp, mwh: u.mwh,
+        co2: Math.round(u.mwh * 0.6766), status: 'installed', statusText: u.statusText,
+        x: u.x, y: 0.26, z: u.z, w: u.w, d: u.d, group: g,
+      };
+      base.userData.parcel = uParcel;
+      panel.userData.parcel = uParcel;
+      clickableMeshes.push(base, panel);
     });
 
     // Selection Highlight Halo Ring
@@ -659,6 +723,7 @@
       lang: 'en',
       zone: 'all',
       layer: 'irradiance',
+      utilVisible: true,
       sunHour: 11.5,
       selected: parcels[0],
       camLerp: false,
@@ -700,8 +765,8 @@
           tex = ROOF_TEX[p.tier];
           em = p.tier === 'prime' ? '#F59E0B' : (p.tier === 'viable' ? '#10B981' : '#1E293B');
         } else if (state.layer === 'sector') {
-          tex = p.sector === 'Industrial' ? ROOF_TEX.ind : (p.sector === 'Commercial' ? ROOF_TEX.com : ROOF_TEX.inst);
-          em = p.sector === 'Industrial' ? '#38BDF8' : (p.sector === 'Commercial' ? '#A855F7' : '#10B981');
+          tex = ROOF_TEX[p.typology] || ROOF_TEX.Industrial;
+          em = TYPO_EM[p.typology] || '#38BDF8';
         } else {
           tex = p.status === 'installed' ? ROOF_TEX.exist : (p.status === 'ready' ? ROOF_TEX.ready : ROOF_TEX.retro);
           em = p.status === 'installed' ? '#0EA5E9' : (p.status === 'ready' ? '#22C55E' : '#475569');
@@ -718,30 +783,42 @@
         }
       });
 
+      utilityGroup.visible = state.utilVisible;
+      if (state.utilVisible) {
+        UTILITY_SITES.forEach(u => {
+          if (state.zone === 'all' || u.zone === state.zone) {
+            sumKwp += u.mwp * 1000; sumMwh += u.mwh; sumCo2 += Math.round(u.mwh * 0.6766);
+          }
+        });
+      }
+
       document.getElementById('kpi-cap').textContent = `${(sumKwp / 1000).toFixed(1)} MWp`;
       document.getElementById('kpi-gen').textContent = `${(sumMwh / 1000).toFixed(1)} GWh/yr`;
       document.getElementById('kpi-co2').textContent = `${sumCo2.toLocaleString()} tCO₂e`;
-      document.getElementById('kpi-roofs').textContent = `${activeCount} ${state.lang === 'vi' ? 'Mái' : 'Parcels'}`;
+      document.getElementById('kpi-roofs').textContent = `${activeCount} ${state.lang === 'vi' ? 'Đơn Vị' : 'Units'}`;
       document.getElementById('zone-count').textContent = state.zone === 'all'
-        ? (state.lang === 'vi' ? 'Toàn TP.HCM' : 'All HCMC')
+        ? (state.lang === 'vi' ? '168 Phường/Xã' : 'All 168 Units')
         : ZONES[state.zone].name;
     }
 
     function selectParcel(p) {
       if (!p) return;
       state.selected = p;
-      const tierBadge = p.tier === 'prime'
-        ? (state.lang === 'vi' ? 'MÁI TỐI ƯU ƯU TIÊN CAO' : 'PRIME SOLAR ROOFTOP')
-        : (p.tier === 'viable' ? (state.lang === 'vi' ? 'MÁI KHẢ THI NĐ 135' : 'VIABLE PV ROOFTOP') : 'RETROFIT / SHADED');
+      const isUtil = p.kind === 'utility';
+      const tierBadge = isUtil
+        ? (state.lang === 'vi' ? 'HẠNG MỤC 3 · ĐMT QUY MÔ LỚN' : 'DELIVERABLE 3 · UTILITY PV')
+        : (p.tier === 'prime'
+          ? (state.lang === 'vi' ? 'MÁI TỐI ƯU ƯU TIÊN CAO' : 'PRIME SOLAR ROOFTOP')
+          : (p.tier === 'viable' ? (state.lang === 'vi' ? 'MÁI KHẢ THI NĐ 135' : 'VIABLE PV ROOFTOP') : 'RETROFIT / SHADED'));
       document.getElementById('insp-badge').textContent = `${p.id} · ${tierBadge}`;
       document.getElementById('insp-name').textContent = p.name;
       document.getElementById('insp-meta').textContent = `${p.zoneLabel} · ${p.lat}°N, ${p.lon}°E`;
       document.getElementById('r-area').textContent = `${p.roofArea.toLocaleString()} m²`;
-      document.getElementById('r-irr').textContent = `${p.irradiance.toLocaleString()} kWh/m²/yr`;
-      document.getElementById('r-cap').textContent = `${p.kwp.toLocaleString()} kWp`;
+      document.getElementById('r-irr').textContent = `${p.typology} · ${p.irradiance} kWh/m²`;
+      document.getElementById('r-cap').textContent = isUtil ? `${p.mwp.toFixed(1)} MWp` : `${p.kwp.toLocaleString()} kWp`;
       document.getElementById('r-yield').textContent = `${p.mwh.toLocaleString()} MWh/yr`;
       document.getElementById('r-co2').textContent = `${p.co2.toLocaleString()} tCO₂e/yr`;
-      document.getElementById('r-payback').textContent = `${p.payback} ${state.lang === 'vi' ? 'năm' : 'yrs'}`;
+      document.getElementById('r-payback').textContent = p.statusText;
 
       const rad = Math.max(p.w, p.d) * 0.85;
       selectHalo.position.set(p.x, p.y + 0.12, p.z);
@@ -762,11 +839,20 @@
         const k = el.getAttribute('data-i18n');
         if (d[k]) el.textContent = d[k];
       });
+      const utilBtn = document.getElementById('toggle-util');
+      if (utilBtn) utilBtn.textContent = state.utilVisible ? d.utilOn : d.utilOff;
       const activeLayerBtn = document.querySelector('#layer-group .seg-btn.active');
       if (activeLayerBtn) document.getElementById('layer-readout').textContent = activeLayerBtn.textContent;
       applyVisualLayers();
       selectParcel(state.selected);
     }
+
+    document.getElementById('toggle-util').addEventListener('click', e => {
+      state.utilVisible = !state.utilVisible;
+      e.target.classList.toggle('active', state.utilVisible);
+      e.target.textContent = state.utilVisible ? I18N[state.lang].utilOn : I18N[state.lang].utilOff;
+      applyVisualLayers();
+    });
 
     // Event Wiring
     document.getElementById('sun-slider').addEventListener('input', e => {
@@ -831,16 +917,26 @@
       const subset = parcels.filter(p => state.zone === 'all' || p.zone === state.zone).slice(0, 6);
       const fc = {
         type: 'FeatureCollection',
-        metadata: { city: 'Ho Chi Minh City', policy: 'Decree 135/2024/ND-CP', grid_emission_factor: 0.6766, filter_zone: state.zone },
-        features: subset.map(p => ({
-          type: 'Feature',
-          properties: {
-            parcel_id: p.id, name: p.name, zone: p.zoneLabel, sector: p.sector,
-            usable_roof_m2: p.roofArea, ghi_kwh_m2_yr: p.irradiance,
-            est_capacity_kwp: p.kwp, annual_yield_mwh: p.mwh, avoided_tco2e_yr: p.co2,
-          },
-          geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
-        })),
+        metadata: { jurisdiction: 'Expanded Ho Chi Minh City (168 Commune-Level Units)', policy: 'Revised PDP VIII & Decree 135/2024/ND-CP', grid_emission_factor: 0.6766, filter_zone: state.zone },
+        features: [
+          ...subset.map(p => ({
+            type: 'Feature',
+            properties: {
+              parcel_id: p.id, name: p.name, region: p.zoneLabel, typology: p.typology,
+              usable_roof_m2: p.roofArea, ghi_kwh_m2_yr: p.irradiance,
+              est_capacity_kwp: p.kwp, annual_yield_mwh: p.mwh, avoided_tco2e_yr: p.co2, status: p.statusText,
+            },
+            geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
+          })),
+          ...UTILITY_SITES.filter(u => state.zone === 'all' || u.zone === state.zone).slice(0, 2).map(u => ({
+            type: 'Feature',
+            properties: {
+              project_id: u.id, name: u.name, technology: u.tech, status: u.statusText,
+              capacity_mwp: u.mwp, annual_yield_mwh: u.mwh,
+            },
+            geometry: { type: 'Point', coordinates: [u.lon, u.lat] },
+          })),
+        ],
       };
       document.getElementById('geojson-pre').textContent = JSON.stringify(fc, null, 2);
       modal.classList.add('open');
@@ -853,16 +949,16 @@
       setTimeout(() => { e.target.textContent = 'Copy GeoJSON'; }, 1600);
     });
 
-    // URL Parameter Support (?lang=vi&zone=thuduc)
+    // URL Parameter Support (?lang=vi&zone=binhduong)
     const params = new URLSearchParams(window.location.search);
-    if (params.get('lang') === 'vi') applyLanguage('vi');
+    applyLanguage(params.get('lang') === 'vi' ? 'vi' : 'en');
     if (params.get('zone') && ZONES[params.get('zone')]) {
       document.querySelector(`#district-chips [data-zone="${params.get('zone')}"]`)?.click();
     }
 
     updateSun();
     applyVisualLayers();
-    selectParcel(parcels.find(p => p.zone === 'thuduc' && p.tier === 'prime') || parcels[0]);
+    selectParcel(parcels.find(p => p.zone === 'binhduong' && p.tier === 'prime') || parcels[0]);
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
