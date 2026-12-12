@@ -315,6 +315,18 @@
       document.querySelector('h1').innerHTML = '<em>Brise Audio</em><br>Flagship Amp 3D';
       document.querySelector('.lead').textContent = 'Bespoke interactive 3D Shopify product explorer built for Brise Audio Japan — orbit CNC anodized enclosures, inspect warm stage illumination, and examine precision rear balanced connectors in real time.';
       setMat('black');
+    } else if (qs.get('brand')) {
+      const b = qs.get('brand').trim().slice(0, 40);
+      const c = (qs.get('city') || '').trim().slice(0, 36);
+      const m = (qs.get('mat') || 'black').trim();
+      document.title = `${b} — Interactive 3D Hardware & Audio Explorer`;
+      document.querySelector('.bm').textContent = b.toUpperCase();
+      document.querySelector('.bs').textContent = c ? `${c} · Interactive 3D Hardware Preview` : 'Interactive 3D Studio Hardware Preview';
+      document.querySelector('.kick').textContent = c ? `Prepared for ${b} · ${c}` : `Prepared for ${b} · WebGL 60fps Showcase`;
+      const h1El = document.querySelector('h1');
+      if (h1El) h1El.textContent = `${b} — 3D Studio Preview`;
+      document.querySelector('.lead').textContent = `Bespoke interactive 3D hardware explorer prepared for ${b} — orbit CNC chassis finishes, adjust analog stage bias, and inspect rear balanced I/O connectors live in any browser at 60fps.`;
+      if (MATS[m]) setMat(m);
     }
     const gs = document.getElementById('gainSlider');
     let gain = 0.68;

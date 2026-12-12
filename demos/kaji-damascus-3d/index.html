@@ -1476,8 +1476,32 @@
     document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-    // Query params support (?blade=tsuchime&handle=urushi&mode=washi)
+    // Query params support (?brand=Name&sub=Origin&seal=鍛&blade=tsuchime&handle=urushi&mode=washi)
     const q = new URLSearchParams(window.location.search);
+    const customBrand = (q.get('brand') || '').trim().slice(0, 42);
+    const customSub = (q.get('sub') || '').trim().slice(0, 56);
+    const customSeal = (q.get('seal') || '').trim().slice(0, 2);
+    const customSteel = (q.get('steel') || '').trim().slice(0, 24);
+    if (customBrand) {
+      document.title = `${customBrand} — Interactive 3D Forged Cutlery Configurator`;
+      const markEl = document.querySelector('.brand-mark');
+      const jpEl = document.querySelector('.brand-jp');
+      const sealEl = document.querySelector('.hanko-seal');
+      const kickerEl = document.querySelector('.kicker');
+      const ctaEl = document.querySelector('.modal-actions .pill-btn.primary');
+      if (markEl) markEl.textContent = customBrand;
+      if (jpEl) jpEl.textContent = customSub || '3D Bespoke Cutlery & Forge Preview';
+      if (sealEl && customSeal) sealEl.textContent = customSeal;
+      else if (sealEl) sealEl.textContent = customBrand.charAt(0).toUpperCase();
+      if (kickerEl) kickerEl.textContent = customSub ? `Prepared for ${customBrand} · ${customSub}` : `Prepared for ${customBrand} · 3D Craft Studio`;
+      if (customSteel) {
+        const firstSpec = document.querySelector('.spec-grid .spec-cell:first-child .spec-val');
+        if (firstSpec) firstSpec.textContent = customSteel;
+      }
+      if (ctaEl) {
+        ctaEl.href = `mailto:nguyennhanqng123@gmail.com?subject=${encodeURIComponent(`3D Bespoke Cutlery Configurator Pilot — ${customBrand}`)}`;
+      }
+    }
     if (q.get('blade') && BLADE_PRESETS[q.get('blade')]) {
       state.blade = q.get('blade');
       document.querySelectorAll('#blade-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.blade === state.blade));

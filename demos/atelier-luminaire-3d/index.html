@@ -1575,12 +1575,38 @@
     document.getElementById('spec-close-btn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-    // URL Parameter Support (?finish=plaster&mode=daylight&tier=double) for bespoke client links!
+    // URL Parameter Support (?brand=BrandName&city=City&sub=Subtitle&finish=plaster&mode=daylight&tier=double&kelvin=2200)
     const params = new URLSearchParams(window.location.search);
+    const customBrand = (params.get('brand') || '').trim().slice(0, 42);
+    const customCity = (params.get('city') || '').trim().slice(0, 36);
+    const customSub = (params.get('sub') || '').trim().slice(0, 64);
+    const customModel = (params.get('model') || '').trim().slice(0, 48);
+    if (customBrand) {
+      document.title = `${customBrand} — Interactive 3D Architectural Luminaire Configurator`;
+      const markEl = document.querySelector('.brand-mark');
+      const subEl = document.querySelector('.brand-sub');
+      const kickerEl = document.querySelector('.kicker');
+      const enquireEl = document.getElementById('spec-enquire-btn');
+      if (markEl) markEl.textContent = customBrand;
+      if (subEl) subEl.textContent = customSub || (customCity ? `${customCity} · Interactive 3D Trade Preview` : 'Bespoke Architectural Lighting · 3D Trade Preview');
+      if (kickerEl) kickerEl.textContent = customCity ? `Prepared for ${customBrand} · ${customCity}` : `Prepared for ${customBrand} · 3D Trade Studio`;
+      if (customModel) {
+        const h1El = document.querySelector('h1');
+        if (h1El) h1El.textContent = customModel;
+      }
+      if (enquireEl) {
+        enquireEl.href = `mailto:nguyennhanqng123@gmail.com?subject=${encodeURIComponent(`3D Luminaire Configurator Pilot — ${customBrand}`)}`;
+      }
+    }
     if (params.get('finish') && FINISHES[params.get('finish')]) {
       const k = params.get('finish');
       document.querySelectorAll('#finish-grid .swatch-card').forEach(b => b.classList.toggle('active', b.dataset.finish === k));
       applyFinish(k);
+    }
+    if (params.get('kelvin') && KELVIN[Number(params.get('kelvin'))]) {
+      const kv = Number(params.get('kelvin'));
+      state.kelvin = kv;
+      document.querySelectorAll('#kelvin-group .seg-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.kelvin) === kv));
     }
     if (params.get('tier') === 'double') {
       document.querySelector('#tier-group [data-tier="double"]')?.click();
