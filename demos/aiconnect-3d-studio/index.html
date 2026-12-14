@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Connect 3D Studio — AURA-H7 Actuator &amp; TensorPass MCP Bridge | NhanNT Studio</title>
+  <meta name="description" content="Interactive 60fps Three.js r170 3D precision actuator & LiDAR CAD inspector integrated live with TensorPass AI Connect (@tensorpass/aiconnect-elements@0.1) and an in-browser MCP ToolSource JSON-RPC bridge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+  <style>
+    :root {
+      --bg: #070B11;
+      --panel: #0B111B;
+      --surface: #0F1724;
+      --surface-glass: rgba(9, 14, 22, 0.82);
+      --surface-elev: #141E2F;
+      --ink: #EDF3FA;
+      --muted: #A9BAD0;
+      --faint: #7E92AC;
+      --line: rgba(148, 179, 212, 0.16);
+      --line-strong: rgba(56, 189, 248, 0.34);
+      --accent: #38BDF8;
+      --accent-tp: #0AB9F7;
+      --amber: #F59E0B;
+      --emerald: #34D399;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --header-h: 56px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    :is(a, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       TOP ARCHITECTURAL STUDIO HEADER
+       ===================================================================== */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 20px;
+      background: rgba(7, 11, 17, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-glyph {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(10, 185, 247, 0.22), rgba(56, 189, 248, 0.06));
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+
+    .sdk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(10, 185, 247, 0.34);
+      background: rgba(10, 185, 247, 0.1);
+      color: #AEE8FF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .sdk-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-tp);
+      box-shadow: 0 0 8px var(--accent-tp);
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: #FFFFFF;
+    }
+
+    .nav-pill.pr-link {
+      border-color: rgba(52, 211, 153, 0.34);
+      background: rgba(52, 211, 153, 0.08);
+      color: #A7F3D0;
+    }
+
+    .nav-pill.pr-link:hover {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.18);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       MAIN SPLIT WORKSPACE (62% 3D VIEWPORT / 38% AI CONNECT + MCP BRIDGE)
+       ===================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 62fr) minmax(430px, 38fr);
+      height: calc(100dvh - var(--header-h));
+      min-height: 0;
+      background: var(--bg);
+    }
+
+    /* =====================================================================
+       LEFT: 60FPS THREE.JS 3D PRECISION HARDWARE VIEWPORT
+       ===================================================================== */
+    .viewport-pane {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: #070B11;
+      border-right: 1px solid var(--line);
+    }
+
+    .stage-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #stage-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Subtle corner vignette for crisp HUD contrast in dark presets */
+    .viewport-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 48%, transparent 52%, rgba(4, 7, 13, 0.42) 100%),
+        linear-gradient(180deg, rgba(7, 11, 17, 0.48) 0%, transparent 18%, transparent 78%, rgba(7, 11, 17, 0.62) 100%);
+      transition: opacity 0.35s ease;
+    }
+
+    .stage-wrap[data-lighting='cleanroom'] .viewport-vignette,
+    .viewport-pane[data-lighting='cleanroom'] .viewport-vignette {
+      opacity: 0.16;
+    }
+
+    /* Top HUD Row inside 3D viewport */
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .hud-identity {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      max-width: 340px;
+    }
+
+    .hud-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .hud-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #F4F8FD;
+      margin-bottom: 4px;
+    }
+
+    .hud-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hud-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .hud-specs strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Camera Presets Strip (top-right of viewport) */
+    .camera-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cam-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .cam-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .cam-btn[aria-pressed='true'] {
+      background: var(--accent);
+      color: #05111B;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+
+    /* Bottom Floating Engineering Control Dock inside 3D viewport */
+    .hud-bottom {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hud-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .telemetry-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 14, 22, 0.78);
+      border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .live-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .control-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      padding: 8px 12px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .ctrl-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-right: 1px;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 179, 212, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .ctrl-btn[aria-pressed='true'] {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.22);
+      color: #FFFFFF;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .ctrl-btn.amber-active[aria-pressed='true'] {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.22);
+      color: #FEF3C7;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.38);
+    }
+
+    .finish-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       RIGHT: TENSORPASS AI CONNECT + LOCAL MCP TOOL BRIDGE INSPECTOR
+       ===================================================================== */
+    .ai-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 14px 14px;
+      background: var(--panel);
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .panel-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .panel-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .panel-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #8FD8FA;
+      background: rgba(10, 185, 247, 0.12);
+      border: 1px solid rgba(10, 185, 247, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Real <aiconnect-chat> dark-studio design token binding */
+    .aiconnect-host {
+      padding: 8px;
+      --aic-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --aic-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --aic-ink: #EDF3FA;
+      --aic-muted: #9FB1C8;
+      --aic-surface: #0D1420;
+      --aic-ground: #080C12;
+      --aic-border: rgba(56, 189, 248, 0.22);
+      --aic-accent: #38BDF8;
+      --aic-accent-ink: #04111B;
+      --aic-cyan: #0AB9F7;
+      --aic-cyan-soft: #7FDDFB;
+      --aic-cyan-faint: #0C3446;
+      --aic-halo: #0B2736;
+      --aic-chip: #131D2D;
+      --aic-chip-ink: #EDF3FA;
+      --aic-focus: #38BDF8;
+      --aic-field-edge: rgba(148, 179, 212, 0.36);
+      --aic-radius: 12px;
+      --aic-inline-height: 410px;
+    }
+
+    aiconnect-chat {
+      display: block;
+      width: 100%;
+    }
+
+    .chat-slot-foot {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #9FB1C8;
+    }
+
+    /* Local MCP Tool Sandbox & JSON-RPC 2.0 Stream */
+    .mcp-card {
+      flex: 1;
+      min-height: 332px;
+    }
+
+    .mcp-intro {
+      padding: 7px 12px 0;
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .mcp-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 12px;
+    }
+
+    .mcp-chip {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(10, 185, 247, 0.06);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mcp-chip:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .mcp-chip:active {
+      transform: translateY(0);
+    }
+
+    .mcp-chip.is-running {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.14);
+    }
+
+    .mcp-fn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #7DD3FC;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mcp-arg {
+      color: #FCD34D;
+    }
+
+    .mcp-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .rpc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 13px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 8, 13, 0.72);
+    }
+
+    .rpc-bar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rpc-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rpc-mini-btn {
+      appearance: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .rpc-mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .rpc-terminal {
+      flex: 1;
+      min-height: 165px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      background: #05080D;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rpc-entry {
+      border-radius: 8px;
+      border: 1px solid rgba(148, 179, 212, 0.12);
+      background: rgba(15, 23, 36, 0.62);
+      padding: 7px 9px;
+    }
+
+    .rpc-entry.dir-call {
+      border-left: 2px solid var(--accent);
+    }
+
+    .rpc-entry.dir-result {
+      border-left: 2px solid var(--emerald);
+    }
+
+    .rpc-entry.dir-system {
+      border-left: 2px solid var(--amber);
+    }
+
+    .rpc-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 10px;
+    }
+
+    .rpc-tag {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .dir-call .rpc-tag { color: #7DD3FC; }
+    .dir-result .rpc-tag { color: #6EE7B7; }
+    .dir-system .rpc-tag { color: #FCD34D; }
+
+    .rpc-time {
+      color: var(--faint);
+      font-size: 9.5px;
+    }
+
+    .rpc-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #D4E1F0;
+      font-size: 10.5px;
+      max-height: 145px;
+      overflow-y: auto;
+    }
+
+    /* =====================================================================
+       RESPONSIVE TABLET & MOBILE (< 1024px)
+       ===================================================================== */
+    @media (max-width: 1240px) and (min-width: 1024px) {
+      .control-dock {
+        flex-wrap: wrap;
+      }
+      .ctrl-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .viewport-pane {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        background: #070B11;
+      }
+
+      .stage-wrap {
+        position: relative;
+        inset: auto;
+        order: 2;
+        width: 100%;
+        height: 360px;
+      }
+
+      .hud-top {
+        position: static;
+        order: 1;
+        padding: 10px 12px;
+        background: #0A101A;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .hud-identity {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        backdrop-filter: none;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .hud-title {
+        font-size: 21px;
+      }
+
+      .camera-bar {
+        width: 100%;
+        padding: 4px;
+        border-radius: 10px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .cam-btn {
+        padding: 6px 4px;
+        font-size: 9.5px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hud-bottom {
+        position: static;
+        order: 3;
+        padding: 10px 12px 12px;
+        background: #0A101A;
+        border-top: 1px solid var(--line);
+      }
+
+      .hud-hint-row {
+        display: none;
+      }
+
+      .control-dock {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        backdrop-filter: none;
+        box-shadow: none;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .ctrl-group {
+        flex-wrap: wrap;
+      }
+
+      .ctrl-divider {
+        display: none;
+      }
+
+      .ai-pane {
+        overflow-y: visible;
+        padding: 14px 12px 24px;
+      }
+
+      .aiconnect-host {
+        --aic-inline-height: 516px;
+      }
+
+      .rpc-terminal {
+        max-height: 280px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .studio-header {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .header-left {
+        gap: 8px;
+      }
+
+      .header-divider {
+        display: none;
+      }
+
+      .sdk-badge {
+        font-size: 8.8px;
+        padding: 3px 7px;
+        white-space: nowrap;
+      }
+
+      .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .stage-wrap {
+        height: 320px;
+      }
+
+      .ctrl-btn {
+        padding: 5px 8px;
+        font-size: 10px;
+      }
+
+      .mcp-tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP STUDIO HEADER -->
+  <header class="studio-header">
+    <div class="header-left">
+      <a class="brand-link" href="../../portfolio-rush/" aria-label="NhanNT Studio Portfolio">
+        <span class="brand-glyph" aria-hidden="true">NS</span>
+        <span class="brand-title">NhanNT Studio</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <span class="sdk-badge">
+        <span class="sdk-dot" aria-hidden="true"></span>
+        Powered by @tensorpass/aiconnect-elements@0.1 (Apache-2.0)
+      </span>
+    </div>
+
+    <nav class="header-nav" aria-label="Repository pull requests and studio navigation">
+      <a class="nav-pill pr-link" href="https://github.com/tensorpass/aiconnect/pull/457" target="_blank" rel="noopener">PR #457 &#8599;</a>
+      <a class="nav-pill pr-link" href="https://github.com/tensorpass/aiconnect/pull/458" target="_blank" rel="noopener">PR #458 &#8599;</a>
+      <a class="nav-pill" href="../../portfolio-rush/">&larr; Portfolio</a>
+    </nav>
+  </header>
+
+  <!-- MAIN SPLIT WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: 60FPS THREE.JS 3D PRECISION HARDWARE VIEWPORT -->
+    <section class="viewport-pane" id="viewport-pane" data-lighting="warm" aria-label="Interactive 3D Precision Actuator and LiDAR CAD Viewport">
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="stage-canvas" aria-label="3D AURA-H7 Harmonic Actuator and Solid-State LiDAR Model. Drag to orbit, scroll to zoom."></canvas>
+        <div class="viewport-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Top HUD: Hardware Identity + Camera Presets -->
+      <div class="hud-top">
+        <div class="hud-identity">
+          <div class="hud-kicker">
+            <span>AURA-H7 · CAD DIGITAL TWIN</span>
+          </div>
+          <h1 class="hud-title">Harmonic Actuator &amp; <em>LiDAR</em> Head</h1>
+          <div class="hud-specs">
+            <span>Ratio <strong>100:1</strong></span>
+            <span>Mass <strong>4.82 kg</strong></span>
+            <span>Repeat <strong>&plusmn;0.008 mm</strong></span>
+            <span>LiDAR <strong>128-Ch</strong></span>
+          </div>
+        </div>
+
+        <div class="camera-bar" role="group" aria-label="3D Camera Presets">
+          <button class="cam-btn" type="button" data-cam="hero" aria-pressed="true">1 · Hero</button>
+          <button class="cam-btn" type="button" data-cam="actuator" aria-pressed="false">2 · Actuator</button>
+          <button class="cam-btn" type="button" data-cam="lidar" aria-pressed="false">3 · LiDAR</button>
+          <button class="cam-btn" type="button" data-cam="bom" aria-pressed="false">4 · Exploded</button>
+        </div>
+      </div>
+
+      <!-- Bottom HUD: Telemetry + Interactive CAD Controls -->
+      <div class="hud-bottom">
+        <div class="hud-hint-row">
+          <span class="telemetry-chip">
+            <span class="live-led" aria-hidden="true"></span>
+            <span id="fps-readout">60 FPS</span>
+            <span>&middot;</span>
+            <span id="state-readout">Assembled &middot; Titanium &middot; Studio Warm 3200K</span>
+          </span>
+          <span class="telemetry-chip">Drag to Orbit &middot; Scroll to Zoom &middot; Keys 1-4 / E / X</span>
+        </div>
+
+        <div class="control-dock" role="toolbar" aria-label="3D Assembly, Lighting, and Finish Controls">
+          <div class="ctrl-group" role="group" aria-label="Inspection Modes">
+            <span class="ctrl-label">Inspect</span>
+            <button class="ctrl-btn amber-active" id="btn-exploded" type="button" aria-pressed="false">Exploded</button>
+            <button class="ctrl-btn" id="btn-xray" type="button" aria-pressed="false">X-Ray</button>
+          </div>
+
+          <span class="ctrl-divider" aria-hidden="true"></span>
+
+          <div class="ctrl-group" role="group" aria-label="Lighting Presets">
+            <span class="ctrl-label">Light</span>
+            <button class="ctrl-btn" type="button" data-lighting="warm" aria-pressed="true">Warm 3200K</button>
+            <button class="ctrl-btn" type="button" data-lighting="cleanroom" aria-pressed="false">Cleanroom 5600K</button>
+            <button class="ctrl-btn" type="button" data-lighting="night" aria-pressed="false">Night Lab</button>
+          </div>
+
+          <span class="ctrl-divider" aria-hidden="true"></span>
+
+          <div class="ctrl-group" role="group" aria-label="Chassis Surface Finish">
+            <span class="ctrl-label">Finish</span>
+            <button class="ctrl-btn" type="button" data-finish="titanium" aria-pressed="true">
+              <span class="finish-swatch" style="background:#AAB5C4;" aria-hidden="true"></span>Titanium
+            </button>
+            <button class="ctrl-btn" type="button" data-finish="obsidian" aria-pressed="false">
+              <span class="finish-swatch" style="background:#202733;" aria-hidden="true"></span>Obsidian
+            </button>
+            <button class="ctrl-btn" type="button" data-finish="cobalt" aria-pressed="false">
+              <span class="finish-swatch" style="background:#224C85;" aria-hidden="true"></span>Cobalt
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE TENSORPASS AI CONNECT + MCP JSON-RPC SANDBOX -->
+    <aside class="ai-pane" aria-label="TensorPass AI Connect and Local MCP Tool Sandbox">
+      <!-- ZONE A: LIVE <aiconnect-chat> WEB COMPONENT -->
+      <section class="panel-card" aria-labelledby="aiconnect-heading">
+        <div class="panel-card-head">
+          <h2 class="panel-card-title" id="aiconnect-heading">
+            <span class="sdk-dot" aria-hidden="true"></span>
+            TensorPass AI Connect · Live Chat
+          </h2>
+          <span class="panel-meta">$0 Site Inference · ToolSource</span>
+        </div>
+
+        <div class="aiconnect-host" data-aic-theme="dark">
+          <aiconnect-chat
+            id="studio-chat"
+            variant="inline"
+            heading="AURA-H7 CAD Copilot"
+            intro="Inspect, explode &amp; light AURA-H7"
+            placeholder="Ask about BOM or 3D view..."
+            credit
+            system="You are the AURA-H7 precision robotics CAD copilot inside NhanNT Studio. You have live in-browser MCP tools connected directly to the Three.js 3D viewport: inspect_actuator_bom, set_assembly_exploded, set_studio_lighting, focus_camera, set_surface_finish, and set_xray_mode. Call the appropriate tool whenever the visitor asks to inspect parts, explode the assembly, change lighting or finish, toggle X-Ray cutaway, or move the camera. Keep answers concise, technical, and grounded in tool output."
+            suggestions='["Explode harmonic drive & inspect BOM", "Focus camera on the 360° LiDAR array", "Switch to Cleanroom 5600K & Cobalt"]'
+            tool-labels='{"inspect_actuator_bom":"Inspecting AURA-H7 mechanical BOM","set_assembly_exploded":"Actuating 9-layer exploded CAD view","set_studio_lighting":"Switching 3D studio lighting rig","focus_camera":"Framing 3D viewport camera","set_surface_finish":"Applying CNC anodized finish","set_xray_mode":"Toggling holographic X-Ray cutaway"}'
+          >
+            <span slot="footer" class="chat-slot-foot">6 live WebGL MCP tools bound via element.tools</span>
+          </aiconnect-chat>
+        </div>
+      </section>
+
+      <!-- ZONE B: LOCAL MCP TOOL SANDBOX + JSON-RPC 2.0 STREAM -->
+      <section class="panel-card mcp-card" aria-labelledby="mcp-sandbox-heading">
+        <div class="panel-card-head">
+          <h2 class="panel-card-title" id="mcp-sandbox-heading">
+            Local MCP Tool Sandbox &amp; Bridge
+          </h2>
+          <span class="panel-meta" id="rpc-count-badge">6 Tools Registered</span>
+        </div>
+
+        <p class="mcp-intro">
+          No AI Wallet extension installed? Trigger the exact same in-browser MCP <code>ToolSource</code> handlers below to drive the live 3D viewport and inspect JSON-RPC 2.0 frames.
+        </p>
+
+        <div class="mcp-tools-grid" role="group" aria-label="One-Click MCP Tool Simulators">
+          <button class="mcp-chip" type="button" id="mcp-btn-bom" data-mcp-tool="inspect_actuator_bom">
+            <span class="mcp-fn">inspect_actuator_bom()</span>
+            <span class="mcp-desc">Query 9-part BOM, tolerances &amp; mass</span>
+          </button>
+
+          <button class="mcp-chip" type="button" id="mcp-btn-explode" data-mcp-tool="set_assembly_exploded">
+            <span class="mcp-fn">set_assembly_exploded(<span class="mcp-arg" id="mcp-arg-explode">true</span>)</span>
+            <span class="mcp-desc">Separate 9 CAD layers + guide axes</span>
+          </button>
+
+          <button class="mcp-chip" type="button" id="mcp-btn-lighting" data-mcp-tool="set_studio_lighting">
+            <span class="mcp-fn">set_studio_lighting(<span class="mcp-arg" id="mcp-arg-lighting">"cleanroom"</span>)</span>
+            <span class="mcp-desc">Switch studio rig &amp; metrology floor</span>
+          </button>
+
+          <button class="mcp-chip" type="button" id="mcp-btn-lidar" data-mcp-tool="focus_camera">
+            <span class="mcp-fn">focus_camera(<span class="mcp-arg" id="mcp-arg-camera">"lidar"</span>)</span>
+            <span class="mcp-desc">Frame 360° solid-state LiDAR crown</span>
+          </button>
+        </div>
+
+        <div class="rpc-bar">
+          <span class="rpc-bar-title">
+            <span class="live-led" aria-hidden="true"></span>
+            JSON-RPC 2.0 Stream
+          </span>
+          <div class="rpc-actions">
+            <button class="rpc-mini-btn" type="button" id="rpc-xray-btn">X-Ray Tool</button>
+            <button class="rpc-mini-btn" type="button" id="rpc-reset-btn">Reset 3D</button>
+            <button class="rpc-mini-btn" type="button" id="rpc-clear-btn">Clear Log</button>
+          </div>
+        </div>
+
+        <div class="rpc-terminal" id="rpc-terminal" role="log" aria-live="polite" aria-label="Live MCP JSON-RPC 2.0 message stream"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { createStudio3D } from './studio-3d.js';
+    import { createStudioMcpBridge } from './mcp-bridge.js';
+
+    const canvas = document.getElementById('stage-canvas');
+    const stageWrap = document.getElementById('stage-wrap');
+    const viewportPane = document.getElementById('viewport-pane');
+    const fpsReadout = document.getElementById('fps-readout');
+    const stateReadout = document.getElementById('state-readout');
+    const rpcTerminal = document.getElementById('rpc-terminal');
+    const rpcCountBadge = document.getElementById('rpc-count-badge');
+
+    const btnExploded = document.getElementById('btn-exploded');
+    const btnXray = document.getElementById('btn-xray');
+    const camButtons = Array.from(document.querySelectorAll('[data-cam]'));
+    const lightingButtons = Array.from(document.querySelectorAll('[data-lighting]')).filter((el) => el.tagName === 'BUTTON');
+    const finishButtons = Array.from(document.querySelectorAll('[data-finish]'));
+
+    const mcpArgExplode = document.getElementById('mcp-arg-explode');
+    const mcpArgLighting = document.getElementById('mcp-arg-lighting');
+    const mcpArgCamera = document.getElementById('mcp-arg-camera');
+
+    const lightingCycle = ['cleanroom', 'night', 'warm'];
+    const cameraCycle = ['lidar', 'actuator', 'bom', 'hero'];
+    let totalToolCalls = 0;
+
+    // 1. Boot 60fps Three.js AURA-H7 Scene
+    const studio3d = createStudio3D(canvas, stageWrap, {
+      onTelemetry({ fps }) {
+        fpsReadout.textContent = `${fps} FPS`;
+      },
+    });
+
+    function syncUiFromScene() {
+      const s = studio3d.getState();
+      viewportPane.dataset.lighting = s.lighting;
+      btnExploded.setAttribute('aria-pressed', String(s.exploded));
+      btnXray.setAttribute('aria-pressed', String(s.xray));
+
+      camButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.cam === s.cameraPreset));
+      });
+      lightingButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lighting === s.lighting));
+      });
+      finishButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.finish === s.finish));
+      });
+
+      const modeText = [
+        s.exploded ? 'Exploded' : 'Assembled',
+        s.xray ? 'X-Ray' : null,
+        s.finish.charAt(0).toUpperCase() + s.finish.slice(1),
+        s.lightingLabel,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      stateReadout.textContent = modeText;
+
+      // Update sandbox chip next-argument labels cleanly
+      mcpArgExplode.textContent = String(!s.exploded);
+      const nextLight = s.lighting === 'warm' ? 'cleanroom' : s.lighting === 'cleanroom' ? 'night' : 'warm';
+      mcpArgLighting.textContent = `"${nextLight}"`;
+      const nextCam = s.cameraPreset === 'lidar' ? 'actuator' : s.cameraPreset === 'actuator' ? 'bom' : s.cameraPreset === 'bom' ? 'hero' : 'lidar';
+      mcpArgCamera.textContent = `"${nextCam}"`;
+    }
+
+    // 2. Append formatted MCP JSON-RPC 2.0 entries into the live inspector
+    function appendRpcEntry({ direction, timestamp, frame }) {
+      const entry = document.createElement('div');
+      entry.className = `rpc-entry dir-${direction}`;
+
+      const head = document.createElement('div');
+      head.className = 'rpc-entry-head';
+
+      const tag = document.createElement('span');
+      tag.className = 'rpc-tag';
+      if (direction === 'call') {
+        tag.textContent = `--> tools/call · ${frame.params?.name ?? ''}`;
+      } else if (direction === 'result') {
+        const ms = frame.result?._meta?.latencyMs;
+        tag.textContent = `<-- result #${frame.id}${ms ? ` (${ms} ms)` : ''}`;
+      } else {
+        tag.textContent = `=== mcp/ready · ${frame.result?.tools?.length ?? 6} tools`;
+      }
+
+      const time = document.createElement('span');
+      time.className = 'rpc-time';
+      time.textContent = timestamp;
+
+      head.append(tag, time);
+
+      const pre = document.createElement('pre');
+      pre.className = 'rpc-pre';
+      // Compact long tool text payloads inside result frames for ultra-clean scannability
+      let displayFrame = frame;
+      if (direction === 'result' && frame.result?.content?.[0]?.text) {
+        try {
+          const parsed = JSON.parse(frame.result.content[0].text);
+          displayFrame = {
+            jsonrpc: frame.jsonrpc,
+            id: frame.id,
+            result: {
+              isError: frame.result.isError,
+              _meta: frame.result._meta,
+              data: parsed.parts
+                ? {
+                    unit: parsed.unit,
+                    partCount: parsed.partCount,
+                    totalMassKg: parsed.totalMassKg,
+                    gearRatio: parsed.gearRatio,
+                    parts: parsed.parts.map((p) => `${p.partNumber} ${p.name} (${p.massGrams}g)`),
+                  }
+                : parsed,
+            },
+          };
+        } catch {
+          displayFrame = frame;
+        }
+      }
+      pre.textContent = JSON.stringify(displayFrame, null, 2);
+
+      entry.append(head, pre);
+      rpcTerminal.append(entry);
+
+      // Keep terminal snappy (max 24 frames)
+      while (rpcTerminal.children.length > 24) {
+        rpcTerminal.firstElementChild.remove();
+      }
+      rpcTerminal.scrollTop = rpcTerminal.scrollHeight;
+    }
+
+    // 3. Create REAL @tensorpass/aiconnect ToolSource bridge
+    const mcpBridge = createStudioMcpBridge(studio3d, {
+      onRpcEvent(evt) {
+        appendRpcEntry(evt);
+        if (evt.direction === 'call') {
+          totalToolCalls++;
+          rpcCountBadge.textContent = `${totalToolCalls} Call${totalToolCalls === 1 ? '' : 's'} · 6 Tools`;
+        }
+      },
+      onStateChange() {
+        syncUiFromScene();
+      },
+    });
+
+    // Attach REAL client-side ToolSource directly to <aiconnect-chat>
+    // (Supported before AND after customElements.define via ModuleElement.connectedCallback)
+    const chatEl = document.getElementById('studio-chat');
+    if (chatEl) {
+      chatEl.tools = mcpBridge;
+      customElements.whenDefined('aiconnect-chat').then(() => {
+        chatEl.tools = mcpBridge;
+      });
+    }
+
+    // Emit initial MCP tool catalog handshake in inspector terminal
+    mcpBridge.emitBootHandshake();
+    syncUiFromScene();
+
+    // 4. Wire Viewport UI Controls (keep 3D & HUD 100% synced)
+    btnExploded.addEventListener('click', () => {
+      studio3d.setExploded(!studio3d.getState().exploded);
+      studio3d.pulseTelemetry('#F59E0B');
+      syncUiFromScene();
+    });
+
+    btnXray.addEventListener('click', () => {
+      studio3d.setXray(!studio3d.getState().xray);
+      studio3d.pulseTelemetry('#0AB9F7');
+      syncUiFromScene();
+    });
+
+    camButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio3d.setCameraPreset(btn.dataset.cam);
+        syncUiFromScene();
+      });
+    });
+
+    lightingButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio3d.setLighting(btn.dataset.lighting);
+        syncUiFromScene();
+      });
+    });
+
+    finishButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio3d.setFinish(btn.dataset.finish);
+        syncUiFromScene();
+      });
+    });
+
+    // 5. Wire One-Click Local MCP Tool Sandbox Chips
+    async function runChip(btnEl, toolName, args) {
+      btnEl.classList.add('is-running');
+      try {
+        await mcpBridge.callTool(toolName, args);
+      } finally {
+        setTimeout(() => btnEl.classList.remove('is-running'), 320);
+      }
+    }
+
+    document.getElementById('mcp-btn-bom').addEventListener('click', (e) => {
+      runChip(e.currentTarget, 'inspect_actuator_bom', {});
+    });
+
+    document.getElementById('mcp-btn-explode').addEventListener('click', (e) => {
+      const nextExploded = !studio3d.getState().exploded;
+      runChip(e.currentTarget, 'set_assembly_exploded', { exploded: nextExploded });
+    });
+
+    document.getElementById('mcp-btn-lighting').addEventListener('click', (e) => {
+      const cur = studio3d.getState().lighting;
+      const idx = lightingCycle.indexOf(cur);
+      const nextPreset = cur === 'warm' ? 'cleanroom' : lightingCycle[(idx + 1) % lightingCycle.length];
+      runChip(e.currentTarget, 'set_studio_lighting', { preset: nextPreset });
+    });
+
+    document.getElementById('mcp-btn-lidar').addEventListener('click', (e) => {
+      const cur = studio3d.getState().cameraPreset;
+      const idx = cameraCycle.indexOf(cur);
+      const nextCam = cur === 'hero' ? 'lidar' : cameraCycle[(idx + 1) % cameraCycle.length];
+      runChip(e.currentTarget, 'focus_camera', { preset: nextCam });
+    });
+
+    document.getElementById('rpc-xray-btn').addEventListener('click', (e) => {
+      runChip(e.currentTarget, 'set_xray_mode', { enabled: !studio3d.getState().xray });
+    });
+
+    document.getElementById('rpc-reset-btn').addEventListener('click', async () => {
+      studio3d.setExploded(false);
+      studio3d.setXray(false);
+      studio3d.setLighting('warm');
+      studio3d.setFinish('titanium');
+      studio3d.setCameraPreset('hero');
+      studio3d.pulseTelemetry('#38BDF8');
+      syncUiFromScene();
+      await mcpBridge.callTool('focus_camera', { preset: 'hero' });
+    });
+
+    document.getElementById('rpc-clear-btn').addEventListener('click', () => {
+      rpcTerminal.innerHTML = '';
+      mcpBridge.emitBootHandshake();
+    });
+
+    // 6. Keyboard Shortcuts (ignored when typing inside inputs/shadow inputs)
+    window.addEventListener('keydown', (e) => {
+      const path = e.composedPath ? e.composedPath() : [];
+      const inEditable = path.some(
+        (node) =>
+          node instanceof HTMLElement &&
+          (node.tagName === 'INPUT' || node.tagName === 'TEXTAREA' || node.isContentEditable),
+      );
+      if (inEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const key = e.key.toLowerCase();
+      if (key === '1') { studio3d.setCameraPreset('hero'); syncUiFromScene(); }
+      else if (key === '2') { studio3d.setCameraPreset('actuator'); syncUiFromScene(); }
+      else if (key === '3') { studio3d.setCameraPreset('lidar'); syncUiFromScene(); }
+      else if (key === '4') { studio3d.setCameraPreset('bom'); syncUiFromScene(); }
+      else if (key === 'e') { studio3d.setExploded(!studio3d.getState().exploded); syncUiFromScene(); }
+      else if (key === 'x') { studio3d.setXray(!studio3d.getState().xray); syncUiFromScene(); }
+    });
+  </script>
+</body>
+</html>
