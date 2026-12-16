@@ -245,6 +245,44 @@ body {
   margin-bottom: 10px;
   display: inline-block;
 }
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 24px;
+}
+.case-card {
+  overflow: hidden;
+  padding: 0;
+}
+.case-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border);
+  background: #060a12;
+}
+.case-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.metric-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.metric-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+}
 .demo-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
 
 .sandbox-panel {
