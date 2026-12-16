@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — AI-Enabled Workforce &amp; Regional Resilience Navigator</title>
+  <meta name="description" content="Interactive WCAG 2.1 AA/AAA demonstration of an AI-assisted workforce pathway finder and regional resilience portfolio explorer by NhanNT Studio." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='17' fill='%23ffffff'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="../../" class="back-pill" aria-label="Back to NhanNT Studio Portfolio">← NhanNT Studio</a>
+        <div class="brand-title">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <strong>CivicPulse Navigator</strong>
+          <span class="env-badge">WCAG 2.1 AA/AAA PROTOTYPE</span>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <button id="contrastToggle" type="button" class="tool-btn" aria-pressed="false">
+          High Contrast (AAA)
+        </button>
+        <button id="exportBriefBtn" type="button" class="tool-btn tool-btn--primary">
+          Export Executive Brief
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-wrap" tabindex="-1">
+    <section class="hero-band" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">PUBLIC-SECTOR AI &amp; ACCESSIBLE DIGITAL DELIVERY</p>
+        <h1 id="hero-heading">Workforce Pathway &amp; Regional Resilience Ecosystem Navigator</h1>
+        <p class="hero-lead">
+          Transparent, deterministic AI guidance connecting residents with high-wage training pathways, funding eligibility, and regional resilience initiatives — engineered for WCAG 2.1 AA/AAA compliance, fast civic mobile performance, and zero hallucinated recommendations.
+        </p>
+      </div>
+      <div class="kpi-strip" role="region" aria-label="Ecosystem Snapshot Metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Active Pathways</span>
+          <strong class="kpi-val mono" id="kpiPathways">8</strong>
+          <span class="kpi-sub">Verified WIOA / Grant Eligible</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Median Post-Cert Wage</span>
+          <strong class="kpi-val mono" id="kpiWage">$64,800</strong>
+          <span class="kpi-sub">Regional labor benchmark</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Resilience Projects</span>
+          <strong class="kpi-val mono" id="kpiProjects">6</strong>
+          <span class="kpi-sub">Tracked across 4 corridors</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Accessibility Score</span>
+          <strong class="kpi-val mono">AA / AAA</strong>
+          <span class="kpi-sub">Keyboard &amp; Screen-Reader Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mode-tabs" role="tablist" aria-label="Navigator Workspaces">
+      <button
+        id="tab-workforce"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-workforce"
+        class="mode-tab is-active"
+      >
+        1. AI Workforce &amp; Training Navigator
+      </button>
+      <button
+        id="tab-resilience"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-resilience"
+        class="mode-tab"
+      >
+        2. Regional Resilience Portfolio
+      </button>
+    </div>
+
+    <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PANEL 1: AI WORKFORCE NAVIGATOR -->
+    <section
+      id="panel-workforce"
+      role="tabpanel"
+      aria-labelledby="tab-workforce"
+      class="workspace-grid"
+    >
+      <aside class="intake-card" aria-label="Resident Profile and Match Preferences">
+        <h2>Resident Intake &amp; AI Match Engine</h2>
+        <p class="card-sub">
+          Adjust profile constraints to compute ranked, explainable career and training recommendations in real time.
+        </p>
+
+        <form id="navigatorForm" class="intake-form">
+          <div class="field-group">
+            <label for="sectorSelect">Target Career Cluster</label>
+            <select id="sectorSelect" name="sector">
+              <option value="all">All High-Demand Sectors</option>
+              <option value="healthcare">Healthcare &amp; Allied Clinical</option>
+              <option value="clean-energy">Clean Energy &amp; Grid Resilience</option>
+              <option value="advanced-mfg">Advanced Manufacturing &amp; Robotics</option>
+              <option value="digital-ai">Digital Infrastructure, Cloud &amp; AI</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="maxWeeksRange">
+              Max Training Duration: <strong id="maxWeeksOut" class="mono">24 weeks</strong>
+            </label>
+            <input id="maxWeeksRange" type="range" min="6" max="48" step="2" value="24" />
+          </div>
+
+          <div class="field-group">
+            <label for="minWageRange">
+              Minimum Target Salary: <strong id="minWageOut" class="mono">$48,000</strong>
+            </label>
+            <input id="minWageRange" type="range" min="36000" max="85000" step="2000" value="48000" />
+          </div>
+
+          <fieldset class="check-fieldset">
+            <legend>Support &amp; Eligibility Filters</legend>
+            <label class="check-row">
+              <input id="filterFunding" type="checkbox" checked />
+              <span>100% Tuition / WIOA Grant Covered</span>
+            </label>
+            <label class="check-row">
+              <input id="filterEvening" type="checkbox" />
+              <span>Evening / Hybrid Working-Adult Schedule</span>
+            </label>
+            <label class="check-row">
+              <input id="filterBilingual" type="checkbox" />
+              <span>Multilingual Support &amp; Career Coaching</span>
+            </label>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="goalInput">Current Skills or Career Goal (Keyword Match)</label>
+            <input
+              id="goalInput"
+              type="text"
+              placeholder="e.g. electrical, nursing, data, welding, solar, cloud..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="resetFiltersBtn" class="tool-btn">Reset Profile</button>
+          </div>
+        </form>
+
+        <div class="audit-note">
+          <strong>Explainable AI Guarantee</strong>
+          <p>
+            Every match score transparently breaks down wage alignment (35%), duration fit (25%), funding/support coverage (25%), and skill overlap (15%) with direct provider citations.
+          </p>
+        </div>
+      </aside>
+
+      <div class="results-col">
+        <div class="results-head">
+          <div>
+            <h2 id="resultsTitle">Ranked Ecosystem Pathways</h2>
+            <p id="resultsCount" class="results-meta mono">Showing 8 matched programs</p>
+          </div>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="score">AI Match Score (High → Low)</option>
+              <option value="wage">Median Wage (High → Low)</option>
+              <option value="weeks">Fastest Completion</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pathwayList" class="pathway-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: REGIONAL RESILIENCE PORTFOLIO -->
+    <section
+      id="panel-resilience"
+      role="tabpanel"
+      aria-labelledby="tab-resilience"
+      class="resilience-panel"
+      hidden
+    >
+      <div class="resilience-top">
+        <div>
+          <h2>Regional Resilience &amp; Infrastructure Portfolio</h2>
+          <p class="card-sub">
+            Interactive civic storytelling dashboard uniting climate flood mitigation, grid modernization, transit corridors, and workforce investment impact.
+          </p>
+        </div>
+        <div class="corridor-pills" role="group" aria-label="Filter Resilience Pillars">
+          <button type="button" class="pill-btn is-active" data-pillar="all" aria-pressed="true">All Pillars</button>
+          <button type="button" class="pill-btn" data-pillar="climate" aria-pressed="false">Climate &amp; Flood</button>
+          <button type="button" class="pill-btn" data-pillar="grid" aria-pressed="false">Clean Grid</button>
+          <button type="button" class="pill-btn" data-pillar="mobility" aria-pressed="false">Mobility &amp; Civic</button>
+        </div>
+      </div>
+
+      <div class="resilience-visual-row">
+        <div class="chart-card">
+          <h3>Multi-Pillar Resilience Readiness Index</h3>
+          <p class="chart-sub">Comparative readiness score (0–100) across active municipal initiatives</p>
+          <svg
+            id="resilienceChart"
+            class="resilience-svg"
+            viewBox="0 0 640 240"
+            role="img"
+            aria-label="Horizontal bar chart comparing readiness scores of active regional resilience projects"
+          ></svg>
+        </div>
+
+        <div class="summary-card">
+          <h3>Portfolio Capital &amp; Jobs Impact</h3>
+          <dl class="impact-dl">
+            <div>
+              <dt>Active Portfolio Value</dt>
+              <dd id="resCapital" class="mono">$42.6M</dd>
+            </div>
+            <div>
+              <dt>Projected Local Jobs</dt>
+              <dd id="resJobs" class="mono">685</dd>
+            </div>
+            <div>
+              <dt>Residents Protected / Served</dt>
+              <dd id="resResidents" class="mono">148,000</dd>
+            </div>
+            <div>
+              <dt>Avg. Milestone Completion</dt>
+              <dd id="resCompletion" class="mono">74%</dd>
+            </div>
+          </dl>
+          <p class="summary-footnote">
+            Note: Representative civic demonstration dataset engineered by NhanNT Studio to showcase interactive WCAG 2.1 AA public-sector data storytelling.
+          </p>
+        </div>
+      </div>
+
+      <div id="resilienceCards" class="resilience-grid"></div>
+    </section>
+
+    <!-- EXECUTIVE BRIEF MODAL -->
+    <dialog id="briefDialog" class="brief-dialog" aria-labelledby="briefDialogTitle">
+      <div class="dialog-head">
+        <h2 id="briefDialogTitle">Executive Summary Brief</h2>
+        <button id="closeBriefBtn" type="button" class="tool-btn" aria-label="Close brief">Close</button>
+      </div>
+      <pre id="briefContent" class="brief-pre"></pre>
+      <div class="dialog-foot">
+        <button id="copyBriefBtn" type="button" class="tool-btn tool-btn--primary">Copy Brief to Clipboard</button>
+        <span id="copyStatus" class="mono copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-foot" role="contentinfo">
+    <div class="container foot-inner">
+      <span>Prototype built by <strong>Thanh Nhan Nguyen (NhanNT Studio)</strong> — Representative sample dataset for RFP technical demonstration.</span>
+      <span class="mono">WCAG 2.1 AA/AAA • Zero Frameworks • &lt; 25 KB Total</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
