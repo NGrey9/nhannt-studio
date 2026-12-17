@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComputePulse ROI — Autonomous Agent Data-Pipeline Efficiency &amp; Cloud Cost Simulator</title>
+  <meta name="description" content="Interactive CFO and VP-Engineering compute ROI simulator quantifying cloud warehouse savings, latency reduction, carbon impact, and query-plan efficiency for autonomous agent data pipelines — engineered by NhanNT Studio." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M7 21l6-7 4 4 8-9' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="../../" class="back-pill" aria-label="Back to NhanNT Studio Portfolio">← NhanNT Studio</a>
+        <div class="brand-title">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <strong>ComputePulse ROI</strong>
+          <span class="env-badge">AGENTIC FINOPS SIMULATOR</span>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <button id="contrastToggle" type="button" class="tool-btn" aria-pressed="false">
+          High Contrast (AAA)
+        </button>
+        <button id="openBriefBtn" type="button" class="tool-btn tool-btn--primary">
+          Executive Brief
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-wrap" tabindex="-1">
+    <section class="hero-band" aria-labelledby="hero-heading">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <p class="eyebrow">AUTONOMOUS AGENT DATA-PIPELINE COMPUTE ECONOMICS</p>
+          <h1 id="hero-heading">ComputePulse ROI — Autonomous Agent Data-Pipeline Efficiency &amp; Cloud Cost Simulator</h1>
+          <p class="hero-lead">
+            Quantify cloud warehouse spend reduction (38%–60%), p95 query latency acceleration, carbon footprint savings, and deployment payback for high-frequency multi-agent retrieval and analytics workloads.
+          </p>
+        </div>
+        <div class="export-actions" role="group" aria-label="Executive Export Actions">
+          <button id="exportJsonBtn" type="button" class="tool-btn">Export CFO Brief (JSON)</button>
+          <button id="exportCsvBtn" type="button" class="tool-btn">Export CSV Model</button>
+          <button id="copyMarkdownBtn" type="button" class="tool-btn tool-btn--accent">Copy Markdown Summary</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" role="region" aria-label="Real-Time CFO and VP-Engineering Telemetry">
+        <div class="kpi-card kpi-card--savings">
+          <span class="kpi-label">Annual Compute Savings</span>
+          <strong class="kpi-val mono" id="kpiAnnualSavings">$375,840</strong>
+          <span class="kpi-sub mono" id="kpiMonthlySavings">$31,320 / mo saved (54%)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Cost / 1M Agent Queries</span>
+          <strong class="kpi-val mono" id="kpiCostPer1M">$3,557</strong>
+          <span class="kpi-sub mono" id="kpiCostPer1MDelta">Down from $7,733 (-54%)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Query Latency (p95)</span>
+          <strong class="kpi-val mono" id="kpiLatencyAfter">802 ms</strong>
+          <span class="kpi-sub mono" id="kpiLatencyDelta">Down from 3,085 ms (-74%)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Est. CO2e Reduction</span>
+          <strong class="kpi-val mono" id="kpiCo2">105.4 t/yr</strong>
+          <span class="kpi-sub" id="kpiCo2Sub">~221 flights displaced</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Deployment Payback</span>
+          <strong class="kpi-val mono" id="kpiPayback">26 days</strong>
+          <span class="kpi-sub mono" id="kpiPaybackSub">Net Yr-1 ROI: 1,339%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mode-tabs" role="tablist" aria-label="Simulator Views">
+      <button
+        id="tab-simulator"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-simulator"
+        tabindex="0"
+        class="mode-tab is-active"
+      >
+        1. Cloud Compute ROI &amp; Spend Model
+      </button>
+      <button
+        id="tab-query-diff"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-query-diff"
+        tabindex="-1"
+        class="mode-tab"
+      >
+        2. Live Query-Plan Diff Preview
+      </button>
+    </div>
+
+    <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="actionToast" class="action-toast mono" role="status" aria-live="polite" hidden></div>
+
+    <!-- PANEL 1: ROI & CLOUD SPEND SIMULATOR -->
+    <section
+      id="panel-simulator"
+      role="tabpanel"
+      aria-labelledby="tab-simulator"
+      class="workspace-grid"
+    >
+      <aside class="control-card" aria-label="Workload Parameters and Optimization Controls">
+        <h2>Workload Profile &amp; Assumptions</h2>
+        <p class="card-sub">
+          Select an enterprise workload preset or tune pipeline parameters to recalculate compute economics in real time.
+        </p>
+
+        <div class="preset-block">
+          <span class="section-mini-label">1-Click Workload Presets</span>
+          <div class="preset-grid" role="group" aria-label="Workload Presets">
+            <button type="button" class="preset-btn" data-preset="startup" aria-pressed="false">
+              <strong>Growth AI Startup</strong>
+              <span class="mono">50K runs/day · $14.5K/mo</span>
+            </button>
+            <button type="button" class="preset-btn is-active" data-preset="midmarket" aria-pressed="true">
+              <strong>Mid-Market Analytics Agents</strong>
+              <span class="mono">250K runs/day · $58K/mo</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="enterprise" aria-pressed="false">
+              <strong>Enterprise Multi-Agent Lakehouse</strong>
+              <span class="mono">1.5M runs/day · $185K/mo</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="simulatorForm" class="intake-form" novalidate>
+          <div class="field-group">
+            <div class="label-row">
+              <label for="dailyRunsRange">Daily Autonomous Agent Runs</label>
+              <output id="dailyRunsOut" for="dailyRunsRange" class="mono value-pill">250,000 / day</output>
+            </div>
+            <input
+              id="dailyRunsRange"
+              type="range"
+              min="10000"
+              max="2500000"
+              step="10000"
+              value="250000"
+              aria-valuetext="250,000 daily autonomous agent runs"
+            />
+            <div class="range-ticks mono" aria-hidden="true">
+              <span>10K</span>
+              <span id="monthlyRunsSub">7.5M runs / mo</span>
+              <span>2.5M</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="avgScanRange">Avg Data Scanned per Run</label>
+              <output id="avgScanOut" for="avgScanRange" class="mono value-pill">120 MB</output>
+            </div>
+            <input
+              id="avgScanRange"
+              type="range"
+              min="5"
+              max="500"
+              step="5"
+              value="120"
+              aria-valuetext="120 megabytes average data scanned per run"
+            />
+            <div class="range-ticks mono" aria-hidden="true">
+              <span>5 MB</span>
+              <span id="monthlyVolumeSub">900 TB / mo scanned</span>
+              <span>500 MB</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="engineSelect">Current Cloud Warehouse / Engine</label>
+            <select id="engineSelect" name="engine">
+              <option value="snowflake">Snowflake Credits</option>
+              <option value="databricks" selected>Databricks DBU</option>
+              <option value="spark-trino">Self-Managed Spark/Trino</option>
+            </select>
+            <p id="engineNote" class="field-hint"></p>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="monthlySpendRange">Current Monthly Compute Spend</label>
+              <output id="monthlySpendOut" for="monthlySpendRange" class="mono value-pill">$58,000</output>
+            </div>
+            <input
+              id="monthlySpendRange"
+              type="range"
+              min="5000"
+              max="250000"
+              step="500"
+              value="58000"
+              aria-valuetext="58,000 dollars current monthly compute spend"
+            />
+            <div class="range-ticks mono" aria-hidden="true">
+              <span>$5K</span>
+              <span id="annualSpendSub">$696K / yr baseline</span>
+              <span>$250K</span>
+            </div>
+          </div>
+
+          <fieldset class="opt-fieldset">
+            <legend>Target Optimization Mode</legend>
+            <div class="opt-mode-list" role="radiogroup" aria-label="Target Optimization Mode">
+              <label class="opt-option">
+                <input type="radio" name="optMode" value="conservative" />
+                <span class="opt-option-body">
+                  <strong>Conservative</strong>
+                  <span class="opt-badge mono">38% savings</span>
+                  <small>Partition pruning &amp; baseline query cache</small>
+                </span>
+              </label>
+              <label class="opt-option is-selected">
+                <input type="radio" name="optMode" value="expected" checked />
+                <span class="opt-option-body">
+                  <strong>Expected</strong>
+                  <span class="opt-badge mono">54% savings</span>
+                  <small>Semantic cache &amp; incremental rollups</small>
+                </span>
+              </label>
+              <label class="opt-option">
+                <input type="radio" name="optMode" value="high-cache" />
+                <span class="opt-option-body">
+                  <strong>High-Cache Agentic Workload</strong>
+                  <span class="opt-badge mono">60% savings</span>
+                  <small>Multi-turn agent memory &amp; zero-idle routing</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" id="syncSpendBtn" class="tool-btn">Estimate Spend from Volume</button>
+            <button type="button" id="resetModelBtn" class="tool-btn">Reset Default</button>
+          </div>
+        </form>
+
+        <div class="audit-note">
+          <strong>Transparent FinOps Methodology</strong>
+          <p id="methodologyNote">
+            12 × 30-day billing months (360-day basis across spend, scan volume, and CO2e), engine-specific cost profiles, and deterministic rollout payback (<span class="mono" id="setupCostInline">$26,120</span> est. setup).
+          </p>
+        </div>
+      </aside>
+
+      <div class="analytics-col">
+        <!-- EXECUTIVE TELEMETRY SUMMARY STRIP -->
+        <div class="exec-ledger" role="region" aria-label="Detailed Financial and Engineering Comparison">
+          <div class="ledger-cell">
+            <span class="ledger-label">Legacy Monthly Run-Rate</span>
+            <strong class="ledger-val mono" id="ledgerLegacyMonthly">$58,000</strong>
+            <span class="ledger-sub mono" id="ledgerLegacyUnits">~105,455 DBUs / mo</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Optimized Monthly Run-Rate</span>
+            <strong class="ledger-val mono text-savings" id="ledgerOptMonthly">$26,680</strong>
+            <span class="ledger-sub mono" id="ledgerOptUnits">~48,509 DBUs / mo</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">Monthly Data Eliminated</span>
+            <strong class="ledger-val mono" id="ledgerTbSaved">702 TB</strong>
+            <span class="ledger-sub mono" id="ledgerScanRate">78% redundant scan avoided</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-label">3-Year Cumulative Savings</span>
+            <strong class="ledger-val mono text-savings" id="ledgerThreeYr">$1,101,400</strong>
+            <span class="ledger-sub mono" id="ledgerSetupNote">Net of $26,120 rollout</span>
+          </div>
+        </div>
+
+        <!-- CHART 1: 12-MONTH CUMULATIVE CLOUD SPEND CURVE -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h2>12-Month Cumulative Cloud Spend &amp; TCO Comparison</h2>
+              <p class="chart-sub">
+                Legacy warehouse spend vs. optimized agentic TCO (incl. one-time rollout at M0) showing exact payback crossover and net savings wedge.
+              </p>
+            </div>
+            <div class="chart-legend" aria-label="Cumulative Spend Chart Legend">
+              <span class="legend-item"><i class="swatch swatch--legacy" aria-hidden="true"></i>Legacy Spend</span>
+              <span class="legend-item"><i class="swatch swatch--opt" aria-hidden="true"></i>Optimized TCO</span>
+              <span class="legend-item"><i class="swatch swatch--area" aria-hidden="true"></i>Net Savings Wedge</span>
+            </div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg
+              id="cumulativeChart"
+              class="chart-svg"
+              viewBox="0 0 760 320"
+              role="group"
+              aria-label="12-month cumulative cloud spend comparison chart"
+            ></svg>
+          </div>
+
+          <div class="month-inspector">
+            <div class="inspector-readout">
+              <span class="inspector-tag mono" id="inspectMonthLabel">Month 12 Cumulative</span>
+              <span class="mono" id="inspectReadout">
+                Legacy $696,000 vs. Optimized TCO $346,280 · Gross Saved $375,840 · Net (after rollout): +$349,720
+              </span>
+            </div>
+            <div class="month-pills" role="group" aria-label="Inspect Month on 12-Month Curve">
+              <button type="button" class="m-pill" data-month="3" aria-pressed="false">M3</button>
+              <button type="button" class="m-pill" data-month="6" aria-pressed="false">M6</button>
+              <button type="button" class="m-pill" data-month="9" aria-pressed="false">M9</button>
+              <button type="button" class="m-pill is-active" data-month="12" aria-pressed="true">M12</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHART 2: COST BREAKDOWN STACKED BAR -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h2>Monthly Compute Cost Breakdown (Legacy vs. Optimized)</h2>
+              <p class="chart-sub">
+                Decomposing idle warehouse spin-up, redundant full-table scans, cold shuffle overhead, and cached incremental compute.
+              </p>
+            </div>
+            <div class="chart-legend" aria-label="Cost Breakdown Legend">
+              <span class="legend-item"><i class="swatch swatch--idle" aria-hidden="true"></i>Idle Spin-Up</span>
+              <span class="legend-item"><i class="swatch swatch--scans" aria-hidden="true"></i>Redundant Full Scans</span>
+              <span class="legend-item"><i class="swatch swatch--shuffle" aria-hidden="true"></i>Cold Shuffle</span>
+              <span class="legend-item"><i class="swatch swatch--cached" aria-hidden="true"></i>Cached Incremental</span>
+            </div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg
+              id="breakdownChart"
+              class="chart-svg"
+              viewBox="0 0 760 205"
+              role="img"
+              aria-label="Stacked bar chart comparing legacy and optimized monthly compute cost drivers"
+            ></svg>
+          </div>
+
+          <div class="breakdown-table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Monthly cost breakdown by compute driver before and after optimization</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Cost Driver</th>
+                  <th scope="col" class="num">Legacy / Mo</th>
+                  <th scope="col" class="num">Optimized / Mo</th>
+                  <th scope="col" class="num">Monthly Delta</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 2: INTERACTIVE LIVE QUERY-PLAN DIFF PREVIEW -->
+    <section
+      id="panel-query-diff"
+      role="tabpanel"
+      aria-labelledby="tab-query-diff"
+      class="diff-panel"
+      hidden
+    >
+      <div class="diff-toolbar">
+        <div>
+          <h2>Live Agentic Query-Plan Diff Preview</h2>
+          <p class="card-sub">
+            Inspect how semantic retrieval caching, delta partition pruning, and incremental rollups transform real agent SQL execution plans.
+          </p>
+        </div>
+        <div class="diff-controls">
+          <div class="query-pills" role="group" aria-label="Sample Agentic Queries">
+            <button type="button" class="pill-btn is-active" data-query="customer-360" aria-pressed="true">
+              Customer 360 Retrieval
+            </button>
+            <button type="button" class="pill-btn" data-query="fraud-window" aria-pressed="false">
+              Fraud Window Join
+            </button>
+            <button type="button" class="pill-btn" data-query="revops-rollup" aria-pressed="false">
+              RevOps Attribution
+            </button>
+          </div>
+          <div class="view-pills" role="group" aria-label="Plan View Filter">
+            <button type="button" class="mini-pill is-active" data-diffview="split" aria-pressed="true">Side-by-Side</button>
+            <button type="button" class="mini-pill" data-diffview="legacy" aria-pressed="false">Legacy Only</button>
+            <button type="button" class="mini-pill" data-diffview="optimized" aria-pressed="false">Optimized Only</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-metrics-strip" role="region" aria-label="Selected Query Optimization Metrics">
+        <div class="diff-kpi">
+          <span class="kpi-label">Data Scanned / Execution</span>
+          <strong class="mono diff-kpi-val" id="diffScannedVal">14.2 GB → 420 MB</strong>
+          <span class="kpi-sub mono text-savings" id="diffScannedDelta">-97.0% bytes scanned</span>
+        </div>
+        <div class="diff-kpi">
+          <span class="kpi-label">Execution Latency (p95)</span>
+          <strong class="mono diff-kpi-val" id="diffLatencyVal">4,820 ms → 310 ms</strong>
+          <span class="kpi-sub mono text-savings" id="diffLatencyDelta">15.5× faster (-93.6%)</span>
+        </div>
+        <div class="diff-kpi">
+          <span class="kpi-label">Unit Query Cost</span>
+          <strong class="mono diff-kpi-val" id="diffUnitCostVal">$0.0480 → $0.0031</strong>
+          <span class="kpi-sub mono text-savings" id="diffUnitCostDelta">-93.5% per agent invocation</span>
+        </div>
+        <div class="diff-kpi">
+          <span class="kpi-label">Reconciled Heavy-Query Impact</span>
+          <strong class="mono diff-kpi-val text-savings" id="diffFleetSavings">$365 / day</strong>
+          <span class="kpi-sub mono" id="diffFleetContext">8,138 heavy runs/day (3.3% share) · within $1,044/day modeled savings</span>
+        </div>
+      </div>
+
+      <div class="sql-card">
+        <div class="sql-head">
+          <div>
+            <h3 id="diffQueryTitle">Multi-Turn Agent Context Hydration (Customer 360)</h3>
+            <p id="diffQueryDesc" class="card-sub"></p>
+          </div>
+          <span class="env-badge mono" id="diffQueryTag">SQL / VECTOR HYBRID RETRIEVAL</span>
+        </div>
+        <pre id="diffSqlCode" class="sql-pre mono" tabindex="0" aria-label="Sample agentic SQL query"></pre>
+      </div>
+
+      <div id="planCompareGrid" class="plan-compare-grid">
+        <article id="legacyPlanCard" class="plan-card plan-card--legacy">
+          <div class="plan-card-head">
+            <div>
+              <span class="plan-eyebrow plan-eyebrow--legacy">BEFORE · LEGACY WAREHOUSE PLAN</span>
+              <h3 id="legacyPlanTitle">Unoptimized Full-Scan Execution</h3>
+            </div>
+            <span class="plan-total mono" id="legacyPlanBadge">4,820 ms · 14.2 GB</span>
+          </div>
+          <ol id="legacyStagesList" class="stage-list"></ol>
+          <p id="legacyBottleneck" class="plan-foot"></p>
+        </article>
+
+        <article id="optimizedPlanCard" class="plan-card plan-card--opt">
+          <div class="plan-card-head">
+            <div>
+              <span class="plan-eyebrow plan-eyebrow--opt">AFTER · OPTIMIZED AGENTIC LAYER</span>
+              <h3 id="optPlanTitle">Semantic Cache + Incremental Partition Prune</h3>
+            </div>
+            <span class="plan-total mono plan-total--opt" id="optPlanBadge">310 ms · 420 MB</span>
+          </div>
+          <ol id="optStagesList" class="stage-list"></ol>
+          <p id="optAdvantage" class="plan-foot"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE BRIEF DIALOG -->
+    <dialog id="briefDialog" class="brief-dialog" aria-labelledby="briefDialogTitle">
+      <div class="dialog-head">
+        <h2 id="briefDialogTitle">CFO &amp; VP-Engineering Executive Brief (Markdown)</h2>
+        <button id="closeBriefBtn" type="button" class="tool-btn" aria-label="Close executive brief">Close</button>
+      </div>
+      <pre id="briefContent" class="brief-pre" tabindex="0" aria-label="CFO and VP-Engineering Executive Brief Markdown preview"></pre>
+      <div class="dialog-foot">
+        <button id="dialogCopyMdBtn" type="button" class="tool-btn tool-btn--primary">Copy Markdown</button>
+        <button id="dialogJsonBtn" type="button" class="tool-btn">Download JSON</button>
+        <button id="dialogCsvBtn" type="button" class="tool-btn">Download CSV</button>
+        <span id="dialogStatus" class="mono copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-foot" role="contentinfo">
+    <div class="container foot-inner">
+      <span>Engineered by <strong>Thanh Nhan Nguyen (NhanNT Studio)</strong> — ComputePulse ROI interactive cloud FinOps prototype using representative benchmark economics.</span>
+      <span class="mono">WCAG 2.1 AA/AAA • Zero Dependencies • Inline SVG Telemetry</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

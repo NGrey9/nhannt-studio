@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoastCraft Studio — Commercial Espresso 3D Configurator &amp; Cafe Wholesale Margin Calculator</title>
+  <meta
+    name="description"
+    content="Interactive 60fps Three.js 3D commercial espresso machine configurator and live specialty cafe wholesale bean &amp; equipment payback ROI calculator by NhanNT Studio."
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181411'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e5a467' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23e5a467'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to configurator and ROI calculator</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <a href="../../" class="back-link" aria-label="Back to NhanNT Studio portfolio">
+          <span aria-hidden="true">←</span> NhanNT Studio
+        </a>
+        <div class="brand-mark">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="1.6" />
+              <path d="M14 8V14L18 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">RoastCraft Studio</span>
+            <span class="brand-sub">Commercial Espresso 3D &amp; Wholesale ROI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="currency-switch" role="group" aria-label="Display currency">
+          <button type="button" class="curr-btn is-active" data-currency="USD" aria-pressed="true">USD $</button>
+          <button type="button" class="curr-btn" data-currency="GBP" aria-pressed="false">GBP £</button>
+          <button type="button" class="curr-btn" data-currency="AED" aria-pressed="false">AED <span class="ar-sym" dir="rtl" lang="ar">د.إ</span></button>
+        </div>
+
+        <button id="copySummaryBtn" type="button" class="action-btn">
+          Copy Spec Summary
+        </button>
+        <button id="exportJsonBtn" type="button" class="action-btn action-btn--primary">
+          Export Quote JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell" tabindex="-1">
+    <section class="hero-strip" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">SPECIALTY ROASTERY EQUIPMENT &amp; CAFE MARGIN MODELING</p>
+        <h1 id="page-title">
+          Commercial Espresso <em>3D Configurator</em> &amp; Wholesale Margin Calculator
+        </h1>
+        <p class="hero-lead">
+          Configure chassis finishes and multi-group hardware in interactive 3D while modeling live specialty roast volume, beverage gross margins, and exact machine payback period across USD, GBP, and AED.
+        </p>
+      </div>
+
+      <div class="hero-meta" aria-label="Selected hardware quick telemetry">
+        <div class="meta-pill">
+          <span class="meta-label">Active Chassis</span>
+          <strong id="heroModelLabel" class="meta-val">RC-200 · 2-Group Standard</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Selected Finish</span>
+          <strong id="heroFinishLabel" class="meta-val">Brushed Copper</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Equipment Investment</span>
+          <strong id="heroPriceLabel" class="meta-val mono">$7,800</strong>
+        </div>
+      </div>
+    </section>
+
+    <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
+    <div id="roiLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="studio-grid">
+      <!-- LEFT COLUMN: 3D COMMERCIAL ESPRESSO STAGE & HARDWARE CONFIGURATOR -->
+      <section class="stage-column" aria-label="Interactive 3D commercial espresso configurator">
+        <div class="viewport-card">
+          <div class="viewport-shell" id="viewportShell">
+            <canvas
+              id="espressoCanvas"
+              class="viewport-canvas"
+              role="img"
+              aria-label="Interactive 3D commercial espresso machine preview. Drag to orbit around the machine."
+            ></canvas>
+
+            <div class="hud-top">
+              <div class="hud-badge-stack">
+                <span class="hud-chip hud-chip--accent" id="renderModeBadge">WebGL PBR · 60fps</span>
+                <span class="hud-chip mono" id="telemetryBadge">1.3 BAR · 93.2°C · PID</span>
+              </div>
+
+              <div class="hud-controls">
+                <button
+                  id="pullShotBtn"
+                  type="button"
+                  class="hud-btn hud-btn--extract"
+                  aria-pressed="false"
+                >
+                  <span class="btn-dot" aria-hidden="true"></span>
+                  <span id="pullShotLabel">Pull Test Shot</span>
+                </button>
+                <button
+                  id="autoRotateBtn"
+                  type="button"
+                  class="hud-btn is-active"
+                  aria-pressed="true"
+                >
+                  Auto-Rotate
+                </button>
+                <button id="resetCamBtn" type="button" class="hud-btn">
+                  Reset View
+                </button>
+              </div>
+            </div>
+
+            <div class="hud-bottom">
+              <div class="cam-bar" role="group" aria-label="Camera angle presets">
+                <button type="button" class="cam-btn is-active" data-cam="hero" aria-pressed="true">Hero 3/4</button>
+                <button type="button" class="cam-btn" data-cam="front" aria-pressed="false">Barista Front</button>
+                <button type="button" class="cam-btn" data-cam="group" aria-pressed="false">Group Macro</button>
+                <button type="button" class="cam-btn" data-cam="top" aria-pressed="false">Cup Rail</button>
+                <button type="button" class="cam-btn" data-cam="rear" aria-pressed="false">Rear Louvers</button>
+              </div>
+              <p class="orbit-hint">Drag to orbit · Scroll to zoom</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card hardware-card">
+          <div class="section-head">
+            <div>
+              <h2>Hardware Architecture &amp; Finish</h2>
+              <p class="section-sub">Changes update 3D geometry, PBR shaders, and equipment CapEx simultaneously.</p>
+            </div>
+            <span class="sku-tag mono" id="skuBadge">SKU: RC-200-COP</span>
+          </div>
+
+          <div class="control-block">
+            <div class="block-head">
+              <span class="block-label" id="groupRadioLabel">Group-Head Architecture</span>
+              <span class="block-value mono" id="groupCapacityLabel">Up to 320 cups/day</span>
+            </div>
+            <div class="group-grid" role="radiogroup" aria-labelledby="groupRadioLabel">
+              <button
+                type="button"
+                class="tier-card"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-groups="1"
+              >
+                <span class="tier-top">
+                  <strong>1-Group Compact</strong>
+                  <span class="tier-price mono" data-tier-price="1">$4,200</span>
+                </span>
+                <span class="tier-meta">RC-100 · Boutique Bar · 3.5L Boiler</span>
+              </button>
+
+              <button
+                type="button"
+                class="tier-card is-selected"
+                role="radio"
+                aria-checked="true"
+                tabindex="0"
+                data-groups="2"
+              >
+                <span class="tier-top">
+                  <strong>2-Group Cafe Standard</strong>
+                  <span class="tier-price mono" data-tier-price="2">$7,800</span>
+                </span>
+                <span class="tier-meta">RC-200 · Specialty Flagship · 11.5L</span>
+              </button>
+
+              <button
+                type="button"
+                class="tier-card"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-groups="3"
+              >
+                <span class="tier-top">
+                  <strong>3-Group High-Volume</strong>
+                  <span class="tier-price mono" data-tier-price="3">$11,900</span>
+                </span>
+                <span class="tier-meta">RC-300 · High-Traffic Roastery · 17.5L</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="block-head">
+              <span class="block-label" id="finishRadioLabel">Chassis Finish &amp; Metallurgy</span>
+              <span class="block-value" id="finishDetailLabel">Brushed Copper · Satin Metallic</span>
+            </div>
+            <div class="swatch-grid" role="radiogroup" aria-labelledby="finishRadioLabel">
+              <button
+                type="button"
+                class="swatch-btn"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-finish="stainless"
+              >
+                <span class="swatch-orb swatch-orb--stainless" aria-hidden="true"></span>
+                <span class="swatch-name">Mirror Stainless Steel</span>
+              </button>
+
+              <button
+                type="button"
+                class="swatch-btn is-selected"
+                role="radio"
+                aria-checked="true"
+                tabindex="0"
+                data-finish="copper"
+              >
+                <span class="swatch-orb swatch-orb--copper" aria-hidden="true"></span>
+                <span class="swatch-name">Brushed Copper</span>
+              </button>
+
+              <button
+                type="button"
+                class="swatch-btn"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-finish="obsidian"
+              >
+                <span class="swatch-orb swatch-orb--obsidian" aria-hidden="true"></span>
+                <span class="swatch-name">Matte Obsidian Black</span>
+              </button>
+
+              <button
+                type="button"
+                class="swatch-btn"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-finish="sage"
+              >
+                <span class="swatch-orb swatch-orb--sage" aria-hidden="true"></span>
+                <span class="swatch-name">Alpine Sage Green</span>
+              </button>
+            </div>
+          </div>
+
+          <dl class="tech-specs" aria-label="Configured machine technical specifications">
+            <div class="spec-item">
+              <dt>Counter Width</dt>
+              <dd id="specWidth" class="mono">72 cm</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Boiler System</dt>
+              <dd id="specBoiler" class="mono">11.5 L Dual PID</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Steam / Hot Water</dt>
+              <dd id="specWands" class="mono">2 Steam + 1 Water</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Electrical Load</dt>
+              <dd id="specPower" class="mono">4.8 kW · 220V</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE CAFE WHOLESALE ROAST & EQUIPMENT PAYBACK ROI CALCULATOR -->
+      <section class="roi-column" aria-label="Live cafe wholesale roast and equipment payback ROI calculator">
+        <!-- LIVE KPI READOUTS -->
+        <div class="panel-card kpi-panel">
+          <div class="payback-hero">
+            <div class="payback-main">
+              <span class="kpi-eyebrow">EXACT MACHINE PAYBACK PERIOD</span>
+              <div class="payback-value-row">
+                <strong id="kpiPayback" class="payback-number mono">2.6 mo</strong>
+                <span id="kpiPaybackDays" class="payback-days mono">~79 days</span>
+              </div>
+            </div>
+            <div class="payback-right">
+              <span id="utilizationBadge" class="fit-badge">Optimal 2-Group Fit · 38% Peak Load</span>
+              <span id="roiMultipleLabel" class="roi-multiple mono">4.6× Yr-1 Profit / CapEx</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-tile">
+              <span class="kpi-label">Monthly Bean Volume</span>
+              <strong id="kpiBeanVolume" class="kpi-val mono">68.4 kg</strong>
+              <span id="kpiCupsMonth" class="kpi-foot mono">3,600 cups / mo</span>
+            </article>
+
+            <article class="kpi-tile">
+              <span class="kpi-label">Gross Monthly Revenue</span>
+              <strong id="kpiGrossRevenue" class="kpi-val mono">$17,460</strong>
+              <span id="kpiDailyRev" class="kpi-foot mono">$582 / day avg</span>
+            </article>
+
+            <article class="kpi-tile">
+              <span class="kpi-label">Monthly Gross Margin</span>
+              <strong id="kpiGrossMargin" class="kpi-val mono">$13,100</strong>
+              <span id="kpiGrossMarginPct" class="kpi-foot mono">75.0% beverage margin</span>
+            </article>
+
+            <article class="kpi-tile kpi-tile--profit">
+              <span class="kpi-label">Annual Net Coffee Profit</span>
+              <strong id="kpiAnnualProfit" class="kpi-val mono">$35,683</strong>
+              <span id="kpiMonthlyNet" class="kpi-foot mono">$2,974 / mo net</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PARAMETERS -->
+        <div class="panel-card inputs-panel">
+          <div class="section-head">
+            <div>
+              <h2>Wholesale Roast &amp; Cafe Parameters</h2>
+              <p class="section-sub">Adjust service volume, retail ticket, bean wholesale pricing, and shot dose.</p>
+            </div>
+            <button id="resetDefaultsBtn" type="button" class="text-btn">Reset Defaults</button>
+          </div>
+
+          <div class="slider-stack">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="dailyCupsInput">Daily Cups Served</label>
+                <div class="input-chip">
+                  <input
+                    id="dailyCupsNum"
+                    type="number"
+                    min="50"
+                    max="600"
+                    step="10"
+                    value="120"
+                    aria-label="Daily cups served numeric value"
+                    class="num-input mono"
+                  />
+                  <span class="chip-unit">cups/day</span>
+                </div>
+              </div>
+              <input id="dailyCupsInput" type="range" min="50" max="600" step="10" value="120" />
+              <div class="range-scale mono"><span>50</span><span>200</span><span>400</span><span>600</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="drinkPriceInput">Average Drink Price</label>
+                <output id="drinkPriceOut" for="drinkPriceInput" class="val-pill mono">$4.85</output>
+              </div>
+              <input id="drinkPriceInput" type="range" min="3.5" max="8.0" step="0.05" value="4.85" />
+              <div class="range-scale mono">
+                <span id="priceMinLbl">$3.50</span>
+                <span id="priceMidLbl">$5.75</span>
+                <span id="priceMaxLbl">$8.00</span>
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="beanCostInput">Wholesale Specialty Bean Cost / kg</label>
+                <output id="beanCostOut" for="beanCostInput" class="val-pill mono">$28 / kg</output>
+              </div>
+              <input id="beanCostInput" type="range" min="18" max="42" step="1" value="28" />
+              <div class="range-scale mono">
+                <span id="beanMinLbl">$18</span>
+                <span id="beanMidLbl">$30</span>
+                <span id="beanMaxLbl">$42</span>
+              </div>
+            </div>
+
+            <div class="slider-row-split">
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="gramsShotInput">Dose per Shot</label>
+                  <output id="gramsShotOut" for="gramsShotInput" class="val-pill mono">19.0 g</output>
+                </div>
+                <input id="gramsShotInput" type="range" min="18" max="20" step="0.5" value="19" />
+                <div class="range-scale mono"><span>18.0g</span><span>19.0g</span><span>20.0g</span></div>
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="tierSelect">Equipment Tier (3D Linked)</label>
+                  <span id="tierCapexOut" class="val-pill mono">$7,800</span>
+                </div>
+                <select id="tierSelect" class="tier-select">
+                  <option value="1">1-Group Compact ($4,200)</option>
+                  <option value="2" selected>2-Group Standard ($7,800)</option>
+                  <option value="3">3-Group High-Volume ($11,900)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-econ-bar" aria-label="Per-cup unit economics breakdown">
+            <div class="econ-cell">
+              <span class="econ-lbl">Beans / Cup</span>
+              <strong id="econBeansCup" class="mono">$0.53</strong>
+            </div>
+            <div class="econ-cell">
+              <span class="econ-lbl">Milk &amp; Pack (14%)</span>
+              <strong id="econMilkCup" class="mono">$0.68</strong>
+            </div>
+            <div class="econ-cell">
+              <span class="econ-lbl">Gross Profit / Cup</span>
+              <strong id="econGrossCup" class="mono">$3.64</strong>
+            </div>
+            <div class="econ-cell">
+              <span class="econ-lbl">Barista &amp; Ops (58%)</span>
+              <strong id="econOpsCup" class="mono econ-cost">-$2.81</strong>
+            </div>
+            <div class="econ-cell econ-cell--net">
+              <span class="econ-lbl">Net Profit / Cup</span>
+              <strong id="econNetCup" class="mono econ-profit">$0.83</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12-MONTH CUMULATIVE PROFIT VS PAYBACK CURVE -->
+        <div class="panel-card chart-panel">
+          <div class="section-head">
+            <div>
+              <h2>12-Month Cumulative Profit vs. Payback Curve</h2>
+              <p class="section-sub">Cumulative net coffee cashflow starting from Day-0 machine investment.</p>
+            </div>
+            <span id="year1NetBadge" class="profit-badge mono">Yr-1 Net After CapEx: +$27,883</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg
+              id="paybackChart"
+              class="payback-svg"
+              viewBox="0 0 640 248"
+              role="img"
+              aria-labelledby="chartTitle chartDesc"
+            >
+              <title id="chartTitle">12-Month Cumulative Net Profit vs. Equipment Payback Curve</title>
+              <desc id="chartDesc">
+                Line and area chart plotting cumulative net profit from month 0 equipment purchase through month 12, highlighting the exact breakeven payback month.
+              </desc>
+              <defs>
+                <linearGradient id="profitAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5cd6a5" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#5cd6a5" stop-opacity="0.02" />
+                </linearGradient>
+                <linearGradient id="capexAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e5a467" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#f28b77" stop-opacity="0.28" />
+                </linearGradient>
+              </defs>
+              <g id="chartGrid"></g>
+              <g id="chartAreas"></g>
+              <g id="chartSeries"></g>
+              <g id="chartAnnotations"></g>
+            </svg>
+          </div>
+
+          <p class="model-footnote">
+            Model basis: 30 operating days/month · 14% milk, cup &amp; filtration COGS · 58% barista labor, rent &amp; utilities allocation · Reference FX rates: 1 USD = 0.79 GBP = 3.67 AED.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>
+        <strong>RoastCraft Studio</strong> — Interactive 3D Hardware Configurator &amp; Wholesale Margin Engine crafted by
+        <a href="../../">NhanNT Studio</a>.
+      </p>
+      <p class="footer-note mono">Zero third-party trademarks · Real-time Three.js PBR + Canvas 2D fallback</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

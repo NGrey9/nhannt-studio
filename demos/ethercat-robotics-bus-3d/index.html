@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EtherBus 3D — Modular Robotics EtherCAT Hardware Stack Configurator &amp; API Playground</title>
+  <meta name="description" content="Interactive 60fps Three.js modular robotics EtherCAT hardware stack configurator with real-time mass, power, battery runtime, 1 kHz / 4 kHz bus bandwidth, jitter, thermal headroom telemetry, and live TypeScript SDK &amp; JSON manifest generation by NhanNT Studio." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1420' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpath d='M7 16h18M11 10v12M21 10v12' stroke='%2338BDF8' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../portfolio-rush/vendor/three/three.module.min.js",
+      "three/addons/": "../../portfolio-rush/vendor/three/",
+      "three/jsm/": "../../portfolio-rush/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to configurator workspace</a>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <a href="../../" class="studio-back" aria-label="Back to NhanNT Studio Portfolio">
+        <span aria-hidden="true">←</span>
+        <span class="hide-sm">NhanNT Studio</span>
+      </a>
+      <div class="brand-lockup">
+        <span class="brand-badge" aria-hidden="true">EB</span>
+        <div class="brand-titles">
+          <h1>EtherBus 3D</h1>
+          <p class="brand-subtitle">Modular Robotics EtherCAT Hardware Stack Configurator &amp; API Playground</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="preset-group" role="group" aria-label="Robotics stack presets">
+        <span class="control-label hide-lg">Presets</span>
+        <button type="button" class="pill-btn preset-btn is-active" data-preset="quadruped" aria-pressed="true">
+          Quadruped Leg Pod
+        </button>
+        <button type="button" class="pill-btn preset-btn" data-preset="manipulator" aria-pressed="false">
+          6-DOF Manipulator Arm
+        </button>
+        <button type="button" class="pill-btn preset-btn" data-preset="amr" aria-pressed="false">
+          AMR Mobile Base
+        </button>
+      </div>
+
+      <div class="topbar-divider hide-md" aria-hidden="true"></div>
+
+      <div class="cycle-group" role="group" aria-label="EtherCAT cycle rate">
+        <button type="button" class="seg-chip is-active" data-rate="1000" aria-pressed="true">1 kHz</button>
+        <button type="button" class="seg-chip" data-rate="4000" aria-pressed="false">4 kHz</button>
+      </div>
+
+      <button type="button" id="renderer-toggle-btn" class="pill-btn icon-btn" aria-pressed="false" title="Switch between 3D WebGL and 2D Bus Schematic">
+        <span id="renderer-toggle-label">2D View</span>
+      </button>
+
+      <button type="button" id="theme-toggle-btn" class="pill-btn icon-btn" aria-pressed="false" title="Toggle Cleanroom Light Lab Theme">
+        <span aria-hidden="true" id="theme-icon">◐</span>
+        <span id="theme-label" class="hide-md">Lab Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace" tabindex="-1">
+    <!-- LEFT RAIL: MODULE CATALOG & ACTIVE DAISY-CHAIN STACK -->
+    <aside class="panel panel-left" aria-label="Hardware Catalog and Bus Stack">
+      <section class="panel-section catalog-section" aria-labelledby="catalog-heading">
+        <div class="section-header">
+          <h2 id="catalog-heading">Hardware Modules</h2>
+          <span class="section-meta mono">DIN / Carbon Rail</span>
+        </div>
+        <div id="catalog-list" class="catalog-list" role="list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <section class="panel-section stack-section" aria-labelledby="stack-heading">
+        <div class="section-header">
+          <h2 id="stack-heading">Daisy-Chain Bus Stack</h2>
+          <div class="stack-header-actions">
+            <span id="stack-count-badge" class="count-badge mono">0 / 14</span>
+            <button type="button" id="clear-stack-btn" class="text-btn" title="Clear all modules from rail">Clear</button>
+          </div>
+        </div>
+        <p class="stack-hint">Click any node to inspect pinout &amp; PDO map. Reorder via ↑ / ↓ or drag.</p>
+        <ol id="stack-list" class="stack-list" aria-label="Snapped EtherCAT bus modules in daisy-chain order">
+          <!-- Populated dynamically by app.js -->
+        </ol>
+      </section>
+    </aside>
+
+    <!-- CENTER STAGE: 60FPS 3D HARDWARE STAGE + REAL-TIME ENGINEERING TELEMETRY -->
+    <section class="stage-column" aria-label="3D Hardware Rail and Engineering Telemetry">
+      <div class="viewport-shell" id="viewport-shell">
+        <canvas id="stage-canvas-3d" class="stage-canvas" role="img" aria-label="Interactive 3D EtherCAT modular robotics hardware stack. Drag to orbit, scroll to zoom, click any module block to inspect."></canvas>
+        <canvas id="stage-canvas-2d" class="stage-canvas is-hidden" role="img" aria-label="Interactive 2D isometric EtherCAT modular robotics hardware schematic. Click any module block to inspect."></canvas>
+
+        <!-- Unified Non-Overlapping Top Overlay (HUD + Multi-Advisory Banner) -->
+        <div class="viewport-overlay-top">
+          <div class="viewport-hud-top">
+            <div class="hud-pill status-pill" id="bus-status-pill">
+              <span class="status-dot" id="bus-status-dot" aria-hidden="true"></span>
+              <span class="mono" id="bus-status-text">100BASE-TX ETHERCAT RING · 1 kHz SYNC</span>
+            </div>
+            <div class="hud-pill engine-pill mono" id="engine-badge">
+              Three.js PBR · 60fps
+            </div>
+          </div>
+
+          <!-- Thermal & Bus Multi-Fault Advisory Banner -->
+          <div id="thermal-banner" class="thermal-banner is-hidden" role="status" aria-live="polite">
+            <span class="thermal-icon" id="thermal-banner-icon" aria-hidden="true">▲</span>
+            <div id="thermal-banner-text" class="thermal-banner-list">Thermal headroom nominal.</div>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Camera & Inspection Controls -->
+        <div class="viewport-hud-bottom">
+          <div class="cam-strip" id="cam-strip" role="group" aria-label="3D camera views">
+            <button type="button" class="cam-btn is-active" data-cam="hero" aria-pressed="true">3/4 Rail</button>
+            <button type="button" class="cam-btn" data-cam="top" aria-pressed="false">Top Bus</button>
+            <button type="button" class="cam-btn" data-cam="macro" aria-pressed="false">Focus Node</button>
+            <button type="button" class="cam-btn" data-cam="rear" aria-pressed="false">Backplane</button>
+          </div>
+          <div class="stage-toggles" role="group" aria-label="Hardware visualization options">
+            <button type="button" id="explode-btn" class="cam-btn" aria-pressed="false">Explode</button>
+            <button type="button" id="packets-btn" class="cam-btn is-active" aria-pressed="true">Packets: ON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deterministic Engineering Telemetry Strip -->
+      <section class="telemetry-strip" aria-label="Real-time deterministic engineering telemetry">
+        <div class="telemetry-card">
+          <span class="telemetry-label">Total Stack Mass</span>
+          <strong class="telemetry-value mono" id="metric-mass">0 g</strong>
+          <span class="telemetry-sub mono" id="metric-mass-sub">0.00 kg on rail</span>
+        </div>
+
+        <div class="telemetry-card">
+          <span class="telemetry-label">Power (Cont / Peak)</span>
+          <strong class="telemetry-value mono" id="metric-power">0 / 0 W</strong>
+          <span class="telemetry-sub mono" id="metric-power-sub">48V DC Bus Rail</span>
+        </div>
+
+        <div class="telemetry-card">
+          <span class="telemetry-label">Battery Runtime Est.</span>
+          <strong class="telemetry-value mono" id="metric-runtime">—</strong>
+          <span class="telemetry-sub mono" id="metric-runtime-sub">LiFePO4 85% DoD</span>
+        </div>
+
+        <div class="telemetry-card">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label">EtherCAT Bus Util</span>
+            <span class="telemetry-badge mono" id="metric-rate-tag">1 kHz</span>
+          </div>
+          <strong class="telemetry-value mono" id="metric-bandwidth">0.0%</strong>
+          <div class="util-bar-track" aria-hidden="true">
+            <div class="util-bar-fill" id="metric-bandwidth-bar"></div>
+          </div>
+          <span class="telemetry-sub mono" id="metric-bandwidth-sub">0.0 Mbps · 0 B PDO</span>
+        </div>
+
+        <div class="telemetry-card">
+          <span class="telemetry-label">Est. Cycle Jitter</span>
+          <strong class="telemetry-value mono" id="metric-jitter">0.00 µs</strong>
+          <span class="telemetry-sub mono" id="metric-jitter-sub">DC Sync · 0 hops</span>
+        </div>
+
+        <div class="telemetry-card" id="metric-thermal-card">
+          <span class="telemetry-label">Thermal / PDU Margin</span>
+          <strong class="telemetry-value mono" id="metric-thermal">Nominal</strong>
+          <span class="telemetry-sub mono" id="metric-thermal-sub">0 W PDU rating</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- RIGHT RAIL: SELECTED MODULE INSPECTOR + LIVE UNIFIED API PLAYGROUND -->
+    <aside class="panel panel-right" aria-label="Module Specification Inspector and Live SDK Playground">
+      <section class="panel-section inspector-section" aria-labelledby="inspector-heading">
+        <div class="section-header">
+          <h2 id="inspector-heading">Node Pinout &amp; PDO Inspector</h2>
+          <span id="inspector-addr" class="addr-chip mono">0x1001</span>
+        </div>
+        <div id="inspector-body" class="inspector-body">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <section class="panel-section playground-section" aria-labelledby="playground-heading">
+        <div class="section-header playground-header">
+          <h2 id="playground-heading">Live Unified API Playground</h2>
+          <div class="playground-actions">
+            <button type="button" id="copy-code-btn" class="action-btn">Copy</button>
+            <button type="button" id="export-bom-btn" class="action-btn action-btn--primary">Export JSON BOM</button>
+          </div>
+        </div>
+
+        <div class="code-tabs" role="tablist" aria-label="Generated code format">
+          <button
+            type="button"
+            id="tab-ts"
+            class="code-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-code-ts"
+            data-code-tab="ts"
+          >
+            TypeScript SDK
+          </button>
+          <button
+            type="button"
+            id="tab-json"
+            class="code-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-code-json"
+            data-code-tab="json"
+          >
+            JSON Bus Topology
+          </button>
+        </div>
+
+        <div id="panel-code-ts" class="code-panel" role="tabpanel" aria-labelledby="tab-ts">
+          <pre class="code-pre" tabindex="0"><code id="code-ts-output" class="mono"></code></pre>
+        </div>
+
+        <div id="panel-code-json" class="code-panel is-hidden" role="tabpanel" aria-labelledby="tab-json">
+          <pre class="code-pre" tabindex="0"><code id="code-json-output" class="mono"></code></pre>
+        </div>
+
+        <footer class="panel-footer mono">
+          <span>EtherBus 3D · Deterministic IEC 61158 Model</span>
+          <a href="../../" rel="noopener">NhanNT Studio ↗</a>
+        </footer>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
