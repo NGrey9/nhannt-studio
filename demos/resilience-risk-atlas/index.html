@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas of Pre-Arranged Crisis Finance — Meridian Crisis Observatory (2027 Specimen)</title>
+  <meta name="description" content="Interactive editorial data visualisation, A4 policy brief print master, and WCAG 2.2 colorblind-safe publication system by Meridian Crisis Observatory.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23FAFAF7'/%3E%3Crect width='32' height='5' fill='%23B83A2D'/%3E%3Crect x='5' y='15' width='5' height='12' fill='%230F5C6E'/%3E%3Crect x='13.5' y='11' width='5' height='16' fill='%23487C94'/%3E%3Crect x='22' y='8' width='5' height='19' fill='%23B83A2D'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Hidden SVG Filter Bank for Real-Time Color-Vision Deficiency Audits (Tab 3) -->
+  <svg class="cvd-filter-bank" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cvd-deuteranopia">
+        <feColorMatrix type="matrix" values="
+          0.625 0.375 0     0 0
+          0.700 0.300 0     0 0
+          0     0.300 0.700 0 0
+          0     0     0     1 0" />
+      </filter>
+      <filter id="cvd-protanopia">
+        <feColorMatrix type="matrix" values="
+          0.567 0.433 0     0 0
+          0.558 0.442 0     0 0
+          0     0.242 0.758 0 0
+          0     0     0     1 0" />
+      </filter>
+      <filter id="cvd-tritanopia">
+        <feColorMatrix type="matrix" values="
+          0.950 0.050 0     0 0
+          0     0.433 0.567 0 0
+          0     0.475 0.525 0 0
+          0     0     0     1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Editorial Masthead -->
+  <header class="site-header">
+    <div class="shell">
+      <div class="masthead-top">
+        <span class="masthead-imprint">
+          <span class="imprint-mark" aria-hidden="true"></span>
+          Meridian Crisis Observatory
+        </span>
+        <span class="masthead-meta">POLICY BRIEF SERIES NO. 14 · 2027 SPECIMEN EDITION</span>
+      </div>
+
+      <div class="masthead-hero">
+        <div>
+          <p class="hero-eyebrow">Editorial Data Journalism &amp; Policy Publication Specimen</p>
+          <h1 class="hero-title">Atlas of Pre-Arranged Crisis Finance</h1>
+          <p class="hero-deck">
+            Quantifying how sovereign risk layering, parametric triggers, and contingent credit narrow post-shock funding gaps and compress humanitarian disbursement lead times across climate-exposed corridors.
+          </p>
+        </div>
+        <aside class="methodology-badge" aria-label="Dataset disclosure">
+          <strong>Editorial Disclosure</strong>
+          Illustrative synthetic dataset — methodology demonstration. Figures model proportional risk-layering mechanics under controlled scenario inputs and do not represent live institutional commitments.
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky ARIA Tablist Navigation (Static on Mobile <= 820px) -->
+  <nav class="tab-nav-bar" aria-label="Publication workspace views">
+    <div class="shell">
+      <div class="tablist" role="tablist" aria-label="Atlas sections">
+        <button
+          id="tab-atlas"
+          class="tab-btn"
+          role="tab"
+          type="button"
+          aria-selected="true"
+          aria-controls="panel-atlas"
+          tabindex="0"
+        >
+          <span class="tab-index" aria-hidden="true">01</span>
+          <span>Interactive Financing Atlas</span>
+        </button>
+        <button
+          id="tab-brief"
+          class="tab-btn"
+          role="tab"
+          type="button"
+          aria-selected="false"
+          aria-controls="panel-brief"
+          tabindex="-1"
+        >
+          <span class="tab-index" aria-hidden="true">02</span>
+          <span>A4 Policy Brief Print Master</span>
+        </button>
+        <button
+          id="tab-system"
+          class="tab-btn"
+          role="tab"
+          type="button"
+          aria-selected="false"
+          aria-controls="panel-system"
+          tabindex="-1"
+        >
+          <span class="tab-index" aria-hidden="true">03</span>
+          <span>Accessible Viz &amp; Token System</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="main-content">
+    <div class="shell">
+
+      <!-- =================================================================
+           TAB PANEL 1: INTERACTIVE CRISIS FINANCING ATLAS
+           ================================================================= -->
+      <section
+        id="panel-atlas"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-atlas"
+        tabindex="0"
+      >
+        <!-- Scenario Control Rail -->
+        <div class="control-rail" role="region" aria-label="Scenario modeling controls">
+          <div class="control-group">
+            <label class="control-label" for="select-region">Focus Region</label>
+            <select id="select-region" class="editorial-select">
+              <option value="all">All Focus Regions</option>
+              <option value="sea">Southeast Asia</option>
+              <option value="ssa">Sub-Saharan Africa</option>
+              <option value="sids">Small Island States</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="select-hazard">Hazard Profile</label>
+            <select id="select-hazard" class="editorial-select">
+              <option value="multi">Multi-Hazard</option>
+              <option value="cyclone">Cyclone &amp; Flood</option>
+              <option value="drought">Drought &amp; Food Security</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-share">
+              <span>Pre-Arranged Financing Share</span>
+              <span id="slider-share-readout" class="slider-readout">38%</span>
+            </label>
+            <div class="slider-wrap">
+              <input
+                id="slider-share"
+                class="editorial-slider"
+                type="range"
+                min="10"
+                max="75"
+                step="1"
+                value="38"
+                aria-valuemin="10"
+                aria-valuemax="75"
+                aria-valuenow="38"
+                aria-valuetext="38 percent pre-arranged crisis financing"
+              >
+            </div>
+            <div class="slider-scale" aria-hidden="true">
+              <span>10% baseline</span>
+              <span>42% target</span>
+              <span>75% high resilience</span>
+            </div>
+          </div>
+
+          <button id="btn-reset-scenario" type="button" class="btn-reset">
+            Reset Default
+          </button>
+        </div>
+
+        <!-- 4 Live Mathematically Consistent KPI Readouts -->
+        <div class="kpi-strip" role="region" aria-label="Scenario headline indicators">
+          <article class="kpi-card">
+            <span class="kpi-label">Pre-Arranged Funding Pool</span>
+            <span id="kpi-pool" class="kpi-value is-teal">$1.69B</span>
+            <span id="kpi-pool-sub" class="kpi-delta">38% of 1-in-100 yr stress need ($4.45B)</span>
+          </article>
+
+          <article class="kpi-card accent-amber">
+            <span class="kpi-label">Median Disbursement Lead Time</span>
+            <span id="kpi-lead" class="kpi-value is-amber">61 days</span>
+            <span id="kpi-lead-sub" class="kpi-delta">57 days faster than 118d discretionary appeal</span>
+          </article>
+
+          <article class="kpi-card accent-vermilion">
+            <span class="kpi-label">Post-Disaster Funding Gap</span>
+            <span id="kpi-gap" class="kpi-value is-vermilion">$2.76B</span>
+            <span id="kpi-gap-sub" class="kpi-delta">1-in-100 yr deficit · 1-in-25 yr gap $550M</span>
+          </article>
+
+          <article class="kpi-card accent-ink">
+            <span class="kpi-label">Protected Population Coverage</span>
+            <span id="kpi-pop" class="kpi-value">93.1M</span>
+            <span id="kpi-pop-sub" class="kpi-delta">78.6% of 118.4M exposed residents</span>
+          </article>
+        </div>
+
+        <!-- Figures Stack -->
+        <div class="figures-grid">
+
+          <!-- FIGURE 1: Risk-Layering Stacked Column Chart -->
+          <article class="figure-card" aria-labelledby="fig1-title">
+            <header class="figure-header">
+              <div>
+                <p class="figure-kicker">Figure 01 · Sovereign Risk Layering</p>
+                <h2 id="fig1-title" class="figure-title">Financing Architecture Across Shock Return Periods</h2>
+                <p id="fig1-subtitle" class="figure-subtitle">
+                  Layered mobilization of national reserves, contingent credit lines, and index-triggered parametric insurance versus the residual unfunded gap from 1-in-2 yr to 1-in-100 yr events.
+                </p>
+              </div>
+            </header>
+
+            <div class="chart-legend" aria-label="Figure 01 chart legend">
+              <span class="legend-item"><span class="swatch swatch-teal" aria-hidden="true"></span>Retention / Reserve Fund</span>
+              <span class="legend-item"><span class="swatch swatch-sky" aria-hidden="true"></span>Contingent Credit</span>
+              <span class="legend-item"><span class="swatch swatch-amber" aria-hidden="true"></span>Parametric Insurance</span>
+              <span class="legend-item"><span class="swatch swatch-gap" aria-hidden="true"></span>Unfunded Humanitarian Gap (Hatched)</span>
+            </div>
+
+            <div id="chart-risk-layering" class="chart-stage"></div>
+
+            <div class="figure-actions">
+              <div class="btn-group">
+                <button
+                  id="btn-toggle-table"
+                  type="button"
+                  class="btn btn-secondary"
+                  aria-expanded="false"
+                  aria-controls="fig1-table-drawer"
+                >
+                  View Accessible Data Table
+                </button>
+                <button id="btn-export-csv" type="button" class="btn btn-secondary">
+                  Export CSV
+                </button>
+                <button id="btn-export-json" type="button" class="btn btn-secondary">
+                  Export JSON
+                </button>
+              </div>
+              <span id="export-status" class="status-announcement" role="status" aria-live="polite"></span>
+            </div>
+
+            <!-- Toggleable Accessible Data Table -->
+            <div id="fig1-table-drawer" class="table-drawer" hidden>
+              <p class="table-swipe-hint" aria-hidden="true">Swipe horizontally to inspect all financing tiers &rarr;</p>
+              <div class="table-scroll">
+                <table class="data-table" id="fig1-data-table">
+                  <caption id="fig1-table-caption">Risk-Layering Financing Breakdown (USD, Illustrative Synthetic Model)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Return Period</th>
+                      <th scope="col">Total Need (USD)</th>
+                      <th scope="col">Retention Reserve (USD)</th>
+                      <th scope="col">Contingent Credit (USD)</th>
+                      <th scope="col">Parametric Cover (USD)</th>
+                      <th scope="col">Total Pre-Arranged (USD)</th>
+                      <th scope="col">Unfunded Gap (USD)</th>
+                      <th scope="col">Coverage (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fig1-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <p class="figure-source">
+              Source: Meridian Crisis Observatory — Illustrative synthetic dataset (methodology demonstration). Hover, focus, or press Enter on any column to inspect exact instrument ceilings; press Escape to dismiss.
+            </p>
+          </article>
+
+          <!-- FIGURE 2: Disbursement Speed vs. Welfare Impact Curve -->
+          <article class="figure-card" aria-labelledby="fig2-title">
+            <header class="figure-header">
+              <div>
+                <p class="figure-kicker">Figure 02 · Early-Action Economics</p>
+                <h2 id="fig2-title" class="figure-title">Disbursement Speed vs. Household Welfare Preservation</h2>
+                <p id="fig2-subtitle" class="figure-subtitle">
+                  Comparing retained household consumption and productive assets per $1 mobilized under pre-arranged parametric triggers (8–14 days) against post-shock discretionary appeals (90–180 days).
+                </p>
+              </div>
+            </header>
+
+            <div class="chart-legend" aria-label="Figure 02 chart legend">
+              <span class="legend-item"><span class="swatch-line-solid" aria-hidden="true"></span>Pre-Arranged Parametric Trigger (Solid)</span>
+              <span class="legend-item"><span class="swatch-line-dashed" aria-hidden="true"></span>Discretionary Appeal (Dashed)</span>
+              <span class="legend-item"><span class="swatch-dot-amber" aria-hidden="true"></span>Blended Portfolio Lead Time</span>
+            </div>
+
+            <div id="chart-speed-welfare" class="chart-stage"></div>
+
+            <div class="figure-actions">
+              <p class="figure-source">
+                Source: Meridian Crisis Observatory — Illustrative synthetic welfare-decay model. Shaded band illustrates the early-action dividend captured before irreversible distress coping begins.
+              </p>
+            </div>
+          </article>
+
+          <!-- FIGURE 3: Smooth Editorial Regional Cartography -->
+          <article class="figure-card" aria-labelledby="fig3-title">
+            <header class="figure-header">
+              <div>
+                <p class="figure-kicker">Figure 03 · Regional Risk Cartography</p>
+                <h2 id="fig3-title" class="figure-title">Focal Crisis-Financing Corridors &amp; Coverage Gaps</h2>
+                <p class="figure-subtitle">
+                  Tightened Natural Earth I belt projection. Bubble radius scales with 1-in-100 yr modeled stress need; split rings contrast pre-arranged funding share (deep teal) against the residual gap (vermilion).
+                </p>
+              </div>
+            </header>
+
+            <div class="chart-legend" aria-label="Figure 03 map legend">
+              <span class="legend-item"><span class="swatch-ring-split" aria-hidden="true"></span>Split Ring: Pre-Arranged (Teal) vs. Gap (Vermilion)</span>
+              <span class="legend-item"><span class="swatch-selected-ring" aria-hidden="true"></span>Selected Hub (Active Ring)</span>
+              <span class="legend-item"><span class="swatch-corridor-tint" aria-hidden="true"></span>Filtered Corridor Wash</span>
+            </div>
+
+            <div class="map-layout">
+              <div id="chart-regional-map" class="chart-stage"></div>
+
+              <aside class="hub-detail-card" aria-live="polite" aria-label="Selected focal hub details">
+                <p id="hub-detail-region" class="hub-detail-kicker">Southeast Asia</p>
+                <h3 id="hub-detail-name" class="hub-detail-title">Luzon &amp; Visayas Corridor</h3>
+                <p id="hub-detail-hazard" class="hub-detail-hazard">Dominant hazard: Cyclone &amp; Flood</p>
+
+                <div class="hub-ratio-bar" role="img" id="hub-ratio-bar" aria-label="Pre-arranged funding ratio bar">
+                  <div id="hub-ratio-pre" class="hub-ratio-pre" style="width: 44%;"></div>
+                  <div class="hub-ratio-gap"></div>
+                </div>
+
+                <dl class="hub-metrics">
+                  <div class="hub-metric-box">
+                    <dt>Pre-Arranged</dt>
+                    <dd id="hub-m-pre" class="is-teal">$370M (44%)</dd>
+                  </div>
+                  <div class="hub-metric-box">
+                    <dt>Unfunded Gap</dt>
+                    <dd id="hub-m-gap" class="is-vermilion">$470M</dd>
+                  </div>
+                  <div class="hub-metric-box">
+                    <dt>Lead Time</dt>
+                    <dd id="hub-m-lead">69 days</dd>
+                  </div>
+                  <div class="hub-metric-box">
+                    <dt>Exposed Pop.</dt>
+                    <dd id="hub-m-pop">21.2M</dd>
+                  </div>
+                </dl>
+
+                <p id="hub-detail-summary" class="hub-detail-note">
+                  Parametric wind-pressure triggers accelerate sub-national liquidity after landfall.
+                </p>
+
+                <div id="hub-chip-list" class="hub-quick-list" role="group" aria-label="Select regional hub"></div>
+              </aside>
+            </div>
+
+            <div class="figure-actions">
+              <p class="figure-source">
+                Source: Meridian Crisis Observatory — Illustrative synthetic regional exposure dataset. Coastlines projected via Natural Earth I pseudocylindrical coordinates.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB PANEL 2: A4 POLICY BRIEF PRINT MASTER (2-PAGE PUBLICATION)
+           ================================================================= -->
+      <section
+        id="panel-brief"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-brief"
+        tabindex="0"
+        hidden
+      >
+        <div class="print-toolbar">
+          <div class="sync-pill">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="brief-sync-label">Live synced with Atlas: All Focus Regions · Multi-Hazard · 38% Pre-Arranged</span>
+          </div>
+          <div class="btn-group">
+            <button id="btn-jump-atlas" type="button" class="btn btn-secondary">
+              Adjust Scenario in Atlas
+            </button>
+            <button id="btn-print-brief" type="button" class="btn btn-primary">
+              Print / Save A4 PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="print-desk">
+          <!-- A4 PAGE 01 -->
+          <article class="a4-sheet" aria-label="Policy Brief Page 1 of 2">
+            <div>
+              <header class="a4-running-head">
+                <span>MERIDIAN CRISIS OBSERVATORY · POLICY BRIEF NO. 14</span>
+                <span>ATLAS OF PRE-ARRANGED CRISIS FINANCE · 2027 SPECIMEN</span>
+              </header>
+
+              <div class="a4-masthead">
+                <p id="a4-scope-kicker" class="a4-series-kicker">REGIONAL BRIEFING · ALL FOCUS REGIONS · MULTI-HAZARD</p>
+                <h2 class="a4-title">Closing the Crisis Liquidity Window Through Layered Pre-Arranged Finance</h2>
+                <p id="a4-deck" class="a4-deck">
+                  Modeling sovereign risk layering across 1-in-2 yr to 1-in-100 yr shocks in All Focus Regions under a 38% pre-arranged crisis financing allocation.
+                </p>
+              </div>
+
+              <div class="a4-exec-box">
+                <h3>Executive Summary</h3>
+                <p id="a4-exec-text">
+                  Under the modeled Multi-Hazard scenario for All Focus Regions, pre-arranging 38% of peak 1-in-100 yr stress needs ($4.45B) builds a $1.69B liquidity pool across national reserves ($575M), contingent credit ($609M), and parametric insurance ($507M). Median disbursement lead time improves to 61 days—saving 57 days versus discretionary appeals—while extending coverage to 93.1M vulnerable residents (78.6%).
+                </p>
+              </div>
+
+              <div class="a4-kpi-row">
+                <div class="a4-kpi-item">
+                  <div class="a4-kpi-lbl">Pre-Arranged Pool</div>
+                  <div id="a4-kpi-pool" class="a4-kpi-val">$1.69B</div>
+                </div>
+                <div class="a4-kpi-item">
+                  <div class="a4-kpi-lbl">Median Lead Time</div>
+                  <div id="a4-kpi-lead" class="a4-kpi-val">61 days</div>
+                </div>
+                <div class="a4-kpi-item">
+                  <div class="a4-kpi-lbl">1-in-100 yr Gap</div>
+                  <div id="a4-kpi-gap" class="a4-kpi-val">$2.76B</div>
+                </div>
+                <div class="a4-kpi-item">
+                  <div class="a4-kpi-lbl">Protected Reach</div>
+                  <div id="a4-kpi-pop" class="a4-kpi-val">93.1M</div>
+                </div>
+              </div>
+
+              <figure class="a4-figure-block">
+                <figcaption id="a4-fig1-cap" class="a4-figure-cap">
+                  <span>FIG. 1</span> Risk-Layering Instrument Stack Across Return Periods (USD, Illustrative)
+                </figcaption>
+                <div class="chart-legend" style="margin-bottom: 6px; font-size: 0.72rem; gap: 6px 14px;">
+                  <span class="legend-item"><span class="swatch swatch-teal" aria-hidden="true"></span>Retention</span>
+                  <span class="legend-item"><span class="swatch swatch-sky" aria-hidden="true"></span>Contingent Credit</span>
+                  <span class="legend-item"><span class="swatch swatch-amber" aria-hidden="true"></span>Parametric</span>
+                  <span class="legend-item"><span class="swatch swatch-gap" aria-hidden="true"></span>Unfunded Gap</span>
+                </div>
+                <div id="a4-chart-risk" class="chart-stage"></div>
+              </figure>
+
+              <!-- 3-Column Sovereign Risk-Layering Instrument Strip -->
+              <div class="a4-layer-strip" aria-label="Sovereign risk-layering instrument ceilings">
+                <div class="a4-layer-card">
+                  <div class="a4-layer-kicker">Layer 01 · Retention Reserve</div>
+                  <div id="a4-layer-ret-val" class="a4-layer-val">$575M (34%)</div>
+                  <p id="a4-layer-ret-note" class="a4-layer-note">Absorbs recurring 1-in-2 to 1-in-5 yr shocks; ~15d treasury release.</p>
+                </div>
+                <div class="a4-layer-card is-credit">
+                  <div class="a4-layer-kicker">Layer 02 · Contingent Credit</div>
+                  <div id="a4-layer-con-val" class="a4-layer-val">$609M (36%)</div>
+                  <p id="a4-layer-con-note" class="a4-layer-note">Bridges mid-severity 1-in-10 to 1-in-25 yr surges; ~29d drawdown.</p>
+                </div>
+                <div class="a4-layer-card is-param">
+                  <div class="a4-layer-kicker">Layer 03 · Parametric Cover</div>
+                  <div id="a4-layer-par-val" class="a4-layer-val">$507M (30%)</div>
+                  <p id="a4-layer-par-note" class="a4-layer-note">Transfers extreme tail risk via satellite triggers; 8–14d payout.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="a4-running-foot">
+              <span>Illustrative synthetic dataset — methodology demonstration · Meridian Crisis Observatory</span>
+              <span>Page 01 / 02</span>
+            </footer>
+          </article>
+
+          <!-- A4 PAGE 02 -->
+          <article class="a4-sheet" aria-label="Policy Brief Page 2 of 2">
+            <div>
+              <header class="a4-running-head">
+                <span>MERIDIAN CRISIS OBSERVATORY · POLICY BRIEF NO. 14</span>
+                <span id="a4-p2-scope">ALL REGIONS · 38% PRE-ARRANGED</span>
+              </header>
+
+              <div class="a4-two-col">
+                <!-- Left Editorial Column -->
+                <div class="a4-prose">
+                  <h3>Why Disbursement Speed Governs Welfare Outcomes</h3>
+                  <p id="a4-p2-narrative1">
+                    Discretionary humanitarian appeals frequently require 90 to 180 days from shock onset to field distribution. By the time funds clear procurement bottlenecks, exposed households have often liquidated productive livestock, curtailed nutrition, or withdrawn children from schooling.
+                  </p>
+                  <p id="a4-p2-narrative2">
+                    In this All Focus Regions configuration, sequencing retention reserves below contingent credit and index-triggered parametric facilities preserves an estimated 69.6% of household welfare per dollar mobilized at the 61-day blended disbursement horizon.
+                  </p>
+
+                  <h3 style="margin-top: 14px;">Priority Policy Recommendations</h3>
+                  <ol class="a4-rec-list">
+                    <li>
+                      <span class="a4-rec-num">01</span>
+                      <span><strong>Codify Pre-Agreed Trigger Protocols:</strong> Anchor disbursements to independent meteorological and satellite moisture thresholds to eliminate discretionary bargaining delays.</span>
+                    </li>
+                    <li>
+                      <span class="a4-rec-num">02</span>
+                      <span><strong>Ring-Fence High-Frequency Reserves:</strong> Finance 1-in-2 yr to 1-in-5 yr shocks via domestic liquidity buffers so insurance premiums remain concentrated on catastrophic tail risk.</span>
+                    </li>
+                    <li>
+                      <span class="a4-rec-num">03</span>
+                      <span><strong>Link Liquidity to Adaptive Social Registries:</strong> Pre-enroll shock-prone corridors into mobile cash rails so sovereign payouts reach vulnerable households within 14 days.</span>
+                    </li>
+                  </ol>
+
+                  <figure class="a4-figure-block">
+                    <figcaption class="a4-figure-cap">
+                      <span>FIG. 2</span> Welfare Retention Curve by Mobilization Delay
+                    </figcaption>
+                    <div id="a4-chart-speed" class="chart-stage"></div>
+                  </figure>
+                </div>
+
+                <!-- Right Swiss Callout Rail -->
+                <div>
+                  <aside class="a4-callout-rail">
+                    <h4>Key Scenario Findings</h4>
+                    <ul id="a4-findings-list" class="a4-findings-list">
+                      <li>Loading synchronized scenario findings...</li>
+                    </ul>
+                  </aside>
+
+                  <h4 style="margin: 0 0 7px; font-family: var(--font-mono); font-size: 0.69rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);">
+                    Return-Period Tier Schedule (USD)
+                  </h4>
+                  <table class="a4-table" id="a4-tier-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Tier</th>
+                        <th scope="col">Need</th>
+                        <th scope="col">Pre-Arr.</th>
+                        <th scope="col">Gap</th>
+                        <th scope="col">Cov.</th>
+                      </tr>
+                    </thead>
+                    <tbody id="a4-tier-body"></tbody>
+                  </table>
+
+                  <div class="a4-footnotes">
+                    <p><strong>Methodology Note:</strong> Synthetic risk-layering model applying sequential instrument attachment (retention reserves &rarr; contingent credit &rarr; index-triggered parametric insurance) across six modeled return periods. Accounting identity <em>Retention + Credit + Parametric + Gap = Total Need</em> holds strictly at every tier.</p>
+                    <p><strong>Disclosure:</strong> Illustrative synthetic dataset prepared solely for publication design and methodology demonstration by Meridian Crisis Observatory (2027 Specimen).</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3-Region Corridor Coverage Spotlight Strip -->
+              <div class="a4-corridor-strip" aria-label="Corridor coverage spotlight">
+                <p class="a4-corridor-head">Corridor Coverage Spotlight · 1-in-100 yr Pre-Arranged Share &amp; Lead Time</p>
+                <div id="a4-corridor-grid" class="a4-corridor-grid"></div>
+              </div>
+            </div>
+
+            <footer class="a4-running-foot">
+              <span>Meridian Crisis Observatory · Print-Ready A4 Policy Specimen (210 &times; 297 mm)</span>
+              <span>Page 02 / 02</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB PANEL 3: ACCESSIBLE DATA-VIZ & BRAND TOKEN SYSTEM
+           ================================================================= -->
+      <section
+        id="panel-system"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-system"
+        tabindex="0"
+        hidden
+      >
+        <!-- Section 1: Live Colorblindness & Print Redundancy Verification -->
+        <article class="ds-section">
+          <header class="ds-section-head">
+            <div>
+              <p class="figure-kicker">Token System · Section 01</p>
+              <h2 class="ds-title">Live Color-Vision Deficiency &amp; Monochrome Print Audit</h2>
+              <p class="ds-desc">
+                Every series pairs orthogonal hue separation with distinct relative luminance, crisp white dividers, dashed stroke styles, and 45&deg; vermilion hatching so zero data meaning degrades under deuteranopia, protanopia, tritanopia, or grayscale office printing.
+              </p>
+            </div>
+          </header>
+
+          <div class="cvd-controls" role="group" aria-label="Simulate color vision profile">
+            <button type="button" class="cvd-btn" data-cvd-mode="normal" aria-pressed="true">Normal Vision</button>
+            <button type="button" class="cvd-btn" data-cvd-mode="deuteranopia" aria-pressed="false">Deuteranopia (Red-Green)</button>
+            <button type="button" class="cvd-btn" data-cvd-mode="protanopia" aria-pressed="false">Protanopia (Red-Weak)</button>
+            <button type="button" class="cvd-btn" data-cvd-mode="tritanopia" aria-pressed="false">Tritanopia (Blue-Yellow)</button>
+            <button type="button" class="cvd-btn" data-cvd-mode="achromatopsia" aria-pressed="false">Monochrome Print</button>
+          </div>
+
+          <div id="cvd-stage" class="cvd-stage" data-cvd="normal">
+            <div id="cvd-specimen-chart" class="chart-stage"></div>
+            <div class="cvd-swatch-grid">
+              <div class="cvd-swatch-card">
+                <span class="cvd-chip swatch-teal" aria-hidden="true"></span>
+                <div>
+                  <div class="cvd-chip-title">Retention Reserve</div>
+                  <div class="cvd-chip-hex">#0F5C6E · Solid</div>
+                </div>
+              </div>
+              <div class="cvd-swatch-card">
+                <span class="cvd-chip swatch-sky" aria-hidden="true"></span>
+                <div>
+                  <div class="cvd-chip-title">Contingent Credit</div>
+                  <div class="cvd-chip-hex">#487C94 · Mid-Tone</div>
+                </div>
+              </div>
+              <div class="cvd-swatch-card">
+                <span class="cvd-chip swatch-amber" aria-hidden="true"></span>
+                <div>
+                  <div class="cvd-chip-title">Parametric Cover</div>
+                  <div class="cvd-chip-hex">#AD720D · Warm Ochre</div>
+                </div>
+              </div>
+              <div class="cvd-swatch-card">
+                <span class="cvd-chip swatch-gap" aria-hidden="true"></span>
+                <div>
+                  <div class="cvd-chip-title">Unfunded Gap</div>
+                  <div class="cvd-chip-hex">#B83A2D · 45&deg; Hatch</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 2: Programmatic WCAG 2.2 Contrast Audit Table -->
+        <article class="ds-section">
+          <header class="ds-section-head">
+            <div>
+              <p class="figure-kicker">Token System · Section 02</p>
+              <h2 class="ds-title">WCAG 2.2 AA / AAA Measured Contrast Audit</h2>
+              <p class="ds-desc">
+                Exact contrast ratios computed dynamically at runtime using W3C WCAG 2.2 relative luminance equations against Editorial Parchment (#FAFAF7) and Paper Surface (#FFFFFF).
+              </p>
+            </div>
+          </header>
+
+          <p class="table-swipe-hint" aria-hidden="true">Swipe horizontally to inspect full contrast matrix &rarr;</p>
+          <div class="table-scroll">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th scope="col">Token &amp; Name</th>
+                  <th scope="col">Hex</th>
+                  <th scope="col">vs. #FAFAF7</th>
+                  <th scope="col">vs. #FFFFFF</th>
+                  <th scope="col">Conformance</th>
+                  <th scope="col">Editorial Role &amp; Colorblind Notes</th>
+                </tr>
+              </thead>
+              <tbody id="wcag-audit-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Section 3: Chart Selection Matrix -->
+        <article class="ds-section">
+          <header class="ds-section-head">
+            <div>
+              <p class="figure-kicker">Token System · Section 03</p>
+              <h2 class="ds-title">Policy Publication Chart Selection Matrix</h2>
+              <p class="ds-desc">
+                Decision taxonomy governing chart geometry selection and mandatory non-color accessibility redundancies across digital interactive atlases and printed policy briefs.
+              </p>
+            </div>
+          </header>
+
+          <div id="chart-matrix-grid" class="matrix-grid"></div>
+        </article>
+
+        <!-- Section 4: Typography & Print Grid Spec -->
+        <article class="ds-section">
+          <header class="ds-section-head">
+            <div>
+              <p class="figure-kicker">Token System · Section 04</p>
+              <h2 class="ds-title">Editorial Typography &amp; Swiss 12-Column Grid Specification</h2>
+              <p class="ds-desc">
+                Optical serif authority paired with legible humanist sans UI labels and strict tabular monospace numerals across charts, KPI cards, and A4 statistical tables.
+              </p>
+            </div>
+          </header>
+
+          <div class="type-grid-spec">
+            <div>
+              <div class="type-row">
+                <div class="type-meta">DISPLAY SERIF · Newsreader / Georgia · clamp(1.9rem, 3.4vw, 2.85rem) · -0.022em</div>
+                <div class="type-sample-display">Atlas of Pre-Arranged Crisis Finance</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">SECTION SERIF · Newsreader / Georgia · 1.35rem–1.55rem · weight 600</div>
+                <div class="type-sample-heading">Financing Architecture Across Shock Return Periods</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">UI &amp; EDITORIAL BODY · Plus Jakarta Sans / system-ui · 0.94rem · line-height 1.55</div>
+                <div class="type-sample-body">
+                  Structured visual narratives clarify multi-layered sovereign risk transfer without requiring technical actuarial literacy from parliamentary or ministerial readers.
+                </div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">TABULAR MONOSPACE · JetBrains Mono / ui-monospace · font-variant-numeric: tabular-nums</div>
+                <table class="type-tabular-proof" aria-label="Tabular numeral vertical alignment specimen">
+                  <thead>
+                    <tr>
+                      <th scope="col">Return Tier</th>
+                      <th scope="col">Modeled Need</th>
+                      <th scope="col">Funded Share</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1-in-10 yr</td><td>$1,280M</td><td>100.0%</td></tr>
+                    <tr><td>1-in-25 yr</td><td>$2,140M</td><td>74.3%</td></tr>
+                    <tr><td>1-in-50 yr</td><td>$3,120M</td><td>53.2%</td></tr>
+                    <tr><td>1-in-100 yr</td><td>$4,450M</td><td>38.0%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-spec-box">
+              <p class="figure-kicker" style="margin-bottom: 10px;">12-Column Web / A4 Print Architecture</p>
+              <div class="grid-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <dl class="spec-dl">
+                <dt>Web Shell</dt>
+                <dd>1220px max container, fluid 16–32px gutters, 0px overflow at 390px mobile.</dd>
+                <dt>A4 Print Page</dt>
+                <dd>210 &times; 297 mm ISO portrait, 14 mm margins, 2-column Swiss editorial grid (1.15 : 0.85).</dd>
+                <dt>Touch Targets</dt>
+                <dd>All buttons, tabs, selects, chips, and slider hitboxes &ge; 44 &times; 44 px (WCAG 2.2 Target Size).</dd>
+                <dt>Print Fidelity</dt>
+                <dd>Vector SVG charts with forced color-adjust and crisp 45&deg; hatched deficit encoding.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span><strong>Meridian Crisis Observatory</strong> — 2027 Editorial Data Visualisation &amp; Print Policy Specimen.</span>
+      <span>Illustrative synthetic dataset — methodology demonstration · Zero external runtime dependencies.</span>
+    </div>
+  </footer>
+
+  <!-- Accessible Floating Editorial Tooltip -->
+  <div id="atlas-tooltip" class="atlas-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="./data.js" defer></script>
+  <script src="./charts.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
