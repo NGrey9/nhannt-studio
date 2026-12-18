@@ -675,7 +675,7 @@
 
       if (archiveRangeEl && archiveVisible > 0) {
         if (category === 'all') {
-          archiveRangeEl.textContent = '07 — 15';
+          archiveRangeEl.textContent = `${visibleArchiveNums[0]} — ${visibleArchiveNums[visibleArchiveNums.length - 1]}`;
         } else if (visibleArchiveNums.length === 1) {
           archiveRangeEl.textContent = `${visibleArchiveNums[0]} • 1 SHOWN`;
         } else {
