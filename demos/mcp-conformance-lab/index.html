@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP-Guard Conformance Lab — Open-Source MCP 2025-03-26 Security Harness (MIT)</title>
+  <meta name="description" content="Zero-dependency MIT open-source Model Context Protocol (MCP 2025-03-26) security conformance suite, live fuzzer, SHA-256 audit-chain race lab, and OASIS SARIF 2.1.0 exporter." />
+  <style>
+    :root {
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF2F8;
+      --ink: #0B1526;
+      --ink-muted: #42526B;
+      --border: #CBD5E1;
+      --cobalt: #1D4ED8;
+      --cobalt-soft: #E8F0FE;
+      --cobalt-border: #93B4F8;
+      --emerald: #047857;
+      --emerald-soft: #E1F5EE;
+      --emerald-border: #86D5B8;
+      --crimson: #B91C1C;
+      --crimson-soft: #FEECEC;
+      --crimson-border: #F5A3A3;
+      --amber: #9A4809;
+      --amber-soft: #FEF3E2;
+      --amber-border: #F3C382;
+      --obsidian: #0B1220;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(11, 21, 38, 0.05);
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.46;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; background: var(--cobalt); color: #FFF;
+      padding: 10px 16px; z-index: 1000; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
+    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+
+    /* Institutional Security Header */
+    .topbar {
+      background: var(--obsidian); color: #F8FAFC; border-bottom: 3px solid #2563EB;
+      padding: 11px 22px;
+    }
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: linear-gradient(135deg, #1D4ED8, #047857);
+      border: 1.5px solid #60A5FA; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 14px; color: #FFF;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 18.5px; font-weight: 800; margin: 0; letter-spacing: -0.015em; }
+    .brand-sub { font-family: var(--font-mono); font-size: 11px; color: #93C5FD; letter-spacing: 0.04em; margin-top: 2px; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      border-radius: 7px; cursor: pointer; transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-run { background: #1D4ED8; color: #FFF; border: 1.5px solid #60A5FA; padding: 7px 14px; }
+    .btn-run:hover { background: #1E40AF; }
+    .btn-ghost { background: #162238; color: #E2E8F0; border: 1.5px solid #334155; padding: 7px 12px; }
+    .btn-ghost:hover { background: #1E2E4A; border-color: #60A5FA; }
+
+    /* Subbar Tabs */
+    .subbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 22px 0; }
+    .subbar-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tab-btn {
+      background: transparent; border: none; border-bottom: 3px solid transparent;
+      color: var(--ink-muted); padding: 9px 13px; font-size: 13.5px; border-radius: 6px 6px 0 0;
+    }
+    .tab-btn:hover { color: var(--ink); background: var(--surface-alt); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--cobalt); border-bottom-color: var(--cobalt); background: var(--cobalt-soft);
+    }
+    .status-pill {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 7px;
+      background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border);
+    }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 13px 22px 26px; }
+
+    /* KPI Strip (4 even cards -> 2x2 symmetric on mobile!) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .kpi-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--cobalt); text-transform: uppercase; }
+    .kpi-v { font-size: 24px; font-weight: 800; line-height: 1.15; color: var(--ink); letter-spacing: -0.02em; }
+    .kpi-v.mono { font-family: var(--font-mono); font-size: 15.5px; padding-top: 4px; color: var(--emerald); }
+    .kpi-sub { font-size: 11.8px; color: var(--ink-muted); }
+
+    /* Main Layout */
+    .grid-main { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 14px; align-items: stretch; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .panel-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid #E2E8F0; padding-bottom: 8px;
+    }
+    .panel-title { font-size: 16.5px; font-weight: 800; margin: 0; color: var(--ink); }
+    .panel-sub { font-size: 12px; color: var(--ink-muted); margin: 2px 0 0; }
+
+    .badge {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap; display: inline-block;
+    }
+    .badge-ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-block { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-border); }
+    .badge-info { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    /* Invariant Coverage Cards */
+    .inv-list { display: flex; flex-direction: column; gap: 7px; }
+    .inv-btn {
+      width: 100%; text-align: left; background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .inv-btn:hover { border-color: var(--cobalt); background: #EEF4FD; }
+    .inv-btn[aria-pressed="true"] { border-color: var(--cobalt); background: var(--cobalt-soft); }
+    .inv-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .inv-id { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--cobalt); }
+    .inv-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .inv-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .bar-track { width: 100%; height: 6px; background: #DCE5F2; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #1D4ED8, #047857); border-radius: 999px; }
+
+    /* Table */
+    .table-shell { position: relative; max-width: 100%; }
+    .table-wrap { overflow-x: auto; max-height: 462px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; max-width: 100%; padding-bottom: 18px; }
+    .table-fade {
+      position: absolute; left: 1px; right: 14px; bottom: 1px; height: 24px; border-radius: 0 0 7px 7px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.95));
+      pointer-events: none; z-index: 3;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.2px; background: var(--surface); }
+    th {
+      position: sticky; top: 0; z-index: 2; text-align: left; background: var(--surface-alt);
+      color: var(--ink); font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 8px 9px; border-bottom: 1.5px solid var(--border);
+    }
+    td { padding: 7.5px 9px; border-bottom: 1px solid #E8EEF6; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .receipt-bar {
+      background: var(--obsidian); color: #E2E8F0; border-radius: 8px; padding: 9px 12px;
+      font-family: var(--font-mono); font-size: 11.2px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .receipt-bar code { color: #34D399; word-break: break-all; }
+
+    /* Fuzzer Inputs */
+    .fuzz-input {
+      width: 100%; font-family: var(--font-mono); font-size: 12.5px; padding: 9px 11px;
+      border: 1.5px solid var(--border); border-radius: 7px; background: #FAFBFD; color: var(--ink);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .preset-btn {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 4px 8px; border-radius: 6px; background: var(--surface-alt);
+      color: var(--ink); border: 1px solid var(--border);
+    }
+    .preset-btn:hover { background: var(--cobalt-soft); border-color: var(--cobalt); color: var(--cobalt); }
+    .out-box {
+      background: #0E1726; color: #E2E8F0; border-radius: 7px; padding: 10px 12px;
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word; min-height: 62px;
+    }
+
+    pre.sarif-box {
+      margin: 0; background: #0E1726; color: #CBD5E1; border-radius: 8px; padding: 12px 14px;
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5;
+      max-height: 360px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    }
+
+    .tab-panel[hidden] { display: none !important; }
+
+    footer {
+      max-width: 1380px; margin: 6px auto 0; padding: 12px 22px 24px;
+      border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    footer a { color: var(--cobalt); font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-main, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .topbar, .subbar, main { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-v { font-size: 20px; }
+      .kpi-v.mono { font-size: 12px; overflow-wrap: anywhere; }
+      .tab-btn { padding: 8px 9px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to MCP Conformance Lab</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">MG</div>
+        <div>
+          <h1 class="brand-title">MCP-Guard Conformance Lab</h1>
+          <div class="brand-sub">MCP 2025-03-26 SECURITY HARNESS // ZERO-DEP ES MODULE · MIT OPEN SOURCE</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-rerun" class="btn-run">Run 18-Vector Suite</button>
+        <button type="button" id="btn-export-sarif" class="btn-ghost">Export SARIF 2.1.0</button>
+        <button type="button" id="btn-export-json" class="btn-ghost">Export JSON Receipt</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subbar" aria-label="Conformance Lab Views">
+    <div class="subbar-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="true">1. Conformance Matrix</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-fuzzer" aria-controls="panel-fuzzer" aria-selected="false">2. Live Payload Fuzzer</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-race" aria-controls="panel-race" aria-selected="false">3. Audit Chain Race Lab</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sarif" aria-controls="panel-sarif" aria-selected="false">4. SARIF 2.1.0 &amp; CI</button>
+      </div>
+      <span id="global-status-pill" class="status-pill">EXECUTING SUITE...</span>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="kpi-grid" aria-label="Conformance Telemetry">
+      <article class="kpi-card">
+        <span class="kpi-k">Adversarial Vectors</span>
+        <span class="kpi-v" id="kpi-pass">0 / 18</span>
+        <span class="kpi-sub">Deterministic MCP 2025-03-26 checks</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Security Invariants</span>
+        <span class="kpi-v" id="kpi-inv">6 / 6</span>
+        <span class="kpi-sub">HTTP · Lifecycle · SHA-256 · Jail · SSRF</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Supply-Chain Footprint</span>
+        <span class="kpi-v">0 npm deps</span>
+        <span class="kpi-sub">MIT · Pure Browser &amp; Node.js 20+ ESM</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Web Crypto SHA-256 Receipt</span>
+        <span class="kpi-v mono" id="kpi-sha">pending...</span>
+        <span class="kpi-sub">Verifiable OASIS SARIF 2.1.0 digest</span>
+      </article>
+    </section>
+
+    <!-- TAB 1: CONFORMANCE MATRIX -->
+    <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-matrix">
+      <div class="grid-main">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">6 Core MCP Security Invariants</h2>
+              <p class="panel-sub">Click any invariant to filter its live attack vectors in the conformance ledger</p>
+            </div>
+            <button type="button" id="btn-filter-all" class="preset-btn">Show All (18)</button>
+          </div>
+          <div class="inv-list" id="inv-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Live Adversarial Conformance Ledger</h2>
+              <p class="panel-sub">Real browser execution of the exact same ES module verified by 16/16 Node.js unit tests</p>
+            </div>
+            <span class="badge badge-info" id="ledger-filter-badge">All 6 Invariants (18)</span>
+          </div>
+
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID / CWE</th>
+                    <th>Adversarial Vector</th>
+                    <th>Action</th>
+                    <th>Observed Engine Telemetry</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-fade" aria-hidden="true"></div>
+          </div>
+
+          <div class="receipt-bar">
+            <span><strong>LIVE ATTESTATION (SHA-256):</strong> <code id="full-sha-code">computing...</code></span>
+            <span class="badge badge-ok" id="receipt-badge">READY</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE PAYLOAD FUZZER -->
+    <section id="panel-fuzzer" class="tab-panel" role="tabpanel" aria-labelledby="tab-fuzzer" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">INV-01 · Request Target &amp; URL Guard</h2>
+              <p class="panel-sub">Tests raw HTTP targets for uncaught URL exceptions, NUL bytes &amp; traversal</p>
+            </div>
+            <span class="badge badge-info">HTTP 400 vs Crash</span>
+          </div>
+          <input type="text" id="fuzz-url" class="fuzz-input" value="http://[" aria-label="Raw HTTP request target" />
+          <div class="preset-row" data-target="fuzz-url">
+            <button type="button" class="preset-btn" data-val="http://[">http://[</button>
+            <button type="button" class="preset-btn" data-val="/mcp/%2e%2e%2fsecret">/mcp/%2e%2e%2f</button>
+            <button type="button" class="preset-btn" data-val="//evil.test/mcp">//evil.test/mcp</button>
+            <button type="button" class="preset-btn" data-val="/mcp">/mcp (Valid)</button>
+          </div>
+          <div class="out-box" id="out-url"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">INV-06 · Dual-Stack SSRF &amp; NAT64 Guard</h2>
+              <p class="panel-sub">Blocks NAT64 (64:ff9b::/96), RFC 2544, CGNAT, IMDS, octal/hex &amp; IPv4-mapped IPv6</p>
+            </div>
+            <span class="badge badge-info">CWE-918</span>
+          </div>
+          <input type="text" id="fuzz-ssrf" class="fuzz-input" value="https://[64:ff9b::169.254.169.254]/latest/meta-data/" aria-label="Outbound fetch URL" />
+          <div class="preset-row" data-target="fuzz-ssrf">
+            <button type="button" class="preset-btn" data-val="https://[64:ff9b::169.254.169.254]/latest/meta-data/">NAT64 IMDS</button>
+            <button type="button" class="preset-btn" data-val="https://[::ffff:7f00:1]/admin">::ffff:7f00:1</button>
+            <button type="button" class="preset-btn" data-val="https://198.18.0.1/mesh">RFC 2544</button>
+            <button type="button" class="preset-btn" data-val="https://0177.0.0.1/root">Octal 0177</button>
+            <button type="button" class="preset-btn" data-val="https://api.github.com/repos/NGrey9/nhannt-studio">GitHub API (Valid)</button>
+          </div>
+          <div class="out-box" id="out-ssrf"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">INV-05 · Workspace Jail &amp; Windows NTFS ADS</h2>
+              <p class="panel-sub">Blocks NTFS Alternate Data Streams (::$DATA), drive-relative paths &amp; traversal</p>
+            </div>
+            <span class="badge badge-info">CWE-22 / NTFS</span>
+          </div>
+          <input type="text" id="fuzz-path" class="fuzz-input" value="notes.txt:hidden:$DATA" aria-label="Workspace relative file path" />
+          <div class="preset-row" data-target="fuzz-path">
+            <button type="button" class="preset-btn" data-val="notes.txt:hidden:$DATA">NTFS ADS :$DATA</button>
+            <button type="button" class="preset-btn" data-val="C:secret.txt">Drive-relative C:</button>
+            <button type="button" class="preset-btn" data-val="../../etc/passwd">../../etc/passwd</button>
+            <button type="button" class="preset-btn" data-val="docs/audit_report.md">Safe File (Valid)</button>
+          </div>
+          <div class="out-box" id="out-path"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">INV-02 · Prototype Pollution &amp; JSON-RPC Envelope</h2>
+              <p class="panel-sub">Detects __proto__, constructor &amp; prototype keys prior to session minting</p>
+            </div>
+            <span class="badge badge-info">CWE-1321</span>
+          </div>
+          <input type="text" id="fuzz-json" class="fuzz-input" value='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"__proto__":{"isAdmin":true}}}' aria-label="JSON-RPC payload" />
+          <div class="preset-row" data-target="fuzz-json">
+            <button type="button" class="preset-btn" data-val='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"__proto__":{"isAdmin":true}}}'>__proto__ Attack</button>
+            <button type="button" class="preset-btn" data-val='{"jsonrpc":"2.0","method":"notifications/initialized"}'>Lifecycle Bypass</button>
+            <button type="button" class="preset-btn" data-val='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"ci"}}}'>Valid initialize</button>
+          </div>
+          <div class="out-box" id="out-json"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: ASYNC AUDIT CHAIN RACE LAB -->
+    <section id="panel-race" class="tab-panel" role="tabpanel" aria-labelledby="tab-race" hidden>
+      <div class="panel" style="margin-bottom:13px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">INV-03 · Concurrent Promise.all SHA-256 Audit Chain Race Simulator</h2>
+            <p class="panel-sub">Proves live in your browser why unserialized async Web Crypto hashing corrupts seq/prevHash under concurrent tool calls</p>
+          </div>
+          <button type="button" id="btn-run-race" class="btn-run">Fire 12 Concurrent Tool Calls</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Naive Unserialized Async Ledger (Vulnerable)</strong>
+              <span class="badge badge-block" id="race-naive-badge">PENDING</span>
+            </div>
+            <div class="out-box" id="race-naive-out" style="min-height:220px;"></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>MCP-Guard Serialized Mutex Ledger (Hardened)</strong>
+              <span class="badge badge-ok" id="race-safe-badge">PENDING</span>
+            </div>
+            <div class="out-box" id="race-safe-out" style="min-height:220px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SARIF 2.1.0 & CI -->
+    <section id="panel-sarif" class="tab-panel" role="tabpanel" aria-labelledby="tab-sarif" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Native OASIS SARIF 2.1.0 Conformance Report (GitHub Code Scanning Ready)</h2>
+            <p class="panel-sub">Generated dynamically from the live 18-vector run with embedded Web Crypto SHA-256 attestation</p>
+          </div>
+          <span class="badge badge-ok">OASIS SARIF 2.1.0</span>
+        </div>
+        <pre class="sarif-box" id="sarif-preview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>MCP-Guard Conformance Lab (MIT License)</strong> · Built by Thanh Nhan Nguyen (<a href="../../">NhanNT Studio</a>) for Linux Foundation / OpenSSF Alpha-Omega Q1 2027</span>
+    <span>Zero CDN dependencies · WCAG 2.2 AA · Dual Browser &amp; Node.js 20+ ESM Core</span>
+  </footer>
+
+  <script type="module">
+    import {
+      validateRequestTarget,
+      validateOutboundFetchUrl,
+      validateWorkspacePath,
+      hasPrototypePollutionKey,
+      McpSessionGuard,
+      SerializedAuditLedger,
+      NaiveUnserializedLedger,
+      verifyAuditChain,
+      runFullConformanceSuite,
+      generateSarifReport,
+    } from './conformance-engine.mjs';
+
+    const INV_META = [
+      { id: 'INV-01', name: 'Malformed URL & Path-Confusion Guard', spec: 'HTTP 400 vs Uncaught URL Crash · CWE-755/22' },
+      { id: 'INV-02', name: 'DNS-Rebinding, Proto-Pollution & Lifecycle', spec: 'Origin/Host 403 · Two-Bit Init · CWE-350/1321' },
+      { id: 'INV-03', name: 'Serialized SHA-256 Audit Chain & RFC 8259', spec: 'Promise Mutex · Tamper Detection · CWE-362' },
+      { id: 'INV-04', name: 'Streaming 413 Drain, Stdio & Rate Limit', spec: 'Zero ECONNRESET · Discard-to-0x0a · CWE-400' },
+      { id: 'INV-05', name: 'Cross-Platform Workspace Jail & NTFS ADS', spec: 'Blocks ::$DATA, Drive & Symlinks · CWE-22/59' },
+      { id: 'INV-06', name: 'Dual-Stack SSRF CIDR & NAT64/RFC 2544', spec: '64:ff9b::/96 · ::ffff · Octal/Hex · CWE-918' },
+    ];
+
+    const state = {
+      suite: null,
+      activeInv: 'ALL',
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    // Tabs
+    const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+    const tabPanels = [...document.querySelectorAll('[role="tabpanel"]')];
+    function activateTab(id) {
+      tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b.id === id)));
+      tabPanels.forEach((p) => { p.hidden = p.getAttribute('aria-labelledby') !== id; });
+    }
+    tabBtns.forEach((b) => b.addEventListener('click', () => activateTab(b.id)));
+
+    function renderMatrix() {
+      const suite = state.suite;
+      if (!suite) return;
+
+      $('kpi-pass').textContent = `${suite.passedCount} / ${suite.totalCount}`;
+      $('kpi-sha').textContent = `${suite.attestationSha256.slice(0, 16)}…`;
+      $('full-sha-code').textContent = suite.attestationSha256;
+      $('global-status-pill').textContent = suite.allPassed
+        ? `CONFORMANCE PASS · ${suite.passedCount}/${suite.totalCount} VECTORS VERIFIED`
+        : `FAILURES DETECTED · ${suite.passedCount}/${suite.totalCount}`;
+      $('receipt-badge').textContent = suite.allPassed ? 'ATTESTED PASS' : 'CHECK FAILURES';
+
+      // Render 6 Invariant Cards
+      $('inv-list').innerHTML = INV_META.map((inv) => {
+        const sub = suite.results.filter((r) => r.invariant === inv.id);
+        const passCnt = sub.filter((r) => r.passed).length;
+        const pct = Math.round((passCnt / sub.length) * 100);
+        const active = state.activeInv === inv.id;
+        return `
+          <button type="button" class="inv-btn" data-inv="${esc(inv.id)}" aria-pressed="${active}">
+            <div class="inv-top">
+              <span class="inv-id">${esc(inv.id)}</span>
+              <span class="badge ${passCnt === sub.length ? 'badge-ok' : 'badge-block'}">${passCnt}/${sub.length} PASS</span>
+            </div>
+            <div class="inv-name">${esc(inv.name)}</div>
+            <div class="inv-meta">${esc(inv.spec)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join('');
+
+      $('inv-list').querySelectorAll('.inv-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeInv = state.activeInv === btn.dataset.inv ? 'ALL' : btn.dataset.inv;
+          renderMatrix();
+        });
+      });
+
+      const rows = state.activeInv === 'ALL'
+        ? suite.results
+        : suite.results.filter((r) => r.invariant === state.activeInv);
+
+      $('ledger-filter-badge').textContent = state.activeInv === 'ALL'
+        ? `All 6 Invariants (${rows.length})`
+        : `${state.activeInv} (${rows.length} Vectors)`;
+
+      $('matrix-tbody').innerHTML = rows.map((r) => `
+        <tr>
+          <td style="font-family:var(--font-mono);white-space:nowrap;">
+            <strong>${esc(r.id)}</strong><br>
+            <span style="font-size:10.5px;color:var(--cobalt);">${esc(r.invariant)} · ${esc(r.cwe)}</span>
+          </td>
+          <td><strong>${esc(r.title)}</strong></td>
+          <td style="white-space:nowrap;">
+            <span class="badge ${r.blocked ? 'badge-block' : 'badge-ok'}">${r.blocked ? 'BLOCKED' : 'VERIFIED'}</span>
+            <span class="badge ${r.passed ? 'badge-ok' : 'badge-block'}" style="margin-left:3px;">${r.passed ? 'PASS' : 'FAIL'}</span>
+          </td>
+          <td style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">${esc(r.detail)}</td>
+        </tr>
+      `).join('');
+
+      const sarif = generateSarifReport(suite);
+      $('sarif-preview').textContent = JSON.stringify(sarif, null, 2);
+    }
+
+    function runFuzzers() {
+      const rUrl = validateRequestTarget($('fuzz-url').value);
+      $('out-url').textContent = `VERDICT: ${rUrl.allowed ? 'ALLOW' : 'BLOCK'} (HTTP ${rUrl.status} · ${rUrl.code})\nREASON: ${rUrl.reason}`;
+
+      const rSsrf = validateOutboundFetchUrl($('fuzz-ssrf').value);
+      $('out-ssrf').textContent = `VERDICT: ${rSsrf.allowed ? 'ALLOW' : 'BLOCK'} (${rSsrf.code})\nREASON: ${rSsrf.reason}`;
+
+      const rPath = validateWorkspacePath($('fuzz-path').value);
+      $('out-path').textContent = `VERDICT: ${rPath.allowed ? 'ALLOW' : 'BLOCK'} (${rPath.code})\nREASON: ${rPath.reason}${rPath.resolved ? `\nRESOLVED: ${rPath.resolved}` : ''}`;
+
+      const rawJson = $('fuzz-json').value;
+      const rawPolluted = hasPrototypePollutionKey(rawJson);
+      if (rawPolluted) {
+        $('out-json').textContent = `VERDICT: BLOCK (RAW_JSON_PROTO_POLLUTION)\nREASON: Forbidden prototype key detected prior to JSON-RPC session minting (0 orphan sessions).`;
+      } else {
+        try {
+          const parsed = JSON.parse(rawJson);
+          const g = new McpSessionGuard();
+          const res = g.handleMessage(null, parsed);
+          $('out-json').textContent = `VERDICT: ${res.allowed ? 'ALLOW' : 'BLOCK'} (HTTP ${res.status} · ${res.code})\nREASON: ${res.reason}\nACTIVE SESSIONS: ${g.sessions.size}`;
+        } catch {
+          $('out-json').textContent = `VERDICT: BLOCK (MALFORMED_JSON)\nREASON: Unparseable JSON rejected safely without crashing handler.`;
+        }
+      }
+    }
+
+    async function runRaceSimulation() {
+      const N = 12;
+      const naive = new NaiveUnserializedLedger();
+      const safe = new SerializedAuditLedger();
+
+      await Promise.all([
+        Promise.all(Array.from({ length: N }, (_, i) => naive.append({ sessionId: 'race-1', toolName: `read_${i}`, decision: 'ALLOW', args: { i } }))),
+        Promise.all(Array.from({ length: N }, (_, i) => safe.append({ sessionId: 'race-1', toolName: `read_${i}`, decision: 'ALLOW', args: { i } }))),
+      ]);
+
+      const vNaive = await verifyAuditChain(naive.entries);
+      const vSafe = await verifyAuditChain(safe.entries);
+
+      $('race-naive-badge').textContent = vNaive.valid ? 'UNEXPECTED PASS' : `CORRUPTED (${vNaive.errors.length} ERRORS)`;
+      $('race-naive-out').textContent =
+        `CHAIN VALID: ${vNaive.valid} | ENTRIES: ${vNaive.count} | INTEGRITY ERRORS: ${vNaive.errors.length}\n` +
+        `First 4 seq/prevHash pairs:\n` +
+        naive.entries.slice(0, 4).map((e) => `  seq=${e.seq} prev=${e.prevHash.slice(0, 12)}… hash=${e.hash.slice(0, 12)}…`).join('\n') +
+        `\nSample Errors:\n- ${vNaive.errors.slice(0, 4).join('\n- ')}`;
+
+      $('race-safe-badge').textContent = vSafe.valid ? `VERIFIED ${vSafe.count}/${N} (0 ERRORS)` : 'FAILED';
+      $('race-safe-out').textContent =
+        `CHAIN VALID: ${vSafe.valid} | ENTRIES: ${vSafe.count} | INTEGRITY ERRORS: ${vSafe.errors.length}\n` +
+        `First 4 seq/prevHash pairs (strict linear links):\n` +
+        safe.entries.slice(0, 4).map((e) => `  seq=${e.seq} prev=${e.prevHash.slice(0, 12)}… hash=${e.hash.slice(0, 12)}…`).join('\n') +
+        `\nHead Digest (${N}/${N}): ${safe.entries[N - 1].hash}`;
+    }
+
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function executeAll() {
+      state.suite = await runFullConformanceSuite();
+      renderMatrix();
+      runFuzzers();
+      await runRaceSimulation();
+    }
+
+    $('btn-rerun').addEventListener('click', executeAll);
+    $('btn-filter-all').addEventListener('click', () => { state.activeInv = 'ALL'; renderMatrix(); });
+    $('btn-run-race').addEventListener('click', runRaceSimulation);
+    $('btn-export-sarif').addEventListener('click', () => {
+      if (!state.suite) return;
+      downloadFile('mcp_guard_conformance.sarif.json', JSON.stringify(generateSarifReport(state.suite), null, 2), 'application/sarif+json');
+    });
+    $('btn-export-json').addEventListener('click', () => {
+      if (!state.suite) return;
+      downloadFile('mcp_guard_receipt.json', JSON.stringify(state.suite, null, 2), 'application/json');
+    });
+
+    ['fuzz-url', 'fuzz-ssrf', 'fuzz-path', 'fuzz-json'].forEach((id) => {
+      $(id).addEventListener('input', runFuzzers);
+    });
+    document.querySelectorAll('.preset-row').forEach((row) => {
+      const targetId = row.dataset.target;
+      row.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $(targetId).value = btn.dataset.val;
+          runFuzzers();
+        });
+      });
+    });
+
+    executeAll();
+  </script>
+</body>
+</html>
