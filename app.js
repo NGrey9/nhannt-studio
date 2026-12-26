@@ -869,7 +869,7 @@
     const EMAIL = 'nguyennhanqng123@gmail.com';
     const scopePills = Array.from(document.querySelectorAll('.brief-pill[data-scope]'));
     const trackPills = Array.from(document.querySelectorAll('.brief-pill[data-track]'));
-    const sprintTrackButtons = Array.from(document.querySelectorAll('.track-select-btn[data-select-track]'));
+    const sprintTrackButtons = Array.from(document.querySelectorAll('[data-select-track]'));
     const previewEl = document.getElementById('briefPreviewText');
     const mailBtn = document.getElementById('dispatchMailBtn');
     const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -878,7 +878,7 @@
     const dispatchPanel = document.querySelector('.dispatch-panel');
 
     const selectedScopes = new Set(['3D WebGL / Three.js']);
-    let selectedTrack = '48h Sprint ($1,800)';
+    let selectedTrack = '72h Fixed-Scope Sprint ($900–$1,500)';
     let currentTemplateText = '';
 
     function syncBrief() {
@@ -1000,6 +1000,22 @@
   }
 
   /* =========================================================================
+     5. POLAR.SH LIVE CHECKOUT LINK HYDRATION (ZERO-CONFIG HOOK)
+     ========================================================================= */
+  function initPolarLinks() {
+    const links = Array.from(document.querySelectorAll('[data-polar-url]'));
+    links.forEach((a) => {
+      const polarUrl = (a.dataset.polarUrl || '').trim();
+      if (!polarUrl || !/^https:\/\/(buy\.)?polar\.sh\//i.test(polarUrl)) return;
+      const price = a.dataset.kitPrice || '';
+      a.setAttribute('href', polarUrl);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+      a.textContent = price ? `Buy on Polar (${price}) ↗` : 'Buy on Polar ↗';
+    });
+  }
+
+  /* =========================================================================
      BOOTSTRAP
      ========================================================================= */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1007,5 +1023,6 @@
     initLabsFilter();
     initSandbox();
     initBriefDispatcher();
+    initPolarLinks();
   });
 })();
