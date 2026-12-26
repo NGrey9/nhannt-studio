@@ -1,0 +1,45 @@
+{
+  metadata {
+    description = "Reconcile multi-currency cross-border invoices, detect hidden FX bps spread leakage, calculate bilateral withholding-tax & VAT obligations, screen sanctions holds, and seal SHA-256 treasury audit receipts locally in your browser."
+  }
+  llm_config {
+    model_name = "alibaba/qwen3.8-flash"
+  }
+  max_steps = 12
+  cruse {
+    version = 1
+  }
+  tools = [
+    {
+      name = "treasury_director"
+      tools = [
+        "website_get_ledger_state",
+        "website_reconcile_invoice_batch",
+        "website_compute_fx_tax_impact",
+        "website_verify_audit_seal",
+        "fx_reconciler",
+        "compliance_auditor"
+      ]
+    },
+    {
+      name = "fx_reconciler"
+      tools = [
+        "website_get_ledger_state",
+        "website_reconcile_invoice_batch",
+        "website_compute_fx_tax_impact",
+        "website_apply_fx_hedge"
+      ]
+    },
+    {
+      name = "compliance_auditor"
+      tools = [
+        "website_get_ledger_state",
+        "website_screen_counterparty",
+        "website_stage_compliance_memo",
+        "website_seal_audit_record",
+        "website_verify_audit_seal",
+        "website_reset_ledger_workspace"
+      ]
+    }
+  ]
+}

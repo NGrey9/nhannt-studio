@@ -1,0 +1,88 @@
+{
+  "brand": "FinLedger Guard Assistant",
+  "networks": [
+    {
+      "name": "finledger_treasury",
+      "front_man": "treasury_director",
+      "hocon": "./finledger_treasury.network.json",
+      "description": "Reconcile multi-currency cross-border invoices, detect hidden FX bps spread leakage, calculate bilateral withholding-tax & VAT obligations, screen sanctions holds, and seal SHA-256 treasury audit receipts locally in your browser.",
+      "tags": [
+        "agentified-website",
+        "fintech-treasury",
+        "fx-reconciliation",
+        "compliance-audit"
+      ],
+      "sample_queries": [
+        "Audit the active invoice batch: what is the total invoiced USD value, hidden FX spread leakage, and which invoice has a sanctions hold?",
+        "Apply Local Rail FX Hedge Lock on INV-2026-884 and report the exact USD FX savings and revised net variance.",
+        "Calculate cross-border withholding tax and VAT impact for a $48,000 EUR-to-USD SaaS invoice from Germany (EU-DE) to Singapore (SG).",
+        "Screen counterparty INV-2026-887 and explain why it is flagged before payout release.",
+        "Stage a redacted compliance memo for the Q4 APAC-EU batch and seal an immutable SHA-256 treasury audit receipt.",
+        "Can you wire real funds over SWIFT or pull live transactions from our corporate bank account?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs locally with page-owned treasury actions; exposes 4 public read-only reconciliation and audit verification actions to any calling Open Agentic Website via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "finledger_treasury",
+    "front_man": "treasury_director",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; peer sites call shared read-only FX reconciliation and compliance verification actions via the browser action bridge."
+  },
+  "theme": {
+    "primary": "#0b5e44"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "finledger_treasury",
+        "front_man": "treasury_director",
+        "aliases": [
+          "finledger_treasury",
+          "treasury_director"
+        ],
+        "url": "finledger_treasury"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_ledger_state",
+      "reconcile_invoice_batch",
+      "compute_fx_tax_impact",
+      "verify_audit_seal",
+      "screen_counterparty",
+      "apply_fx_hedge",
+      "stage_compliance_memo",
+      "seal_audit_record",
+      "reset_ledger_workspace"
+    ]
+  }
+}

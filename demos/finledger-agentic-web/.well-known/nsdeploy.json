@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "finledger_treasury",
+      "front_man": "treasury_director",
+      "aliases": [
+        "finledger_treasury",
+        "treasury_director"
+      ],
+      "url": "finledger_treasury"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

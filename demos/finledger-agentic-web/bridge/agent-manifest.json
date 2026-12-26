@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "finledger_treasury"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

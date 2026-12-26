@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="FinLedger Guard — Open Agentic Web (MVP Profile 0.3) Multi-Currency Invoice Reconciliation, FX Spread Recovery, Bilateral Tax Treaty & Tamper-Evident SHA-256 Compliance Workbench." />
+    <title>FinLedger Guard · Open Agentic Web Multi-Currency Treasury &amp; Compliance Workbench</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-lockup">
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <span class="brand-title-inline">
+                <img class="brand-mark" src="favicon.svg" alt="" width="32" height="32" />
+                <h1>FinLedger Guard</h1>
+              </span>
+              <span class="spec-pill mono">OPEN AGENTIC WEB · MVP 0.3</span>
+            </div>
+            <p class="brand-sub">Multi-Currency Treasury Reconciliation, FX Spread Recovery &amp; SHA-256 Compliance Desk</p>
+          </div>
+        </div>
+
+        <div class="masthead-controls">
+          <label class="batch-field">
+            <span class="batch-label">Treasury Batch</span>
+            <select id="batch-select" class="batch-select" aria-label="Treasury Invoice Batch"></select>
+          </label>
+          <button type="button" class="btn btn-emerald" id="hedge-all-btn">Hedge Lock All FX</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="context-bar">
+        <span class="badge badge-ink mono">ZERO-KEY DETERMINISTIC LEDGER</span>
+        <span id="batch-summary" class="context-text"></span>
+      </div>
+
+      <!-- 4 Institutional Treasury KPIs -->
+      <section class="kpi-grid" aria-label="Treasury batch summary">
+        <article class="card kpi-card">
+          <span class="kpi-label">Total Invoiced Value</span>
+          <strong class="kpi-val mono" id="kpi-invoiced">$0.00</strong>
+          <span class="kpi-sub" id="kpi-invoiced-sub">—</span>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-head-row">
+            <span class="kpi-label">Hidden FX Spread Leakage</span>
+            <span class="badge badge-amber mono" id="kpi-fx-bps">0 BPS</span>
+          </div>
+          <strong class="kpi-val mono text-amber" id="kpi-fx-leak">$0.00</strong>
+          <span class="kpi-sub" id="kpi-fx-sub">—</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Bilateral Withholding Tax</span>
+          <strong class="kpi-val mono" id="kpi-wht">$0.00</strong>
+          <span class="kpi-sub" id="kpi-wht-sub">—</span>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-head-row">
+            <span class="kpi-label">Sanctions Holds</span>
+            <span class="badge badge-crimson" id="kpi-hold-chip">HOLD ACTIVE</span>
+          </div>
+          <strong class="kpi-val mono" id="kpi-holds">0</strong>
+          <span class="kpi-sub">Deterministic OFAC / shell-entity rules</span>
+        </article>
+      </section>
+
+      <!-- Workbench View Switcher -->
+      <div class="wb-tabs" role="tablist" aria-label="Treasury workbench views">
+        <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" data-wb-tab="ledger">Ledger &amp; FX Waterfall</button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb-tab="calculator">Tax Treaty &amp; FX Calculator</button>
+        <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb-tab="vault">Private Bank Vault &amp; SHA-256 Seal</button>
+      </div>
+
+      <!-- TAB 1: LEDGER & FX WATERFALL -->
+      <section class="wb-panel is-active" data-wb-panel="ledger" role="tabpanel">
+        <div class="viz-split">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Multi-Currency FX Spread Waterfall</h2>
+                <p class="card-sub">Gross USD equivalent vs SWIFT correspondent leakage (amber) &amp; Local Rail Hedge Lock (emerald)</p>
+              </div>
+            </div>
+            <div class="svg-wrap" id="fx-waterfall"></div>
+          </article>
+
+          <article class="card score-card">
+            <div class="card-head">
+              <div>
+                <h2>Treasury Audit Posture</h2>
+                <p class="card-sub">Weighted by sanctions holds &amp; basis-point spread efficiency</p>
+              </div>
+            </div>
+            <div class="arc-center" id="compliance-arc"></div>
+            <ul class="posture-notes">
+              <li><strong>Local Rail Hedge Lock (18 bps)</strong> eliminates ~90% of legacy SWIFT FX markups.</li>
+              <li><strong>Sanctions Holds</strong> freeze payout release until KYC clearance.</li>
+              <li><strong>4 Public Bridge Actions</strong> exposed read-only to peer Open Agentic Websites.</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Invoice Reconciliation &amp; Compliance Register</h2>
+              <p class="card-sub">Toggle Local Rail FX Hedge Locks or Sanctions Holds directly — or ask the 3-agent assistant below</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Invoice / Counterparty</th>
+                  <th>Amount / Corridor</th>
+                  <th>Settlement Rail &amp; Spread</th>
+                  <th>Sanctions Screening</th>
+                  <th>Controls</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: TAX TREATY & FX CALCULATOR -->
+      <section class="wb-panel" data-wb-panel="calculator" role="tabpanel">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Cross-Border Withholding Tax (WHT), VAT &amp; FX Spread Modeler</h2>
+              <p class="card-sub">Deterministic bilateral corridor evaluation across US, EU-DE, UK, SG, JP, and VN</p>
+            </div>
+          </div>
+          <div class="calc-form">
+            <label class="field">
+              <span>Invoice Value (USD)</span>
+              <input type="number" id="calc-amount" class="input mono" value="48000" min="100" max="50000000" step="500" />
+            </label>
+            <label class="field">
+              <span>Settlement Currency</span>
+              <select id="calc-currency" class="input mono"></select>
+            </label>
+            <label class="field">
+              <span>Payer Jurisdiction</span>
+              <select id="calc-payer" class="input mono"></select>
+            </label>
+            <label class="field">
+              <span>Payee Jurisdiction</span>
+              <select id="calc-payee" class="input mono"></select>
+            </label>
+            <label class="field">
+              <span>Settlement Rail</span>
+              <select id="calc-rail" class="input">
+                <option value="swift_wire">Legacy SWIFT Wire (195 bps)</option>
+                <option value="local_hedge_lock">Local Rail Hedge Lock (18 bps)</option>
+              </select>
+            </label>
+          </div>
+          <div id="calc-output"></div>
+        </article>
+      </section>
+
+      <!-- TAB 3: PRIVATE BANK VAULT & SHA-256 SEAL -->
+      <section class="wb-panel" data-wb-panel="vault" role="tabpanel">
+        <div class="vault-split">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Browser-Local Private Tax &amp; Bank Vault</h2>
+                <p class="card-sub">Strictly memory-only. Never enters AI model context, peer bridges, or sealed receipts — automatically scrubbed by Egress Guard.</p>
+              </div>
+              <span class="badge badge-ink mono">ZERO AI EGRESS</span>
+            </div>
+            <div class="vault-form">
+              <label class="field">
+                <span>Corporate IBAN (Test Value)</span>
+                <input type="text" id="vault-iban" class="input mono" placeholder="DE89370400440532013000" />
+              </label>
+              <label class="field">
+                <span>Employer Tax ID / EIN (Test Value)</span>
+                <input type="text" id="vault-taxid" class="input mono" placeholder="94-3829104" />
+              </label>
+              <label class="field">
+                <span>CFO Escalation Email (Test Value)</span>
+                <input type="email" id="vault-email" class="input mono" placeholder="treasury@acme.example" />
+              </label>
+            </div>
+
+            <div class="memo-block">
+              <div class="card-head" style="margin-bottom:8px;">
+                <h3 style="margin:0;font-size:15px;">Compliance Audit Memo (Auto-Redacted)</h3>
+                <span class="badge badge-emerald mono" id="redaction-badge">0 redaction(s)</span>
+              </div>
+              <label class="field">
+                <span>Audit Title</span>
+                <input type="text" id="memo-title" class="input" />
+              </label>
+              <label class="field">
+                <span>Sanitized Compliance Notes</span>
+                <textarea id="memo-body" class="input" rows="4"></textarea>
+              </label>
+              <div class="memo-actions">
+                <button type="button" class="btn btn-secondary" id="stage-memo-btn">Stage &amp; Redact Memo</button>
+                <button type="button" class="btn btn-emerald" id="seal-receipt-btn">Seal SHA-256 Audit Receipt</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Immutable Web Crypto SHA-256 Receipts</h2>
+                <p class="card-sub">Verify cryptographic integrity or simulate 1-byte tamper detection ($0.01 mutation)</p>
+              </div>
+              <div class="memo-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="verify-latest-btn">Verify Latest</button>
+                <button type="button" class="btn btn-warn btn-sm" id="tamper-test-btn">Simulate 1-Byte Tamper</button>
+              </div>
+            </div>
+            <div id="verify-banner" class="verify-banner is-hidden" role="status"></div>
+            <div id="receipt-list" class="receipt-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- OPEN AGENTIC WEB 3-AGENT NEURO SAN ASSISTANT -->
+      <section class="card assistant-section" aria-label="FinLedger Guard 3-Agent Open Agentic Web Assistant">
+        <div class="card-head">
+          <div>
+            <h2>FinLedger Guard · 3-Agent Treasury Assistant</h2>
+            <p class="card-sub">Powered by Open Agentic Web MVP Profile 0.3 (<code>treasury_director</code> &#8594; <code>fx_reconciler</code> + <code>compliance_auditor</code>) with BYOK models &amp; confirmation-gated SHA-256 sealing</p>
+          </div>
+          <span class="badge badge-ink mono">3-AGENT NEURO SAN</span>
+        </div>
+
+        <p id="assistant-status" class="assistant-status mono" role="status">
+          Initializing Open Agentic Web runtime… If this persists, the zero-key FinLedger Workbench above remains 100% functional.
+        </p>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div class="assistant-chat-col">
+              <div data-ns-slot="chat"></div>
+            </div>
+            <div class="assistant-side-col">
+              <details class="assistant-settings">
+                <summary>&#9881; AI model settings (BYOK)</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+              <div data-ns-slot="agents"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>FinLedger Guard</strong> · Open Agentic Web Challenge (MVP Profile 0.3) · MIT License (browser runtime Apache-2.0)</span>
+        <span class="mono">
+          <a href="./agent-manifest.json">agent-manifest.json</a> ·
+          <a href="./finledger_treasury.network.json">finledger_treasury.network.json</a> ·
+          <a href="./bridge/agent-manifest.json">bridge/agent-manifest.json</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
