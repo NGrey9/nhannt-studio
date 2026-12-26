@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AegisFlow — Autonomous Multi-Agent Security &amp; Remediation OS</title>
+  <meta name="description" content="Autonomous 5-Agent Incident &amp; Supply-Chain Remediation Orchestrator with Deterministic Sandbox Verification, Prompt-Injection Guardrails, HITL Approval Gates, and SHA-256 Execution Proofs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M32 8L52 17V33C52 45.2 43.4 53.7 32 57C20.6 53.7 12 45.2 12 33V17L32 8Z' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='6' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3L31 8.8V18.5C31 25.9 25.5 31.1 18 33.2C10.5 31.1 5 25.9 5 18.5V8.8L18 3Z" stroke="#10B981" stroke-width="2.2" fill="rgba(16,185,129,0.10)"/>
+            <path d="M12.5 18.5L16.3 22.3L24 14.2" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <span class="brand-name">AegisFlow</span>
+            <span class="version-pill">v1.0</span>
+          </div>
+          <span class="brand-sub">Autonomous 5-Agent Security &amp; Supply-Chain Remediation OS</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="mission">Mission Control</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="lab">Custom Lab</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="guardrails">BYOK &amp; Guardrails</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="engine-pill" id="engineStatusPill" title="Execution transport status">
+          <span class="pulse-dot"></span>
+          <span id="engineStatusText">Browser Sandbox</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="exportReportBtn">Export Audit .md</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: LIVE MISSION CONTROL ==================== -->
+    <section id="view-mission" class="view-panel is-active" role="tabpanel">
+      <section class="control-bar card">
+        <div class="preset-group">
+          <span class="section-eyebrow">Live Incident Scenarios</span>
+          <div class="preset-pills" id="presetPills"></div>
+        </div>
+
+        <div class="control-actions">
+          <label class="toggle-control" for="hitlToggle">
+            <input type="checkbox" id="hitlToggle" />
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-label">Pause at HITL Gate</span>
+          </label>
+          <button type="button" class="btn btn-primary" id="runMissionBtn">
+            <span class="btn-icon" aria-hidden="true">&#9654;</span>
+            <span>Run Autonomous Mission</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Incident Context Strip -->
+      <div class="incident-strip" id="incidentStrip">
+        <span class="incident-tag" id="incidentTag">INC-2026-419 · P1 SUPPLY CHAIN</span>
+        <span class="incident-file mono" id="incidentFile">.github/workflows/release.yml</span>
+        <span class="incident-summary" id="incidentSummary"></span>
+      </div>
+
+      <!-- Conditional HITL Approval Gate Banner -->
+      <section class="hitl-banner card is-hidden" id="hitlBanner" aria-live="polite">
+        <div class="hitl-copy">
+          <div class="hitl-badge" id="hitlBannerBadge">HITL APPROVAL REQUIRED</div>
+          <h2 class="hitl-title" id="hitlBannerTitle">High blast-radius remediation paused before patch execution</h2>
+          <p class="hitl-desc" id="hitlBannerDesc"></p>
+        </div>
+        <div class="hitl-actions" id="hitlBannerActions">
+          <button type="button" class="btn btn-emerald" id="hitlApproveBtn">Approve &amp; Verify Patch</button>
+          <button type="button" class="btn btn-danger" id="hitlRejectBtn">Reject &amp; Quarantine</button>
+        </div>
+      </section>
+
+      <!-- 4 Executive KPI Cards -->
+      <section class="kpi-grid" aria-label="Mission summary metrics">
+        <article class="kpi-card card">
+          <span class="kpi-label">Mission Verdict</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiVerdict">VERIFIED</span>
+            <span class="status-chip chip-emerald" id="kpiVerdictChip">CLEAN</span>
+          </div>
+          <span class="kpi-sub" id="kpiVerdictSub">Deterministic sandbox re-scan passed</span>
+        </article>
+
+        <article class="kpi-card card">
+          <span class="kpi-label">Violations Remediated</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiDelta">5 &#8594; 0</span>
+            <span class="status-chip chip-cyan" id="kpiDeltaChip">100% FIXED</span>
+          </div>
+          <span class="kpi-sub" id="kpiDeltaSub">CWE &amp; CIS line-accurate verification</span>
+        </article>
+
+        <article class="kpi-card card">
+          <span class="kpi-label">Prompt-Injection Guard</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiInjections">1</span>
+            <span class="status-chip chip-crimson" id="kpiInjectionChip">BLOCKED</span>
+          </div>
+          <span class="kpi-sub" id="kpiInjectionSub">Untrusted directives stripped from control channel</span>
+        </article>
+
+        <article class="kpi-card card">
+          <span class="kpi-label">Telemetry &amp; Budget</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiTelemetry">6 / 12</span>
+            <span class="status-chip chip-slate" id="kpiLatencyChip">96 ms</span>
+          </div>
+          <span class="kpi-sub mono" id="kpiCostSub">3,420 tok · $0.00428 / $0.08 cap</span>
+        </article>
+      </section>
+
+      <!-- 5-Agent Execution DAG Card -->
+      <section class="card dag-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">5-Agent Orchestration DAG</h2>
+            <p class="card-subtitle">Strict linear control plane with policy isolation, deterministic patch verification, and cryptographic sealing</p>
+          </div>
+          <div class="dag-legend">
+            <span class="legend-item"><i class="dot dot-emerald"></i>Verified</span>
+            <span class="legend-item"><i class="dot dot-amber"></i>Awaiting HITL</span>
+            <span class="legend-item"><i class="dot dot-crimson"></i>Quarantined</span>
+            <span class="legend-item"><i class="dot dot-slate"></i>Pending / Skipped</span>
+          </div>
+        </div>
+        <div class="dag-viewport" id="dagContainer"></div>
+      </section>
+
+      <!-- 2-Column Deep Evidence Split -->
+      <section class="split-grid">
+        <!-- Left Column: Waterfall + Findings -->
+        <div class="stack-col">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Tool-Call Execution Waterfall</h2>
+                <p class="card-subtitle">Every tool invocation audited with step count, token burn, and latency</p>
+              </div>
+              <span class="meta-pill mono" id="traceCountPill">6 steps</span>
+            </div>
+            <div class="waterfall-list" id="waterfallList"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Forensics Findings &amp; Injection Alerts</h2>
+                <p class="card-subtitle">Line-accurate CWE / CIS violations and adversarial prompt-injection hits</p>
+              </div>
+              <span class="meta-pill mono" id="findingsCountPill">5 items</span>
+            </div>
+            <div class="findings-list" id="findingsList"></div>
+          </article>
+        </div>
+
+        <!-- Right Column: Blast Radius + SHA-256 Receipt + Diff -->
+        <div class="stack-col">
+          <article class="card proof-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Blast Radius &amp; SHA-256 Execution Proof</h2>
+                <p class="card-subtitle">Canonical Web-Crypto digest sealing input artifact, patch diff, and sandbox re-scan verdict</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyDigestBtn">Copy SHA-256</button>
+            </div>
+            <div class="proof-body">
+              <div class="gauge-box" id="blastGaugeContainer"></div>
+              <div class="receipt-meta">
+                <div class="receipt-row">
+                  <span class="receipt-key">Mission ID</span>
+                  <span class="receipt-val mono" id="receiptMissionId">—</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">Sandbox Verdict</span>
+                  <span class="receipt-val" id="receiptVerified">—</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-key">Sealed At (UTC)</span>
+                  <span class="receipt-val mono" id="receiptTimestamp">—</span>
+                </div>
+                <div class="digest-box">
+                  <span class="digest-label">SHA-256 CANONICAL RECEIPT</span>
+                  <code class="digest-hash mono" id="receiptDigest">—</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="byok-brief is-hidden" id="byokBriefBox">
+              <div class="byok-brief-head">
+                <span class="status-chip chip-cyan" id="byokBriefProvider">BYOK BRIEF</span>
+                <span class="mono byok-brief-model" id="byokBriefModel"></span>
+              </div>
+              <p class="byok-brief-text" id="byokBriefText"></p>
+            </div>
+          </article>
+
+          <article class="card diff-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Verified Remediation Diff</h2>
+                <p class="card-subtitle" id="diffSubtitle">Deterministic security patch verified to 0 remaining findings</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Diff display mode">
+                <button type="button" class="seg-btn is-active" data-diff-mode="diff">Unified Diff</button>
+                <button type="button" class="seg-btn" data-diff-mode="patched">Hardened Output</button>
+              </div>
+            </div>
+            <div class="diff-viewer mono" id="diffViewer"></div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: CUSTOM MISSION LAB ==================== -->
+    <section id="view-lab" class="view-panel" role="tabpanel">
+      <div class="lab-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Custom Artifact &amp; Red-Team Lab</h2>
+              <p class="card-subtitle">Paste any GitHub Actions YAML, Kubernetes Deployment, Dockerfile, or API handler for live autonomous remediation</p>
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" id="injectAttackBtn">Inject Adversarial Prompt</button>
+          </div>
+
+          <div class="form-row lab-form-row">
+            <label class="field">
+              <span class="field-label">Artifact Classifier</span>
+              <select id="labTypeSelect" class="input">
+                <option value="auto">Auto-Detect Type</option>
+                <option value="github_actions">GitHub Actions YAML</option>
+                <option value="kubernetes">Kubernetes Manifest</option>
+                <option value="dockerfile">Dockerfile</option>
+                <option value="api_code">API Handler (JS / TS / Python)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Artifact Filename</span>
+              <input type="text" id="labFilenameInput" class="input mono" value="Dockerfile.prod" maxlength="120" />
+            </label>
+            <label class="field">
+              <span class="field-label">Max Steps Cap</span>
+              <input type="number" id="labMaxStepsInput" class="input mono" value="12" min="1" max="20" />
+            </label>
+            <label class="field">
+              <span class="field-label">Budget Cap (USD)</span>
+              <input type="number" id="labBudgetInput" class="input mono" value="0.08" min="0.0005" max="2.00" step="0.01" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Untrusted Source Artifact</span>
+            <textarea id="labArtifactInput" class="code-textarea mono" rows="13" spellcheck="false"></textarea>
+          </label>
+
+          <div class="lab-footer">
+            <label class="toggle-control" for="labHitlToggle">
+              <input type="checkbox" id="labHitlToggle" />
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span class="toggle-label">Require HITL Approval on High Blast Radius</span>
+            </label>
+            <div class="lab-btns">
+              <button type="button" class="btn btn-secondary" id="labLoadSampleBtn">Reset Sample</button>
+              <button type="button" class="btn btn-primary" id="labRunBtn">Run Autonomous Remediation</button>
+            </div>
+          </div>
+          <div class="lab-alert is-hidden" id="labErrorBox" role="alert"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Lab Execution Result</h2>
+              <p class="card-subtitle">Real-time deterministic scan, injection guard, and verified patch output</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="openInControlBtn">Inspect in Mission Control</button>
+          </div>
+          <div id="labResultContainer" class="lab-result-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BYOK & SECURITY GUARDRAILS ==================== -->
+    <section id="view-guardrails" class="view-panel" role="tabpanel">
+      <div class="guardrails-top">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">BYOK Multi-Provider Executive Synthesis (Optional)</h2>
+              <p class="card-subtitle">Works 100% zero-key out of the box; optionally connect OpenAI, Gemini, OpenRouter, or Anthropic for live executive summaries</p>
+            </div>
+            <span class="status-chip chip-emerald">ZERO-PERSISTENCE MEMORY</span>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Synthesis Provider</span>
+              <select id="byokProviderSelect" class="input">
+                <option value="deterministic">Deterministic Local Engine (Zero-Key Default)</option>
+                <option value="openai">OpenAI (api.openai.com)</option>
+                <option value="gemini">Google Gemini (generativelanguage.googleapis.com)</option>
+                <option value="openrouter">OpenRouter (openrouter.ai)</option>
+                <option value="anthropic">Anthropic (api.anthropic.com)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Model Override (Optional)</span>
+              <input type="text" id="byokModelInput" class="input mono" placeholder="Default provider model" maxlength="80" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Session API Key (Stored ONLY in Browser JS Closure — Never Persisted)</span>
+            <input type="password" id="byokKeyInput" class="input mono" placeholder="Optional when running locally with node server/http_server.mjs" autocomplete="off" />
+          </label>
+
+          <div class="security-note">
+            <strong>Credential Isolation Guarantee:</strong> Keys stay strictly inside volatile JS memory and are transmitted only via the <code>x-byok-key</code> header to your local AegisFlow server, which enforces HTTPS host allowlisting, <code>redirect: 'error'</code>, and redacted error handling. Zero keys are stored in <code>localStorage</code>, cookies, URL query strings, or server logs.
+          </div>
+
+          <div class="provider-status-row" id="providerStatusRow"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Zero-Trust Outbound Allowlist &amp; Runtime Limits</h2>
+              <p class="card-subtitle">Hardened transport invariants enforced by server/http_server.mjs and server/llm_providers.mjs</p>
+            </div>
+          </div>
+          <ul class="invariant-list">
+            <li><span class="status-chip chip-emerald">HTTPS ONLY</span><span class="invariant-text"><code>api.openai.com</code>, <code>generativelanguage.googleapis.com</code>, <code>openrouter.ai</code>, <code>api.anthropic.com</code></span></li>
+            <li><span class="status-chip chip-cyan">NO REDIRECT</span><span class="invariant-text"><code>redirect: 'error'</code> blocks HTTP 301/302/307 credential forwarding attacks</span></li>
+            <li><span class="status-chip chip-cyan">KEY IN HEADER</span><span class="invariant-text">Gemini uses <code>x-goog-api-key</code> header — never query-string API keys</span></li>
+            <li><span class="status-chip chip-amber">BODY CAP</span><span class="invariant-text">Hard <code>256 KiB</code> cap returning clean <code>HTTP 413</code> with graceful stream drain</span></li>
+            <li><span class="status-chip chip-emerald">PATH GUARD</span><span class="invariant-text"><code>realpathSync</code> containment + null-byte &amp; traversal rejection</span></li>
+            <li><span class="status-chip chip-crimson">STRICT CSP</span><span class="invariant-text"><code>frame-ancestors 'none'</code>, <code>script-src 'self'</code>, <code>X-Frame-Options: DENY</code></span></li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="arch-grid" aria-label="Security architecture pillars">
+        <article class="card arch-card">
+          <span class="arch-num mono">01</span>
+          <h3>Prompt-Injection Quarantine</h3>
+          <p>Scans every untrusted file and comment for 5 adversarial directive classes (<code>PI-01</code>–<code>PI-05</code>) before synthesis, stripping hostile commands from the agent control channel.</p>
+        </article>
+        <article class="card arch-card">
+          <span class="arch-num mono">02</span>
+          <h3>Blast-Radius HITL Gate</h3>
+          <p>Automatically pauses irreversible remediations whenever blast radius hits <code>&gt;= 55/100</code> or injection is detected, letting operators approve or quarantine with an audit receipt.</p>
+        </article>
+        <article class="card arch-card">
+          <span class="arch-num mono">03</span>
+          <h3>Deterministic Re-Verification</h3>
+          <p>Never trusts unverified LLM patches. Stage 4 re-runs real CWE/CIS static and prompt-injection analyzers on the synthesized output to prove <code>N &#8594; 0</code> violations.</p>
+        </article>
+        <article class="card arch-card">
+          <span class="arch-num mono">04</span>
+          <h3>Loop &amp; Budget Circuit Breakers</h3>
+          <p>Enforces hard step caps (<code>maxSteps</code>) and dollar ceilings (<code>budgetUsd</code>) on every tool invocation, tripping deterministic <code>HTTP 422</code> safety halts before runaway spend.</p>
+        </article>
+        <article class="card arch-card">
+          <span class="arch-num mono">05</span>
+          <h3>Canonical SHA-256 Proofs</h3>
+          <p>Web Crypto seals input hash, patched hash, exact line-level before/after findings, and neutralized injection IDs into a reproducible 64-hex execution receipt.</p>
+        </article>
+        <article class="card arch-card">
+          <span class="arch-num mono">06</span>
+          <h3>Dual-Mode Zero-404 Architecture</h3>
+          <p>Runs identically as a zero-dependency Node SSE server (<code>POST /api/missions/stream</code>) or a 100% client-side static sandbox with zero broken API probes.</p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>AegisFlow Autonomous Agent OS · Built by Thanh Nhan Nguyen (NhanNT Studio) · MIT License</span>
+      <span class="mono">Zero External Runtime Dependencies · Web Crypto SHA-256 Verified</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
