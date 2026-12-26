@@ -1,0 +1,88 @@
+{
+  "brand": "BlastGrid SRE Assistant",
+  "networks": [
+    {
+      "name": "blastgrid_sre",
+      "front_man": "blastgrid_coordinator",
+      "hocon": "./blastgrid_sre.network.json",
+      "description": "Audit service dependency blast radii, compute Google SRE multi-window error budgets, simulate node faults or Active-Active failover, and seal SHA-256 postmortem receipts in your browser.",
+      "tags": [
+        "agentified-website",
+        "sre-reliability",
+        "error-budget",
+        "blast-radius"
+      ],
+      "sample_queries": [
+        "Audit the current checkout mesh: what is the composite availability, and which single point of failure gives the largest reliability gain if upgraded to Active-Active?",
+        "Simulate a 98.5% degradation on payments_adp and report the blast radius and exact hours until our 30-day error budget exhausts.",
+        "Calculate Google SRE MWMBR alerting thresholds and Prometheus YAML for a 99.95% SLO with 0.12% observed error rate.",
+        "Upgrade payments_adp and auth_svc to Active-Active x2 and verify whether the checkout mesh now meets its 99.9% SLO.",
+        "Stage a SEV-2 blameless postmortem for the Payments Adapter SPOF review and seal a SHA-256 attestation receipt.",
+        "Can you trigger a live Kubernetes rollback or page our on-call engineer in PagerDuty?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs locally with page-owned SRE actions; exposes 4 public read-only SRE verification actions to any calling Open Agentic Website via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "blastgrid_sre",
+    "front_man": "blastgrid_coordinator",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; peer sites call shared read-only SRE actions via the browser action bridge."
+  },
+  "theme": {
+    "primary": "#0e7490"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "blastgrid_sre",
+        "front_man": "blastgrid_coordinator",
+        "aliases": [
+          "blastgrid_sre",
+          "blastgrid_coordinator"
+        ],
+        "url": "blastgrid_sre"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_nexus_state",
+      "compute_slo_budget",
+      "analyze_topology",
+      "verify_receipt_digest",
+      "simulate_node_fault",
+      "toggle_node_redundancy",
+      "stage_postmortem",
+      "seal_postmortem_record",
+      "reset_workspace"
+    ]
+  }
+}

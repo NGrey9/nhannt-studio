@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BlastGrid — Open Agentic Web (MVP Profile 0.3) SRE Service Topology Blast-Radius Simulator, Google SRE Multi-Window Error-Budget Calculator, and Tamper-Evident SHA-256 Postmortem Workbench.">
+    <title>BlastGrid · Open Agentic Web SRE Topology &amp; Error-Budget Workbench</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="cmd-header">
+      <div class="cmd-header-inner">
+        <div class="brand-lockup">
+          <img class="brand-mark" src="favicon.svg" alt="" width="34" height="34">
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1>BlastGrid</h1>
+              <span class="spec-badge mono">OPEN AGENTIC WEB · MVP 0.3</span>
+            </div>
+            <p class="brand-sub">SRE Topology Blast-Radius, Google SRE MWMBR Error Budgets &amp; SHA-256 Postmortem Desk</p>
+          </div>
+        </div>
+
+        <div class="cmd-controls">
+          <div class="ctrl-group ctrl-group--preset">
+            <label for="preset-select">Architecture Preset</label>
+            <select id="preset-select" class="cmd-select" aria-label="Architecture Preset"></select>
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">Target 30d SLO</span>
+            <div class="slo-segment" role="group" aria-label="Target SLO Selector">
+              <button type="button" class="seg-btn mono is-active" data-slo-btn="99.9" aria-pressed="true">99.9%</button>
+              <button type="button" class="seg-btn mono" data-slo-btn="99.95" aria-pressed="false">99.95%</button>
+              <button type="button" class="seg-btn mono" data-slo-btn="99.99" aria-pressed="false">99.99%</button>
+            </div>
+          </div>
+
+          <nav class="cmd-nav" aria-label="Section links">
+            <a href="#workbench">Workbench</a>
+            <a href="#assistant">3-Agent Runtime</a>
+            <a href="./agent-manifest.json" target="_blank" rel="noopener">Manifest</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="workbench" class="page-shell">
+      <!-- KPI Telemetry Strip -->
+      <section class="kpi-strip" aria-label="Live Composite Reliability KPIs">
+        <div class="kpi-card">
+          <span class="kpi-label">Composite System SLO</span>
+          <strong id="kpi-composite" class="kpi-value mono">99.650%</strong>
+          <span id="kpi-composite-sub" class="kpi-sub mono">Computing…</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">30-Day Error Budget</span>
+          <strong id="kpi-budget" class="kpi-value mono">43.2 min</strong>
+          <span id="kpi-budget-sub" class="kpi-sub mono">Computing…</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Critical SPOFs &amp; Tail p99</span>
+          <strong id="kpi-spof" class="kpi-value mono">5 SPOFs</strong>
+          <span id="kpi-spof-sub" class="kpi-sub mono">Computing…</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Active Blast Radius</span>
+          <strong id="kpi-blast" class="kpi-value mono">0 / 8</strong>
+          <span id="kpi-blast-sub" class="kpi-sub mono">Zero active faults</span>
+        </div>
+      </section>
+
+      <!-- Main Split SRE Blueprint Stage -->
+      <div class="workbench-grid">
+        <!-- Left Column: Dark Radar Topology DAG + Burn-Down Chart -->
+        <div class="visual-column">
+          <section class="panel-card panel-card--radar" aria-labelledby="topo-heading">
+            <div class="panel-head panel-head--dark">
+              <div>
+                <h2 id="topo-heading">Interactive Service Dependency &amp; Blast-Radius DAG</h2>
+                <p class="panel-sub panel-sub--dark">Click any service node to inject degradation/outage or upgrade Serial SPOFs to Active-Active ×2 failover. Zero API key required.</p>
+              </div>
+              <div class="topo-legend mono" aria-label="Node Status Legend">
+                <span><i class="dot dot--ha"></i>HA ×2</span>
+                <span><i class="dot dot--spof"></i>SPOF ×1</span>
+                <span><i class="dot dot--deg"></i>Degraded</span>
+                <span><i class="dot dot--out"></i>Outage</span>
+              </div>
+            </div>
+
+            <div id="topology-canvas" class="topology-canvas"></div>
+
+            <div class="node-inspector" aria-label="Selected Service Node Controls">
+              <div class="inspector-info">
+                <div class="inspector-title-row">
+                  <strong id="inspector-name">Payments Adapter</strong>
+                  <span id="inspector-stats" class="inspector-stats mono"></span>
+                </div>
+                <p id="inspector-role" class="inspector-role"></p>
+              </div>
+              <div class="inspector-actions">
+                <div class="fault-group" role="group" aria-label="Fault Injection Controls">
+                  <button type="button" class="fault-btn is-active" data-fault-btn="healthy" aria-pressed="true">Healthy</button>
+                  <button type="button" class="fault-btn fault-btn--warn" data-fault-btn="degraded" aria-pressed="false">Degrade 98.5%</button>
+                  <button type="button" class="fault-btn fault-btn--danger" data-fault-btn="outage" aria-pressed="false">Outage 0%</button>
+                </div>
+                <button type="button" id="btn-toggle-redundancy" class="redundancy-btn">Upgrade Active-Active ×2</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" aria-labelledby="burn-heading">
+            <div class="panel-head">
+              <div>
+                <h2 id="burn-heading">30-Day Error Budget Burn-Down &amp; Exhaustion Projection</h2>
+                <p class="panel-sub">Deterministic Google SRE Workbook Ch. 5 linear burn projection vs. nominal 1.0× budget consumption.</p>
+              </div>
+              <span class="mode-pill mono">ZERO-KEY MATH ENGINE</span>
+            </div>
+            <div id="burn-chart-canvas" class="burn-chart-canvas"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: 3-Tab SRE Operational Control Deck -->
+        <aside class="ops-column panel-card" aria-label="SRE Operational Deck">
+          <div class="ops-tabs" role="group" aria-label="Operational Workbench Tabs">
+            <button type="button" class="ops-tab is-active" data-tab-btn="spof" aria-pressed="true">SPOF Remediations</button>
+            <button type="button" class="ops-tab" data-tab-btn="mwmbr" aria-pressed="false">MWMBR Alerts</button>
+            <button type="button" class="ops-tab" data-tab-btn="vault" aria-pressed="false">Postmortem &amp; SHA-256</button>
+          </div>
+
+          <!-- Tab 1: SPOF Remediations -->
+          <div class="ops-body" data-tab-panel="spof">
+            <p class="tab-intro">Ranked Single Points of Failure sorted by exact composite availability gain (<code class="mono nowrap">1 - (1 - a)²</code>) when upgraded to dual-region Active-Active failover.</p>
+            <div id="spof-list" class="spof-list"></div>
+          </div>
+
+          <!-- Tab 2: Google SRE MWMBR Alerting -->
+          <div class="ops-body" data-tab-panel="mwmbr" hidden>
+            <p class="tab-intro">Canonical Google SRE Multi-Window Multi-Burn-Rate (MWMBR) alerting tiers synchronized live with your topology error rate.</p>
+            <div class="table-wrap">
+              <table class="mwmbr-table">
+                <thead>
+                  <tr>
+                    <th>Alert Tier</th>
+                    <th>Windows</th>
+                    <th>Burn</th>
+                    <th>Err %</th>
+                    <th>State</th>
+                  </tr>
+                </thead>
+                <tbody id="mwmbr-tbody"></tbody>
+              </table>
+            </div>
+            <div class="yaml-head">
+              <span class="mono">Prometheus / Alertmanager Rules</span>
+              <button type="button" id="btn-copy-yaml" class="btn-sm btn-primary-sm">Copy Prometheus Rules</button>
+            </div>
+            <pre id="mwmbr-yaml" class="yaml-code mono"></pre>
+          </div>
+
+          <!-- Tab 3: Postmortem, Browser-Local Private Vault (sly_data) & SHA-256 Receipt -->
+          <div class="ops-body" data-tab-panel="vault" hidden>
+            <div class="vault-box">
+              <div class="vault-head">
+                <strong>Browser-Local Private Incident Vault</strong>
+                <span class="vault-tag mono">EXCLUDED FROM AGENT &amp; PEERS</span>
+              </div>
+              <p class="vault-note">Values typed here never enter model prompts, manifests, or sealed receipts; the Egress Guard auto-redacts them if accidentally pasted into the postmortem below.</p>
+              <div class="vault-grid">
+                <input id="vault-owner-email" type="text" placeholder="On-call email (local only)">
+                <input id="vault-tenant-code" type="text" placeholder="Tenant ID (local only)">
+                <input id="vault-internal-host" type="text" placeholder="Internal host (e.g. db01.corp)">
+                <input id="vault-rev-min" type="text" placeholder="Rev/min impact (local only)">
+              </div>
+            </div>
+
+            <div id="redaction-banner" class="redaction-banner is-clean mono" role="status"></div>
+
+            <form id="postmortem-form" class="pm-form">
+              <div class="pm-row">
+                <div class="pm-field pm-field--grow">
+                  <label for="pm-title">Postmortem / Readiness Title</label>
+                  <input id="pm-title" type="text" maxlength="160" required>
+                </div>
+                <div class="pm-field pm-field--sev">
+                  <label for="pm-severity">Severity</label>
+                  <select id="pm-severity">
+                    <option value="SEV-1">SEV-1</option>
+                    <option value="SEV-2" selected>SEV-2</option>
+                    <option value="SEV-3">SEV-3</option>
+                  </select>
+                </div>
+              </div>
+              <div class="pm-field">
+                <label for="pm-root-cause">Grounded Root Cause / SPOF Evidence</label>
+                <textarea id="pm-root-cause" rows="2" maxlength="600"></textarea>
+              </div>
+              <div class="pm-field">
+                <label for="pm-mitigation">Mitigation &amp; Failover Plan</label>
+                <textarea id="pm-mitigation" rows="2" maxlength="600"></textarea>
+              </div>
+              <div class="pm-field">
+                <label for="pm-followup">Follow-Up Actions</label>
+                <textarea id="pm-followup" rows="2" maxlength="600"></textarea>
+              </div>
+              <div class="pm-actions">
+                <button type="submit" class="btn-seal">Seal Web Crypto SHA-256 Receipt</button>
+                <button type="button" id="btn-verify-latest" class="btn-sm">Verify Latest</button>
+                <button type="button" id="btn-test-tamper" class="btn-sm btn-warn-sm">Simulate 1-Byte Tamper</button>
+              </div>
+            </form>
+
+            <div id="verify-output" class="verify-output mono" hidden></div>
+            <div class="receipt-section">
+              <h3 class="receipt-heading">Sealed SHA-256 Session Ledger</h3>
+              <div id="receipt-list" class="receipt-list"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Always-Visible Native Open Agentic Web 3-Agent Runtime Section -->
+      <section id="assistant" class="assistant-section panel-card" aria-labelledby="assistant-heading">
+        <div class="assistant-top">
+          <div>
+            <div class="assistant-eyebrow mono">3-AGENT NEURO SAN NETWORK · BYOK IN-BROWSER RUNTIME · PUBLIC PEER BRIDGE</div>
+            <h2 id="assistant-heading">BlastGrid 3-Agent SRE Command Assistant</h2>
+            <p class="assistant-desc">
+              Runs <strong>blastgrid_coordinator</strong>, <strong>slo_mathematician</strong>, and <strong>incident_scribe</strong> directly in your browser using Cognizant's Open Agentic Web runtime (MVP Profile 0.3).
+              Your messages and the non-private workbench state go only to the LLM router you select; your API key never leaves your browser for any other origin. Irreversible actions (SHA-256 sealing &amp; workspace reset) always require your explicit confirmation in a browser dialog.
+            </p>
+          </div>
+          <div class="agent-arch-pills mono" aria-label="Agent Topology Architecture">
+            <span class="arch-pill">1. blastgrid_coordinator</span>
+            <span class="arch-pill">2. slo_mathematician</span>
+            <span class="arch-pill">3. incident_scribe</span>
+            <span class="arch-pill arch-pill--bridge">4 Public Peer Bridge Reads (*)</span>
+          </div>
+        </div>
+
+        <p id="assistant-status" class="assistant-status mono" role="status">
+          Initializing Open Agentic Web runtime… If this persists, the zero-key SRE Workbench above remains 100% functional.
+        </p>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div class="assistant-chat-col">
+              <div data-ns-slot="chat"></div>
+            </div>
+            <div class="assistant-side-col">
+              <details class="assistant-settings">
+                <summary>⚙ AI model settings (BYOK)</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+              <div data-ns-slot="agents"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span><strong>BlastGrid</strong> · Open Agentic Web Challenge (MVP Profile 0.3) · MIT License (browser runtime Apache-2.0)</span>
+        <span class="mono">
+          <a href="./agent-manifest.json">agent-manifest.json</a> ·
+          <a href="./blastgrid_sre.network.json">blastgrid_sre.network.json</a> ·
+          <a href="./bridge/agent-manifest.json">bridge/agent-manifest.json</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

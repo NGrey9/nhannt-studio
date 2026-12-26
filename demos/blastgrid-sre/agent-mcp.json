@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "blastgrid_sre",
+  "front_man": "blastgrid_coordinator",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; peer sites call shared read-only SRE actions via the browser action bridge."
+}

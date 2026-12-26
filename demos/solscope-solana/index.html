@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SolScope — Live Solana Token-2022 Extension Security Auditor, Raw Binary Wire Transaction & Blink Pre-Flight Firewall, and Priority Fee Telemetry.">
+    <title>SolScope · Live Solana Token-2022 &amp; Transaction Pre-Flight Firewall</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-group">
+          <img class="brand-icon" src="favicon.svg" alt="" width="34" height="34">
+          <div class="brand-copy">
+            <div class="brand-title-line">
+              <h1>SolScope</h1>
+              <span id="live-badge" class="live-badge mono">SOLANA LIVE RPC · $0 KEYLESS</span>
+            </div>
+            <p id="brand-sub" class="brand-sub">Live Solana Token-2022 Extension Auditor, Raw Transaction Pre-Flight Firewall &amp; Fee Telemetry</p>
+          </div>
+        </div>
+
+        <div class="top-controls">
+          <span id="rpc-status-pill" class="rpc-pill mono" role="status">Connecting Solana RPC…</span>
+
+          <div class="seg-wrap">
+            <span id="cluster-label" class="sr-only">Solana Cluster</span>
+            <div class="seg-control" role="group" aria-label="Solana Cluster Selector">
+              <button type="button" class="seg-btn mono is-active" data-cluster-btn="mainnet" aria-pressed="true">Mainnet-Beta</button>
+              <button type="button" class="seg-btn mono" data-cluster-btn="devnet" aria-pressed="false">Devnet</button>
+            </div>
+          </div>
+
+          <div class="seg-control" role="group" aria-label="Language Switch">
+            <button type="button" class="seg-btn mono is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="seg-btn mono" data-lang-btn="vi" aria-pressed="false">VI</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- Navigation Tabs -->
+      <nav class="module-tabs" role="group" aria-label="SolScope Security Modules">
+        <button type="button" class="mod-tab is-active" data-tab-btn="mint" aria-pressed="true">
+          <span class="mod-num mono">01</span>
+          <span id="tab-label-mint">Token-2022 Auditor</span>
+        </button>
+        <button type="button" class="mod-tab" data-tab-btn="tx" aria-pressed="false">
+          <span class="mod-num mono">02</span>
+          <span id="tab-label-tx">Tx &amp; Blink Firewall</span>
+        </button>
+        <button type="button" class="mod-tab" data-tab-btn="fees" aria-pressed="false">
+          <span class="mod-num mono">03</span>
+          <span id="tab-label-fees">Priority Fees &amp; Rent</span>
+        </button>
+      </nav>
+
+      <!-- MODULE 01: Live Token-2022 & SPL Mint Auditor -->
+      <section class="panel" data-tab-panel="mint" aria-labelledby="mint-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="mint-heading">Live On-Chain SPL &amp; Token-2022 Security Audit</h2>
+            <p id="mint-sub" class="panel-sub">Queries live Solana RPC jsonParsed state — inspects Permanent Delegate, Transfer Fees, Transfer Hooks, Mint/Freeze authorities, and holder concentration.</p>
+          </div>
+          <button type="button" id="btn-export-audit" class="btn-outline mono">Export Audit (.md)</button>
+        </div>
+
+        <form id="mint-form" class="search-bar">
+          <label for="mint-input" class="sr-only">Solana Token Mint Address</label>
+          <input id="mint-input" type="text" class="addr-input mono" spellcheck="false" autocomplete="off" placeholder="Paste any Solana Mainnet or Devnet Mint Address (Base58)…">
+          <button type="submit" id="btn-audit-mint" class="btn-mint">Audit Mint Live</button>
+        </form>
+
+        <div id="sample-mint-chips" class="chip-row" aria-label="Quick-Load Live Solana Mints"></div>
+        <div id="mint-error" class="error-banner mono" role="alert" hidden></div>
+
+        <div id="mint-results" class="audit-grid" hidden>
+          <div class="score-column">
+            <div class="score-card">
+              <div id="score-gauge-host" class="gauge-host"></div>
+              <span id="mint-verdict" class="verdict-badge mono">LOW RISK</span>
+              <h3 id="mint-identity" class="mint-identity"></h3>
+              <p id="mint-program" class="mint-program mono"></p>
+              <p id="mint-rpc-meta" class="rpc-meta mono"></p>
+            </div>
+
+            <div class="ext-card">
+              <h3 class="sub-heading">Detected On-Chain Extensions</h3>
+              <div id="mint-extensions" class="ext-list"></div>
+            </div>
+          </div>
+
+          <div class="findings-column">
+            <h3 class="sub-heading">Deterministic Security Findings (SOL-01 – SOL-09)</h3>
+            <div id="mint-findings" class="findings-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 02: Binary Solana Wire Transaction & Blink Firewall -->
+      <section class="panel" data-tab-panel="tx" aria-labelledby="tx-heading" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 id="tx-heading">Binary Solana Transaction &amp; Blink Pre-Flight Decoder</h2>
+            <p id="tx-sub" class="panel-sub">Decodes raw Base64 Legacy &amp; Versioned (v0) wire transactions client-side before signing — catches SetAuthority takeovers, System.Assign hijacks, and SPL Approve drains.</p>
+          </div>
+          <span id="tx-verdict" class="verdict-badge mono">ALLOW · SAFE</span>
+        </div>
+
+        <div id="tx-specimen-chips" class="chip-row" aria-label="Encoded Wire Transaction Specimens"></div>
+
+        <form id="tx-form" class="tx-form">
+          <label for="tx-base64" class="sr-only">Base64 Solana Wire Transaction</label>
+          <textarea id="tx-base64" class="tx-textarea mono" rows="3" spellcheck="false" placeholder="Paste any Base64 Solana Legacy or v0 transaction…"></textarea>
+          <div class="tx-btn-row">
+            <button type="submit" id="btn-decode-tx" class="btn-mint">Decode Wire Transaction</button>
+            <button type="button" id="btn-sim-rpc" class="btn-outline mono">Simulate Live on RPC ($0)</button>
+          </div>
+        </form>
+
+        <div id="tx-error" class="error-banner mono" role="alert" hidden></div>
+
+        <div id="tx-decoded-wrap" class="tx-decoded-wrap">
+          <p id="tx-meta-line" class="tx-meta mono"></p>
+          <pre id="tx-sim-output" class="sim-output mono" hidden></pre>
+          <div id="tx-instructions" class="findings-list"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 03: Live Solana Priority Fee Percentiles & Rent Exemption -->
+      <section class="panel" data-tab-panel="fees" aria-labelledby="fees-heading" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 id="fees-heading">Live Solana Priority Fee Percentiles &amp; Rent Exemption</h2>
+            <p id="fees-sub" class="panel-sub">Reads recent slot prioritization fees directly from Solana JSON-RPC and computes exact lamport/SOL transaction costs.</p>
+          </div>
+          <button type="button" id="btn-refresh-fees" class="btn-outline mono">Refresh Live Fees</button>
+        </div>
+
+        <div id="fees-error" class="error-banner mono" role="alert" hidden></div>
+
+        <div class="cu-bar">
+          <label for="cu-slider" class="mono">Compute Unit Budget:</label>
+          <input id="cu-slider" type="range" min="20000" max="1000000" step="20000" value="200000">
+          <strong id="cu-value-label" class="mono">200,000 CU</strong>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-lbl">Median Priority Fee (p50)</span>
+            <strong id="fee-p50" class="kpi-val mono">--</strong>
+            <span id="fee-p50-sub" class="kpi-sub mono">Computing…</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">Fast Priority Fee (p90)</span>
+            <strong id="fee-p90" class="kpi-val mono">--</strong>
+            <span id="fee-p90-sub" class="kpi-sub mono">Computing…</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">SPL Token Account Rent</span>
+            <strong id="rent-token" class="kpi-val mono">--</strong>
+            <span id="rent-token-sub" class="kpi-sub mono">165 bytes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-lbl">SPL Mint Account Rent</span>
+            <strong id="rent-mint" class="kpi-val mono">--</strong>
+            <span id="rent-mint-sub" class="kpi-sub mono">82 bytes</span>
+          </div>
+        </div>
+
+        <div id="fee-chart-host" class="fee-chart-host"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span><strong>SolScope</strong> · Superteam Vietnam Build Station: Winter Challenge · $0 Client-Side Live Solana RPC</span>
+        <span class="mono">Zero private keys requested · Zero backend proxy · MIT License</span>
+      </div>
+    </footer>
+  </body>
+</html>
