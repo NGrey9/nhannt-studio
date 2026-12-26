@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lund Family Hub — WCAG 2.2 AA Redesign, Full-Text Search &amp; Privacy Gate Prototype</title>
+  <meta name="description" content="Interactive architectural proof-of-concept for Lund (lundvt.org) Website Redesign RFP: audience pathways, full-text &amp; PDF search, zero-tracking referral privacy gate, GEO JSON-LD, and 301 redirect engine.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="utility-bar" role="region" aria-label="Architecture Proof Status">
+    <div class="utility-inner">
+      <div class="utility-pill">
+        <span class="dot-safe" aria-hidden="true"></span>
+        <span>Lund Redesign Proof-of-Concept · WCAG 2.2 AA · Zero-Tracking Sensitive Pathways · $0 Vendor Lock-In</span>
+      </div>
+      <div class="utility-links">
+        <span>50 Joy Drive, South Burlington, VT 05403</span>
+        <a href="../../index.html">NhanNT Studio Showcase</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Lund Family Hub Redesign Prototype">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div class="brand-text">
+          <strong>Lund · Vermont Family Hub</strong>
+          <span>Strengthening families so children can thrive</span>
+        </div>
+      </a>
+
+      <nav class="tab-nav" role="tablist" aria-label="Prototype Modules">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="home">Audience Hub</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="search">Site &amp; PDF Search</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="privacy">Privacy Gate &amp; Forms</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="seo">GEO &amp; 301 Map</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="audit">Live Audit &amp; WCAG</button>
+      </nav>
+
+      <div class="header-cta">
+        <button id="header-search-btn" type="button" class="btn btn-outline">Search</button>
+        <button id="header-referral-btn" type="button" class="btn btn-primary">Confidential Referral</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- TAB 1: HOME & AUDIENCE PATHWAYS -->
+    <section id="panel-home" class="panel is-active" aria-label="Audience Pathways and Divisions">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">Lund Website Redesign · Findability-First Information Architecture</span>
+            <h1>Clear pathways for every Vermont family, referral partner, donor, and staff member.</h1>
+            <p class="hero-lead">
+              Built directly against Lund’s Nov 9, 2026 RFP and 75-response stakeholder survey: replacing the legacy
+              <code>homepage-slider-test</code> layout and 54-script overhead with fast, accessible, audience-first navigation.
+            </p>
+
+            <div class="audience-tabs" role="group" aria-label="Select Your Audience Pathway">
+              <button type="button" class="aud-btn" data-aud="clients" aria-pressed="true">Clients &amp; Families</button>
+              <button type="button" class="aud-btn" data-aud="referrals" aria-pressed="false">Referral Partners</button>
+              <button type="button" class="aud-btn" data-aud="donors" aria-pressed="false">Donors &amp; Community</button>
+              <button type="button" class="aud-btn" data-aud="staff" aria-pressed="false">Staff &amp; Editors</button>
+            </div>
+
+            <div class="pathway-box" aria-live="polite">
+              <span id="pathway-eyebrow" class="eyebrow"></span>
+              <h2 id="pathway-title"></h2>
+              <p id="pathway-summary"></p>
+              <ul id="pathway-list" class="pathway-list"></ul>
+              <div class="cta-row">
+                <button id="pathway-primary" type="button" class="btn btn-primary"></button>
+                <button id="pathway-secondary" type="button" class="btn btn-outline"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="visual-panel" aria-label="Statewide Vermont Reach and Technical Gains">
+          <div>
+            <h2>Balanced Editorial Framing (Zero Dominating Sliders)</h2>
+            <p>Purpose-built inline vector architecture keeps page weight ultra-light across rural Vermont mobile connections while surfacing all 3 core divisions on first paint.</p>
+          </div>
+
+          <div class="vermont-svg-wrap">
+            <svg viewBox="0 0 420 220" role="img" aria-label="Architectural diagram showing Lund's three divisions serving Vermont statewide through a zero-tracking privacy gate and native WordPress core CMS">
+              <rect x="6" y="6" width="408" height="208" rx="10" fill="#003540" stroke="#2D7584" stroke-width="1.2"/>
+              <text x="22" y="30" fill="#A5E3EA" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">VERMONT STATEWIDE DIGITAL ARCHITECTURE</text>
+              <!-- 3 Division Nodes -->
+              <rect x="22" y="46" width="116" height="58" rx="8" fill="#0A5969" stroke="#5EEAD4" stroke-width="1"/>
+              <text x="32" y="68" fill="#FFFFFF" font-family="Georgia,serif" font-size="12" font-weight="700">Adoption</text>
+              <text x="32" y="84" fill="#D5EBEF" font-family="sans-serif" font-size="9.5">Post-Permanency</text>
+              <text x="32" y="96" fill="#D5EBEF" font-family="sans-serif" font-size="9.5">&amp; Support Groups</text>
+
+              <rect x="152" y="46" width="116" height="58" rx="8" fill="#0A5969" stroke="#5EEAD4" stroke-width="1"/>
+              <text x="162" y="68" fill="#FFFFFF" font-family="Georgia,serif" font-size="12" font-weight="700">Clinical Care</text>
+              <text x="162" y="84" fill="#D5EBEF" font-family="sans-serif" font-size="9.5">Treatment &amp; RPP</text>
+              <text x="162" y="96" fill="#D5EBEF" font-family="sans-serif" font-size="9.5">Zero-Tracking Gate</text>
+
+              <rect x="282" y="46" width="116" height="58" rx="8" fill="#0A5969" stroke="#5EEAD4" stroke-width="1"/>
+              <text x="292" y="68" fill="#FFFFFF" font-family="Georgia,serif" font-size="12" font-weight="700">Parent Child</text>
+              <text x="292" y="84" fill="#D5EBEF" font-family="sans-serif" font-size="9.5">Kids-A-Part &amp;</text>
+              <text x="292" y="96" fill="#D5EBEF" font-family="sans-serif" font-size="9.5">First Steps VT</text>
+
+              <!-- Shield Bar -->
+              <rect x="22" y="120" width="376" height="36" rx="7" fill="#B34712"/>
+              <text x="210" y="141" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="9.3" font-weight="700" letter-spacing="0.3">PRIVACY FIREWALL · ZERO GA4 / PIXELS ON REFERRAL FORMS</text>
+
+              <!-- Foundation Layer -->
+              <rect x="22" y="168" width="182" height="32" rx="6" fill="#134E4A" stroke="#5EEAD4" stroke-width="0.8"/>
+              <text x="113" y="188" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">WP Core Block Theme ($0 Lock-In)</text>
+
+              <rect x="216" y="168" width="182" height="32" rx="6" fill="#134E4A" stroke="#5EEAD4" stroke-width="0.8"/>
+              <text x="307" y="188" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Full-Text Page + PDF Search + GEO</text>
+            </svg>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-chip">
+              <strong>54 → 3</strong>
+              <span>Scripts per page (-94%)</span>
+            </div>
+            <div class="kpi-chip">
+              <strong>0%</strong>
+              <span>Missing alt-text (WCAG AA)</span>
+            </div>
+            <div class="kpi-chip">
+              <strong>$18,500</strong>
+              <span>FY27 Fixed Redesign</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Lund’s Three Core Divisions</h2>
+          <p>Structured so clients, referral partners, and AI search engines understand Lund’s statewide mission immediately.</p>
+        </div>
+      </div>
+      <div id="divisions-grid" class="grid-3"></div>
+    </section>
+
+    <!-- TAB 2: FULL-TEXT & PDF SEARCH -->
+    <section id="panel-search" class="panel" aria-label="Full-Text Site and PDF Document Search">
+      <div class="section-head">
+        <div>
+          <h2>Instant Site &amp; Full-Text PDF Search (RFP Section 5.7)</h2>
+          <p>Indexes WordPress pages, blog posts, and PDF attachments (handbooks, flyers, FY26 financial statements) with zero recurring SaaS fees.</p>
+        </div>
+      </div>
+
+      <div class="search-bar-box">
+        <div class="search-controls">
+          <input id="search-input" class="input" type="search" placeholder="Search pages, programs, or PDF full text (e.g., HIPAA privacy, adoption groups, FY26, Kids-A-Part)..." aria-label="Search Lund website and PDF documents">
+          <select id="search-type" class="select" aria-label="Filter by content type">
+            <option value="All">All Types</option>
+            <option value="Page">Pages Only</option>
+            <option value="Blog">Blog Posts</option>
+            <option value="PDF">PDF Documents</option>
+          </select>
+          <select id="search-division" class="select" aria-label="Filter by division">
+            <option value="All">All Divisions</option>
+            <option value="Adoption">Adoption</option>
+            <option value="Clinical Treatment">Clinical Treatment</option>
+            <option value="Parent Child Center">Parent Child Center</option>
+            <option value="Advancement">Advancement</option>
+          </select>
+        </div>
+
+        <div class="quick-queries" aria-label="Representative Acceptance Searches">
+          <button type="button" class="pill-q" data-q="privacy HIPAA" data-type="PDF">PDF: Privacy Notice</button>
+          <button type="button" class="pill-q" data-q="adoption support groups" data-type="All">Adoption Support Groups</button>
+          <button type="button" class="pill-q" data-q="Kids-A-Part" data-type="All">Kids-A-Part</button>
+          <button type="button" class="pill-q" data-q="FY26 financial" data-type="PDF">PDF: FY26 Financials</button>
+          <button type="button" class="pill-q" data-q="referral confidential" data-type="All">Confidential Referral</button>
+          <button type="button" class="pill-q" data-q="" data-type="All">Reset All</button>
+        </div>
+
+        <div class="search-meta">
+          <span id="search-stats"></span>
+          <span>Zero-SaaS WP Native Index + Upload-Time <code>pdftotext</code> Extractor (OCR optional)</span>
+        </div>
+      </div>
+
+      <div id="search-results" class="result-list" aria-live="polite"></div>
+    </section>
+
+    <!-- TAB 3: PRIVACY GATE & EMBEDDED FORMS -->
+    <section id="panel-privacy" class="panel" aria-label="Sensitive Referral Privacy Gate and Blackbaud Donor Sandbox">
+      <div class="section-head">
+        <div>
+          <h2>Sensitive-Data Privacy Gate &amp; Embedded Forms (RFP Sections 5.8, 5.12 &amp; 6)</h2>
+          <p>Live verification for IT &amp; Cybersecurity review: proves zero analytics, pixels, or session replay can receive sensitive referral or health fields.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-safe">Sensitive Route · /referrals/confidential/</span>
+          <h3>Confidential Referral &amp; Client Intake Gate</h3>
+          <p>Test submitting simulated client details below. The runtime Privacy Boundary blocks GA4/ad pixels entirely and routes exclusively to Lund’s approved secure platform (Microsoft Forms / HIPAA-ready portal).</p>
+
+          <form id="referral-form">
+            <div class="form-group">
+              <label for="ref-division">Target Lund Division</label>
+              <select id="ref-division" class="select">
+                <option>Clinical Treatment Services</option>
+                <option>Adoption Services</option>
+                <option>Parent Child Center Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ref-name">Client / Family Name (Simulated PII — Never Sent to Analytics)</label>
+              <input id="ref-name" class="input" value="Sample Client (Simulated)">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="ref-dob">Date of Birth (Simulated)</label>
+                <input id="ref-dob" class="input" value="1994-05-12">
+              </div>
+              <div class="form-group">
+                <label for="ref-phone">Callback Phone (Simulated)</label>
+                <input id="ref-phone" class="input" value="802-555-0199">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ref-email">Referrer Contact Email (Simulated)</label>
+              <input id="ref-email" class="input" value="caseworker@example.org">
+            </div>
+            <div class="form-group">
+              <label for="ref-reason">Confidential Referral Context (Simulated)</label>
+              <textarea id="ref-reason" class="textarea" rows="2">Seeking Regional Partnership Program intake consultation.</textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary">Simulate Secure Submission &amp; Inspect Telemetry</button>
+          </form>
+
+          <div id="referral-status" style="margin-top:12px;"></div>
+          <pre id="referral-log" class="log-box" aria-label="Privacy Boundary Decision Output"></pre>
+        </div>
+
+        <div id="donor-section" class="card">
+          <span class="tag">Public Route · /give/ · Blackbaud HTML Embed Compatible</span>
+          <h3>Blackbaud Donation Embed &amp; PII-Scrubbed Analytics</h3>
+          <p>Non-sensitive public routes support third-party Blackbaud HTML embeds and Lund-owned aggregate conversion tracking, while still scrubbing any stray email/phone strings automatically.</p>
+
+          <form id="donor-form">
+            <div class="form-group">
+              <label for="don-tier">Gift Level (Public Aggregate Metric)</label>
+              <select id="don-tier" class="select">
+                <option>$50 Single Gift</option>
+                <option selected>$100 Monthly Sustainer</option>
+                <option>$250 Family Support Sponsor</option>
+                <option>Stock / Planned Gift Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="don-campaign">Fund Designation</label>
+              <select id="don-campaign" class="select">
+                <option>Vermont Family Strengthening Fund</option>
+                <option>JOY Drive Holiday Giving</option>
+                <option>Kids-A-Part Program Support</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="don-email">Donor Email (Simulated — Automatically Scrubbed Before Analytics)</label>
+              <input id="don-email" class="input" value="donor-sample@example.org">
+            </div>
+            <button type="submit" class="btn btn-primary">Test Public Event Sanitizer</button>
+          </form>
+
+          <div id="donor-status" style="margin-top:12px;"></div>
+          <pre id="donor-log" class="log-box" aria-label="Sanitized Donor Telemetry Output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GEO / SEO & 301 REDIRECT MAP -->
+    <section id="panel-seo" class="panel" aria-label="GEO JSON-LD and 301 Redirect Simulator">
+      <div class="section-head">
+        <div>
+          <h2>SEO, GEO (AI Visibility) &amp; 301 Redirect Engine (RFP Sections 4 &amp; 5.9)</h2>
+          <p>Fixes live 404 dead-ends (<code>/programs/</code>, <code>/donate/</code>) and prepares structured JSON-LD for ChatGPT, Google AI Overviews, and Microsoft Copilot.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Interactive 301 Redirect &amp; Open-Redirect Security Tester</h3>
+          <p>Enter any legacy <code>lundvt.org</code> path—or an adversarial open-redirect string like <code>//evil.example</code>—to inspect exact HTTP status and canonical destination.</p>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="redirect-input" class="input" value="/programs/" aria-label="Legacy path to test">
+            <button id="redirect-btn" type="button" class="btn btn-secondary">Resolve</button>
+          </div>
+          <div class="quick-queries" style="margin-bottom:10px;">
+            <button type="button" class="pill-q pill-redir" data-path="/programs/">/programs/ (404 fix)</button>
+            <button type="button" class="pill-q pill-redir" data-path="/donate/">/donate/ (404 fix)</button>
+            <button type="button" class="pill-q pill-redir" data-path="/homepage-slider-test/">/homepage-slider-test/</button>
+            <button type="button" class="pill-q pill-redir" data-path="/ways-to-give/planned-giving-2/">/planned-giving-2/</button>
+            <button type="button" class="pill-q pill-redir" data-path="//evil.example/phish">//evil.example (Blocked)</button>
+          </div>
+          <pre id="redirect-out" class="log-box"></pre>
+        </div>
+
+        <div class="card">
+          <h3>Validated GEO <code>JSON-LD</code> Schema (AI Discovery)</h3>
+          <p>Machine-readable <code>NGO</code>, <code>WebSite (SearchAction)</code>, and <code>FAQPage</code> graph deployed in <code>&lt;head&gt;</code> with safe <code>&lt;</code> escaping for AI answer engines.</p>
+          <pre id="geo-jsonld" class="log-box" style="max-height:310px;overflow:auto;"></pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Verified <code>lundvt.org</code> 301 Redirect Migration Map (Audited Dec 26, 2026)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Legacy / Broken URL</th>
+                <th>HTTP</th>
+                <th>Canonical Target</th>
+                <th>Migration Rationale</th>
+              </tr>
+            </thead>
+            <tbody id="redirect-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE EMPIRICAL AUDIT & WCAG 2.2 AA -->
+    <section id="panel-audit" class="panel" aria-label="Live Empirical Audit and WCAG Verification">
+      <div class="section-head">
+        <div>
+          <h2>Empirical <code>lundvt.org</code> Audit (Dec 26, 2026) &amp; WCAG 2.2 AA Verification</h2>
+          <p>Measured directly against the live production site prior to proposal submission — zero fabricated metrics.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <h3>Measured Baseline vs. Proposed Zero-Lock-In Architecture</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Audit Metric (Live <code>lundvt.org</code>)</th>
+                <th>Measured Dec 26, 2026</th>
+                <th>Redesigned Target</th>
+                <th>Impact</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>WCAG 2.2 Level AA Mathematical Contrast Proof</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token Pair</th>
+                  <th>Palette Hex</th>
+                  <th>Ratio</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="wcag-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Zero Vendor Lock-In &amp; Exit-Readiness Guarantee (RFP Sec. 5.6 &amp; 6)</h3>
+          <ul class="pathway-list" style="margin-top:8px;">
+            <li><strong>100% Lund Account Ownership:</strong> Domain DNS, Managed WordPress Cloud Host, Cloudflare CDN, GA4 Analytics, and Git repository all provisioned directly under Lund’s organizational accounts.</li>
+            <li><strong>Zero Page-Builder Lock-In:</strong> Native WordPress Core Block Theme (Gutenberg patterns + <code>theme.json</code>) — zero proprietary Elementor, Divi, or Beaver Builder shortcodes.</li>
+            <li><strong>Full Portability Export:</strong> Standard SQL database dump + <code>wp-content/uploads</code> + Git theme repo + step-by-step handoff runbook allows any qualified WordPress firm to assume maintenance in under 2 hours.</li>
+            <li><strong>Security &amp; Compliance:</strong> Enforced admin MFA, least-privilege editor roles, CSP/HSTS headers, daily automated backups with quarterly tested restores, and strict referral tracking isolation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Lund Family Hub — Architectural Proof-of-Concept</strong> · Built for Lund Website Redesign RFP (Due Jan 4, 2027) by NhanNT Studio</div>
+      <div>Zero external CDN dependencies · Pure HTML5 + CSS3 + ES Modules · Client-side simulation uses zero real client data</div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
