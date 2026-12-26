@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceClinic // LedgerHawk — Sentry AI Agent Tracing Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a16'/%3E%3Cpath d='M32 12L52 48H12Z' fill='none' stroke='%238b6eff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='37' r='6' fill='%232dd4bf'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+          <polygon points="21,4 38,34 4,34" fill="none" stroke="#8b6eff" stroke-width="2.8" stroke-linejoin="round" />
+          <polygon points="21,13 30,30 12,30" fill="rgba(139,110,255,0.22)" stroke="#2dd4bf" stroke-width="1.8" stroke-linejoin="round" />
+          <circle cx="21" cy="24" r="3.2" fill="#f5f2ff" />
+        </svg>
+        <div>
+          <div class="brand-title">TRACECLINIC <span class="violet">//</span> LEDGERHAWK AGENT</div>
+          <div class="brand-sub">SENTRY AI AGENT MONITORING · @SENTRY/NODE V11 · GEN_AI.* SPANS &amp; CONVERSATIONS</div>
+        </div>
+      </div>
+
+      <nav class="mode-switch" role="tablist" aria-label="Agent Trace Version Mode">
+        <button type="button" class="mode-btn active" data-view="v1_buggy" role="tab" aria-selected="true">BEFORE · BUGGY v1</button>
+        <button type="button" class="mode-btn" data-view="v2_fixed" role="tab" aria-selected="false">AFTER · FIXED v2</button>
+        <button type="button" class="mode-btn" data-view="diff" role="tab" aria-selected="false">A/B DIFF</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="sdkPill" class="sdk-pill">STATIC TRACE SANDBOX</span>
+        <button type="button" id="btnRunTrace" class="run-btn">▶ RUN 3-TURN TRACE</button>
+      </div>
+    </header>
+
+    <!-- 5 EXECUTIVE DELTA KPI STRIP -->
+    <section class="kpi-strip" aria-label="Agent Trace Performance and Financial Accuracy Metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">TRACE LATENCY</span>
+        <div class="kpi-row">
+          <span id="kpiLatency" class="kpi-val">-- ms</span>
+          <span id="deltaLatency" class="delta-chip"></span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">INPUT TOKENS (3 TURNS)</span>
+        <div class="kpi-row">
+          <span id="kpiTokens" class="kpi-val">--</span>
+          <span id="deltaTokens" class="delta-chip"></span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">COST / 1K RUNS (4o-MINI)</span>
+        <div class="kpi-row">
+          <span id="kpiCost" class="kpi-val">$0.00</span>
+          <span id="deltaCost" class="delta-chip"></span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">SILENT 200 RETRIES</span>
+        <div class="kpi-row">
+          <span id="kpiRetries" class="kpi-val">0</span>
+          <span id="deltaRetries" class="delta-chip"></span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">REFUND OUTPUT (EXACT $280)</span>
+        <div class="kpi-row">
+          <span id="kpiRefund" class="kpi-val">$0.00</span>
+          <span id="deltaRefund" class="delta-chip"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN TWO-COLUMN TELEMETRY WORKBENCH -->
+    <main class="main-grid">
+      <!-- LEFT STAGE: AI SPANS WATERFALL + TOKEN SNOWBALL CHART & CONVERSATIONS -->
+      <section class="left-col" aria-label="Sentry AI Spans Waterfall and Multi-Turn Conversations">
+        <!-- AI SPANS WATERFALL PANEL -->
+        <div class="panel waterfall-panel">
+          <div class="panel-head">
+            <div>
+              <h1 id="waterfallTitle" class="panel-title">SENTRY AI SPANS WATERFALL · gen_ai.invoke_agent</h1>
+              <div id="waterfallSub" class="panel-sub">Click any span to inspect exact OpenTelemetry gen_ai.* attributes, tool payloads, and token burn</div>
+            </div>
+            <span id="traceMetaChip" class="meta-chip">0 UNCAUGHT ERRORS · 3 SILENT BUGS</span>
+          </div>
+
+          <div id="waterfallList" class="waterfall-list" role="list"></div>
+          <div id="diffPanel" class="diff-panel hidden"></div>
+        </div>
+
+        <!-- BOTTOM SPLIT: TURN TOKEN CHART + CONVERSATIONS THREAD -->
+        <div class="bottom-split">
+          <div class="panel chart-panel">
+            <div class="panel-head compact">
+              <div>
+                <h2 class="panel-title">INPUT TOKEN SNOWBALL BY TURN</h2>
+                <div class="panel-sub">Buggy v1 (crimson) vs Fixed v2 (teal) · exact JSON payload tokens</div>
+              </div>
+            </div>
+            <svg id="tokenChartSvg" viewBox="0 0 360 154" class="chart-svg" role="img" aria-label="Input Tokens Per Turn Comparison Bar Chart"></svg>
+          </div>
+
+          <div class="panel conv-panel">
+            <div class="panel-head compact">
+              <div>
+                <h2 class="panel-title">SENTRY CONVERSATIONS VIEW</h2>
+                <div id="convIdReadout" class="panel-sub">gen_ai.conversation.id: conv_dispute_8841_buggy</div>
+              </div>
+              <span class="conv-badge">3 TURNS</span>
+            </div>
+            <div id="convTurnsList" class="conv-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT RAIL: 3-TAB FORENSIC INSPECTOR -->
+      <aside class="right-col" aria-label="Span Attribute Inspector and Root Cause Fixes">
+        <div class="panel inspector-panel">
+          <div class="tab-bar" role="tablist" aria-label="Forensic Inspector Tabs">
+            <button type="button" class="tab-btn active" data-tab="attrs" role="tab" aria-selected="true">SPAN ATTRS</button>
+            <button type="button" class="tab-btn" data-tab="bugs" role="tab" aria-selected="false">3 BUGS &amp; FIX</button>
+            <button type="button" class="tab-btn" data-tab="sdk" role="tab" aria-selected="false">SENTRY SDK</button>
+          </div>
+
+          <!-- TAB 1: SELECTED SPAN OPENTELEMETRY ATTRIBUTES -->
+          <div id="tabAttrs" class="tab-pane">
+            <div id="selectedSpanBanner" class="span-banner">
+              <div class="sb-op">gen_ai.invoke_agent</div>
+              <div class="sb-name">invoke_agent LedgerHawkBillingAgent</div>
+            </div>
+            <div id="attrTable" class="attr-table"></div>
+            <div class="export-footer">
+              <button type="button" id="btnExportJson" class="secondary-btn">EXPORT OTEL TRACE JSON (SHA-256)</button>
+              <div id="exportHash" class="export-hash">Deterministic SHA-256 receipt verified client-side.</div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 3 SILENT BUGS & CONCRETE FIXES -->
+          <div id="tabBugs" class="tab-pane hidden">
+            <div id="bugsList" class="bugs-list"></div>
+          </div>
+
+          <!-- TAB 3: REAL @SENTRY/NODE V11 INSTRUMENTATION & LIVE FLUSH -->
+          <div id="tabSdk" class="tab-pane hidden">
+            <div class="sdk-card">
+              <div class="sdk-label">REAL @SENTRY/NODE v11.29.0 CALLS</div>
+              <pre class="sdk-code">Sentry.setConversationId(convId);
+await Sentry.startSpan({
+  op: 'gen_ai.invoke_agent',
+  name: 'invoke_agent LedgerHawkBillingAgent',
+  attributes: { 'gen_ai.conversation.id': convId }
+}, async () =&gt; {
+  await Sentry.startSpan({
+    op: 'gen_ai.execute_tool',
+    name: 'execute_tool lookup_stripe_charge',
+    attributes: { 'gen_ai.tool.input': ... }
+  }, ...);
+});</pre>
+            </div>
+            <div class="sdk-run-box">
+              <div class="sdk-label">LIVE SENTRY DSN TRANSMISSION</div>
+              <div id="sdkStatusText" class="sdk-note">Running zero-key instrumented sandbox. Set <code>SENTRY_DSN</code> in <code>.env</code> and run <code>npm run trace:run</code> (or click below) to send live traces to Dashboards → AI Agents &amp; Conversations!</div>
+              <button type="button" id="btnSendLiveSentry" class="run-btn full-w">FLUSH BEFORE + AFTER TO SENTRY</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
