@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacific CIRCLE — Kiwa Project MEL Dashboard (Interactive Proof-of-Concept)</title>
+  <meta name="description" content="Low-bandwidth, WCAG 2.2 AA Monitoring, Evaluation & Learning (MEL) dashboard prototype for GNDR's Pacific CIRCLE (Kiwa Initiative) across Vanuatu, Fiji, Tonga and Kiribati." />
+  <style>
+    :root {
+      --bg: #F4F1E8;
+      --surface: #FFFDF8;
+      --surface-alt: #EFEAE0;
+      --ink: #0E2229;
+      --ink-muted: #3A5058;
+      --border: #CFC7B7;
+      --ocean: #0A5C75;
+      --ocean-soft: #E3F0F4;
+      --ocean-border: #9BC5D3;
+      --mangrove: #0D684C;
+      --mangrove-soft: #E1F2EC;
+      --mangrove-border: #96CEBC;
+      --amber: #A64B07;
+      --amber-soft: #FBF0E2;
+      --amber-border: #E5BA85;
+      --danger: #9B1C1C;
+      --danger-soft: #FCEAEA;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(14, 34, 41, 0.05);
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-serif: Georgia, 'Palatino Linotype', serif;
+      --font-mono: Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; background: var(--ocean); color: #fff;
+      padding: 10px 16px; z-index: 1000; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
+
+    :focus-visible { outline: 3px solid var(--ocean); outline-offset: 2px; }
+
+    /* Top Institutional Header */
+    .topbar {
+      background: #0D2B36; color: #F7FAFC; border-bottom: 3px solid #16809D;
+      padding: 12px 24px;
+    }
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #0D684C, #0A5C75);
+      border: 1.5px solid #5CC0DA; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: #FFF;
+      flex-shrink: 0;
+    }
+    .brand-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; margin: 0; line-height: 1.15; }
+    .brand-sub { font-family: var(--font-mono); font-size: 11.5px; color: #B4D4DF; letter-spacing: 0.04em; margin-top: 2px; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-label { font-family: var(--font-mono); font-size: 11px; color: #B4D4DF; text-transform: uppercase; letter-spacing: 0.08em; }
+    select, button {
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 600;
+      border-radius: 8px; cursor: pointer; transition: background 0.15s ease;
+    }
+    .sel-dark {
+      background: #143B49; color: #FFFFFF; border: 1.5px solid #3C788C; padding: 7px 12px;
+    }
+    .role-toggle {
+      display: inline-flex; background: #143B49; border: 1.5px solid #3C788C; border-radius: 8px; padding: 2px;
+    }
+    .role-btn {
+      border: none; background: transparent; color: #C9E2EB; padding: 5px 11px; border-radius: 6px; font-size: 12.5px;
+    }
+    .role-btn.active { background: #0E7C5C; color: #FFFFFF; }
+    .role-btn.active-admin { background: #B45309; color: #FFFFFF; }
+    .btn-export {
+      background: #E8F4F8; color: #0B3A4B; border: 1.5px solid #9BC5D3; padding: 7px 13px;
+    }
+    .btn-export:hover { background: #FFFFFF; }
+
+    /* Sub-header Strip (Notice + Tabs) */
+    .subbar {
+      background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 24px 0;
+    }
+    .subbar-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      background: transparent; border: none; border-bottom: 3px solid transparent;
+      color: var(--ink-muted); padding: 10px 14px; font-size: 14px; font-weight: 700; border-radius: 6px 6px 0 0;
+    }
+    .tab-btn:hover { color: var(--ink); background: var(--surface-alt); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--ocean); border-bottom-color: var(--ocean); background: var(--ocean-soft);
+    }
+    .notice-pill {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .notice-safe { background: var(--mangrove-soft); color: var(--mangrove); border: 1px solid var(--mangrove-border); }
+    .notice-admin { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    /* Main Container */
+    main { max-width: 1380px; margin: 0 auto; padding: 14px 24px 32px; }
+    .poc-banner {
+      background: var(--ocean-soft); border: 1px solid var(--ocean-border); border-left: 4px solid var(--ocean);
+      border-radius: 8px; padding: 7px 14px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--ink);
+    }
+    .poc-banner strong { color: var(--ocean); }
+    .poc-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px;
+    }
+    .kpi-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--ocean); text-transform: uppercase; }
+    .kpi-v { font-family: var(--font-serif); font-size: 25px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--ink-muted); }
+
+    /* Two-column Main Stage */
+    .grid-2 { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 16px; align-items: stretch; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .panel-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid #E5DFD3; padding-bottom: 9px;
+    }
+    .panel-title { font-family: var(--font-serif); font-size: 18px; font-weight: 700; margin: 0; color: var(--ink); }
+    .panel-sub { font-size: 12.5px; color: var(--ink-muted); margin: 2px 0 0; }
+    .badge {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .badge-teal { background: var(--ocean-soft); color: var(--ocean); border: 1px solid var(--ocean-border); }
+    .badge-green { background: var(--mangrove-soft); color: var(--mangrove); border: 1px solid var(--mangrove-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    /* NbS Radar Area */
+    .radar-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; }
+    .chk-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .radar-wrap { display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 12px; align-items: center; }
+    .radar-svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+    .crit-list { display: flex; flex-direction: column; gap: 5px; }
+    .crit-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; padding: 5px 8px; background: var(--bg); border-radius: 6px;
+    }
+    .crit-name { font-weight: 600; color: var(--ink); }
+    .crit-nums { font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+
+    /* Spatial GIS Map */
+    .map-box {
+      background: #E7F2F5; border: 1px solid var(--ocean-border); border-radius: 10px;
+      overflow: hidden; position: relative;
+    }
+    .map-svg { width: 100%; height: 210px; display: block; }
+    .site-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 14px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .site-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 12.5px; }
+    .kv-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase; display: block; }
+    .kv-val { font-weight: 700; color: var(--ink); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+    th {
+      text-align: left; background: var(--surface-alt); color: var(--ink);
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 9px 11px; border-bottom: 1.5px solid var(--border);
+    }
+    td { padding: 9px 11px; border-bottom: 1px solid #EAE4D8; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* GEDSI Intersectional Grid */
+    .gedsi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .gedsi-cell {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+    }
+    .gedsi-lbl { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+    .gedsi-num { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--ocean); margin-top: 2px; }
+
+    /* Kobo Ingest Sandbox */
+    textarea {
+      width: 100%; min-height: 150px; font-family: var(--font-mono); font-size: 12.5px;
+      padding: 12px; border-radius: 8px; border: 1.5px solid var(--border); background: #FCFBF7; color: var(--ink);
+      resize: vertical;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary { background: var(--ocean); color: #FFF; border: 1.5px solid var(--ocean); padding: 9px 16px; }
+    .btn-primary:hover { background: #08485C; }
+    .btn-secondary { background: var(--surface-alt); color: var(--ink); border: 1.5px solid var(--border); padding: 9px 16px; }
+    .btn-secondary:hover { background: #E5DEC9; }
+    .log-box {
+      background: #10242B; color: #E2F1F5; border-radius: 9px; padding: 13px 15px;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.6;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* Qualitative Evidence */
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 9px 13px; border-radius: 8px;
+      border: 1.5px solid var(--border); font-size: 14px; background: #FFF; color: var(--ink);
+    }
+    .ev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .ev-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: var(--ocean-soft); color: var(--ocean);
+    }
+
+    .tab-panel[hidden] { display: none !important; }
+
+    footer {
+      max-width: 1380px; margin: 8px auto 0; padding: 14px 24px 28px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    footer a { color: var(--ocean); font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-card:last-child { grid-column: 1 / -1; }
+      .grid-2, .radar-wrap, .ev-grid { grid-template-columns: 1fr; }
+      .gedsi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .topbar, .subbar, main { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-v { font-size: 23px; }
+      .site-grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 8px 10px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main MEL dashboard</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PC</div>
+        <div>
+          <h1 class="brand-title">Pacific CIRCLE — Kiwa Project MEL Dashboard</h1>
+          <div class="brand-sub">VANUATU · FIJI · TONGA · KIRIBATI // LOW-BANDWIDTH WCAG 2.2 AA PROTOTYPE</div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Dashboard filters and role switcher">
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="country-select">Country</label>
+          <select id="country-select" class="sel-dark">
+            <option value="All">All 4 Pacific Countries</option>
+            <option value="Vanuatu">Vanuatu</option>
+            <option value="Fiji">Fiji</option>
+            <option value="Tonga">Tonga</option>
+            <option value="Kiribati">Kiribati</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label" id="role-lbl">Role</span>
+          <div class="role-toggle" role="group" aria-labelledby="role-lbl">
+            <button type="button" id="btn-role-public" class="role-btn active" aria-pressed="true">Public Viewer</button>
+            <button type="button" id="btn-role-admin" class="role-btn" aria-pressed="false">PMU Admin</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-export-csv" class="btn-export">Export Donor CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subbar" aria-label="Dashboard sections">
+    <div class="subbar-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">1. Overview &amp; NbS Radar</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-gedsi" aria-controls="panel-gedsi" aria-selected="false">2. GEDSI &amp; Safeguarding</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-ingest" aria-controls="panel-ingest" aria-selected="false">3. KoboToolbox Ingest</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false">4. Learning &amp; Evidence</button>
+      </div>
+      <span id="safeguard-pill" class="notice-pill notice-safe">SAFEGUARDING ACTIVE: GPS MASKED · PII REDACTED</span>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <div class="poc-banner" role="note">
+      <div><strong>Illustrative Proof-of-Concept:</strong> Zero external CDN dependencies (~67 KB total) demonstrating Pacific CIRCLE logframe reconciliation, IUCN NbS Radar tracking, and ethical FPIC/safeguarding controls using sample fixtures.</div>
+      <span class="poc-meta" id="audit-head-label">0 CDN deps · Offline-first ready</span>
+    </div>
+
+    <!-- Top Logframe KPI Strip -->
+    <section class="kpi-grid" aria-label="Logframe Key Performance Indicators">
+      <article class="kpi-card">
+        <span class="kpi-k">Unique Participants</span>
+        <span class="kpi-v" id="kpi-unique">0</span>
+        <span class="kpi-sub" id="kpi-unique-sub">0 raw events merged</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Women / Youth / PWDs</span>
+        <span class="kpi-v" id="kpi-gedsi">0 / 0 / 0</span>
+        <span class="kpi-sub" id="kpi-gedsi-sub">Non-overlapping GEDSI exact</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">NbS Area Monitored</span>
+        <span class="kpi-v" id="kpi-hectares">0 ha</span>
+        <span class="kpi-sub" id="kpi-sites-sub">0 linked community sites</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">NbS Radar Composite</span>
+        <span class="kpi-v" id="kpi-radar">0 → 0</span>
+        <span class="kpi-sub">Baseline (2026) → Endline (2029)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Policy &amp; FPIC Audit</span>
+        <span class="kpi-v" id="kpi-policy">0 / 100%</span>
+        <span class="kpi-sub">Policy outcomes · FPIC verified</span>
+      </article>
+    </section>
+
+    <!-- TAB 1: OVERVIEW, PROMINENT NbS RADAR & PACIFIC GIS MAP -->
+    <section id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="grid-2">
+        <!-- Prominent NbS Radar Panel -->
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">IUCN NbS Radar — Baseline, Midline &amp; Endline</h2>
+              <p class="panel-sub">Comparable 8-criterion Nature-based Solutions integrity across sites, countries, and programme milestones</p>
+            </div>
+            <span class="badge badge-green" id="radar-delta-badge">+0 pts target gain</span>
+          </div>
+
+          <div class="radar-controls">
+            <div class="chk-row">
+              <label class="chk-item"><input type="checkbox" id="chk-base" checked /> <span class="swatch" style="background:#A64B07"></span>Baseline 2026</label>
+              <label class="chk-item"><input type="checkbox" id="chk-mid" checked /> <span class="swatch" style="background:#0A5C75"></span>Midline 2027</label>
+              <label class="chk-item"><input type="checkbox" id="chk-end" checked /> <span class="swatch" style="background:#0D684C"></span>Endline 2029</label>
+            </div>
+            <label style="font-size:12.5px;font-weight:600;">
+              Site:
+              <select id="radar-site-select" style="margin-left:4px;padding:4px 8px;border:1px solid var(--border);background:#FFF;color:var(--ink);">
+                <option value="All">All Selected Sites (Avg)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="radar-wrap">
+            <svg id="nbs-radar-svg" class="radar-svg" viewBox="0 0 510 360" role="img" aria-label="8-criterion IUCN Nature-based Solutions Radar Chart"></svg>
+            <div class="crit-list" id="radar-crit-list"></div>
+          </div>
+        </article>
+
+        <!-- Spatial GIS & Relational Entity Explorer -->
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Pacific Spatial (GIS) &amp; Linked Results Explorer</h2>
+              <p class="panel-sub">Click any island site to inspect linked collectives, NbS measurements, policy outcomes &amp; coordinate safeguarding</p>
+            </div>
+            <span class="badge badge-teal" id="map-privacy-badge">FPIC Geo-Mask ON</span>
+          </div>
+
+          <div class="map-box">
+            <svg id="pacific-gis-svg" class="map-svg" viewBox="0 0 600 265" role="img" aria-label="Spatial GIS map of Vanuatu, Fiji, Tonga, and Kiribati NbS project sites"></svg>
+          </div>
+
+          <div class="site-card" id="selected-site-card" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: GEDSI INTERSECTIONAL MATRIX & SAFEGUARDING LEDGER -->
+    <section id="panel-gedsi" class="tab-panel" role="tabpanel" aria-labelledby="tab-gedsi" hidden>
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Intersectional GEDSI Matrix (Zero Overlap Double-Counting)</h2>
+            <p class="panel-sub">Every deduplicated participant falls into exactly one mutually exclusive Gender × Age × Disability cell</p>
+          </div>
+          <span class="badge badge-green" id="gedsi-check-badge">Integrity Check: 100% Exact</span>
+        </div>
+        <div class="gedsi-grid" id="gedsi-cells-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Linked Participant Registry &amp; Role-Based Safeguarding View</h2>
+            <p class="panel-sub">Switch between Public Viewer and PMU Admin in the top bar to test live PII, SMS phone &amp; grievance redaction</p>
+          </div>
+          <span class="badge badge-amber" id="registry-role-badge">Public Viewer Redaction Active</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>Country / Site</th>
+                <th>GEDSI Profile</th>
+                <th>Merged Events</th>
+                <th>FPIC</th>
+                <th>Contact (PII)</th>
+                <th>Safeguarding / Grievance</th>
+              </tr>
+            </thead>
+            <tbody id="participant-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KOBOTOOLBOX / EXCEL INGESTION & DEDUPLICATION SANDBOX -->
+    <section id="panel-ingest" class="tab-panel" role="tabpanel" aria-labelledby="tab-ingest" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">KoboToolbox / Excel Ingestion, Country Validation &amp; Deduplication</h2>
+            <p class="panel-sub">Reconciles partner exports without creating a parallel data-collection system — quarantines missing FPIC and merges repeat attendees</p>
+          </div>
+          <span class="badge badge-teal">SHA-256 Audited Batch</span>
+        </div>
+
+        <label for="kobo-csv-input" style="font-weight:700;font-size:13.5px;">Paste KoboToolbox / Excel CSV export (or load the 5-row sample containing 2 repeat attendees &amp; 1 unverified FPIC row):</label>
+        <textarea id="kobo-csv-input" spellcheck="false"></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="btn-load-sample" class="btn-secondary">Load Sample KoboToolbox Export</button>
+          <button type="button" id="btn-run-ingest" class="btn-primary">Validate, Deduplicate &amp; Commit Batch</button>
+        </div>
+
+        <div class="log-box" id="ingest-log" aria-live="polite">Ready. Click "Load Sample KoboToolbox Export" then "Validate, Deduplicate &amp; Commit Batch" to verify live reconciliation and Web Crypto SHA-256 sealing.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUALITATIVE LEARNING & EVIDENCE REPOSITORY -->
+    <section id="panel-evidence" class="tab-panel" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Qualitative Learning, PRRP Reflections &amp; Policy Evidence</h2>
+            <p class="panel-sub">Full-text search and GEDSI/NbS tag coding for KIIs, FGDs, community stories, and policy outcomes</p>
+          </div>
+          <span class="badge badge-green" id="ev-count-badge">4 Evidence Records</span>
+        </div>
+
+        <div class="search-row">
+          <label for="ev-search" class="skip-link">Search qualitative evidence</label>
+          <input type="search" id="ev-search" class="search-input" placeholder="Search stories, tags, KIIs, FGDs, mangroves, FPIC, policy..." />
+          <select id="ev-tag-select" style="padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:#FFF;color:var(--ink);">
+            <option value="All">All Thematic Tags</option>
+            <option value="Women Leadership">Women Leadership</option>
+            <option value="GEDSI">GEDSI</option>
+            <option value="FPIC">FPIC</option>
+            <option value="Policy Influence">Policy Influence</option>
+            <option value="PWDs">PWDs</option>
+            <option value="Cultural Heritage">Cultural Heritage</option>
+          </select>
+        </div>
+
+        <div class="ev-grid" id="evidence-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>Pacific CIRCLE MEL Prototype</strong> · Designed by Thanh Nhan Nguyen (<a href="../../">NhanNT Studio</a>) for GNDR / Kiwa Initiative EOI</span>
+    <span>Zero CDN dependencies · WCAG 2.2 AA Semantic HTML · Auditable ES Module Core</span>
+  </footer>
+
+  <script type="module">
+    import {
+      NBS_CRITERIA,
+      INITIAL_SITES,
+      INITIAL_RAW_RECORDS,
+      INITIAL_QUALITATIVE_EVIDENCE,
+      SAMPLE_KOBO_CSV,
+      deduplicateParticipants,
+      applySafeguardingView,
+      aggregateNbSRadar,
+      parseAndValidateKoboCsv,
+      escapeCsvCell,
+      sha256BatchReceipt,
+    } from './mel-engine.mjs';
+
+    const state = {
+      country: 'All',
+      role: 'public',
+      radarSiteId: 'All',
+      selectedSiteId: 'VU-NBS-01',
+      showBase: true,
+      showMid: true,
+      showEnd: true,
+      rawRecords: INITIAL_RAW_RECORDS.map((r) => ({ ...r })),
+      evidenceQuery: '',
+      evidenceTag: 'All',
+      lastBatchHash: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Tab switching (keyboard + mouse accessible)
+    const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+    const tabPanels = [...document.querySelectorAll('[role="tabpanel"]')];
+    function activateTab(tabId) {
+      for (const btn of tabBtns) {
+        const active = btn.id === tabId;
+        btn.setAttribute('aria-selected', String(active));
+      }
+      for (const pnl of tabPanels) {
+        pnl.hidden = pnl.getAttribute('aria-labelledby') !== tabId;
+      }
+    }
+    tabBtns.forEach((b) => b.addEventListener('click', () => activateTab(b.id)));
+
+    // Safe text helper
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderRadarSvg(radar) {
+      const svg = $('nbs-radar-svg');
+      const cx = 255, cy = 180, maxR = 112;
+      const levels = [25, 50, 75, 100];
+      const parts = [];
+
+      // Concentric web rings
+      for (const lv of levels) {
+        const r = (lv / 100) * maxR;
+        const pts = NBS_CRITERIA.map((_, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
+          return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+        }).join(' ');
+        parts.push(`<polygon points="${pts}" fill="${lv === 100 ? '#FAF7F0' : 'none'}" stroke="#CFC7B7" stroke-width="${lv === 100 ? 1.5 : 1}" />`);
+        parts.push(`<text x="${cx + 10}" y="${(cy - r + 11).toFixed(1)}" font-size="9.5" font-weight="700" font-family="Consolas,monospace" fill="#465A61" paint-order="stroke" stroke="#FAF7F0" stroke-width="3.5" stroke-linejoin="round">${lv}</text>`);
+      }
+
+      // Axis spokes & labels (generous 125px side clearance so zero clipping!)
+      NBS_CRITERIA.forEach((c, i) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
+        const x2 = cx + maxR * Math.cos(ang);
+        const y2 = cy + maxR * Math.sin(ang);
+        parts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#D6CFC0" stroke-width="1" />`);
+        const lx = cx + (maxR + 18) * Math.cos(ang);
+        const ly = cy + (maxR + 18) * Math.sin(ang);
+        const anchor = Math.abs(Math.cos(ang)) < 0.2 ? 'middle' : (Math.cos(ang) > 0 ? 'start' : 'end');
+        parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="#0E2229">${esc(c.short)}</text>`);
+      });
+
+      const drawSeries = (vals, stroke, fill, dashed = false) => {
+        const pts = vals.map((v, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
+          const r = (v / 100) * maxR;
+          return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+        }).join(' ');
+        parts.push(`<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="2.4" ${dashed ? 'stroke-dasharray="5,4"' : ''} />`);
+        vals.forEach((v, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 8;
+          const r = (v / 100) * maxR;
+          parts.push(`<circle cx="${(cx + r * Math.cos(ang)).toFixed(1)}" cy="${(cy + r * Math.sin(ang)).toFixed(1)}" r="3.6" fill="${stroke}" stroke="#FFF" stroke-width="1.2" />`);
+        });
+      };
+
+      if (state.showEnd) drawSeries(radar.endline, '#0D684C', 'rgba(13,104,76,0.14)', true);
+      if (state.showMid) drawSeries(radar.midline, '#0A5C75', 'rgba(10,92,117,0.16)', false);
+      if (state.showBase) drawSeries(radar.baseline, '#A64B07', 'rgba(166,75,7,0.18)', false);
+
+      svg.innerHTML = parts.join('');
+
+      $('radar-delta-badge').textContent = `Avg ${radar.baselineAvg} → ${radar.endlineAvg} (+${radar.endlineAvg - radar.baselineAvg} pts)`;
+      $('radar-crit-list').innerHTML = NBS_CRITERIA.map((c, i) => `
+        <div class="crit-row">
+          <span class="crit-name">${esc(c.short)}</span>
+          <span class="crit-nums">
+            <span style="color:#A64B07">${radar.baseline[i]}</span> /
+            <span style="color:#0A5C75">${radar.midline[i]}</span> /
+            <strong style="color:#0D684C">${radar.endline[i]}</strong>
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderPacificMap(safeSites) {
+      const svg = $('pacific-gis-svg');
+      // Clean schematic Pacific projection mapping Vanuatu, Fiji, Tonga, Kiribati accurately relative to dateline
+      const pos = {
+        'KI-NBS-04': { x: 328, y: 54, labelDx: 26, labelDy: 4 },
+        'VU-NBS-01': { x: 146, y: 162, labelDx: -12, labelDy: -27 },
+        'FJ-NBS-02': { x: 318, y: 164, labelDx: 16, labelDy: -8 },
+        'TO-NBS-03': { x: 468, y: 204, labelDx: -16, labelDy: -26 },
+      };
+
+      const parts = [
+        `<rect width="600" height="265" fill="#DFEEF3"/>`,
+        // Subtle lat/lon graticule lines
+        `<line x1="0" y1="60" x2="600" y2="60" stroke="#BDD6DF" stroke-dasharray="4,4"/>`,
+        `<line x1="0" y1="165" x2="600" y2="165" stroke="#BDD6DF" stroke-dasharray="4,4"/>`,
+        `<line x1="395" y1="0" x2="395" y2="265" stroke="#9AC0CE" stroke-dasharray="6,4"/>`,
+        `<text x="12" y="54" font-size="10" font-family="Consolas,monospace" fill="#4C6F7B">EQUATOR (0°)</text>`,
+        `<text x="12" y="159" font-size="10" font-family="Consolas,monospace" fill="#4C6F7B">18° S LATITUDE</text>`,
+        `<text x="401" y="18" font-size="10" font-family="Consolas,monospace" fill="#4C6F7B">180° MERIDIAN</text>`,
+        // Soft regional island cluster halos
+        `<ellipse cx="146" cy="162" rx="44" ry="26" fill="#C9E3DC" stroke="#8FBAA9" stroke-width="1"/>`,
+        `<ellipse cx="318" cy="164" rx="52" ry="30" fill="#C9E3DC" stroke="#8FBAA9" stroke-width="1"/>`,
+        `<ellipse cx="468" cy="204" rx="40" ry="22" fill="#C9E3DC" stroke="#8FBAA9" stroke-width="1"/>`,
+        `<ellipse cx="328" cy="54" rx="58" ry="20" fill="#C9E3DC" stroke="#8FBAA9" stroke-width="1"/>`,
+      ];
+
+      // Connecting regional learning arcs
+      parts.push(`<path d="M146,162 Q232,128 318,164 T468,204" fill="none" stroke="#0A5C75" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4,4"/>`);
+      parts.push(`<path d="M318,164 Q324,109 328,54" fill="none" stroke="#0A5C75" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4,4"/>`);
+
+      for (const s of safeSites) {
+        const pt = pos[s.id];
+        if (!pt) continue;
+        const selected = s.id === state.selectedSiteId;
+        const maskedRing = s.coordMasked
+          ? `<circle cx="${pt.x}" cy="${pt.y}" r="22" fill="rgba(13,104,76,0.16)" stroke="#0D684C" stroke-dasharray="3,2" stroke-width="1.5"/>`
+          : '';
+        parts.push(`
+          <g class="map-pin" data-site="${esc(s.id)}" tabindex="0" role="button" aria-label="Inspect ${esc(s.country)} site ${esc(s.name)}" style="cursor:pointer">
+            ${maskedRing}
+            <circle cx="${pt.x}" cy="${pt.y}" r="${selected ? 9.5 : 7.5}" fill="${selected ? '#A64B07' : '#0A5C75'}" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text x="${pt.x + pt.labelDx}" y="${pt.y + pt.labelDy}" font-size="12" font-weight="700" fill="#0E2229">${esc(s.country)} (${s.hectares} ha)</text>
+          </g>
+        `);
+      }
+
+      svg.innerHTML = parts.join('');
+      svg.querySelectorAll('.map-pin').forEach((g) => {
+        const selectSite = () => { state.selectedSiteId = g.dataset.site; render(); };
+        g.addEventListener('click', selectSite);
+        g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSite(); } });
+      });
+
+      const active = safeSites.find((s) => s.id === state.selectedSiteId) || safeSites[0];
+      if (!active) {
+        $('selected-site-card').innerHTML = '<p>No sites match current filter.</p>';
+        return;
+      }
+      const dedupSite = deduplicateParticipants(state.rawRecords.filter((r) => r.siteId === active.id), 'All');
+      $('selected-site-card').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ocean);">${esc(active.id)} · ${esc(active.country.toUpperCase())} · ${esc(active.province)}</div>
+            <div style="font-family:var(--font-serif);font-size:16.5px;font-weight:700;margin-top:2px;">${esc(active.name)}</div>
+          </div>
+          <span class="badge ${active.coordMasked ? 'badge-green' : 'badge-amber'}">${active.coordMasked ? 'GEO-MASKED' : 'EXACT GPS (PMU)'}</span>
+        </div>
+        <div class="site-grid">
+          <div><span class="kv-label">Lead Collective</span><span class="kv-val">${esc(active.collective)}</span></div>
+          <div><span class="kv-label">NbS Intervention</span><span class="kv-val">${esc(active.nbsType)} (${active.hectares} ha)</span></div>
+          <div><span class="kv-label">Coordinates (${state.role === 'admin' ? 'PMU' : 'Public'})</span><span class="kv-val" style="font-family:var(--font-mono);font-size:12px;">${esc(active.displayCoords)}</span></div>
+          <div><span class="kv-label">Linked Outcomes</span><span class="kv-val">${dedupSite.uniqueCount} unique people · ${active.policyOutcomes} policy outcomes</span></div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const visibleSites = state.country === 'All'
+        ? INITIAL_SITES
+        : INITIAL_SITES.filter((s) => s.country === state.country);
+
+      if (!visibleSites.some((s) => s.id === state.selectedSiteId) && visibleSites[0]) {
+        state.selectedSiteId = visibleSites[0].id;
+      }
+
+      // Sync radar site dropdown
+      const rSel = $('radar-site-select');
+      const curVal = state.radarSiteId;
+      rSel.innerHTML = `<option value="All">All Selected Sites (${visibleSites.length})</option>` +
+        visibleSites.map((s) => `<option value="${esc(s.id)}">${esc(s.country)} — ${esc(s.id)}</option>`).join('');
+      if (visibleSites.some((s) => s.id === curVal)) rSel.value = curVal;
+      else { state.radarSiteId = 'All'; rSel.value = 'All'; }
+
+      const dedup = deduplicateParticipants(state.rawRecords, state.country);
+      const { safeSites, safeParticipants } = applySafeguardingView(state.role, visibleSites, dedup.participants);
+      const radar = aggregateNbSRadar(visibleSites, state.country, state.radarSiteId);
+
+      // Update Role Pills
+      const isPub = state.role === 'public';
+      $('btn-role-public').className = `role-btn ${isPub ? 'active' : ''}`;
+      $('btn-role-public').setAttribute('aria-pressed', String(isPub));
+      $('btn-role-admin').className = `role-btn ${!isPub ? 'active-admin' : ''}`;
+      $('btn-role-admin').setAttribute('aria-pressed', String(!isPub));
+      $('safeguard-pill').className = `notice-pill ${isPub ? 'notice-safe' : 'notice-admin'}`;
+      $('safeguard-pill').textContent = isPub
+        ? 'SAFEGUARDING ACTIVE: GPS MASKED · PII REDACTED'
+        : 'PMU ADMIN VIEW: FULL GPS & GRIEVANCE ACCESS (AUDIT LOGGED)';
+      $('map-privacy-badge').textContent = isPub ? 'FPIC Geo-Mask ON' : 'PMU Exact Coords';
+      $('map-privacy-badge').className = `badge ${isPub ? 'badge-green' : 'badge-amber'}`;
+      $('registry-role-badge').textContent = isPub ? 'Public Viewer Redaction Active' : 'PMU Admin Unredacted View';
+
+      // KPI Strip
+      const totalHa = visibleSites.reduce((a, s) => a + s.hectares, 0);
+      const totalPol = visibleSites.reduce((a, s) => a + s.policyOutcomes, 0);
+      const fpicPct = dedup.uniqueCount > 0 ? Math.round((dedup.fpicVerifiedCount / dedup.uniqueCount) * 100) : 100;
+      $('kpi-unique').textContent = String(dedup.uniqueCount);
+      $('kpi-unique-sub').textContent = `${dedup.rawEventCount} events · ${dedup.duplicateEventsMerged} repeats merged`;
+      $('kpi-gedsi').textContent = `${dedup.womenTotal} / ${dedup.youthTotal} / ${dedup.pwdTotal}`;
+      $('kpi-gedsi-sub').textContent = `Sum of 12 cells = ${dedup.cellSum} exact`;
+      $('kpi-hectares').textContent = `${totalHa.toFixed(1)} ha`;
+      $('kpi-sites-sub').textContent = `${visibleSites.length} active Pacific NbS sites`;
+      $('kpi-radar').textContent = `${radar.baselineAvg} → ${radar.endlineAvg}`;
+      $('kpi-policy').textContent = `${totalPol} / ${fpicPct}%`;
+
+      // Render Radar & GIS Map
+      renderRadarSvg(radar);
+      renderPacificMap(safeSites);
+
+      // Render GEDSI 12-cell mutually exclusive matrix (Woman / Man / Other-Non-binary x Youth/Adult x PWD/Non-PWD)
+      const labels = [
+        ['woman_youth_pwd', 'Women · Youth · PWD'],
+        ['woman_youth_nonpwd', 'Women · Youth · Non-PWD'],
+        ['woman_adult_pwd', 'Women · Adult · PWD'],
+        ['woman_adult_nonpwd', 'Women · Adult · Non-PWD'],
+        ['man_youth_pwd', 'Men · Youth · PWD'],
+        ['man_youth_nonpwd', 'Men · Youth · Non-PWD'],
+        ['man_adult_pwd', 'Men · Adult · PWD'],
+        ['man_adult_nonpwd', 'Men · Adult · Non-PWD'],
+        ['other_youth_pwd', 'Other / NB · Youth · PWD'],
+        ['other_youth_nonpwd', 'Other / NB · Youth · Non-PWD'],
+        ['other_adult_pwd', 'Other / NB · Adult · PWD'],
+        ['other_adult_nonpwd', 'Other / NB · Adult · Non-PWD'],
+      ];
+      $('gedsi-check-badge').textContent = `Sum ${dedup.cellSum} === ${dedup.uniqueCount} Unique (0 Overlap)`;
+      $('gedsi-cells-grid').innerHTML = labels.map(([k, lbl]) => `
+        <div class="gedsi-cell">
+          <div class="gedsi-lbl">${esc(lbl)}</div>
+          <div class="gedsi-num">${dedup.cells[k]}</div>
+        </div>
+      `).join('');
+
+      // Render Participant Registry (uses displayVillage so Public Viewer masks village against single-person re-ID!)
+      $('participant-tbody').innerHTML = safeParticipants.map((p) => `
+        <tr>
+          <td><strong>${esc(p.displayName)}</strong><br><span style="font-size:11.5px;color:var(--ink-muted);">${esc(p.displayVillage)}</span></td>
+          <td>${esc(p.country)}<br><span style="font-family:var(--font-mono);font-size:11px;color:var(--ocean);">${esc(p.siteId)}</span></td>
+          <td>${esc(p.gender)} · ${esc(p.ageGroup)}${p.pwd ? ' · <strong>PWD</strong>' : ''}</td>
+          <td><strong>${p.touchpoints}×</strong> (${esc(p.activities.join(', '))})</td>
+          <td><span class="badge badge-green">${p.fpic ? 'VERIFIED' : 'HOLD'}</span></td>
+          <td style="font-family:var(--font-mono);font-size:11.5px;">${esc(p.displayPhone)}</td>
+          <td style="font-size:12px;">${esc(p.displayGrievance)}</td>
+        </tr>
+      `).join('');
+
+      // Render Qualitative Evidence
+      const q = state.evidenceQuery.trim().toLowerCase();
+      const filteredEv = INITIAL_QUALITATIVE_EVIDENCE.filter((ev) => {
+        if (state.country !== 'All' && ev.country !== state.country) return false;
+        if (state.evidenceTag !== 'All' && !ev.tags.includes(state.evidenceTag)) return false;
+        if (q && !(ev.title + ' ' + ev.summary + ' ' + ev.tags.join(' ') + ' ' + ev.country).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      $('ev-count-badge').textContent = `${filteredEv.length} Evidence Records`;
+      $('evidence-grid').innerHTML = filteredEv.map((ev) => `
+        <article class="ev-card">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ocean);">${esc(ev.id)} · ${esc(ev.country.toUpperCase())} · ${esc(ev.sourceType)}</span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">${esc(ev.date)}</span>
+          </div>
+          <h3 style="margin:0;font-family:var(--font-serif);font-size:16px;">${esc(ev.title)}</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-muted);">${esc(ev.summary)}</p>
+          <div class="tag-row">
+            ${ev.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}
+            ${ev.sensitive ? `<span class="badge badge-green">FPIC Geo-Protected</span>` : ''}
+          </div>
+        </article>
+      `).join('') || '<p>No evidence entries match your search filter.</p>';
+    }
+
+    // Event bindings
+    $('country-select').addEventListener('change', (e) => { state.country = e.target.value; render(); });
+    $('btn-role-public').addEventListener('click', () => { state.role = 'public'; render(); });
+    $('btn-role-admin').addEventListener('click', () => { state.role = 'admin'; render(); });
+    $('radar-site-select').addEventListener('change', (e) => { state.radarSiteId = e.target.value; render(); });
+    $('chk-base').addEventListener('change', (e) => { state.showBase = e.target.checked; render(); });
+    $('chk-mid').addEventListener('change', (e) => { state.showMid = e.target.checked; render(); });
+    $('chk-end').addEventListener('change', (e) => { state.showEnd = e.target.checked; render(); });
+    $('ev-search').addEventListener('input', (e) => { state.evidenceQuery = e.target.value; render(); });
+    $('ev-tag-select').addEventListener('change', (e) => { state.evidenceTag = e.target.value; render(); });
+
+    $('btn-load-sample').addEventListener('click', () => {
+      $('kobo-csv-input').value = SAMPLE_KOBO_CSV;
+      $('ingest-log').textContent = 'Loaded 5-row KoboToolbox CSV sample (contains 2 repeat attendees + 1 unverified FPIC row). Click "Validate, Deduplicate & Commit Batch" to run.';
+    });
+
+    $('btn-run-ingest').addEventListener('click', async () => {
+      const res = parseAndValidateKoboCsv($('kobo-csv-input').value, state.rawRecords);
+      if (!res.ok) {
+        $('ingest-log').textContent = 'VALIDATION FAILED:\n- ' + res.warnings.join('\n- ');
+        return;
+      }
+      state.rawRecords.push(...res.accepted);
+      const hash = await sha256BatchReceipt({ accepted: res.accepted.map((r) => r.recordId), totalRaw: state.rawRecords.length });
+      state.lastBatchHash = hash;
+      $('audit-head-label').textContent = `SHA-256 Batch: ${hash.slice(0, 14)}…`;
+      $('ingest-log').textContent =
+        `BATCH COMMITTED SUCCESSFULLY\n` +
+        `Accepted rows: ${res.accepted.length} | Repeat attendees deduplicated: ${res.duplicatesDetected}\n` +
+        `Web Crypto SHA-256 Receipt: ${hash}\n` +
+        `Audit Notices:\n- ${res.warnings.join('\n- ') || 'None'}`;
+      render();
+    });
+
+    $('btn-export-csv').addEventListener('click', () => {
+      const dedup = deduplicateParticipants(state.rawRecords, state.country);
+      const { safeParticipants } = applySafeguardingView(state.role, INITIAL_SITES, dedup.participants);
+      const header = 'participant,village_or_scope,country,site_id,gender,age_group,pwd,touchpoints,fpic,contact_pii,safeguarding';
+      const rows = safeParticipants.map((p) =>
+        [p.displayName, p.displayVillage, p.country, p.siteId, p.gender, p.ageGroup, p.pwd, p.touchpoints, p.fpic, p.displayPhone, p.displayGrievance]
+          .map(escapeCsvCell).join(',')
+      );
+      const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `pacific_circle_mel_${state.role}_${state.country.toLowerCase()}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $('kobo-csv-input').value = SAMPLE_KOBO_CSV;
+    render();
+  </script>
+</body>
+</html>
