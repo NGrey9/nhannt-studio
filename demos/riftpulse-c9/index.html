@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiftPulse C9 — Bo5 Fearless Draft &amp; Macro Scouting Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 33,10 33,26 18,34 3,26 3,10' fill='%230B1628' stroke='%2300AEEF' stroke-width='2.5'/%3E%3Cpath d='M11 22 L15 14 L19 19 L25 11' fill='none' stroke='%23E5B94C' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Broadcast Command Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-crest" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <defs>
+            <linearGradient id="c9grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00AEEF" />
+              <stop offset="100%" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+          <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" fill="#0B1628" stroke="url(#c9grad)" stroke-width="2" />
+          <path d="M11 22 L15 14 L19 19 L25 11" fill="none" stroke="#E5B94C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="25" cy="11" r="2.4" fill="#00AEEF" />
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-title">RiftPulse <span class="accent-cyan">C9</span></div>
+          <div class="brand-sub">Bo5 Fearless Draft &amp; Macro Scouting</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workbench Views">
+        <button class="nav-tab is-active" data-view="draft" role="tab" aria-selected="true">Fearless Draft</button>
+        <button class="nav-tab" data-view="macro" role="tab" aria-selected="false">Macro Rift Map</button>
+        <button class="nav-tab" data-view="brief" role="tab" aria-selected="false">Anti-Strat &amp; GRID</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <label class="opponent-picker">
+          <span class="picker-label">OPPONENT</span>
+          <select id="opponentSelect" aria-label="Select Scouted Opponent"></select>
+        </label>
+        <div id="modeBadge" class="status-pill" title="Telemetry data pipeline status">
+          <span class="dot"></span>
+          <span id="modeBadgeText">SYNTHETIC DEMO · 16.24.1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: BO5 FEARLESS DRAFT WAR ROOM -->
+    <main id="view-draft" class="view-pane is-active">
+      <!-- Series Control & Active Turn Ribbon -->
+      <section class="series-ribbon">
+        <div class="series-left">
+          <div id="gamePills" class="game-pills" aria-label="Best of 5 Series Games"></div>
+          <div id="fearlessCounter" class="fearless-counter">
+            <span class="lock-glyph" aria-hidden="true">&#9670;</span>
+            <span id="fearlessCounterText">20 FEARLESS LOCKED</span>
+          </div>
+        </div>
+
+        <div id="turnBanner" class="turn-banner">
+          <span id="turnPhase" class="turn-phase">PHASE 1 PICK</span>
+          <span id="turnLabel" class="turn-label">Blue Pick 2 (B2)</span>
+          <span id="turnStep" class="turn-step">STEP 10 / 20</span>
+        </div>
+
+        <div class="series-actions">
+          <button id="btnSimStep" class="btn btn-primary" title="Apply Top Coach Recommendation">Sim Step</button>
+          <button id="btnAutoFinish" class="btn btn-ghost" title="Simulate Remaining Picks &amp; Bans">Auto-Finish</button>
+          <button id="btnNextGame" class="btn btn-gold" title="Lock Picks into Hard Fearless Pool and Advance Game">Lock &amp; Next Game</button>
+          <button id="btnUndo" class="btn btn-ghost" title="Undo Last Action">Undo</button>
+          <button id="btnResetSeries" class="btn btn-ghost" title="Reset Demo Bo5 to Game 3">Reset</button>
+          <button id="btnExportDraft" class="btn btn-outline" title="Download Coach Draft Sheet (.md)">Export .md</button>
+        </div>
+      </section>
+
+      <!-- 3-Column Championship Draft Stage -->
+      <section class="draft-grid">
+        <!-- LEFT COLUMN: BLUE SIDE (CLOUD9) -->
+        <aside class="side-panel side-blue" aria-label="Blue Side Cloud9">
+          <div class="side-header">
+            <div>
+              <div class="side-eyebrow">BLUE SIDE</div>
+              <h2 id="blueTeamName" class="side-name">Cloud9</h2>
+            </div>
+            <div class="winprob-chip blue" id="blueProbChip">54.2%</div>
+          </div>
+
+          <div class="bans-section">
+            <div class="micro-label">BANS (5)</div>
+            <div id="blueBans" class="bans-row"></div>
+          </div>
+
+          <div class="picks-section">
+            <div class="micro-label">ACTIVE ROSTER LOCKS</div>
+            <div id="bluePicks" class="picks-stack"></div>
+          </div>
+
+          <div class="comp-health">
+            <div class="micro-label">DAMAGE PROFILE (AD / AP)</div>
+            <div class="dmg-bar">
+              <div id="blueAdBar" class="dmg-ad" style="width: 50%">AD 50%</div>
+              <div id="blueApBar" class="dmg-ap" style="width: 50%">AP 50%</div>
+            </div>
+            <div id="blueWarnings" class="warnings-list"></div>
+          </div>
+        </aside>
+
+        <!-- CENTER COLUMN: COACH INTELLIGENCE + CHAMPION POOL -->
+        <section class="center-panel">
+          <!-- Win Probability Strip -->
+          <div class="winprob-card">
+            <div class="winprob-labels">
+              <span class="wp-side blue"><strong id="wpBlueTag">C9</strong> <span id="wpBluePct">54.2%</span></span>
+              <span class="wp-title">ESTIMATED DRAFT WIN PROBABILITY</span>
+              <span class="wp-side red"><span id="wpRedPct">45.8%</span> <strong id="wpRedTag">MRX</strong></span>
+            </div>
+            <div class="winprob-track">
+              <div id="wpBlueFill" class="wp-fill-blue" style="width: 54.2%"></div>
+              <div id="wpRedFill" class="wp-fill-red" style="width: 45.8%"></div>
+            </div>
+          </div>
+
+          <!-- Recommendations + 6-Axis Radar Split -->
+          <div class="intel-split">
+            <div class="recs-card">
+              <div class="card-head">
+                <div>
+                  <div class="micro-label">COACH ENGINE · CLICK TO LOCK</div>
+                  <h3 id="recHeading" class="card-title">Top 5 Recommendations</h3>
+                </div>
+                <span class="tag-pill">MULTI-FACTOR</span>
+              </div>
+              <div id="recommendationsList" class="recs-list"></div>
+            </div>
+
+            <div class="radar-card">
+              <div class="card-head">
+                <div>
+                  <div class="micro-label">COMPOSITION SHAPE</div>
+                  <h3 class="card-title">6-Axis Archetype Radar</h3>
+                </div>
+                <div class="radar-legend">
+                  <span class="leg blue">Blue</span>
+                  <span class="leg red">Red</span>
+                </div>
+              </div>
+              <div id="compRadarWrap" class="radar-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Searchable Champion Pool Grid -->
+          <div class="pool-card">
+            <div class="pool-toolbar">
+              <div class="role-filters" id="roleFilters">
+                <button class="role-chip is-active" data-role="ALL">ALL</button>
+                <button class="role-chip" data-role="TOP">TOP</button>
+                <button class="role-chip" data-role="JGL">JGL</button>
+                <button class="role-chip" data-role="MID">MID</button>
+                <button class="role-chip" data-role="BOT">BOT</button>
+                <button class="role-chip" data-role="SUP">SUP</button>
+              </div>
+              <div class="pool-search-wrap">
+                <input id="champSearch" type="search" placeholder="Search 60 pro champions..." aria-label="Search champions" />
+                <label class="toggle-avail">
+                  <input id="toggleOnlyAvail" type="checkbox" />
+                  <span>Available only</span>
+                </label>
+              </div>
+            </div>
+            <div id="championGrid" class="champion-grid"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: RED SIDE (OPPONENT) + FEARLESS STRESS -->
+        <aside class="side-panel side-red" aria-label="Red Side Opponent">
+          <div class="side-header">
+            <div>
+              <div class="side-eyebrow">RED SIDE</div>
+              <h2 id="redTeamName" class="side-name">Meridian Apex</h2>
+            </div>
+            <div class="winprob-chip red" id="redProbChip">45.8%</div>
+          </div>
+
+          <div class="bans-section">
+            <div class="micro-label">BANS (5)</div>
+            <div id="redBans" class="bans-row"></div>
+          </div>
+
+          <div class="picks-section">
+            <div class="micro-label">OPPONENT LOCKS</div>
+            <div id="redPicks" class="picks-stack"></div>
+          </div>
+
+          <div class="stress-panel">
+            <div class="micro-label">FEARLESS ROLE-POOL STRESS</div>
+            <div id="roleStressList" class="stress-list"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Bottom Hard-Fearless Graveyard Archive -->
+      <section class="graveyard-card">
+        <div class="graveyard-head">
+          <span class="micro-label">HARD FEARLESS SERIES LOCKOUT ARCHIVE (PERMANENTLY REMOVED FROM REMAINING GAMES)</span>
+          <span id="graveyardSummary" class="graveyard-summary">Games 1–2 · 20 Champions Exhausted</span>
+        </div>
+        <div id="graveyardRows" class="graveyard-rows"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: MACRO SCOUTING & SUMMONER'S RIFT MAP -->
+    <main id="view-macro" class="view-pane">
+      <section class="macro-layout">
+        <div class="map-panel">
+          <div class="panel-topbar">
+            <div>
+              <div class="micro-label">SUMMONER'S RIFT TACTICAL TELEMETRY</div>
+              <h2 id="mapTeamTitle" class="panel-title">Meridian Apex — Early Pathing &amp; Objective Vision</h2>
+            </div>
+            <div class="side-filter-group" id="mapSideFilter">
+              <button class="chip-btn is-active" data-side="all">All Sides</button>
+              <button class="chip-btn" data-side="blue">Blue</button>
+              <button class="chip-btn" data-side="red">Red</button>
+            </div>
+          </div>
+
+          <div class="map-controls">
+            <label class="layer-check"><input type="checkbox" id="layerPaths" checked /> <span>Jungle Paths</span></label>
+            <label class="layer-check"><input type="checkbox" id="layerWards" checked /> <span>Ward Heatmap</span></label>
+            <label class="layer-check"><input type="checkbox" id="layerSkirmish" checked /> <span>Skirmish Nodes</span></label>
+            <label class="clock-slider">
+              <span class="micro-label">CLOCK: <strong id="clockDisplay">30:00</strong></span>
+              <input type="range" id="clockRange" min="180" max="1800" step="30" value="1800" />
+            </label>
+          </div>
+
+          <div id="riftMapWrap" class="rift-map-wrap"></div>
+          <div id="mapHoverCaption" class="map-caption">Hover or inspect markers for exact game-clock coordinates, ward density, and skirmish outcomes.</div>
+        </div>
+
+        <div class="macro-deck">
+          <div id="macroKpis" class="kpi-grid"></div>
+
+          <div class="deck-card">
+            <div class="card-head">
+              <div>
+                <div class="micro-label">SNOWBALL TRAJECTORY</div>
+                <h3 class="card-title">Average Gold Diff Curve (0m → 30m)</h3>
+              </div>
+              <span id="gd15Pill" class="tag-pill">+1,860g @15</span>
+            </div>
+            <div id="goldCurveWrap" class="gold-curve-wrap"></div>
+          </div>
+
+          <div class="deck-card">
+            <div class="card-head">
+              <div>
+                <div class="micro-label">FIRST-CLEAR TENDENCIES (0:00–6:00)</div>
+                <h3 class="card-title">Opponent Jungle Pathing Distribution</h3>
+              </div>
+            </div>
+            <div id="junglePathsList" class="paths-list"></div>
+          </div>
+
+          <div class="deck-card">
+            <div class="card-head">
+              <div>
+                <div class="micro-label">PRE-SPAWN VISION LEAD TIME</div>
+                <h3 class="card-title">Objective Setup Discipline</h3>
+              </div>
+            </div>
+            <div id="objectiveLeadList" class="obj-lead-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: COACH ANTI-STRAT BRIEF & GRID TELEMETRY PIPELINE -->
+    <main id="view-brief" class="view-pane">
+      <section class="brief-layout">
+        <div class="brief-main">
+          <div class="panel-topbar">
+            <div>
+              <div class="micro-label">EVIDENCE-FIRST COACHING INTELLIGENCE</div>
+              <h2 id="briefTeamTitle" class="panel-title">Anti-Strat Preparation Brief — Meridian Apex</h2>
+            </div>
+            <button id="btnExportScouting" class="btn btn-primary">Export Scouting Packet (.md)</button>
+          </div>
+          <div id="antiStratGrid" class="antistrat-grid"></div>
+
+          <div class="deck-card">
+            <div class="card-head">
+              <div>
+                <div class="micro-label">BO5 FEARLESS EXHAUSTION PROFILE</div>
+                <h3 class="card-title">Opponent Roster Signature Pools</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Player</th>
+                    <th>Signature Champion Pool (Games · Win Rate)</th>
+                    <th>Live Fearless / Pre-Series</th>
+                  </tr>
+                </thead>
+                <tbody id="rosterTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <aside class="brief-side">
+          <div class="deck-card">
+            <div class="micro-label">GRID DATA LICENSE FIREWALL</div>
+            <h3 class="card-title">Telemetry Pipeline Status</h3>
+            <div id="pipelineDetails" class="pipeline-list"></div>
+          </div>
+
+          <div class="deck-card">
+            <div class="micro-label">JETBRAINS IDE &amp; AI WORKFLOW</div>
+            <h3 class="card-title">1-Click WebStorm / IntelliJ Setup</h3>
+            <ul class="jetbrains-steps">
+              <li><code>.idea/runConfigurations/RiftPulse_Server.xml</code> launches local API &amp; War Room at <code>127.0.0.1:8055</code>.</li>
+              <li><code>.idea/runConfigurations/RiftPulse_Tests.xml</code> executes the full zero-dep Node test &amp; security suite.</li>
+              <li>Set <code>STL_DATA_DIR</code> or <code>GRID_API_KEY</code> in <code>.env</code> to switch instantaneously from Synthetic Scrim Demo to live GRID League of Legends telemetry.</li>
+            </ul>
+          </div>
+
+          <div class="deck-card">
+            <div class="micro-label">LIVE EXPORT PREVIEW</div>
+            <h3 class="card-title">Markdown Packet Buffer</h3>
+            <pre id="markdownPreview" class="md-preview">Click "Export .md" or "Export Scouting Packet (.md)" to generate a coach-ready Markdown brief.</pre>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
