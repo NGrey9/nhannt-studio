@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLine AI — Multilingual Clinical Triage &amp; DTMF Voice Agent (Twilio ConversationRelay)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Clinical Header Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1d4ed8"/>
+          <path d="M11 34h10l5-14 8 26 6-16 4 4h9" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="51" cy="17" r="5" fill="#2dd4bf"/>
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-row">
+            <span class="brand-name">CareLine AI</span>
+            <span class="brand-pill">TWILIO CONVERSATIONRELAY</span>
+          </div>
+          <span class="brand-sub">Multilingual Clinical Triage · Red-Flag 911 Guardrail · Keypad DTMF DOB Verification</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="CareLine AI modules">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="triage" id="tab-triage">
+          <span class="dot cobalt"></span>Triage Console
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="wire" id="tab-wire">
+          <span class="dot teal"></span>Wire &amp; TwiML
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="safety" id="tab-safety">
+          <span class="dot crimson"></span>PHI &amp; Safety
+        </button>
+      </nav>
+
+      <div class="conn-pill" id="conn-pill">
+        <span class="pulse-dot"></span>
+        <span id="conn-mode-text">CLINICAL ENGINE READY</span>
+      </div>
+    </header>
+
+    <!-- 5-KPI Clinical Telemetry Strip (Desktop 5-col, Mobile balanced 3+2) -->
+    <section class="kpi-strip" aria-label="Live clinical telemetry">
+      <article class="kpi-card">
+        <span class="kpi-label">Triage Acuity</span>
+        <span class="kpi-val mono cobalt" id="kpi-esi">ESI-4 Routine</span>
+        <span class="kpi-meta" id="kpi-esi-sub">Deterministic Safety</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Call Language</span>
+        <span class="kpi-val mono teal" id="kpi-lang">en-US</span>
+        <span class="kpi-meta" id="kpi-lang-sub">0 live switches</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Keypad Identity</span>
+        <span class="kpi-val mono" id="kpi-dtmf">PENDING</span>
+        <span class="kpi-meta" id="kpi-dtmf-sub">8-digit DTMF DOB</span>
+      </article>
+      <article class="kpi-card kpi-wide-mobile">
+        <span class="kpi-label">Barge-In Abort</span>
+        <span class="kpi-val mono cobalt" id="kpi-barge">&lt; 5 ms</span>
+        <span class="kpi-meta" id="kpi-barge-sub">0 interrupts · AbortCtrl</span>
+      </article>
+      <article class="kpi-card kpi-wide-mobile">
+        <span class="kpi-label">PHI Shield</span>
+        <span class="kpi-val mono teal" id="kpi-phi">0 Scrubbed</span>
+        <span class="kpi-meta">SSN · MRN · DOB Redacted</span>
+      </article>
+    </section>
+
+    <main class="workspace">
+      <!-- TAB 1: LIVE TRIAGE CONSOLE -->
+      <section class="panel active" id="view-triage" role="tabpanel" aria-labelledby="tab-triage">
+        <div class="triage-grid">
+          <!-- Left: Live Voice Call Transcript + Controls -->
+          <div class="card call-card">
+            <div class="card-head">
+              <div>
+                <h1 class="card-title">Live PSTN Voice Call &amp; Clinical Transcript</h1>
+                <p class="card-desc">Simulate real caller utterances, instant mid-sentence barge-in, or live EN ↔ ES ↔ VI language switches</p>
+              </div>
+              <div class="scenario-chips" role="group" aria-label="Quick clinical scenarios">
+                <button class="chip-btn active" id="sc-refill" data-scenario="refill">Rx Refill (EN)</button>
+                <button class="chip-btn chip-danger" id="sc-cardiac" data-scenario="cardiac">⚡ 911 Chest Pain</button>
+                <button class="chip-btn" id="sc-pediatric" data-scenario="pediatric">Pediatric Fever (VI)</button>
+              </div>
+            </div>
+
+            <!-- Live Audio Stream / Barge-In Strip -->
+            <div class="wave-bar" id="wave-bar">
+              <div class="wave-left">
+                <svg class="wave-svg" id="wave-svg" viewBox="0 0 220 32" aria-hidden="true"></svg>
+                <span class="wave-status mono" id="wave-status">IDLE · Awaiting caller utterance</span>
+              </div>
+              <div class="wave-actions">
+                <button class="btn btn-crimson btn-sm" id="btn-barge-in">⚡ Barge-In Interrupt</button>
+                <button class="btn btn-ghost btn-sm" id="btn-reset-call">New Call</button>
+              </div>
+            </div>
+
+            <!-- Transcript Feed -->
+            <div class="transcript-box" id="transcript-box" aria-live="polite"></div>
+
+            <!-- Caller Input Form -->
+            <form class="prompt-form" id="prompt-form">
+              <input
+                type="text"
+                id="caller-input"
+                class="text-input"
+                placeholder="Type caller speech (e.g. 'I need a Lisinopril refill' or 'Con tôi bị sốt 38.9 độ, nói tiếng Việt')…"
+                autocomplete="off"
+                aria-label="Caller voice prompt"
+              />
+              <button type="submit" class="btn btn-cobalt" id="btn-send-prompt">Send Voice Turn</button>
+            </form>
+          </div>
+
+          <!-- Right Stack: ESI Gauge + Phone DTMF Keypad + Patient Chart -->
+          <div class="side-stack">
+            <!-- ESI Acuity Meter -->
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">ESI Clinical Acuity Scale</h2>
+                <span class="badge teal" id="esi-pill">LEVEL 4 · ROUTINE</span>
+              </div>
+              <div class="esi-scale" id="esi-scale" aria-label="Emergency Severity Index 1 to 5">
+                <div class="esi-step" data-esi="1"><span class="mono">1</span><small>911 Resus</small></div>
+                <div class="esi-step" data-esi="2"><span class="mono">2</span><small>Emergent</small></div>
+                <div class="esi-step" data-esi="3"><span class="mono">3</span><small>Urgent</small></div>
+                <div class="esi-step active" data-esi="4"><span class="mono">4</span><small>Routine</small></div>
+                <div class="esi-step" data-esi="5"><span class="mono">5</span><small>Info</small></div>
+              </div>
+              <div class="patient-strip mono" id="patient-strip">
+                Patient: Elena M. (PT_4821) · Rx: Lisinopril 10mg · Test DOB: 04191978
+              </div>
+            </div>
+
+            <!-- Privacy-Preserving DTMF Keypad -->
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Keypad DTMF DOB Verification</h2>
+                <span class="badge cobalt" id="dtmf-pill">0 / 8 DIGITS</span>
+              </div>
+              <div class="dob-pips" id="dob-pips" aria-label="8-digit masked DOB progress"></div>
+              <div class="keypad-grid" id="keypad-grid">
+                <button type="button" class="kp-btn mono" data-digit="1">1</button>
+                <button type="button" class="kp-btn mono" data-digit="2">2</button>
+                <button type="button" class="kp-btn mono" data-digit="3">3</button>
+                <button type="button" class="kp-btn mono" data-digit="4">4</button>
+                <button type="button" class="kp-btn mono" data-digit="5">5</button>
+                <button type="button" class="kp-btn mono" data-digit="6">6</button>
+                <button type="button" class="kp-btn mono" data-digit="7">7</button>
+                <button type="button" class="kp-btn mono" data-digit="8">8</button>
+                <button type="button" class="kp-btn mono" data-digit="9">9</button>
+                <button type="button" class="kp-btn mono muted" data-digit="*">*</button>
+                <button type="button" class="kp-btn mono" data-digit="0">0</button>
+                <button type="button" class="kp-btn mono accent-fill" id="btn-autofill-dob" title="Auto-dial patient DOB via DTMF">Auto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WIRE & TWIML -->
+      <section class="panel" id="view-wire" role="tabpanel" aria-labelledby="tab-wire">
+        <div class="wire-grid">
+          <div class="card">
+            <div class="card-head compact">
+              <div>
+                <h1 class="card-title">Twilio ConversationRelay Wire Inspector</h1>
+                <p class="card-desc">Live RFC-6455 JSON frames: <code class="code-pill">setup</code> <code class="code-pill">prompt</code> <code class="code-pill">interrupt</code> <code class="code-pill">dtmf</code> <code class="code-pill">language</code> <code class="code-pill">text</code> <code class="code-pill">end</code></p>
+              </div>
+              <span class="badge cobalt" id="wire-count-pill">0 FRAMES</span>
+            </div>
+            <div class="wire-log mono" id="wire-log"></div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Verified TwiML Webhook (<code class="code-pill">/twiml</code>)</h2>
+                <span class="badge teal">HMAC-SHA1 READY</span>
+              </div>
+              <pre class="code-box mono" id="twiml-preview"></pre>
+            </div>
+
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">HL7 FHIR R4 Triage Bundle</h2>
+                <button class="btn btn-cobalt btn-sm" id="btn-copy-handoff">Copy JSON</button>
+              </div>
+              <pre class="code-box mono" id="fhir-preview"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PHI GUARD & SAFETY -->
+      <section class="panel" id="view-safety" role="tabpanel" aria-labelledby="tab-safety">
+        <div class="wire-grid">
+          <div class="card">
+            <div class="card-head compact">
+              <div>
+                <h1 class="card-title">Deterministic Clinical Red-Flag Matrix</h1>
+                <p class="card-desc">Zero-hallucination safety layer overrides LLM turns in &lt;1ms across EN, ES &amp; VI</p>
+              </div>
+              <span class="badge crimson" id="rules-count-pill">5 ACTIVE PROTOCOLS</span>
+            </div>
+            <div class="rules-list" id="rules-list"></div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">PHI Egress Redactor</h2>
+                <span class="badge teal" id="redactor-pill">0 SCRUBBED</span>
+              </div>
+              <textarea
+                id="phi-test-input"
+                class="phi-area mono"
+                rows="3"
+                aria-label="Test PHI redaction text"
+              >Caller Elena M., DOB 04/19/1978, SSN 123-45-6789, MRN-884210, callback 415-555-0194, elena@clinic.org</textarea>
+              <div class="phi-out mono" id="phi-test-output"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Production Security Invariants</h2>
+                <span class="badge teal">VERIFIED</span>
+              </div>
+              <ul class="sec-list">
+                <li><strong>Constant-Time HMAC-SHA1:</strong> Timing-safe <code class="code-pill">X-Twilio-Signature</code> validation on <code class="code-pill">GET</code>/<code class="code-pill">POST /twiml</code> &amp; WS upgrade.</li>
+                <li><strong>CSWSH Origin Guard:</strong> Cross-origin browser WebSocket upgrades rejected with HTTP <code class="code-pill">403 Forbidden</code>.</li>
+                <li><strong>3-Strike DTMF Lockout:</strong> 8-digit keypad DOB verified via constant-time compare; auto-locks &amp; hands off after 3 misses.</li>
+                <li><strong>Hardened HTTP Surface:</strong> Bounded <code class="code-pill">MAX_SESSIONS=120</code>, <code class="code-pill">415/403/400/413</code> guards, <code class="code-pill">realpathSync</code> static boundary.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <span>CareLine AI · Twilio Voice AI Hackathon (Track 1: Voice AI Agent) · Zero-Dependency Node.js RFC-6455</span>
+      <span class="mono footer-right">Red-Flag 911 Guard · DTMF DOB · EN/ES/VI · MIT</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
