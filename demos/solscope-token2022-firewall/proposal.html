@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolScope — Solana Foundation Public-Goods Developer Tooling Grant Proposal ($28,000 USDC · MIT)</title>
+  <style>
+    :root { --bg:#0B0E14; --panel:#121722; --ink:#E6EDF3; --muted:#9BA6B5; --accent:#14F195; --purple:#9945FF; --border:#242C3D; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .wrap { max-width:900px; margin:0 auto; padding:36px 22px 64px; }
+    .badge { display:inline-block; font-family:ui-monospace,Consolas,monospace; font-size:12px; letter-spacing:.06em; padding:4px 10px; border-radius:999px; border:1px solid rgba(20,241,149,.4); color:var(--accent); background:rgba(20,241,149,.08); }
+    h1 { font-size:30px; line-height:1.2; margin:14px 0 10px; }
+    h2 { font-size:20px; margin:30px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); color:#fff; }
+    p, li { color:#CFD7E3; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 26px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:8px; font-weight:600; font-size:14px; border:1px solid var(--border); background:var(--panel); color:#fff; }
+    .btn.primary { background:linear-gradient(135deg,#9945FF,#14F195); color:#081014; border:none; }
+    .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:18px 0 24px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+    .card small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+    .card strong { display:block; margin-top:4px; font-size:15px; color:#fff; }
+    table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; }
+    th, td { text-align:left; padding:10px 12px; border:1px solid var(--border); vertical-align:top; }
+    th { background:#151C2A; color:#fff; }
+    code { font-family:ui-monospace,Consolas,monospace; font-size:13px; background:#171F2E; padding:1px 5px; border-radius:4px; color:#A8F5D4; }
+    .foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">SOLANA FOUNDATION FUNDING PROGRAM &middot; PUBLIC GOODS &middot; MIT LICENSE</span>
+    <h1>SolScope — Zero-Dependency Open-Source Token-2022 Auditor, Binary Wire Transaction Firewall &amp; Solana Blinks Security SDK</h1>
+    <p><strong>Applicant:</strong> Thanh Nhan Nguyen (<code>NGrey9</code> · NhanNT Studio, Vietnam · GMT+7) · <strong>Email:</strong> <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="./NhanNT_Studio_Solana_Foundation_SolScope_Public_Goods_Grant_Proposal.pdf" target="_blank" rel="noopener">Download 4-Page Executive Proposal PDF</a>
+      <a class="btn" href="./">Launch Live Demo #33 (SolScope v2)</a>
+      <a class="btn" href="https://github.com/NGrey9/superteam-solana-build" target="_blank" rel="noopener">Open-Source Repo (MIT)</a>
+    </div>
+
+    <div class="meta-grid">
+      <div class="card"><small>Requested Funding</small><strong>$28,000 USDC (0% Equity)</strong></div>
+      <div class="card"><small>Delivery Horizon</small><strong>4 Months · 4 Milestones (56 Days @ $500/d)</strong></div>
+      <div class="card"><small>License &amp; Footprint</small><strong>MIT · 0 npm / CDN Deps · 91.2 KiB</strong></div>
+      <div class="card"><small>Verified Test Suite</small><strong>12/12 Repo + 16/16 Unit + 30/30 Red-Team PASS</strong></div>
+    </div>
+
+    <h2>1. Project Overview</h2>
+    <p><strong>SolScope</strong> is a zero-dependency, MIT-licensed security pre-flight engine built exclusively for Solana's native runtime primitives. Before any Solana user, DAO treasurer, or AI agent signs a transaction or interacts with a new mint, SolScope performs three deterministic client-side checks with <strong>$0 RPC cost and zero private-key custody</strong>:</p>
+    <ol>
+      <li><strong>Token-2022 Extension Risk Auditing (<code>SOL-01</code>–<code>SOL-09</code>):</strong> Inspects live Mainnet-Beta &amp; Devnet <code>jsonParsed</code> mint accounts (e.g., PayPal USD <strong>PYUSD</strong> Token-2022, USDC, BONK, JUP) to surface hidden authority traps including Permanent Delegate, Transfer Fee (<code>bps</code>/<code>maxFee</code>), Transfer Hook CPI programs, Default Account State: Frozen, Mint/Freeze/Close Authorities, and Confidential Transfers (<code>SOL-09</code>).</li>
+      <li><strong>Pure Binary Wire Transaction Firewall (<code>Legacy</code> + <code>v0</code> Versioned + ALT):</strong> Decodes raw Base64 Solana transactions directly in pure JavaScript/ESM (no bloated SDK bundle) to catch <code>Token.SetAuthority</code> takeovers (<code>TX-CRIT-01</code>), <code>System.Assign</code> / <code>AssignWithSeed</code> wallet hijacks (<code>TX-CRIT-02</code>/<code>03</code>), <code>Token.Approve</code> / <code>ApproveChecked</code> delegate drains (<code>TX-HIGH-01</code>/<code>03</code>), <code>CloseAccount</code> rent sweeps (<code>TX-HIGH-02</code>), and ComputeBudget priority-fee spikes (<code>TX-MED-01</code>).</li>
+      <li><strong>Solana Actions / Blinks (<code>solana-action:</code>) Pre-Flight URL &amp; <code>actions.json</code> Security Guard:</strong> Strictly unwraps <code>solana-action:</code> and verified HTTPS <code>dial.to</code> interstitials before wallet fetch to block non-HTTPS endpoints, non-443 ports, <code>user:pass@</code> credential phishing, IDN Punycode homographs, <code>actions.json</code> prototype pollution, unsafe <code>apiPath</code> schemes, and dual-stack SSRF (NAT64 <code>64:ff9b::/96</code>, 6to4, Teredo, RFC 2765, RFC 2544, octal/hex IPv4, trailing-dot <code>localhost.</code>), sealing every audit with a Web Crypto <code>SHA-256</code> receipt and native <strong>OASIS SARIF 2.1.0</strong> export.</li>
+    </ol>
+
+    <h2>2. Public Good Value &amp; "Only Possible on Solana"</h2>
+    <p>Wallet drainers targeting Solana users exploit blind-signed raw transactions, disguised Solana Blink links, and malicious Token-2022 extensions (<code>PermanentDelegate</code> + <code>DefaultAccountState: Frozen</code> honeypots). Reliable pre-flight security checks currently live mostly inside proprietary closed-source wallet backends or paid RPC SaaS tiers — leaving independent wallet builders, DAO multisigs, Blink aggregators, and Southeast Asian / global developers without an inspectable, self-hostable baseline.</p>
+    <ul>
+      <li><strong>Token-2022 (<code>TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb</code>)</strong> programmable mint extensions have no ERC-20 equivalent.</li>
+      <li><strong>Solana Binary Wire Format</strong> (<code>compact-u16</code>, <code>0x80</code> Versioned <code>v0</code> messages, Address Lookup Tables, ComputeBudget priority-fee auctions) requires a dedicated Solana wire parser.</li>
+      <li><strong>Solana Actions &amp; Blinks (<code>solana-action:</code> + <code>/actions.json</code>)</strong> turn any URL into an executable on-chain transaction — requiring unified URL/SSRF + binary wire inspection in milliseconds.</li>
+    </ul>
+
+    <h2>3. Milestone-Based Budget ($28,000 USDC · 4 Months · 56 Days @ $500/day)</h2>
+    <table>
+      <thead><tr><th>Milestone</th><th>Timeline</th><th>Deliverables &amp; Acceptance Criteria</th><th>Grant (USDC)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>M1 — Core SDK &amp; v0 ALT</strong></td><td>Month 1 (14d)</td><td>Publish zero-dep MIT <code>@solscope/firewall</code> TypeScript/ESM package uniting Token-2022 <code>SOL-01..SOL-09</code>, live <code>v0</code> ALT lookup batching (<code>getMultipleAccounts</code>), and Blink URL/<code>actions.json</code> firewall with &gt;= 40 adversarial tests.</td><td><strong>$7,000</strong></td></tr>
+        <tr><td><strong>M2 — Wallet-Adapter Hook</strong></td><td>Month 2 (15d)</td><td>Ship drop-in <code>@solana/wallet-adapter</code> <code>signTransaction</code> / <code>signAllTransactions</code> pre-flight interceptor flagging <code>TX-CRIT</code>/<code>TX-HIGH</code> instructions + optional zero-custody <code>simulateTransaction</code> balance-diff checks.</td><td><strong>$7,500</strong></td></tr>
+        <tr><td><strong>M3 — CLI &amp; GitHub Action</strong></td><td>Month 3 (15d)</td><td>Release <code>npx solscope-audit</code> CLI + reusable GitHub Action emitting OASIS SARIF 2.1.0 security reports gating dApp &amp; Blink PRs automatically in GitHub Security tabs.</td><td><strong>$7,500</strong></td></tr>
+        <tr><td><strong>M4 — Corpus &amp; EN/VI Docs</strong></td><td>Month 4 (12d)</td><td>Publish open Mainnet-Beta benchmark reports auditing top 25 public Token-2022 mints &amp; public Blink endpoints (with private coordinated disclosure for any misconfigurations), bilingual EN/VI docs, and Superteam Vietnam workshop materials.</td><td><strong>$6,000</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Inspectable Proof &amp; Public Track Record</h2>
+    <ul>
+      <li><strong>Live SolScope v2 Interactive Firewall (Demo #33, MIT):</strong> <a href="https://ngrey9.github.io/nhannt-studio/demos/solscope-token2022-firewall/">https://ngrey9.github.io/nhannt-studio/demos/solscope-token2022-firewall/</a> (<code>16/16</code> unit + <code>30/30</code> adversarial checks passing, <code>0</code> external deps)</li>
+      <li><strong>Open-Source Repository (MIT):</strong> <a href="https://github.com/NGrey9/superteam-solana-build">https://github.com/NGrey9/superteam-solana-build</a> (<code>12/12</code> automated tests passing)</li>
+      <li><strong>4-Page Formatted Executive Proposal PDF:</strong> <a href="./NhanNT_Studio_Solana_Foundation_SolScope_Public_Goods_Grant_Proposal.pdf">NhanNT_Studio_Solana_Foundation_SolScope_Public_Goods_Grant_Proposal.pdf</a></li>
+      <li><strong>Full Studio Portfolio (35 Live Browser Builds, 310/310 Tests):</strong> <a href="https://ngrey9.github.io/nhannt-studio/">https://ngrey9.github.io/nhannt-studio/</a></li>
+      <li><strong>Public Solana Builder Wallet:</strong> <code>2ZfySBRmWiWQZjDecvd94UCNDWJYbofSz7UTX3wQQTa3</code></li>
+    </ul>
+
+    <div class="foot">NhanNT Studio (Thanh Nhan Nguyen) &middot; Vietnam (GMT+7) &middot; Zero-fabrication, MIT open-source public good proposal for the Solana Foundation Funding Program.</div>
+  </main>
+</body>
+</html>
