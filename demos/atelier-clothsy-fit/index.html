@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AtelierV — AI Virtual Try-On &amp; Biomimetic Fit-Telemetry Studio</title>
+  <meta name="description" content="Editorial AI virtual try-on, biomimetic garment fit-confidence telemetry, fabric tension mapping, and e-commerce return-rate reduction studio built for Clothsy AI API v1 (HackTheFashion Global'26)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a09'/%3E%3Cpath d='M32 10L50 52H41.5L32 28.5L22.5 52H14L32 10Z' fill='none' stroke='%23d4af37' stroke-width='3.6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='46' r='3.5' fill='%23faf6ee'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="atelier-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-monogram" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <path d="M18 5L29 30H24.2L18 15.2L11.8 30H7L18 5Z" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="18" cy="26.5" r="2.2" fill="#FAF6EE" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <span class="brand-name">Atelier<em class="gold-italic">V</em></span>
+            <span class="season-pill">AW26 · CLOTHSY AI</span>
+          </div>
+          <span class="brand-sub">Editorial Virtual Try-On &amp; Biomimetic Fit-Confidence Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Studio views">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="atelier">Fitting Atelier</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="clothsy">Clothsy AI Studio</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="roi">Return ROI &amp; Security</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="engine-pill" id="engineStatusPill">
+          <span class="gold-dot"></span>
+          <span id="engineStatusText">Studio Preview</span>
+        </div>
+        <button type="button" class="btn btn-gold-outline" id="exportSpecBtn">Export Spec .md</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: VIRTUAL FITTING ATELIER ==================== -->
+    <section id="view-atelier" class="view-panel is-active" role="tabpanel">
+      <div class="atelier-grid">
+        <!-- LEFT COLUMN: Capsule Collection + Anthropometric Profile -->
+        <aside class="stack-col">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Capsule Collection</span>
+                <h2 class="card-title">Six Architectural Pieces</h2>
+              </div>
+              <span class="meta-pill mono">XS – XXL</span>
+            </div>
+            <div class="capsule-list" id="capsuleList"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Anthropometric Profile</span>
+                <h2 class="card-title">Body Measurements</h2>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetProfileBtn">Reset</button>
+            </div>
+
+            <div class="fit-pref-row">
+              <div class="segmented" role="group" aria-label="Preferred garment drape">
+                <button type="button" class="seg-btn" data-pref="tailored">Tailored</button>
+                <button type="button" class="seg-btn is-active" data-pref="regular">Regular</button>
+                <button type="button" class="seg-btn" data-pref="relaxed">Relaxed</button>
+              </div>
+            </div>
+
+            <div class="measure-stack">
+              <div class="measure-row">
+                <div class="measure-head"><label for="mHeight">Height</label><span class="mono measure-val" id="vHeight">172 cm</span></div>
+                <input type="range" id="mHeight" min="150" max="198" step="1" value="172" />
+              </div>
+              <div class="measure-row">
+                <div class="measure-head"><label for="mChest">Chest / Bust</label><span class="mono measure-val" id="vChest">94.0 cm</span></div>
+                <input type="range" id="mChest" min="76" max="124" step="0.5" value="94" />
+              </div>
+              <div class="measure-row">
+                <div class="measure-head"><label for="mWaist">Waist</label><span class="mono measure-val" id="vWaist">78.0 cm</span></div>
+                <input type="range" id="mWaist" min="58" max="114" step="0.5" value="78" />
+              </div>
+              <div class="measure-row">
+                <div class="measure-head"><label for="mHip">Hip</label><span class="mono measure-val" id="vHip">96.0 cm</span></div>
+                <input type="range" id="mHip" min="82" max="128" step="0.5" value="96" />
+              </div>
+              <div class="measure-row">
+                <div class="measure-head"><label for="mShoulder">Shoulder Width</label><span class="mono measure-val" id="vShoulder">42.5 cm</span></div>
+                <input type="range" id="mShoulder" min="36" max="54" step="0.5" value="42.5" />
+              </div>
+            </div>
+          </article>
+        </aside>
+
+        <!-- CENTER STAGE: Editorial Runway Silhouette & Tension Heatmap -->
+        <section class="stage-col">
+          <article class="card stage-card">
+            <div class="stage-top">
+              <div>
+                <span class="eyebrow" id="stageSku">ATV-AW26-01 · OUTERWEAR</span>
+                <h1 class="stage-title" id="stageGarmentName">Saint-Honoré Structured Trench</h1>
+                <p class="stage-fabric" id="stageFabricMeta">Double-Faced Gabardine Wool · 340 GSM · 2% Stretch</p>
+              </div>
+              <div class="stage-controls">
+                <div class="lighting-pills" id="lightingPills"></div>
+                <label class="toggle-control" for="heatmapToggle">
+                  <input type="checkbox" id="heatmapToggle" checked />
+                  <span class="toggle-track" aria-hidden="true"></span>
+                  <span class="toggle-label">Tension Map</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="runway-canvas" id="runwayCanvas"></div>
+
+            <div class="stage-footer">
+              <div class="swatch-bar">
+                <span class="swatch-label">Colorway:</span>
+                <div class="swatch-list" id="swatchList"></div>
+                <span class="swatch-name" id="swatchActiveName">Warm Camel</span>
+              </div>
+              <div class="idem-chip mono" id="stageIdemChip" title="SHA-256 Clothsy AI Idempotency Key">idem_—</div>
+            </div>
+            <p class="styling-note" id="stageStylingNote"></p>
+          </article>
+        </section>
+
+        <!-- RIGHT COLUMN: Fit-Confidence Gauge, Size Matrix & Zone Tension -->
+        <aside class="stack-col">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Biomimetic Verdict</span>
+                <h2 class="card-title">Fit Confidence &amp; Return Risk</h2>
+              </div>
+              <span class="status-chip chip-emerald" id="verdictChip">PERFECT FIT</span>
+            </div>
+
+            <div class="confidence-split">
+              <div class="gauge-wrap" id="confidenceGauge"></div>
+              <div class="roi-metrics">
+                <div class="roi-line">
+                  <span class="roi-k">Recommended</span>
+                  <span class="roi-v gold-text mono" id="recSizeVal">Size M</span>
+                </div>
+                <div class="roi-line">
+                  <span class="roi-k">Active Try-On</span>
+                  <span class="roi-v mono" id="activeSizeVal">Size M · 112cm</span>
+                </div>
+                <div class="roi-line">
+                  <span class="roi-k">Return Risk</span>
+                  <span class="roi-v mono" id="returnRiskVal">34.5% &#8594; 7.2%</span>
+                </div>
+                <div class="roi-delta-pill mono" id="returnDeltaPill">-27.3 pts return reduction</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Interactive Grading Matrix</span>
+                <h2 class="card-title">Inspect XS – XXL Drape</h2>
+              </div>
+              <span class="meta-pill">Click size</span>
+            </div>
+            <div class="size-matrix" id="sizeMatrix"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Anatomical Ease &amp; Strain</span>
+                <h2 class="card-title">4-Zone Fabric Tension</h2>
+              </div>
+              <span class="meta-pill mono" id="stretchMetaPill">2% stretch</span>
+            </div>
+            <div class="zone-list" id="zoneList"></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CLOTHSY AI TRY-ON STUDIO ==================== -->
+    <section id="view-clothsy" class="view-panel" role="tabpanel">
+      <div class="clothsy-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Backend-Only Clothsy AI API v1 Connector</span>
+              <h2 class="card-title">Live Virtual Try-On &amp; Credit Deduplication</h2>
+              <p class="card-subtitle">Integrates <code>https://api.clothsyai.fabricvton.com/api/v1</code> (<code>POST /images</code>, <code>POST /tryons</code>, <code>GET /tryons/{id}</code>, <code>GET /account</code>) with SHA-256 idempotency caching</p>
+            </div>
+            <span class="status-chip chip-gold" id="clothsyModeBadge">STUDIO PREVIEW</span>
+          </div>
+
+          <div class="consent-box">
+            <label class="consent-check" for="consentCheckbox">
+              <input type="checkbox" id="consentCheckbox" checked />
+              <span><strong>Explicit Shopper Biometric Consent:</strong> I confirm permission to generate a temporary virtual try-on preview (Clothsy auto-expires uploads after 24 hours; zero permanent storage).</span>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">Shopper Photo HTTPS URL (Optional for Live Clothsy API)</span>
+              <input type="url" id="shopperUrlInput" class="input mono" placeholder="https://cdn.example.com/shopper-portrait.jpg" />
+            </label>
+            <label class="field">
+              <span class="field-label">Garment Photo HTTPS URL (Optional for Live Clothsy API)</span>
+              <input type="url" id="garmentUrlInput" class="input mono" placeholder="https://cdn.example.com/garment-flatlay.jpg" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Session Clothsy API Key (Volatile JS Memory Only — Sent via <code>x-clothsy-key</code> to Local Backend)</span>
+            <input type="password" id="clothsyKeyInput" class="input mono" placeholder="Optional — set CLOTHSY_API_KEY in backend .env or leave blank for Studio Preview" autocomplete="off" />
+          </label>
+
+          <div class="clothsy-actions">
+            <button type="button" class="btn btn-gold" id="dispatchTryonBtn">Generate Try-On &amp; Verify Idempotency</button>
+            <button type="button" class="btn btn-secondary" id="checkAccountBtn">Check Clothsy Account / Credits</button>
+          </div>
+
+          <div class="callout-info">
+            <strong>HackTheFashion Global'26 Onboarding:</strong> Works 100% zero-key out of the box in Studio Preview mode. After Devpost registration, redeem your <strong>100 free Clothsy AI credits</strong>, export <code>CLOTHSY_API_KEY</code> in <code>.env</code>, and AtelierV dispatches live photoreal try-ons automatically while caching repeat clicks at <code>0</code> credits via SHA-256 <code>Idempotency-Key</code>!
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Live Dispatch Receipt &amp; Pipeline Trace</span>
+              <h2 class="card-title">Idempotency &amp; Credit Telemetry</h2>
+            </div>
+            <span class="status-chip chip-emerald" id="cacheHitBadge">READY</span>
+          </div>
+          <div id="tryonReceiptPanel" class="receipt-panel"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RETURN-RATE ROI & SECURITY ==================== -->
+    <section id="view-roi" class="view-panel" role="tabpanel">
+      <div class="roi-view-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Merchant Business Impact</span>
+              <h2 class="card-title">E-Commerce Return-Rate &amp; CO₂e ROI Calculator</h2>
+              <p class="card-subtitle">Model how size-confident virtual try-on reduces reverse-logistics cost, markdown loss, and shipping carbon footprint</p>
+            </div>
+          </div>
+
+          <div class="measure-stack" style="margin-bottom: 18px;">
+            <div class="measure-row">
+              <div class="measure-head"><label for="roiOrders">Monthly Apparel Orders</label><span class="mono measure-val" id="vRoiOrders">4,500 / mo</span></div>
+              <input type="range" id="roiOrders" min="500" max="40000" step="500" value="4500" />
+            </div>
+            <div class="measure-row">
+              <div class="measure-head"><label for="roiAov">Average Order Value (USD)</label><span class="mono measure-val" id="vRoiAov">$285</span></div>
+              <input type="range" id="roiAov" min="60" max="900" step="15" value="285" />
+            </div>
+            <div class="measure-row">
+              <div class="measure-head"><label for="roiHandle">Reverse Logistics Handling Cost</label><span class="mono measure-val" id="vRoiHandle">$24 / return</span></div>
+              <input type="range" id="roiHandle" min="8" max="60" step="2" value="24" />
+            </div>
+          </div>
+
+          <div class="roi-kpis" id="roiKpiGrid"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Zero-Trust Backend Hardening</span>
+              <h2 class="card-title">Security &amp; Privacy Invariants</h2>
+              <p class="card-subtitle">Engineered so Clothsy API keys and shopper photos are strictly isolated behind audited server guardrails</p>
+            </div>
+          </div>
+
+          <ul class="security-list">
+            <li><span class="status-chip chip-gold">HTTPS ONLY</span><span class="sec-text">Strict allowlist limited to <code>api.clothsyai.fabricvton.com</code> with embedded-credential URL rejection</span></li>
+            <li><span class="status-chip chip-emerald">NO REDIRECT</span><span class="sec-text"><code>redirect: 'error'</code> blocks HTTP 301/302/307 Bearer token leaks; all upstream errors redacted</span></li>
+            <li><span class="status-chip chip-emerald">IDEMPOTENT</span><span class="sec-text">Bounded FIFO SHA-256 cache (<code>MAX=128</code>) prevents double credit burn on duplicate try-on clicks</span></li>
+            <li><span class="status-chip chip-gold">CONSENT GATE</span><span class="sec-text">Backend rejects any try-on request without explicit <code>userConsent: true</code> (<code>HTTP 400</code>)</span></li>
+            <li><span class="status-chip chip-crimson">CSRF + CAP</span><span class="sec-text">Same-origin <code>Origin</code> check (<code>403</code>), JSON-only POST (<code>415</code>), <code>256 KiB</code> cap (<code>413</code>), and <code>// -&gt; 400</code></span></li>
+            <li><span class="status-chip chip-slate">PATH GUARD</span><span class="sec-text"><code>realpathSync</code> containment, stream error handlers, and <code>frame-ancestors 'none'</code> CSP</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>AtelierV · Built by Thanh Nhan Nguyen (NhanNT Studio) for HackTheFashion Global'26 · MIT License</span>
+      <span class="mono">Zero External Runtime Dependencies · Clothsy AI API v1 Ready</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
