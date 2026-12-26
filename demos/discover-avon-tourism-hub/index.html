@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover Avon, Colorado — Year-Round Mountain Destination &amp; HB21-1110 WCAG 2.2 AA Redesign Prototype</title>
+  <meta name="description" content="Zero-dependency WCAG 2.2 AA / Colorado HB21-1110 destination-marketing prototype built for the Town of Avon Tourism Website RFP (DiscoverAvon.org).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span><strong>DiscoverAvon.org Redesign Prototype</strong> &middot; Town of Avon, Colorado &middot; Colorado HB21-1110 / WCAG 2.2 AA &middot; WordPress 6.7+ Custom Block Architecture</span>
+      <div>
+        <span>Prepared for Elizabeth Wood (Town of Avon) &middot; </span>
+        <a href="https://ngrey9.github.io/nhannt-studio/" target="_blank" rel="noopener noreferrer">NhanNT Studio Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#mainContent" aria-label="Discover Avon Colorado Redesign Prototype Home">
+        <div class="brand-mark" aria-hidden="true">AV</div>
+        <div>
+          <div class="brand-title">Discover Avon &middot; Heart of the Valley</div>
+          <div class="brand-sub">Year-Round Destination Hub &middot; Colorado HB21-1110 Ready</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Prototype views">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-tab="explore">Explore &amp; Itinerary</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="map">Interactive Village Map</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="events">Events &amp; Transit</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="seo">301 SEO &amp; 3-Yr TCO</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="audit">Live Audit &amp; HB21-1110</button>
+      </nav>
+
+      <button type="button" id="headerAuditBtn" class="header-cta">Inspect Live Audit</button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- TAB 1: EXPLORE AVON + SEASONAL SWITCHER + ITINERARY BUILDER -->
+    <section id="panel-explore" class="view-panel is-active" aria-label="Explore Avon Year-Round and Build Itinerary">
+      <div class="container">
+        <div class="section-head">
+          <h1>Discover Avon, Colorado: Your Year-Round Vail Valley Basecamp</h1>
+          <p>Resolves DiscoverAvon.org’s missing homepage H1 and zero-search gap with instant seasonal discovery, ADA transit details, and a zero-cookie trip itinerary builder.</p>
+        </div>
+
+        <div class="explore-shell">
+          <div class="card">
+            <div class="filter-strip">
+              <div class="field">
+                <label for="expSearch">Search Attractions, Lodging, Trails or Transit</label>
+                <input id="expSearch" type="search" placeholder="e.g., gondola, lake, dining, bus">
+              </div>
+              <div class="field">
+                <label for="expCategory">Destination Pillar</label>
+                <select id="expCategory">
+                  <option value="all">All Destination Pillars</option>
+                  <option value="Attractions">Main Attractions</option>
+                  <option value="Outdoor">Outdoor Recreation</option>
+                  <option value="Dining">Dining &amp; Aprés</option>
+                  <option value="Lodging">Places to Stay</option>
+                  <option value="Arts & Events">Arts &amp; Events</option>
+                  <option value="Transit">Getting Around (Free Bus)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="season-row" role="group" aria-label="Filter by Rocky Mountain season">
+              <button type="button" class="btn-secondary is-active" data-season="all" aria-pressed="true">All 4 Seasons</button>
+              <button type="button" class="btn-secondary" data-season="winter" aria-pressed="false">Winter &amp; Ski</button>
+              <button type="button" class="btn-secondary" data-season="summer" aria-pressed="false">Summer &amp; Lake</button>
+              <button type="button" class="btn-secondary" data-season="shoulder" aria-pressed="false">Midweek / Shoulder Season</button>
+            </div>
+
+            <div id="experienceGrid" class="exp-grid"></div>
+          </div>
+
+          <aside class="card" aria-label="My Avon Trip Itinerary">
+            <h3>My Avon Trip Itinerary</h3>
+            <p class="card-sub">Visitors save stops into a shareable, car-free itinerary without third-party ad-tracker cookies.</p>
+            <div id="itineraryHost" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE ALPINE VILLAGE & TRAIL SVG MAP -->
+    <section id="panel-map" class="view-panel" aria-label="Interactive Avon Village Destination Map">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Avon Village, Gondola &amp; Eagle River Map (Keyboard Accessible)</h2>
+          <p>Zero-API-fee procedural SVG destination map replacing heavy third-party map tiles; Tab or click any pin to inspect distance, free Avon Transit stop, and ADA access.</p>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <h3>Avon Core Landmarks (I-70 Exit 167 &rarr; Beaver Creek)</h3>
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive stylized map of Avon Colorado landmarks, Nottingham Lake, Eagle River, I-70 Exit 167, and Beaver Creek Gondola">
+                <rect width="640" height="310" fill="#E8F1F6"/>
+                <!-- Mountain Ridges -->
+                <polygon points="0,120 95,42 195,95 310,32 455,88 575,38 640,76 640,140 0,140" fill="#D2E2EC"/>
+                <polygon points="0,140 120,86 240,122 390,74 520,115 640,80 640,155 0,155" fill="#C1D6E3"/>
+                <!-- I-70 Corridor -->
+                <path d="M0,128 Q320,116 640,130" stroke="#435361" stroke-width="5" fill="none" stroke-dasharray="10,4"/>
+                <text x="86" y="118" fill="#0E2433" font-size="10" font-weight="800">I-70 EXIT 167 (AVON)</text>
+                <!-- Nottingham Lake -->
+                <ellipse cx="348" cy="180" rx="52" ry="22" fill="#3B82A6" stroke="#125B49" stroke-width="2"/>
+                <text x="348" y="187" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="800">NOTTINGHAM LAKE</text>
+                <!-- Eagle River -->
+                <path d="M0,248 Q160,218 320,244 T640,224" stroke="#2D7499" stroke-width="9" fill="none" opacity="0.72"/>
+                <text x="95" y="265" fill="#0E2433" font-size="10" font-weight="800">EAGLE RIVER &amp; PAVED TRAIL</text>
+                <!-- Riverfront Gondola Line -->
+                <line x1="245" y1="245" x2="210" y2="296" stroke="#8E4900" stroke-width="3" stroke-dasharray="5,3"/>
+                <text x="228" y="299" fill="#8E4900" font-size="10" font-weight="800">→ BEAVER CREEK RESORT</text>
+                <!-- Interactive Pins -->
+                <g id="mapPinsGroup"></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Selected Landmark Details</h3>
+            <p class="card-sub">Every map landmark exposes exact ADA accessibility details and free Avon Transit connections.</p>
+            <div id="mapDetailPane" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: YEAR-ROUND EVENTS & TRANSIT -->
+    <section id="panel-events" class="view-panel" aria-label="Year-Round Events and Free Transit">
+      <div class="container">
+        <div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2>Signature Year-Round Events &amp; Car-Free Village Access</h2>
+            <p>Drives off-peak midweek and shoulder-season visitation alongside flagship winter World Cup and summer lakefront festivals.</p>
+          </div>
+          <div class="field" style="min-width:220px;">
+            <label for="eventSeasonSelect">Filter Events by Season</label>
+            <select id="eventSeasonSelect">
+              <option value="all">All Seasons (6 Signature Programs)</option>
+              <option value="winter">Winter &amp; Ski</option>
+              <option value="summer">Summer &amp; Lake</option>
+              <option value="shoulder">Midweek / Shoulder Season</option>
+            </select>
+          </div>
+        </div>
+        <div id="eventsGrid" class="exp-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 301 SEO REDIRECTS, JSON-LD & 3-YEAR TCO CALCULATOR -->
+    <section id="panel-seo" class="view-panel" aria-label="301 Redirect Hardening, JSON-LD SEO and 3-Year TCO">
+      <div class="container">
+        <div class="section-head">
+          <h2>Hardened 301 Redirects, Destination JSON-LD &amp; 3-Year Operating Cost Model</h2>
+          <p>Eliminates live 404 dead ends (/lodging/, /dining/) while demonstrating transparent 3-year municipal cost efficiency without proprietary DMO SaaS lock-in.</p>
+        </div>
+
+        <div class="split-2">
+          <div class="card">
+            <h3>301 URL Rescue &amp; Security Simulator</h3>
+            <p class="card-sub">Tests canonical destination routing and blocks open-redirect / traversal vectors.</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+              <button type="button" class="btn-secondary" data-redirect-sample="/lodging/">/lodging/ (Live 404)</button>
+              <button type="button" class="btn-secondary" data-redirect-sample="/dining/">/dining/ (Live 404)</button>
+              <button type="button" class="btn-secondary" data-redirect-sample="/events/">/events/</button>
+              <button type="button" class="btn-secondary" data-redirect-sample="//evil.example/phish">//evil.example</button>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="redirectInput">Test Legacy or Incoming URL Path</label>
+              <input id="redirectInput" type="text">
+            </div>
+            <div id="redirectOutput" style="margin-bottom:12px;" aria-live="polite"></div>
+
+            <h4 style="margin:0 0 6px;font-size:13px;">TouristDestination JSON-LD (Escaped)</h4>
+            <pre id="jsonLdCode" class="code-block"></pre>
+          </div>
+
+          <div class="card">
+            <h3>3-Year Recurring Cost Projection (USD)</h3>
+            <p class="card-sub">Models managed WordPress 6.7+ hosting &amp; optional support vs. enterprise DMO SaaS retainers.</p>
+            <div class="filter-strip" style="grid-template-columns:1fr 1fr;">
+              <div class="field">
+                <label for="tcoHosting">Managed WP Hosting ($/yr)</label>
+                <input id="tcoHosting" type="number" min="240" max="6000" value="480">
+              </div>
+              <div class="field">
+                <label for="tcoSaas">Proprietary DMO SaaS ($/yr)</label>
+                <input id="tcoSaas" type="number" min="4000" max="35000" value="14000">
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input id="tcoSla" type="checkbox" checked style="width:auto;">
+                Include Optional Annual Support &amp; Security SLA ($2,400/yr)
+              </label>
+            </div>
+            <div id="tcoOutput" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE AUDIT & COLORADO HB21-1110 / WCAG 2.2 AA MATRIX -->
+    <section id="panel-audit" class="view-panel" aria-label="Live DiscoverAvon.org Audit and Colorado HB21-1110 Compliance">
+      <div class="container">
+        <div class="section-head">
+          <h2>Empirical Live Audit of DiscoverAvon.org &amp; Colorado HB21-1110 / WCAG 2.2 AA Matrix</h2>
+          <p>Findings measured directly from https://discoveravon.org/ on Dec 26, 2026 alongside mathematically verified WCAG 2.2 AA/AAA contrast compliance.</p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box"><span class="k">Live Homepage H1</span><span class="v">0 Found (FAIL)</span></div>
+          <div class="kpi-box"><span class="k">Live Script Load</span><span class="v">31 Scripts (2× jQuery)</span></div>
+          <div class="kpi-box"><span class="k">Live 404 Tourist Paths</span><span class="v">/lodging/ &amp; /dining/</span></div>
+          <div class="kpi-box"><span class="k">WP CPTs Discovered</span><span class="v">5 Custom Post Types</span></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Live Technical &amp; Accessibility Findings on DiscoverAvon.org</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Audit Area</th><th>Empirical Finding (Dec 26, 2026)</th><th>Severity</th><th>RFP Impact</th></tr></thead>
+              <tbody id="liveAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Mathematical Colorado HB21-1110 / WCAG 2.2 AA Contrast Verification</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>UI Pairing</th><th>Exact Hex Tokens</th><th>Ratio</th><th>WCAG 2.2 Status</th></tr></thead>
+              <tbody id="wcagTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>NhanNT Studio</strong> &middot; DiscoverAvon.org Tourism Redesign Proof-of-Concept (Town of Avon, Colorado)</span>
+      <span>Zero CDN Dependencies &middot; Colorado HB21-1110 Ready &middot; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
