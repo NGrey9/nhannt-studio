@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolScope v2 — Solana Token-2022 Auditor, Binary Wire Tx &amp; Blinks Pre-Flight Firewall (MIT)</title>
+  <meta name="description" content="Zero-dependency MIT open-source Solana security pre-flight firewall: Token-2022 extension auditor (SOL-01..SOL-09), Legacy/v0 binary wire transaction decoder, Solana Actions/Blinks SSRF inspector, and OASIS SARIF 2.1.0 receipts." />
+  <style>
+    :root {
+      --bg: #F5F6FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1F8;
+      --ink: #0B1021;
+      --ink-muted: #46506B;
+      --border: #CFD6E6;
+      --violet: #5B21B6;
+      --violet-soft: #EFEAFE;
+      --violet-border: #BFA8FA;
+      --emerald: #047857;
+      --emerald-soft: #DFF6EE;
+      --emerald-border: #7AD6B7;
+      --crimson: #B91C1C;
+      --crimson-soft: #FEECEC;
+      --crimson-border: #F5A3A3;
+      --amber: #9A4809;
+      --amber-soft: #FEF3E2;
+      --amber-border: #F2C07E;
+      --space: #0A0E1A;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(10, 14, 26, 0.05);
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); line-height: 1.46;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; background: var(--violet); color: #FFF;
+      padding: 10px 16px; z-index: 1000; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
+    :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+    /* Solana Space-Ink Command Header */
+    .topbar {
+      background: var(--space); color: #F8FAFC;
+      border-bottom: 3px solid #14F195; padding: 11px 22px;
+    }
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: linear-gradient(135deg, #9945FF, #14F195);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-weight: 800; font-size: 14px; color: #090D16;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 18.5px; font-weight: 800; margin: 0; letter-spacing: -0.015em; }
+    .brand-sub { font-family: var(--font-mono); font-size: 10.8px; color: #A5F3FC; letter-spacing: 0.04em; margin-top: 2px; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button {
+      font-family: var(--font-sans); font-size: 12.8px; font-weight: 700;
+      border-radius: 7px; cursor: pointer; transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-sol { background: #14F195; color: #090D16; border: 1.5px solid #14F195; padding: 7px 13px; }
+    .btn-sol:hover { background: #4CF5AE; }
+    .btn-ghost { background: #161D33; color: #E2E8F0; border: 1.5px solid #334155; padding: 7px 12px; }
+    .btn-ghost:hover { background: #1E2845; border-color: #9945FF; }
+
+    /* Subbar Tabs */
+    .subbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 22px 0; }
+    .subbar-inner {
+      max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tab-btn {
+      background: transparent; border: none; border-bottom: 3px solid transparent;
+      color: var(--ink-muted); padding: 9px 13px; font-size: 13.3px; border-radius: 6px 6px 0 0;
+    }
+    .tab-btn:hover { color: var(--ink); background: var(--surface-alt); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--violet); border-bottom-color: var(--violet); background: var(--violet-soft);
+    }
+    .mode-pill {
+      font-family: var(--font-mono); font-size: 10.8px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 7px;
+      background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet-border);
+    }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 13px 22px 26px; }
+
+    /* KPI Strip (4 symmetric cards -> 2x2 on mobile!) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .kpi-k { font-family: var(--font-mono); font-size: 10.3px; font-weight: 700; letter-spacing: 0.08em; color: var(--violet); text-transform: uppercase; }
+    .kpi-v { font-size: 23px; font-weight: 800; line-height: 1.15; color: var(--ink); letter-spacing: -0.02em; }
+    .kpi-v.mono { font-family: var(--font-mono); font-size: 14.5px; padding-top: 4px; color: var(--emerald); overflow-wrap: anywhere; }
+    .kpi-sub { font-size: 11.6px; color: var(--ink-muted); }
+
+    /* Main Grids */
+    .grid-main { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 14px; align-items: stretch; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .panel-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid #E2E6F0; padding-bottom: 8px;
+    }
+    .panel-title { font-size: 16.5px; font-weight: 800; margin: 0; color: var(--ink); }
+    .panel-sub { font-size: 12px; color: var(--ink-muted); margin: 2px 0 0; }
+
+    .badge {
+      font-family: var(--font-mono); font-size: 10.3px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap; display: inline-block;
+    }
+    .badge-ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-crit { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-border); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-info { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet-border); }
+
+    /* Controls & Presets */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-btn {
+      font-family: var(--font-mono); font-size: 10.8px; font-weight: 700;
+      padding: 5px 9px; border-radius: 6px; background: var(--surface-alt);
+      color: var(--ink); border: 1.2px solid var(--border);
+    }
+    .preset-btn:hover, .preset-btn[aria-pressed="true"] {
+      background: var(--violet-soft); border-color: var(--violet); color: var(--violet);
+    }
+    .input-box, textarea {
+      width: 100%; font-family: var(--font-mono); font-size: 12px; padding: 8px 11px;
+      border: 1.5px solid var(--border); border-radius: 7px; background: #FAFBFD; color: var(--ink);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    /* Score Gauge Card */
+    .gauge-row {
+      display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 14px; align-items: center;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 12px;
+    }
+    .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; font-size: 12px; }
+    .kv-k { font-family: var(--font-mono); font-size: 9.8px; color: var(--ink-muted); text-transform: uppercase; display: block; }
+    .kv-v { font-weight: 700; color: var(--ink); word-break: break-all; }
+
+    .ext-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ext-chip {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+    }
+
+    /* Findings Table + Silky Bottom Fade */
+    .table-shell { position: relative; max-width: 100%; }
+    .table-wrap { overflow-x: auto; max-height: 396px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; max-width: 100%; padding-bottom: 24px; }
+    .table-fade {
+      position: absolute; left: 1px; right: 14px; bottom: 1px; height: 32px; border-radius: 0 0 7px 7px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.98) 100%);
+      pointer-events: none; z-index: 3;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.2px; background: var(--surface); }
+    th {
+      position: sticky; top: 0; z-index: 2; text-align: left; background: var(--surface-alt);
+      color: var(--ink); font-family: var(--font-mono); font-size: 10.3px; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 8px 9px; border-bottom: 1.5px solid var(--border);
+    }
+    td { padding: 7.5px 9px; border-bottom: 1px solid #EAEDF5; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .out-box {
+      background: var(--space); color: #E2E8F0; border-radius: 8px; padding: 11px 13px;
+      font-family: var(--font-mono); font-size: 11.4px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word; min-height: 82px;
+    }
+    .receipt-bar {
+      background: var(--space); color: #E2E8F0; border-radius: 8px; padding: 9px 12px;
+      font-family: var(--font-mono); font-size: 11px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .receipt-bar code { color: #14F195; word-break: break-all; }
+
+    .tab-panel[hidden] { display: none !important; }
+
+    footer {
+      max-width: 1380px; margin: 6px auto 0; padding: 12px 22px 24px;
+      border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    footer a { color: var(--violet); font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-main, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .topbar, .subbar, main { padding-left: 14px; padding-right: 14px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-v { font-size: 19.5px; }
+      .kpi-v.mono { font-size: 11.5px; }
+      .gauge-row { grid-template-columns: minmax(0, 1fr); text-align: center; }
+      .tab-btn { padding: 8px 9px; font-size: 12.2px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to SolScope Firewall</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SS</div>
+        <div>
+          <h1 class="brand-title">SolScope v2 — Solana Token-2022 &amp; Blinks Firewall</h1>
+          <div class="brand-sub">ONLY POSSIBLE ON SOLANA // TOKEN-2022 · LEGACY/v0 WIRE DECODER · BLINKS SSRF GUARD (MIT)</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-live-rpc" class="btn-sol">Query Live Mainnet-Beta RPC ($0)</button>
+        <button type="button" id="btn-export-sarif" class="btn-ghost">Export SARIF 2.1.0</button>
+        <button type="button" id="btn-export-md" class="btn-ghost">Export Audit (.md)</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subbar" aria-label="Firewall Modules">
+    <div class="subbar-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-token" aria-controls="panel-token" aria-selected="true">1. Token-2022 Auditor</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-wire" aria-controls="panel-wire" aria-selected="false">2. Binary Wire Tx Firewall</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-blinks" aria-controls="panel-blinks" aria-selected="false">3. Solana Blinks &amp; SSRF</button>
+      </div>
+      <span id="source-mode-pill" class="mode-pill">OFFLINE VERIFIED SNAPSHOT · 0 PRIVATE KEYS</span>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="kpi-grid" aria-label="Pre-Flight Firewall Summary">
+      <article class="kpi-card">
+        <span class="kpi-k">Token Safety Score</span>
+        <span class="kpi-v" id="kpi-score">-- / 100</span>
+        <span class="kpi-sub" id="kpi-verdict">SOL-01..SOL-09 deterministic</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Token-2022 Extensions</span>
+        <span class="kpi-v" id="kpi-exts">0</span>
+        <span class="kpi-sub" id="kpi-prog">SPL / Token-2022 runtime</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">Wire Tx Pre-Flight</span>
+        <span class="kpi-v" id="kpi-tx">BLOCK</span>
+        <span class="kpi-sub" id="kpi-tx-sub">Legacy &amp; v0 ALT binary parser</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-k">SHA-256 Audit Receipt</span>
+        <span class="kpi-v mono" id="kpi-sha">computing...</span>
+        <span class="kpi-sub">Web Crypto OASIS SARIF 2.1.0</span>
+      </article>
+    </section>
+
+    <!-- TAB 1: TOKEN-2022 EXTENSION AUDITOR -->
+    <section id="panel-token" class="tab-panel" role="tabpanel" aria-labelledby="tab-token">
+      <div class="grid-main">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Solana Mint &amp; Token-2022 Inspector</h2>
+              <p class="panel-sub">Select a verified Mainnet-Beta reference snapshot or query live Solana JSON-RPC ($0)</p>
+            </div>
+            <span class="badge badge-info" id="mint-prog-badge">Token-2022</span>
+          </div>
+
+          <div class="preset-row" id="mint-presets"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <label for="mint-address-input" class="skip-link">Solana Mint Address</label>
+            <input type="text" id="mint-address-input" class="input-box" style="flex:1;min-width:190px;" aria-label="Solana Mint Address" />
+          </div>
+
+          <div class="gauge-row">
+            <svg id="score-gauge-svg" viewBox="0 0 140 140" style="width:130px;height:130px;margin:0 auto;display:block;" role="img" aria-label="Token-2022 Safety Score Gauge"></svg>
+            <div class="kv-grid" id="mint-kv-grid"></div>
+          </div>
+
+          <div>
+            <div class="kv-k" style="margin-bottom:5px;">ACTIVE ON-CHAIN EXTENSIONS</div>
+            <div class="ext-chips" id="mint-ext-chips"></div>
+          </div>
+          <div class="out-box" id="rpc-status-box" style="min-height:48px;">Ready: Viewing verified Mainnet-Beta snapshot (PYUSD Token-2022). Click "Query Live Mainnet-Beta RPC ($0)" to fetch live slot state directly from solana-rpc.publicnode.com.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Token-2022 Risk Ledger (SOL-01 .. SOL-09)</h2>
+              <p class="panel-sub">Surfaces PermanentDelegate, TransferFee, TransferHook CPI, Frozen state &amp; Confidential Transfers</p>
+            </div>
+            <span class="badge badge-crit" id="mint-verdict-badge">CRITICAL CONTROLS</span>
+          </div>
+
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rule</th>
+                    <th>Severity</th>
+                    <th>Extension / Authority Finding</th>
+                  </tr>
+                </thead>
+                <tbody id="mint-findings-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-fade" aria-hidden="true"></div>
+          </div>
+
+          <div class="receipt-bar">
+            <span><strong>ATTESTATION (SHA-256):</strong> <code id="full-sha-code">computing...</code></span>
+            <span class="badge badge-ok">0 DEPS · MIT</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: BINARY WIRE TRANSACTION FIREWALL -->
+    <section id="panel-wire" class="tab-panel" role="tabpanel" aria-labelledby="tab-wire" hidden>
+      <div class="grid-main">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Raw Base64 Solana Wire Transaction Decoder</h2>
+              <p class="panel-sub">Pure zero-dep compact-u16 parser supporting Legacy &amp; Versioned (v0 + ALT) transactions</p>
+            </div>
+            <span class="badge badge-crit" id="wire-verdict-badge">BLOCK · CRITICAL</span>
+          </div>
+
+          <div class="preset-row" id="wire-presets"></div>
+          <label for="wire-b64-input" style="font-size:12px;font-weight:700;">Raw Base64 Wire Transaction:</label>
+          <textarea id="wire-b64-input" spellcheck="false"></textarea>
+          <div class="out-box" id="wire-meta-box"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Decoded Instructions &amp; Drainer Alerts</h2>
+              <p class="panel-sub">Detects SetAuthority (TX-CRIT-01), System.Assign (TX-CRIT-02), SPL Approve &amp; Fee Spikes</p>
+            </div>
+            <span class="badge badge-info" id="wire-ix-badge">0 Instructions</span>
+          </div>
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Program / Action</th>
+                    <th>Severity</th>
+                    <th>Decoded Semantics</th>
+                  </tr>
+                </thead>
+                <tbody id="wire-ix-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-fade" aria-hidden="true"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: SOLANA BLINKS & ACTIONS SSRF GUARD -->
+    <section id="panel-blinks" class="tab-panel" role="tabpanel" aria-labelledby="tab-blinks" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Solana Actions / Blink URI Pre-Flight Guard</h2>
+              <p class="panel-sub">Unwraps solana-action: &amp; dial.to links; blocks NAT64, 6to4, Teredo, RFC 2765, Punycode &amp; userinfo traps</p>
+            </div>
+            <span class="badge badge-crit" id="blink-badge">BLOCKED</span>
+          </div>
+          <label for="blink-url-input" style="font-size:12px;font-weight:700;">Solana Blink / Action URL:</label>
+          <input type="text" id="blink-url-input" class="input-box" value="solana-action:https://[64:ff9b::169.254.169.254]/latest/meta-data/" />
+          <div class="preset-row" id="blink-presets">
+            <button type="button" class="preset-btn" data-val="solana-action:https://[64:ff9b::169.254.169.254]/latest/meta-data/">NAT64 IMDS</button>
+            <button type="button" class="preset-btn" data-val="solana-action:https://[2002:a9fe:a9fe::]/meta">6to4 Tunnel</button>
+            <button type="button" class="preset-btn" data-val="solana-action:https://phantom.app@evil.example/pay">Userinfo Phish</button>
+            <button type="button" class="preset-btn" data-val="solana-action:https://xn--jupter-9wa.ag/swap">Punycode</button>
+            <button type="button" class="preset-btn" data-val="https://dial.to/?action=solana-action:https://jupiter.exchange/api/actions/swap-sol-usdc">Valid Jupiter Blink</button>
+          </div>
+          <div class="out-box" id="blink-out-box" style="min-height:130px;"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">/actions.json Manifest Prototype-Pollution Validator</h2>
+              <p class="panel-sub">Blocks __proto__/constructor pollution and path-traversal apiPath smuggling</p>
+            </div>
+            <span class="badge badge-crit" id="actions-badge">BLOCKED</span>
+          </div>
+          <label for="actions-json-input" style="font-size:12px;font-weight:700;">Solana actions.json Payload:</label>
+          <textarea id="actions-json-input" spellcheck="false">{"__proto__":{"isAdmin":true},"rules":[{"pathPattern":"/swap/*","apiPath":"/api/actions/swap/*"}]}</textarea>
+          <div class="preset-row" id="actions-presets">
+            <button type="button" class="preset-btn" data-val='{"__proto__":{"isAdmin":true},"rules":[{"pathPattern":"/swap/*","apiPath":"/api/actions/swap/*"}]}'>__proto__ Attack</button>
+            <button type="button" class="preset-btn" data-val='{"rules":[{"pathPattern":"/*","apiPath":"/api/../../etc/passwd"}]}'>Path Traversal</button>
+            <button type="button" class="preset-btn" data-val='{"rules":[{"pathPattern":"/donate/*","apiPath":"/api/actions/donate/*"}]}'>Valid actions.json</button>
+          </div>
+          <div class="out-box" id="actions-out-box" style="min-height:110px;"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>SolScope v2 (MIT License)</strong> · Built by Thanh Nhan Nguyen (<a href="../../">NhanNT Studio</a> · <a href="https://github.com/NGrey9/superteam-solana-build">GitHub Source</a>) for Solana Foundation Public-Goods Grants</span>
+    <span>Zero CDN dependencies · WCAG 2.2 AA · 16/16 Automated Firewall Tests</span>
+  </footer>
+
+  <script type="module">
+    import { isValidSolanaAddress } from './base58.js';
+    import {
+      REFERENCE_MINTS,
+      auditParsedMint,
+      decodeSolanaTransaction,
+      getWireTransactionSpecimens,
+      inspectSolanaBlinkUrl,
+      validateActionsJsonPayload,
+      fetchLiveSolanaMint,
+      generateSolScopeSarif,
+    } from './blinks-firewall.mjs';
+
+    const specimens = getWireTransactionSpecimens();
+    const state = {
+      mintId: 'pyusd-mainnet',
+      mintAudit: null,
+      wireId: 'drainer_trap',
+      txAudit: null,
+      blinkAudit: null,
+      lastSarif: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    // Tabs
+    const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+    const tabPanels = [...document.querySelectorAll('[role="tabpanel"]')];
+    function activateTab(id) {
+      tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b.id === id)));
+      tabPanels.forEach((p) => { p.hidden = p.getAttribute('aria-labelledby') !== id; });
+    }
+    tabBtns.forEach((b) => b.addEventListener('click', () => activateTab(b.id)));
+
+    function sevBadgeClass(sev) {
+      if (sev === 'critical' || sev === 'high') return 'badge-crit';
+      if (sev === 'warn') return 'badge-warn';
+      if (sev === 'pass' || sev === 'safe') return 'badge-ok';
+      return 'badge-info';
+    }
+
+    function renderGauge(score, verdict) {
+      const r = 52;
+      const circ = 2 * Math.PI * r;
+      const offset = circ * (1 - Math.max(0, Math.min(100, score)) / 100);
+      const color = verdict.includes('CRITICAL') ? '#B91C1C' : score >= 82 ? '#047857' : '#9A4809';
+      $('score-gauge-svg').innerHTML = `
+        <circle cx="70" cy="70" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="11"/>
+        <circle cx="70" cy="70" r="${r}" fill="none" stroke="${color}" stroke-width="11"
+          stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+          stroke-linecap="round" transform="rotate(-90 70 70)"/>
+        <text x="70" y="68" text-anchor="middle" font-size="28" font-weight="800" fill="#0B1021">${score}</text>
+        <text x="70" y="86" text-anchor="middle" font-family="Consolas,monospace" font-size="10" font-weight="700" fill="${color}">SAFETY / 100</text>
+      `;
+    }
+
+    async function refreshReceipt() {
+      const sarif = await generateSolScopeSarif({
+        mintAudit: state.mintAudit,
+        txAudit: state.txAudit,
+        blinkAudit: state.blinkAudit,
+      });
+      state.lastSarif = sarif;
+      const sha = sarif.runs[0].invocations[0].properties.attestationSha256;
+      $('kpi-sha').textContent = `${sha.slice(0, 16)}…`;
+      $('full-sha-code').textContent = sha;
+    }
+
+    function renderMintAudit(audit, labelNote) {
+      state.mintAudit = audit;
+      if (!audit?.ok) {
+        $('rpc-status-box').textContent = `Audit Error: ${audit?.reason || 'Unknown error'}`;
+        return;
+      }
+      $('kpi-score').textContent = `${audit.safetyScore} / 100`;
+      $('kpi-verdict').textContent = audit.verdict;
+      $('kpi-exts').textContent = String(audit.extensions.length);
+      $('kpi-prog').textContent = audit.isToken2022 ? 'Token-2022 Extensions' : 'SPL Token Classic';
+      $('mint-prog-badge').textContent = audit.isToken2022 ? 'Token-2022' : 'SPL Classic';
+      $('mint-verdict-badge').textContent = audit.verdict;
+      $('mint-verdict-badge').className = `badge ${audit.verdict.includes('CRITICAL') ? 'badge-crit' : audit.verdict === 'LOW RISK' ? 'badge-ok' : 'badge-warn'}`;
+      $('source-mode-pill').textContent = audit.sourceMode === 'live_rpc'
+        ? `LIVE SOLANA MAINNET-BETA · SLOT ${audit.slot ?? 'N/A'} (${audit.latencyMs}ms)`
+        : 'OFFLINE VERIFIED SNAPSHOT · 0 PRIVATE KEYS';
+
+      renderGauge(audit.safetyScore, audit.verdict);
+      $('mint-kv-grid').innerHTML = `
+        <div><span class="kv-k">Token / Symbol</span><span class="kv-v">${esc(audit.tokenName || 'SPL Mint')} ${audit.tokenSymbol ? `(${esc(audit.tokenSymbol)})` : ''}</span></div>
+        <div><span class="kv-k">Supply (${audit.decimals} dec)</span><span class="kv-v">${esc(audit.formattedSupply)}</span></div>
+        <div><span class="kv-k">Mint Authority</span><span class="kv-v" style="font-family:var(--font-mono);font-size:11px;">${audit.mintAuthority ? esc(audit.mintAuthority.slice(0, 8) + '…' + audit.mintAuthority.slice(-4)) : 'Revoked (null)'}</span></div>
+        <div><span class="kv-k">Freeze Authority</span><span class="kv-v" style="font-family:var(--font-mono);font-size:11px;">${audit.freezeAuthority ? esc(audit.freezeAuthority.slice(0, 8) + '…' + audit.freezeAuthority.slice(-4)) : 'Revoked (null)'}</span></div>
+      `;
+
+      $('mint-ext-chips').innerHTML = audit.extensions.length
+        ? audit.extensions.map((e) => `<span class="ext-chip">${esc(e.name)}</span>`).join('')
+        : '<span class="ext-chip">None (Classic SPL Token)</span>';
+
+      $('mint-findings-tbody').innerHTML = audit.findings.map((f) => `
+        <tr>
+          <td style="font-family:var(--font-mono);font-weight:700;white-space:nowrap;">${esc(f.id)}</td>
+          <td><span class="badge ${sevBadgeClass(f.severity)}">${esc(f.severity.toUpperCase())}</span></td>
+          <td><strong>${esc(f.title)}</strong><br><span style="font-size:11.5px;color:var(--ink-muted);">${esc(f.detail)}</span></td>
+        </tr>
+      `).join('');
+
+      if (labelNote) $('rpc-status-box').textContent = labelNote;
+      refreshReceipt();
+    }
+
+    function loadSnapshot(id) {
+      state.mintId = id;
+      const snap = REFERENCE_MINTS.find((m) => m.id === id) || REFERENCE_MINTS[0];
+      $('mint-address-input').value = snap.mintAddress;
+      document.querySelectorAll('#mint-presets .preset-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+      const audit = auditParsedMint({ mintAddress: snap.mintAddress, account: snap.account, sourceMode: 'snapshot' });
+      renderMintAudit(audit, `Loaded ${snap.label} — ${snap.network}`);
+    }
+
+    function decodeWire() {
+      const tx = decodeSolanaTransaction($('wire-b64-input').value.trim());
+      state.txAudit = tx;
+      if (!tx.ok) {
+        $('wire-verdict-badge').textContent = 'DECODE ERROR';
+        $('wire-verdict-badge').className = 'badge badge-crit';
+        $('wire-meta-box').textContent = `ERROR: ${tx.reason}`;
+        $('wire-ix-tbody').innerHTML = '';
+        return;
+      }
+      $('kpi-tx').textContent = tx.verdict.split('·')[0].trim();
+      $('kpi-tx-sub').textContent = `${tx.version.toUpperCase()} · ${tx.instructions.length} ix · ${tx.alerts.length} alerts`;
+      $('wire-verdict-badge').textContent = tx.verdict;
+      $('wire-verdict-badge').className = `badge ${tx.verdict.includes('BLOCK') ? 'badge-crit' : tx.verdict.includes('ALLOW') ? 'badge-ok' : 'badge-warn'}`;
+      $('wire-ix-badge').textContent = `${tx.instructions.length} Instructions · ${tx.alerts.length} Alerts`;
+      $('wire-meta-box').textContent =
+        `FORMAT: ${tx.version.toUpperCase()} (${tx.byteLength} bytes) | SIGNATURES: ${tx.signatureCount} | FEE PAYER: ${tx.feePayer}\n` +
+        `COMPUTE BUDGET: ${tx.computeUnitLimit.toLocaleString('en-US')} CU @ ${tx.microLamportsPerCu.toLocaleString('en-US')} µLamports/CU | EST FEE: ${tx.totalFeeSol} SOL`;
+
+      $('wire-ix-tbody').innerHTML = tx.instructions.map((ix, idx) => `
+        <tr>
+          <td style="font-family:var(--font-mono);font-weight:700;">#${idx + 1}</td>
+          <td><strong>${esc(ix.action)}</strong><br><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--violet);">${esc(ix.programLabel)}</span></td>
+          <td><span class="badge ${sevBadgeClass(ix.severity)}">${esc(ix.severity.toUpperCase())}</span></td>
+          <td style="font-size:11.8px;color:var(--ink-muted);">${esc(ix.summary)}</td>
+        </tr>
+      `).join('');
+      refreshReceipt();
+    }
+
+    function runBlinkInspector() {
+      const res = inspectSolanaBlinkUrl($('blink-url-input').value);
+      state.blinkAudit = res;
+      $('blink-badge').textContent = res.allowed ? 'ALLOW · SAFE' : `BLOCK · ${res.code}`;
+      $('blink-badge').className = `badge ${res.allowed ? 'badge-ok' : 'badge-crit'}`;
+      $('blink-out-box').textContent =
+        `VERDICT: ${res.allowed ? 'ALLOW' : 'BLOCK'} (${res.code})\n` +
+        `REASON: ${res.reason}\n` +
+        (res.unwrappedUrl ? `UNWRAPPED URL: ${res.unwrappedUrl}\n` : '') +
+        (res.actionsJsonUrl ? `ACTIONS MANIFEST: ${res.actionsJsonUrl}` : 'PRE-FLIGHT ACTION: Fetch aborted before any network request leaves browser.');
+      refreshReceipt();
+    }
+
+    function runActionsValidator() {
+      const res = validateActionsJsonPayload($('actions-json-input').value);
+      $('actions-badge').textContent = res.valid ? 'VALID MANIFEST' : `BLOCK · ${res.code}`;
+      $('actions-badge').className = `badge ${res.valid ? 'badge-ok' : 'badge-crit'}`;
+      $('actions-out-box').textContent = `VERDICT: ${res.valid ? 'VALID' : 'REJECTED'} (${res.code})\nREASON: ${res.reason}`;
+    }
+
+    // Render preset buttons
+    $('mint-presets').innerHTML = REFERENCE_MINTS.map((m) =>
+      `<button type="button" class="preset-btn" data-id="${esc(m.id)}" aria-pressed="${m.id === state.mintId}">${esc(m.label.split('(')[0].trim())}</button>`
+    ).join('');
+    $('mint-presets').querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => loadSnapshot(b.dataset.id)));
+
+    $('wire-presets').innerHTML = specimens.map((s) =>
+      `<button type="button" class="preset-btn" data-id="${esc(s.id)}" aria-pressed="${s.id === state.wireId}">${esc(s.label)}</button>`
+    ).join('');
+    $('wire-presets').querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => {
+      state.wireId = b.dataset.id;
+      const spec = specimens.find((s) => s.id === state.wireId);
+      $('wire-b64-input').value = spec.base64;
+      $('wire-presets').querySelectorAll('.preset-btn').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.id === state.wireId)));
+      decodeWire();
+    }));
+
+    $('blink-presets').querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => {
+      $('blink-url-input').value = b.dataset.val;
+      runBlinkInspector();
+    }));
+    $('actions-presets').querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => {
+      $('actions-json-input').value = b.dataset.val;
+      runActionsValidator();
+    }));
+
+    $('wire-b64-input').addEventListener('input', decodeWire);
+    $('blink-url-input').addEventListener('input', runBlinkInspector);
+    $('actions-json-input').addEventListener('input', runActionsValidator);
+
+    $('btn-live-rpc').addEventListener('click', async () => {
+      const addr = $('mint-address-input').value.trim();
+      if (!isValidSolanaAddress(addr)) {
+        $('rpc-status-box').textContent = `Invalid Solana Base58 mint address: "${addr}"`;
+        return;
+      }
+      $('rpc-status-box').textContent = `Querying live Solana Mainnet-Beta JSON-RPC (solana-rpc.publicnode.com) for ${addr}...`;
+      try {
+        const live = await fetchLiveSolanaMint(addr);
+        renderMintAudit(live, `LIVE MAINNET-BETA RPC VERIFIED — Slot ${live.slot} (${live.latencyMs} ms) · ${live.extensions.length} on-chain Token-2022 extensions parsed.`);
+      } catch (err) {
+        $('rpc-status-box').textContent = `Live RPC unreachable (${err.message}) — offline snapshot remains intact.`;
+      }
+    });
+
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    $('btn-export-sarif').addEventListener('click', () => {
+      if (!state.lastSarif) return;
+      downloadFile('solscope_firewall.sarif.json', JSON.stringify(state.lastSarif, null, 2), 'application/sarif+json');
+    });
+    $('btn-export-md').addEventListener('click', () => {
+      const a = state.mintAudit;
+      if (!a?.ok) return;
+      const md = [
+        `# SolScope Token-2022 & Pre-Flight Security Report`,
+        `- **Mint:** \`${a.mintAddress}\` (${a.programName})`,
+        `- **Safety Score:** ${a.safetyScore}/100 (${a.verdict})`,
+        `- **SHA-256 Receipt:** \`${$('full-sha-code').textContent}\``,
+        `## Findings`,
+        ...a.findings.map((f) => `- **${f.id} [${f.severity.toUpperCase()}] ${f.title}:** ${f.detail}`),
+      ].join('\n');
+      downloadFile('solscope_audit_report.md', md, 'text/markdown;charset=utf-8');
+    });
+
+    // Boot cleanly
+    $('wire-b64-input').value = specimens.find((s) => s.id === 'drainer_trap').base64;
+    loadSnapshot('pyusd-mainnet');
+    decodeWire();
+    runBlinkInspector();
+    runActionsValidator();
+  </script>
+</body>
+</html>
