@@ -1,0 +1,96 @@
+{
+  "network": "Stellar Testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-26T06:11:34.273Z",
+  "contractId": "CCZB5QRAMFI62WAQPQAVWFM6EQV236HQB7O2LYYQM2FXJIVV6BLALBBW",
+  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CCZB5QRAMFI62WAQPQAVWFM6EQV236HQB7O2LYYQM2FXJIVV6BLALBBW",
+  "wasmBytes": 34483,
+  "wasmSha256": "a1eddce2378b9646be74ddc2b04663c76a45992a46a59e45d343d1602474ae5d",
+  "tokenSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "accounts": {
+    "employer": "GCCKRRIGEGRN6ACYLSBMBP5U5YUYQPQDEIQWNMG6U6QBIFCGF742WQW5",
+    "contributorA": "GDR4CEP3LHVQUJGM7YAA4S5OMJBC6AAOF2VHL24QBO75B2IIYIYHJY2D",
+    "contributorB": "GC22UOK57NOFOZOSZNZLC7YH323AERRO3K4FK4J43RR4XIOJVE64CWUI",
+    "arbiter": "GDIWOG4MX3J5L7VFFIUXMCN7H6CCTJGLNSTVNERAYFAC4NKYBCF4YUWP"
+  },
+  "onChainStats": {
+    "streamsCreated": 1,
+    "escrowsCreated": 1,
+    "splitsExecuted": 1,
+    "totalVolumeXlm": 45
+  },
+  "transactions": [
+    {
+      "label": "upload_wasm",
+      "summary": "Uploaded compiled Rust Soroban WASM (34483 B)",
+      "status": "CONFIRMED",
+      "txHash": "bc6ea2f1ad2690fede41b07170f816ba80de5e16cc740207ca76292624006fa7",
+      "ledger": 6448360,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bc6ea2f1ad2690fede41b07170f816ba80de5e16cc740207ca76292624006fa7"
+    },
+    {
+      "label": "create_contract",
+      "summary": "Instantiated PulseStream contract CCZB5QRAMFI62WAQPQAVWFM6EQV236HQB7O2LYYQM2FXJIVV6BLALBBW",
+      "status": "CONFIRMED",
+      "txHash": "2c69bc379cc414f900969811b97d5b71f2c72837d53f2518d136ddb8fb3c548f",
+      "ledger": 6448361,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2c69bc379cc414f900969811b97d5b71f2c72837d53f2518d136ddb8fb3c548f"
+    },
+    {
+      "label": "create_stream",
+      "summary": "Locked 20 XLM continuous vesting stream #1",
+      "status": "CONFIRMED",
+      "txHash": "14ae174363b7ce9a14c0d090e71e43ce4c0556af15f33c57e5cb9d3eb3892025",
+      "ledger": 6448362,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/14ae174363b7ce9a14c0d090e71e43ce4c0556af15f33c57e5cb9d3eb3892025"
+    },
+    {
+      "label": "withdraw_stream",
+      "summary": "Contributor withdrew 6.6667 XLM accrued live",
+      "status": "CONFIRMED",
+      "txHash": "4a0c2775493c682f5f01764a59ddcd0d1c2a9e6ce21538e9daace8d3a67b1b2f",
+      "ledger": 6448363,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4a0c2775493c682f5f01764a59ddcd0d1c2a9e6ce21538e9daace8d3a67b1b2f"
+    },
+    {
+      "label": "create_milestone_escrow",
+      "summary": "Locked 15 XLM 3-milestone escrow #1 (5 + 6 + 4 XLM)",
+      "status": "CONFIRMED",
+      "txHash": "4acca32d72b8c0729f572b6797410a824a0dbf9b3f266fbf5c6c60f7d85e4e58",
+      "ledger": 6448364,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4acca32d72b8c0729f572b6797410a824a0dbf9b3f266fbf5c6c60f7d85e4e58"
+    },
+    {
+      "label": "approve_milestone",
+      "summary": "Approved & released Milestone #0 (5.0000 XLM) on escrow #1",
+      "status": "CONFIRMED",
+      "txHash": "e1ef7cd9ece853f008c46d1b75ef213710a514fddc271e88f52b6cdd7311d0fe",
+      "ledger": 6448365,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e1ef7cd9ece853f008c46d1b75ef213710a514fddc271e88f52b6cdd7311d0fe"
+    },
+    {
+      "label": "execute_split",
+      "summary": "Atomic 1-TX 10 XLM split (50% / 30% / 20% = 10,000 BPS exact)",
+      "status": "CONFIRMED",
+      "txHash": "97938777b90be024a1c9cc8c4612fe0069b5c43c56d6594b4b05b6585b2b60fc",
+      "ledger": 6448366,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/97938777b90be024a1c9cc8c4612fe0069b5c43c56d6594b4b05b6585b2b60fc"
+    }
+  ],
+  "simulations": [
+    {
+      "label": "reject_duplicate_milestone_payout",
+      "expectedCode": 15,
+      "expectedName": "MilestoneAlreadyPaid",
+      "blocked": true,
+      "ledger": 6448366
+    },
+    {
+      "label": "reject_invalid_bps_sum",
+      "expectedCode": 10,
+      "expectedName": "InvalidBpsSum",
+      "blocked": true,
+      "ledger": 6448366
+    }
+  ]
+}

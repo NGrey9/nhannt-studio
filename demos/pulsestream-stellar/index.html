@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseStream Stellar — Soroban Payroll Streaming, Escrow &amp; Atomic Splits</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0e1726" stroke="#24344d" stroke-width="2"/>
+          <ellipse cx="32" cy="32" rx="22" ry="10.5" transform="rotate(-24 32 32)" stroke="#38bdf8" stroke-width="2.6" stroke-opacity="0.9"/>
+          <path d="M14 42L27 31L36 35L50 20" stroke="#f5c842" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="20" r="4.5" fill="#34d399"/>
+          <circle cx="14" cy="42" r="3.5" fill="#f5c842"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">PulseStream</span>
+            <span class="brand-tag">SOROBAN v23</span>
+          </div>
+          <span class="brand-sub">Continuous Payroll · Milestone Escrow · Atomic 10,000-BPS Splits</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Protocol modules">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="stream" id="tab-stream">
+          <span class="tab-dot gold"></span>Streaming Payroll
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="escrow" id="tab-escrow">
+          <span class="tab-dot cyan"></span>Milestone Escrow
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="split" id="tab-split">
+          <span class="tab-dot emerald"></span>Atomic BPS Split
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="proofs" id="tab-proofs">
+          <span class="tab-dot pulse"></span>On-Chain Proofs
+        </button>
+      </nav>
+
+      <div class="net-pill" id="net-pill" title="Live verified Stellar Testnet Soroban Contract">
+        <span class="status-dot"></span>
+        <span class="net-label">TESTNET LIVE</span>
+        <span class="net-id mono" id="hdr-contract-short">Loading…</span>
+      </div>
+    </header>
+
+    <!-- 5-KPI Telemetry Strip (Desktop 5-col, Mobile balanced 3+2 grid) -->
+    <section class="kpi-strip" aria-label="On-chain protocol telemetry">
+      <article class="kpi-card">
+        <span class="kpi-label">Soroban Contract</span>
+        <span class="kpi-val mono accent-gold" id="kpi-contract">—</span>
+        <span class="kpi-meta" id="kpi-wasm">Rust WASM · Protocol 23</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Verified Proofs</span>
+        <span class="kpi-val mono accent-emerald" id="kpi-txs">—</span>
+        <span class="kpi-meta" id="kpi-sims">Confirmed TXs + RPC Guards</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">On-Chain Volume</span>
+        <span class="kpi-val mono" id="kpi-volume">—</span>
+        <span class="kpi-meta" id="kpi-counts">Live Testnet Settlement</span>
+      </article>
+      <article class="kpi-card kpi-wide-mobile">
+        <span class="kpi-label">Dust Conservation</span>
+        <span class="kpi-val mono accent-emerald">0 STROOPS</span>
+        <span class="kpi-meta">Exact i128 Integer Parity</span>
+      </article>
+      <article class="kpi-card kpi-wide-mobile">
+        <span class="kpi-label">Ledger Finality</span>
+        <span class="kpi-val mono accent-cyan">~5.0 sec</span>
+        <span class="kpi-meta">Zero Middleman Custody</span>
+      </article>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- PANEL 1: STREAMING PAYROLL -->
+      <section class="panel-view active" id="view-stream" role="tabpanel" aria-labelledby="tab-stream">
+        <div class="split-grid">
+          <div class="card hero-card">
+            <div class="card-head">
+              <div>
+                <h1 class="card-title">Continuous Linear Vesting Stream</h1>
+                <p class="card-desc">Second-by-second Soroban stroop accrual with programmable cliff gate &amp; cancel conservation</p>
+              </div>
+              <div class="preset-group" role="group" aria-label="Stream presets">
+                <button class="chip-btn active" data-stream-preset="live20">20 XLM Live</button>
+                <button class="chip-btn" data-stream-preset="eng120k">120k Payroll</button>
+                <button class="chip-btn" data-stream-preset="audit45k">45k Retainer</button>
+              </div>
+            </div>
+
+            <div class="chart-frame">
+              <svg id="vesting-svg" viewBox="0 0 680 268" class="vesting-svg" role="img" aria-label="Continuous linear vesting curve"></svg>
+            </div>
+
+            <div class="scrubber-box">
+              <div class="scrubber-top">
+                <span class="scrubber-label">Ledger Time Scrubber <span class="mono accent-cyan" id="stream-time-label">t = 30s / 120s (25.0%)</span></span>
+                <span class="cliff-badge" id="stream-cliff-badge">CLIFF PASSED</span>
+              </div>
+              <input type="range" id="stream-slider" min="0" max="120" value="38" step="1" aria-label="Elapsed ledger seconds" />
+              <div class="action-bar">
+                <button class="btn btn-gold" id="btn-stream-tick">▶ Live 5s Ledger Tick</button>
+                <button class="btn btn-emerald" id="btn-stream-withdraw">Withdraw Claimable</button>
+                <button class="btn btn-outline-danger" id="btn-stream-cancel">Cancel &amp; Settle</button>
+                <button class="btn btn-ghost" id="btn-stream-reset">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Live Stroop Accounting</h2>
+                <span class="pill-badge emerald" id="stream-status-pill">STREAMING ACTIVE</span>
+              </div>
+              <div class="stat-grid-2">
+                <div class="stat-box">
+                  <span class="stat-k">Total Vested</span>
+                  <span class="stat-v mono accent-gold" id="st-vested-xlm">0.0000 XLM</span>
+                  <span class="stat-sub mono" id="st-vested-stroops">0 stroops</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">Claimable Now</span>
+                  <span class="stat-v mono accent-cyan" id="st-claimable-xlm">0.0000 XLM</span>
+                  <span class="stat-sub mono" id="st-claimable-stroops">0 stroops</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">Withdrawn to Wallet</span>
+                  <span class="stat-v mono accent-emerald" id="st-withdrawn-xlm">0.0000 XLM</span>
+                  <span class="stat-sub mono" id="st-withdrawn-stroops">0 stroops</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">Unvested Locked</span>
+                  <span class="stat-v mono" id="st-unvested-xlm">0.0000 XLM</span>
+                  <span class="stat-sub mono" id="st-unvested-stroops">0 stroops</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Cancel Conservation Audit</h2>
+                <span class="pill-badge emerald" id="st-invariant-badge">0 DRIFT VERIFIED</span>
+              </div>
+              <p class="audit-note" id="st-cancel-preview">
+                If cancelled right now, recipient receives exact accrued balance and sender receives unvested remainder with zero locked dust.
+              </p>
+              <div class="formula-strip mono" id="st-formula-line">
+                withdrawn + payout + refund === total
+              </div>
+              <div class="proof-mini-list" id="stream-live-proofs">
+                <!-- Populated from ./data/testnet.json -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: MILESTONE ESCROW -->
+      <section class="panel-view" id="view-escrow" role="tabpanel" aria-labelledby="tab-escrow">
+        <div class="split-grid">
+          <div class="card hero-card">
+            <div class="card-head">
+              <div>
+                <h1 class="card-title">Milestone-Gated Contractor Escrow</h1>
+                <p class="card-desc">Bitmask-protected releases prevent duplicate payouts (<code class="inline-code">Error #15</code>); designated arbiter breaks deadlocks</p>
+              </div>
+              <span class="pill-badge cyan" id="escrow-state-pill">ESCROW #1 · OPEN</span>
+            </div>
+
+            <div class="escrow-meter-wrap">
+              <div class="escrow-meter-labels">
+                <span class="mono" id="escrow-released-label">Released: 5.0000 XLM</span>
+                <span class="mono" id="escrow-locked-label">Remaining Locked: 10.0000 XLM</span>
+                <span class="mono accent-gold">Total: 15.0000 XLM</span>
+              </div>
+              <div class="stacked-bar" id="escrow-progress-bar" aria-label="Escrow release bar">
+                <div class="bar-seg seg-emerald" id="escrow-bar-released" style="width: 33.3%"></div>
+                <div class="bar-seg seg-cyan" id="escrow-bar-arbiter-dev" style="width: 0%"></div>
+                <div class="bar-seg seg-amber" id="escrow-bar-arbiter-client" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="milestone-list" id="milestone-list">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div class="action-bar compact-top">
+              <button class="btn btn-outline-danger" id="btn-escrow-dispute">Raise On-Chain Dispute</button>
+              <button class="btn btn-ghost" id="btn-escrow-reset">Reset to Live Testnet State</button>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Designated Arbiter Console</h2>
+                <span class="pill-badge amber" id="arbiter-lock-pill">STANDBY</span>
+              </div>
+              <p class="audit-note" id="arbiter-desc">
+                When either party invokes <code>dispute_milestone</code>, client approvals freeze until the designated arbiter rules a split (0–10,000 BPS) across the remaining locked balance.
+              </p>
+              <div class="scrubber-box tight">
+                <div class="scrubber-top">
+                  <span class="scrubber-label">Contributor Share <span class="mono accent-gold" id="arbiter-bps-label">6,000 BPS (60.0%)</span></span>
+                  <span class="mono muted" id="arbiter-client-label">Client: 40.0%</span>
+                </div>
+                <input type="range" id="arbiter-slider" min="0" max="10000" step="250" value="6000" aria-label="Arbiter contributor BPS" />
+              </div>
+              <div class="stat-grid-2 compact-top">
+                <div class="stat-box">
+                  <span class="stat-k">Contributor Ruling</span>
+                  <span class="stat-v mono accent-emerald" id="arb-dev-xlm">6.0000 XLM</span>
+                  <span class="stat-sub mono" id="arb-dev-stroops">60,000,000 stroops</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">Client Refund</span>
+                  <span class="stat-v mono accent-cyan" id="arb-client-xlm">4.0000 XLM</span>
+                  <span class="stat-sub mono" id="arb-client-stroops">40,000,000 stroops</span>
+                </div>
+              </div>
+              <div class="action-bar compact-top">
+                <button class="btn btn-gold full-w" id="btn-arbiter-resolve" disabled>Execute Arbiter Resolution</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">On-Chain Escrow Guard Proofs</h2>
+                <span class="pill-badge emerald">TESTNET VERIFIED</span>
+              </div>
+              <div class="proof-mini-list" id="escrow-live-proofs">
+                <!-- Populated from ./data/testnet.json -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: ATOMIC BPS SPLIT -->
+      <section class="panel-view" id="view-split" role="tabpanel" aria-labelledby="tab-split">
+        <div class="split-grid">
+          <div class="card hero-card">
+            <div class="card-head">
+              <div>
+                <h1 class="card-title">Atomic 1-TX Multi-Contributor Split</h1>
+                <p class="card-desc">Distribute treasury inflows across up to 8 recipients in one Soroban call — strict 10,000 BPS &amp; 0 stroop dust</p>
+              </div>
+              <div class="preset-group">
+                <button class="chip-btn active" data-split-preset="testnet3">Testnet 3-Way</button>
+                <button class="chip-btn" data-split-preset="odd10001">10,001 Odd</button>
+                <button class="chip-btn" data-split-preset="dao5">5-Way Studio</button>
+              </div>
+            </div>
+
+            <div class="split-controls-row">
+              <label class="field-inline">
+                <span>Total Pool (Stroops)</span>
+                <input type="number" id="split-total-input" min="1" step="1" value="100000000" class="num-input mono" />
+              </label>
+              <div class="pool-xlm-readout mono" id="split-xlm-readout">= 10.0000 XLM</div>
+              <button class="btn btn-ghost btn-sm" id="btn-split-balance">Auto-Balance 10,000</button>
+              <button class="btn btn-cyan btn-sm" id="btn-split-add">+ Add Recipient</button>
+            </div>
+
+            <div class="stacked-bar split-bar" id="split-visual-bar" aria-label="Proportional BPS allocation"></div>
+
+            <div class="split-table-wrap">
+              <table class="split-table">
+                <thead>
+                  <tr>
+                    <th>Contributor</th>
+                    <th>Weight (BPS)</th>
+                    <th>Share %</th>
+                    <th>Exact XLM</th>
+                    <th>Exact Stroops</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="split-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">BPS Conservation Gate</h2>
+                <span class="pill-badge emerald" id="split-valid-pill">10,000 / 10,000 BPS</span>
+              </div>
+              <div class="stat-grid-2">
+                <div class="stat-box">
+                  <span class="stat-k">Basis Points Sum</span>
+                  <span class="stat-v mono accent-gold" id="sp-bps-sum">10,000</span>
+                  <span class="stat-sub">Required: 10,000 exact</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">Rounding Dust Lost</span>
+                  <span class="stat-v mono accent-emerald" id="sp-dust-lost">0 stroops</span>
+                  <span class="stat-sub">Final recipient absorbs rem</span>
+                </div>
+              </div>
+              <p class="audit-note compact-top" id="sp-audit-msg">
+                All payouts sum identically to total stroops. Any non-10,000 BPS payload reverts on-chain with <code>Error(Contract, #10 InvalidBpsSum)</code>.
+              </p>
+              <div class="formula-strip mono" id="sp-formula-line">
+                sum(payouts) === 100,000,000 stroops (1 TX)
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">On-Chain Split Proof</h2>
+                <span class="pill-badge emerald">CONFIRMED</span>
+              </div>
+              <div class="proof-mini-list" id="split-live-proofs">
+                <!-- Populated from ./data/testnet.json -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: ON-CHAIN PROOFS -->
+      <section class="panel-view" id="view-proofs" role="tabpanel" aria-labelledby="tab-proofs">
+        <div class="split-grid">
+          <div class="card hero-card">
+            <div class="card-head">
+              <div>
+                <h1 class="card-title">Live Stellar Testnet Transaction Log</h1>
+                <p class="card-desc">Every transaction below was executed on real Soroban Testnet consensus ledgers (zero mocks)</p>
+              </div>
+              <a class="btn btn-gold btn-sm" id="btn-explorer-contract" href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener noreferrer">Open on Stellar.Expert ↗</a>
+            </div>
+            <div class="tx-table-wrap">
+              <table class="tx-table">
+                <thead>
+                  <tr>
+                    <th>Operation</th>
+                    <th>Ledger</th>
+                    <th>Summary</th>
+                    <th>Tx Hash</th>
+                  </tr>
+                </thead>
+                <tbody id="proof-tx-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Contract &amp; WASM Integrity</h2>
+                <button class="btn btn-cyan btn-sm" id="btn-ping-rpc">Ping Live RPC</button>
+              </div>
+              <dl class="kv-list mono" id="proof-kv-list"></dl>
+              <div class="rpc-ping-out mono" id="rpc-ping-out">Ready — click Ping Live RPC to query soroban-testnet.stellar.org</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head compact">
+                <h2 class="card-title">Verified Guard Rejections (RPC Sim)</h2>
+                <span class="pill-badge amber">2 / 2 BLOCKED</span>
+              </div>
+              <div class="proof-mini-list" id="proof-sim-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <span>PulseStream Stellar · Compiled Rust Soroban v23 Contract (<span class="mono accent-gold" id="ftr-contract">—</span>)</span>
+      <span class="mono footer-right">Zero Custody · 0 Stroop Dust · MIT License</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
