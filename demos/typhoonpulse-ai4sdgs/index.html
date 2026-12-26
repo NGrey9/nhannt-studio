@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TyphoonPulse AI — Southeast Asia Multi-Hazard Early Warning &amp; Evacuation OS</title>
+  <meta name="description" content="Open-source AI multi-hazard flood, typhoon, shelter routing, OASIS CAP 1.2 XML, and bilingual EN/VI SMS early-warning system built from Quang Ngai, Central Vietnam for UNDP x Tencent Youth AI4SDGs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050e19'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%230ea5e9' stroke-width='4'/%3E%3Cpath d='M16 36C22 28 30 28 36 34C41 39 46 37 50 30' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ocean-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="#0EA5E9" stroke-width="2.2" fill="rgba(14,165,233,0.12)" />
+            <path d="M8.5 21C12.5 15.5 17.5 15.5 21.5 19.5C24.5 22.5 27.5 20.5 29.5 16" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="18" cy="11.5" r="2.6" fill="#F59E0B" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <span class="brand-name">TyphoonPulse AI</span>
+            <span class="sdg-pill">SDG 13 · EW4All</span>
+          </div>
+          <span class="brand-sub" id="brandSub">Quang Ngai &amp; Southeast Asia Multi-Hazard Early Warning OS</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="command" id="tabCommand">Basin Command</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="stress" id="tabStress">Typhoon Stress Lab</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="impact" id="tabImpact">SDG 13 &amp; Open Data</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Interface language">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <div class="source-pill" id="sourcePill" title="Telemetry data provenance">
+          <span class="pulse-dot" id="sourceDot"></span>
+          <span id="sourceLabel">Live Open-Meteo</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="downloadCapBtn">CAP 1.2 .xml</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: BASIN COMMAND ==================== -->
+    <section id="view-command" class="view-panel is-active" role="tabpanel">
+      <section class="control-bar card">
+        <div class="basin-group">
+          <span class="section-eyebrow" id="basinEyebrow">Southeast Asia Coastal &amp; Riverine Corridors (Live $0 Open-Meteo + GloFAS)</span>
+          <div class="basin-pills" id="basinPills"></div>
+        </div>
+
+        <div class="scenario-controls">
+          <div class="segmented" role="group" aria-label="Forecast scenario mode">
+            <button type="button" class="seg-btn is-active" data-scenario="live" id="btnScenarioLive">Live Telemetry</button>
+            <button type="button" class="seg-btn" data-scenario="typhoon_cat3" id="btnScenarioCat3">Cat-3 Typhoon Stress</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="refreshTelemetryBtn">Refresh Live</button>
+        </div>
+      </section>
+
+      <!-- Basin Context Banner -->
+      <div class="basin-strip">
+        <span class="region-badge" id="regionTag">CENTRAL VIETNAM · PILOT BASIN</span>
+        <span class="coord-pill mono" id="coordPill">15.1205°N, 108.7923°E</span>
+        <span class="river-pill" id="riverPill">Tra Khuc River</span>
+        <span class="basin-profile" id="basinProfile"></span>
+      </div>
+
+      <!-- 4 Executive Multi-Hazard KPIs -->
+      <section class="kpi-grid" aria-label="Multi-hazard telemetry KPIs">
+        <article class="kpi-card card">
+          <span class="kpi-label" id="lblKpiRisk">Composite Hazard Risk</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiComposite">34 / 100</span>
+            <span class="status-chip chip-teal" id="kpiAlertChip">WATCH</span>
+          </div>
+          <span class="kpi-sub" id="kpiSubRisk">Flash 28 · River 41 · Surge 19</span>
+        </article>
+
+        <article class="kpi-card card">
+          <span class="kpi-label" id="lblKpiRiver">Peak River Discharge</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiDischarge">170.8 m³/s</span>
+            <span class="status-chip chip-amber" id="kpiWarnPct">53% WARN</span>
+          </div>
+          <span class="kpi-sub mono" id="kpiEnsembleSub">Ensemble max 456.1 m³/s · Peak 2026-12-28</span>
+        </article>
+
+        <article class="kpi-card card">
+          <span class="kpi-label" id="lblKpiRain">72h Rain &amp; Soil Saturation</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiRain72">24.2 mm</span>
+            <span class="status-chip chip-teal" id="kpiSoilChip">0.501 m³/m³</span>
+          </div>
+          <span class="kpi-sub" id="kpiRainSub">24h max 22.8 mm · Saturated topsoil runoff watch</span>
+        </article>
+
+        <article class="kpi-card card">
+          <span class="kpi-label" id="lblKpiWind">Wind Gust &amp; Lead Window</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value mono" id="kpiGust">41.0 km/h</span>
+            <span class="status-chip chip-emerald" id="kpiLeadChip">36H LEAD</span>
+          </div>
+          <span class="kpi-sub" id="kpiPopSub">412,000 residents covered · 3 solar shelters</span>
+        </article>
+      </section>
+
+      <!-- 2-Column Visual Intelligence: Basin Topology Map + 7-Day Hydrograph -->
+      <section class="viz-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="mapTitle">Basin Flood-Exposure &amp; High-Ground Shelter Topology</h2>
+              <p class="card-subtitle" id="mapSub">Shortest flood-penalized evacuation vectors from vulnerable low-lying communes to solar-backed high-ground shelters</p>
+            </div>
+            <div class="viz-legend">
+              <span class="legend-item"><i class="dot dot-emerald"></i>Shelter</span>
+              <span class="legend-item"><i class="dot dot-amber"></i>Commune</span>
+              <span class="legend-item"><i class="dot dot-teal"></i>Safe Route</span>
+            </div>
+          </div>
+          <div class="svg-frame" id="basinMapContainer"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="hydroTitle">7-Day GloFAS River Hydrograph &amp; Precipitation Forecast</h2>
+              <p class="card-subtitle" id="hydroSub">Combined Open-Meteo daily rainfall (mm) + GloFAS river discharge (m³/s) with ensemble uncertainty band</p>
+            </div>
+            <div class="viz-legend">
+              <span class="legend-item"><i class="dot dot-aqua"></i>Discharge</span>
+              <span class="legend-item"><i class="dot dot-amber"></i>Warn Line</span>
+              <span class="legend-item"><i class="dot dot-blue"></i>Rain mm</span>
+            </div>
+          </div>
+          <div class="svg-frame" id="hydrographContainer"></div>
+        </article>
+      </section>
+
+      <!-- 2-Column Operational Dispatch: Shelter Routing + Bilingual SMS / LoRaWAN / CAP 1.2 -->
+      <section class="ops-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="routeTitle">Commune-to-Shelter Evacuation Routing</h2>
+              <p class="card-subtitle" id="routeSub">Deterministic Haversine + elevation-gain + flood-road penalty routing</p>
+            </div>
+            <span class="meta-pill mono" id="routeCountPill">4 zones</span>
+          </div>
+          <div class="table-wrap">
+            <table class="route-table">
+              <thead>
+                <tr>
+                  <th>Commune Zone</th>
+                  <th>Assigned High-Ground Shelter</th>
+                  <th>Dist / Gain</th>
+                  <th>ETA</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="routeTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="alertTitle">Last-Mile Bilingual Alerts &amp; OASIS CAP 1.2 XML</h2>
+              <p class="card-subtitle" id="alertSub">Zero-internet SMS (&lt;=160 chars), grid-down LoRaWAN (&lt;=64 bytes), and WMO-standard CAP 1.2 XML</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="copySmsBtn">Copy EN+VI SMS</button>
+          </div>
+
+          <div class="bulletin-stack">
+            <div class="bulletin-box">
+              <div class="bulletin-head">
+                <span class="status-chip chip-teal">SMS · ENGLISH</span>
+                <span class="mono bulletin-meta" id="smsEnCount">142 / 160 chars</span>
+              </div>
+              <p class="bulletin-text mono" id="smsEnText"></p>
+            </div>
+
+            <div class="bulletin-box">
+              <div class="bulletin-head">
+                <span class="status-chip chip-emerald">SMS · TIẾNG VIỆT</span>
+                <span class="mono bulletin-meta" id="smsViCount">144 / 160 chars</span>
+              </div>
+              <p class="bulletin-text mono" id="smsViText"></p>
+            </div>
+
+            <div class="bulletin-box lora-box">
+              <div class="bulletin-head">
+                <span class="status-chip chip-amber">LORAWAN / MESH FRAME</span>
+                <span class="mono bulletin-meta" id="loraByteCount">42 / 64 bytes</span>
+              </div>
+              <code class="lora-code mono" id="loraFrameText"></code>
+            </div>
+
+            <div class="cap-box">
+              <div class="bulletin-head">
+                <span class="status-chip chip-slate">OASIS CAP 1.2 XML PREVIEW</span>
+                <span class="mono bulletin-meta" id="receiptDigestShort">SHA-256 —</span>
+              </div>
+              <pre class="cap-pre mono" id="capXmlPreview"></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: TYPHOON STRESS LAB ==================== -->
+    <section id="view-stress" class="view-panel" role="tabpanel">
+      <div class="stress-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Interactive Multi-Hazard Typhoon Stress Lab</h2>
+              <p class="card-subtitle">Simulate extreme monsoon downpours, upstream dam/river surges, and Cat-1 to Cat-4 landfalls to stress-test commune evacuation triggers</p>
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" id="presetSuperTyphoonBtn">Load Cat-4 Super Typhoon</button>
+          </div>
+
+          <div class="slider-stack">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slPrecip">Peak 24h Rainfall Intensity</label>
+                <span class="mono slider-val" id="valPrecip">185 mm</span>
+              </div>
+              <input type="range" id="slPrecip" min="0" max="400" step="5" value="185" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slGust">Maximum Coastal Wind Gust</label>
+                <span class="mono slider-val" id="valGust">145 km/h</span>
+              </div>
+              <input type="range" id="slGust" min="20" max="240" step="5" value="145" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slRiver">GloFAS River Discharge Multiplier</label>
+                <span class="mono slider-val" id="valRiver">2.8x</span>
+              </div>
+              <input type="range" id="slRiver" min="0.5" max="5.0" step="0.1" value="2.8" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="slSoil">Topsoil Volumetric Saturation (0–7cm)</label>
+                <span class="mono slider-val" id="valSoil">0.54 m³/m³</span>
+              </div>
+              <input type="range" id="slSoil" min="0.10" max="0.62" step="0.01" value="0.54" />
+            </div>
+          </div>
+
+          <div class="stress-actions">
+            <button type="button" class="btn btn-secondary" id="resetStressBtn">Reset to Moderate Monsoon</button>
+            <button type="button" class="btn btn-primary" id="applyToCommandBtn">Open Simulation in Basin Command</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Stress-Test Assessment Output</h2>
+              <p class="card-subtitle">Real-time sub-index telemetry, updated shelter routing urgency, and CAP 1.2 severity classification</p>
+            </div>
+            <span class="status-chip chip-crimson" id="stressAlertBadge">EMERGENCY</span>
+          </div>
+          <div id="stressOutputContainer" class="stress-output"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SDG 13 IMPACT & ARCHITECTURE ==================== -->
+    <section id="view-impact" class="view-panel" role="tabpanel">
+      <div class="impact-top">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">UN SDG 13.1 &amp; WMO Early Warnings for All (EW4All)</h2>
+              <p class="card-subtitle">Purpose-built from Quang Ngai, Central Vietnam to close the rural last-mile disaster warning gap across Southeast Asia</p>
+            </div>
+            <span class="status-chip chip-emerald">$0 OPEN-DATA CORE</span>
+          </div>
+
+          <div class="pillar-grid">
+            <div class="pillar-item">
+              <span class="pillar-num mono">PILLAR 1</span>
+              <h4>Disaster Risk Knowledge</h4>
+              <p>Commune-level elevation baselines, population exposure, and high-ground shelter capacity mapped across 6 SEA corridors.</p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num mono">PILLAR 2</span>
+              <h4>Detection &amp; Forecasting</h4>
+              <p>Live <code>$0</code> Open-Meteo NWP rainfall/wind + ECMWF GloFAS river discharge ensemble forecasts with 12–48h lead time.</p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num mono">PILLAR 3</span>
+              <h4>Warning Dissemination</h4>
+              <p>Standards-compliant OASIS CAP 1.2 XML + <span class="nowrap"><code>&lt;=160</code>-char</span> EN/VI SMS + <span class="nowrap"><code>&lt;=64</code>-byte</span> LoRaWAN grid-down frames.</p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num mono">PILLAR 4</span>
+              <h4>Preparedness &amp; Response</h4>
+              <p>Flood-penalized routing to solar-backed shelters + interactive Cat-3/Cat-4 community drill simulator.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Optional BYOK Community Advisory &amp; Security Guardrails</h2>
+              <p class="card-subtitle">Deterministic core works 100% zero-key; optional OpenAI/Gemini/OpenRouter/Anthropic plain-language communicator</p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Advisory Provider</span>
+              <select id="byokProviderSelect" class="input">
+                <option value="deterministic">Deterministic Bilingual Engine (Zero-Key)</option>
+                <option value="openai">OpenAI (api.openai.com)</option>
+                <option value="gemini">Google Gemini (Header Auth)</option>
+                <option value="openrouter">OpenRouter (openrouter.ai)</option>
+                <option value="anthropic">Anthropic (api.anthropic.com)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Session API Key (Memory Only)</span>
+              <input type="password" id="byokKeyInput" class="input mono" placeholder="Optional for local server" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="provider-status-grid" id="providerStatusGrid"></div>
+
+          <ul class="security-list">
+            <li><span class="status-chip chip-teal">ALLOWLIST</span><span class="sec-text">Strict HTTPS to <code>api.open-meteo.com</code> &amp; <code>flood-api.open-meteo.com</code> with <code>redirect: 'error'</code></span></li>
+            <li><span class="status-chip chip-emerald">ZERO PII</span><span class="sec-text">Community-level hydrological aggregation — zero citizen tracking or personal data</span></li>
+            <li><span class="status-chip chip-amber">CSRF GUARD</span><span class="sec-text">Same-origin <code>Origin</code> check (<code>403</code>) + JSON-only POST (<code>415</code>) + <code>256 KiB</code> cap (<code>413</code>)</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="pilot-grid">
+        <article class="card">
+          <span class="arch-tag mono">PHASE 1 · MONTHS 1–2</span>
+          <h3>Quang Ngai Pilot Validation</h3>
+          <p>Calibrate Tra Khuc &amp; Ve River warning thresholds with local commune disaster committees across Nghia Dung, Tinh Khe, and Nghia Hoa (86,900 priority residents).</p>
+        </article>
+        <article class="card">
+          <span class="arch-tag mono">PHASE 2 · MONTHS 3–4</span>
+          <h3>Solar LoRaWAN Mesh Deployment</h3>
+          <p>Deploy 6 solar-powered LoRaWAN/Meshtastic relay nodes at high-ground civic halls ($2,400 hardware) so alerts keep transmitting when coastal cellular towers lose power.</p>
+        </article>
+        <article class="card">
+          <span class="arch-tag mono">PHASE 3 · MONTHS 5–6</span>
+          <h3>Regional ASEAN Open-Source Scale</h3>
+          <p>Release MIT commune-onboarding toolkit and CAP 1.2 webhook adapters for Hue, Da Nang, Can Tho, Tacloban, and Cirebon youth volunteer networks.</p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>TyphoonPulse AI · Built from Quang Ngai, Vietnam by Thanh Nhan Nguyen (NhanNT Studio) · MIT Open Source</span>
+      <span class="mono">UNDP × Tencent Youth AI4SDGs · Open-Meteo &amp; ECMWF GloFAS Powered</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
