@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyStrike 9 — Cloud9 × JetBrains Event Booth Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a14'/%3E%3Ccircle cx='22' cy='38' r='11' fill='none' stroke='%2300aeef' stroke-width='5'/%3E%3Ccircle cx='42' cy='38' r='11' fill='none' stroke='%2300aeef' stroke-width='5'/%3E%3Ccircle cx='32' cy='21' r='11' fill='none' stroke='%237f52ff' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- TOP BROADCAST HEADER -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="16" cy="30" r="8.5" fill="none" stroke="#00aeef" stroke-width="3.6" />
+          <circle cx="32" cy="30" r="8.5" fill="none" stroke="#00aeef" stroke-width="3.6" />
+          <circle cx="24" cy="16" r="8.5" fill="none" stroke="#7f52ff" stroke-width="3.6" />
+        </svg>
+        <div class="brand-copy">
+          <div class="brand-title">SKYSTRIKE <span class="accent-sky">9</span></div>
+          <div class="brand-sub">EVENT BOOTH ARCADE · CLOUD9 × JETBRAINS</div>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Game Modes">
+        <button type="button" class="mode-tab active" data-mode="flick">
+          <span class="tab-code">01</span>
+          <span class="tab-label">Flick Grid 3D</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="execute">
+          <span class="tab-code">02</span>
+          <span class="tab-label">Apex Execute</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="gauntlet">
+          <span class="tab-code">03</span>
+          <span class="tab-label">60s Tri-Gauntlet</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="telemetryPill" class="telemetry-pill">BOOTH BENCHMARK · DEMO</span>
+        <button type="button" id="btnMute" class="icon-btn" title="Toggle Audio [M]" aria-label="Toggle Audio">SFX ON</button>
+        <button type="button" id="btnKiosk" class="icon-btn" title="Toggle Booth Kiosk Full Stage [K]" aria-label="Toggle Kiosk Mode">KIOSK [K]</button>
+      </div>
+    </header>
+
+    <!-- MAIN ARENA + RIGHT BOOTH RAIL -->
+    <main class="main-layout">
+      <section class="stage-column" aria-label="3D Esports Arena">
+        <!-- LIVE MATCH TELEMETRY STRIP -->
+        <div class="hud-strip">
+          <div class="kpi-box">
+            <span class="kpi-label">SCORE</span>
+            <span id="hudScore" class="kpi-val sky">0</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">STREAK</span>
+            <span id="hudStreak" class="kpi-val violet">0 · 1.0x</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">TIMER / STAGE</span>
+            <span id="hudTimer" class="kpi-val">45.0s</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">REACTION</span>
+            <span id="hudReaction" class="kpi-val">-- ms</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">ACCURACY</span>
+            <span id="hudAccuracy" class="kpi-val">100%</span>
+          </div>
+        </div>
+
+        <!-- 3D VIEWPORT CONTAINER -->
+        <div id="arenaViewport" class="arena-viewport">
+          <canvas id="arenaCanvas"></canvas>
+
+          <!-- Dynamic Crosshair (Flick mode only) -->
+          <div id="reticle" class="reticle hidden" aria-hidden="true">
+            <span class="reticle-ring"></span>
+            <span class="reticle-dot"></span>
+          </div>
+
+          <!-- Floating Callout Layer -->
+          <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+          <!-- GAUNTLET PHASE BANNER -->
+          <div id="phaseBanner" class="phase-banner hidden"></div>
+
+          <!-- APEX EXECUTE PIT HUD OVERLAY -->
+          <div id="executeHud" class="execute-hud hidden">
+            <div class="exec-top">
+              <span id="execRoundTitle" class="exec-round-title">ROUND 1 · SKYWARD SENTINEL PIT</span>
+              <span id="execRivalBadge" class="exec-rival-badge">RIVAL LOCK: 180ms</span>
+            </div>
+            <div class="hp-bar-wrap">
+              <div id="hpFill" class="hp-fill" style="width: 100%"></div>
+              <div id="execZoneMarker" class="exec-zone-marker" style="left: 20.4%">
+                <span class="zone-tag">900 EXECUTE</span>
+              </div>
+              <div id="hpReadout" class="hp-readout">4400 / 4400 HP</div>
+            </div>
+            <div class="exec-footer">
+              <div id="execOutcomeBanner" class="exec-outcome">HOLD FIRE — STRIKE WHEN HP DROPS TO &le; 900</div>
+              <button type="button" id="btnExecuteStrike" class="btn-execute">
+                <span>APEX EXECUTE · 900 DMG</span>
+                <kbd>SPACE / CLICK</kbd>
+              </button>
+            </div>
+          </div>
+
+          <!-- PLASMA SURGE CONTROLS HINT -->
+          <div id="surgeHud" class="surge-hud hidden">
+            <span class="surge-pill">PHASE 2 · PLASMA SURGE</span>
+            <span class="surge-hint">Move Pointer, Touch, or <kbd>WASD</kbd> to collect Cyan Cores &amp; dodge Crimson Beams</span>
+          </div>
+
+          <!-- ATTRACT / MODE BRIEFING OVERLAY (compact lower-center so 3D arena + Sky-Crest shine!) -->
+          <div id="attractOverlay" class="attract-overlay">
+            <div class="attract-card">
+              <div class="attract-eyebrow">LIVE BOOTH ACTIVATION · ZERO-LATENCY 3D WEBGL</div>
+              <h1 id="attractTitle" class="attract-title">FLICK GRID 3D</h1>
+              <p id="attractDesc" class="attract-desc">
+                45-second holographic aim trial. Shatter Cyan Cores, double-tap Gold Armored Prisms, track Violet Strafe Drones, and avoid Crimson Decoys.
+              </p>
+              <div class="legend-row" id="attractLegend">
+                <span class="legend-chip cyan"><b>CORE</b> +160</span>
+                <span class="legend-chip gold"><b>ARMOR (2x)</b> +340</span>
+                <span class="legend-chip violet"><b>STRAFE</b> +250</span>
+                <span class="legend-chip crimson"><b>DECOY</b> -220</span>
+              </div>
+              <div class="launch-row">
+                <div class="tag-field">
+                  <label for="playerTagInput">ARCADE TAG</label>
+                  <input id="playerTagInput" type="text" maxlength="10" value="C9_FAN" autocomplete="off" spellcheck="false" />
+                </div>
+                <button type="button" id="btnPlay" class="btn-primary">
+                  <span>LAUNCH TRIAL</span>
+                  <kbd>ENTER</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- POST-MATCH BOOTH SCORE CARD MODAL -->
+          <div id="resultOverlay" class="result-overlay hidden">
+            <div class="result-card">
+              <div class="result-head">
+                <div>
+                  <div id="resultModeLabel" class="result-eyebrow">FLICK GRID 3D · COMPLETE</div>
+                  <div id="resultRankTitle" class="result-rank-title">CLOUD9 PRO FLOOR</div>
+                </div>
+                <div id="resultGrade" class="grade-badge">S+</div>
+              </div>
+
+              <div class="result-stats">
+                <div class="stat-cell">
+                  <span class="stat-lbl">FINAL SCORE</span>
+                  <span id="resScore" class="stat-num sky">0</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-lbl">AVG REACTION</span>
+                  <span id="resReaction" class="stat-num">-- ms</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-lbl">ACCURACY</span>
+                  <span id="resAccuracy" class="stat-num">0%</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-lbl">BEST STREAK</span>
+                  <span id="resStreak" class="stat-num violet">0</span>
+                </div>
+              </div>
+
+              <div id="resBreakdown" class="result-breakdown"></div>
+              <div id="resSaveNotice" class="save-notice">Ready to lock your score onto the Event Booth Leaderboard.</div>
+
+              <div class="result-actions">
+                <button type="button" id="btnSaveScore" class="btn-primary">SAVE TO BOOTH BOARD</button>
+                <button type="button" id="btnCopyCard" class="btn-secondary">COPY SHARE CARD</button>
+                <button type="button" id="btnReplay" class="btn-ghost">PLAY AGAIN [R]</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT BOOTH RAIL: LIVE LEADERBOARD + PRO BENCHMARKS -->
+      <aside id="boothRail" class="booth-rail" aria-label="Booth Leaderboard and Pro Benchmarks">
+        <div class="rail-card leaderboard-card">
+          <div class="rail-head">
+            <div>
+              <h2 class="rail-title">BOOTH LEADERBOARD</h2>
+              <div id="boardStorageNote" class="rail-sub">Live Kiosk Sync</div>
+            </div>
+            <div class="board-filters" role="tablist" aria-label="Leaderboard Filter">
+              <button type="button" class="filter-pill active" data-filter="all">ALL</button>
+              <button type="button" class="filter-pill" data-filter="flick">FLICK</button>
+              <button type="button" class="filter-pill" data-filter="execute">EXEC</button>
+              <button type="button" class="filter-pill" data-filter="gauntlet">60S</button>
+            </div>
+          </div>
+
+          <div class="board-table-wrap">
+            <table class="board-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>TAG</th>
+                  <th>MODE</th>
+                  <th>SCORE</th>
+                  <th>MS</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rail-card benchmark-card">
+          <div class="rail-head compact">
+            <div>
+              <h2 class="rail-title">PRO REFLEX TIERS</h2>
+              <div id="benchSourceSub" class="rail-sub">Synthetic Event Floor Benchmarks</div>
+            </div>
+            <span id="benchModeChip" class="bench-chip">DEMO</span>
+          </div>
+          <div id="benchmarkTiers" class="tier-list"></div>
+          <div class="rail-footnote">
+            Original booth IP &amp; procedural Web Audio. Optional live GRID GraphQL calibration via <code>GRID_API_KEY</code> (zero match archives stored).
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
