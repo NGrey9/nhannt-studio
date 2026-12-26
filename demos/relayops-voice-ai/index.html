@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RelayOps — Voice-Native On-Call Incident Dispatcher & DTMF-Gated Runbook Hotline powered by Twilio ConversationRelay.">
+    <title>RelayOps · Twilio ConversationRelay Voice Incident Dispatcher</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-inner">
+        <div class="brand-row">
+          <img src="favicon.svg" alt="" width="34" height="34" class="brand-logo">
+          <div class="brand-meta">
+            <div class="brand-title-line">
+              <h1>RelayOps</h1>
+              <span class="badge-proto mono">TWILIO CONVERSATIONRELAY</span>
+              <span id="mode-pill" class="mode-pill mono" role="status">BROWSER SIMULATOR</span>
+            </div>
+            <p class="brand-sub">Voice-Native On-Call Incident Dispatcher · Instant Barge-In Abort · Hardware-Keypad DTMF Safety Gate</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" id="btn-tts-toggle" class="btn-ghost mono" aria-pressed="false">Voice TTS: OFF</button>
+          <button type="button" id="btn-reset-inc" class="btn-ghost mono">Reset SEV-1</button>
+          <button type="button" id="btn-export-md" class="btn-amber mono">Export Handoff (.md)</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="deck-shell">
+      <!-- Top 4-KPI Telemetry Ribbon -->
+      <section class="kpi-ribbon" aria-label="Live Incident Telemetry">
+        <div class="kpi-tile">
+          <span class="kpi-k">Active Incident</span>
+          <strong id="kpi-severity" class="kpi-v mono is-crit">SEV-1 · INC-2026-4918</strong>
+          <span id="kpi-release" class="kpi-s mono">checkout-api v2.18.4</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-k">checkout-api Tail p99</span>
+          <strong id="kpi-p99" class="kpi-v mono">2,480 ms</strong>
+          <span id="kpi-err" class="kpi-s mono">Error rate: 2.86% (SLO 300ms)</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-k">30d Error Budget Burn</span>
+          <strong id="kpi-burn" class="kpi-v mono">14.4×</strong>
+          <span id="kpi-burn-sub" class="kpi-s mono">Google SRE Page Threshold &gt;14.4×</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-k">DTMF Safety &amp; Barge-In</span>
+          <strong id="kpi-gate" class="kpi-v mono">ARMED · PIN GATE</strong>
+          <span id="kpi-interrupts" class="kpi-s mono">0 barge-in aborts · Chain Verified</span>
+        </div>
+      </section>
+
+      <!-- Main 3-Column Incident Dispatch Grid -->
+      <div class="dispatch-grid">
+        <!-- COLUMN 1: Live Voice Call & ConversationRelay Stream -->
+        <section class="card card-voice" aria-labelledby="voice-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="voice-heading">01 · Live Voice Bridge</h2>
+              <p class="card-sub">Token-streamed TTS with instant mid-sentence barge-in abort.</p>
+            </div>
+            <span id="call-state-badge" class="pill-state mono">STANDBY</span>
+          </div>
+
+          <div class="call-controls">
+            <button type="button" id="btn-start-call" class="btn-emerald">Answer SEV-1 Page</button>
+            <button type="button" id="btn-barge-in" class="btn-crimson" disabled>⚡ Barge-In Interrupt</button>
+          </div>
+
+          <div class="quick-prompts" aria-label="Sample Caller Utterances">
+            <button type="button" class="chip mono" data-prompt="What is the root cause of this spike?">"Root cause?"</button>
+            <button type="button" class="chip mono" data-prompt="Roll back checkout API to v2.18.3">"Roll back checkout"</button>
+            <button type="button" class="chip mono" data-prompt="Drain US East 1 to EU West 1">"Drain us-east-1"</button>
+            <button type="button" class="chip mono" data-prompt="Switch to Vietnamese">"Tiếng Việt"</button>
+          </div>
+
+          <div id="transcript-feed" class="transcript-feed" role="log" aria-live="polite" aria-label="Voice Call Transcript"></div>
+
+          <form id="voice-form" class="voice-form">
+            <label for="voice-input" class="sr-only">Speak or type caller utterance</label>
+            <input id="voice-input" type="text" class="text-input mono" autocomplete="off" placeholder="Speak or type caller turn…">
+            <button type="button" id="btn-mic" class="btn-ghost mono" title="Optional browser speech input">Mic</button>
+            <button type="submit" class="btn-amber">Send</button>
+          </form>
+        </section>
+
+        <!-- COLUMN 2: Cluster Telemetry + Hardware DTMF Authorization Keypad -->
+        <section class="card card-ops" aria-labelledby="ops-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="ops-heading">02 · Cluster Health &amp; DTMF Keypad Gate</h2>
+              <p class="card-sub">Destructive voice runbooks require 4-digit phone keypad PIN.</p>
+            </div>
+            <span id="lang-badge" class="pill-lang mono">en-US</span>
+          </div>
+
+          <div id="latency-chart-host" class="chart-host"></div>
+
+          <div id="services-grid" class="services-grid" aria-label="Production Services"></div>
+
+          <!-- Hardware-Keypad DTMF Authorization Console -->
+          <div class="dtmf-panel" id="dtmf-panel">
+            <div class="dtmf-info">
+              <div class="dtmf-head-row">
+                <span class="dtmf-kicker mono">DUAL-CHANNEL DTMF PIN GATE</span>
+                <span id="dtmf-status-chip" class="dtmf-chip mono">IDLE</span>
+              </div>
+              <p id="dtmf-action-label" class="dtmf-action-label">Say <strong>"Roll back checkout"</strong> or <strong>"Drain us-east-1"</strong> to stage a PIN-gated production runbook.</p>
+              <div class="pin-dots mono" id="pin-dots" aria-label="Entered PIN digits">○ ○ ○ ○</div>
+              <p class="dtmf-hint mono">Demo Keypad PIN: <strong>4829</strong> · <code>*</code> Cancel · <code>1</code> Status</p>
+            </div>
+
+            <div class="keypad-grid" role="group" aria-label="Phone DTMF Keypad">
+              <button type="button" class="key-btn mono" data-dtmf="1">1</button>
+              <button type="button" class="key-btn mono" data-dtmf="2">2</button>
+              <button type="button" class="key-btn mono" data-dtmf="3">3</button>
+              <button type="button" class="key-btn mono" data-dtmf="4">4</button>
+              <button type="button" class="key-btn mono" data-dtmf="5">5</button>
+              <button type="button" class="key-btn mono" data-dtmf="6">6</button>
+              <button type="button" class="key-btn mono" data-dtmf="7">7</button>
+              <button type="button" class="key-btn mono" data-dtmf="8">8</button>
+              <button type="button" class="key-btn mono" data-dtmf="9">9</button>
+              <button type="button" class="key-btn key-btn--alt mono" data-dtmf="*">*</button>
+              <button type="button" class="key-btn mono" data-dtmf="0">0</button>
+              <button type="button" class="key-btn key-btn--alt mono" data-dtmf="#">#</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMN 3: ConversationRelay Wire Inspector, SHA-256 Audit, TwiML & PSTN -->
+        <section class="card card-inspector" aria-labelledby="inspector-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="inspector-heading">03 · Protocol, Audit &amp; TwiML</h2>
+              <p class="card-sub">Live Twilio WebSocket JSON frames, SHA-256 ledger, PSTN hook.</p>
+            </div>
+          </div>
+
+          <div class="insp-tabs" role="group" aria-label="Inspector Views">
+            <button type="button" class="insp-tab mono is-active" data-insp-tab="wire" aria-pressed="true">Wire JSON</button>
+            <button type="button" class="insp-tab mono" data-insp-tab="audit" aria-pressed="false">SHA-256 Log</button>
+            <button type="button" class="insp-tab mono" data-insp-tab="twiml" aria-pressed="false">TwiML &amp; Call</button>
+          </div>
+
+          <div class="insp-pane" data-insp-pane="wire">
+            <div id="wire-log" class="wire-log mono" aria-label="Twilio ConversationRelay Wire Frames"></div>
+          </div>
+
+          <div class="insp-pane" data-insp-pane="audit" hidden>
+            <div class="audit-chain-banner mono" id="audit-chain-banner">SHA-256 Chain: VERIFIED</div>
+            <div id="audit-list" class="audit-list"></div>
+          </div>
+
+          <div class="insp-pane" data-insp-pane="twiml" hidden>
+            <div class="outbound-box">
+              <div class="outbound-hd mono">Trigger Live Outbound Twilio PSTN Page</div>
+              <form id="outbound-form" class="outbound-form">
+                <label for="outbound-phone" class="sr-only">E.164 Phone Number</label>
+                <input id="outbound-phone" type="tel" class="text-input mono" placeholder="+14155550199 (E.164)">
+                <button type="submit" class="btn-amber mono">Dial</button>
+              </form>
+              <p id="outbound-status" class="outbound-status mono">Configure TWILIO_ACCOUNT_SID + free Devpost promo code in local server to place live PSTN calls.</p>
+            </div>
+            <div class="twiml-label mono">POST /twiml · &lt;Connect&gt;&lt;ConversationRelay&gt;</div>
+            <pre id="twiml-pre" class="twiml-pre mono"></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-inner">
+        <span><strong>RelayOps</strong> · Twilio Voice AI Hackathon (Track 1: Voice AI Agent) · MIT License</span>
+        <span class="mono">ConversationRelay WebSocket + X-Twilio-Signature HMAC-SHA1 + DTMF Hardware Gate</span>
+      </div>
+    </footer>
+  </body>
+</html>
