@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VietHope READY (MKCF) — Mekong Digital Skills &amp; Labour Market Needs Assessment Lab</title>
+  <meta name="description" content="Zero-dependency regional Labour Market Needs Assessment (LMNA) prototype built for VietHope Inc.'s MKCF-funded READY Project across Cambodia, Lao PDR, Myanmar, Thailand & Viet Nam: 5-module employer importance vs. perceived graduate preparedness gap analysis, 5-country tiered sampling guard, ToR Sec. 7 ethics & bounded-visit PII validator, and 3-year MKCF budget calculator." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="ready-ribbon" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="utility-badge">READY &bull; MKCF</span>
+        <span>VietHope Inc. &bull; Mekong Labour Market Needs Assessment (LMNA) Prototype</span>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <span>Open-Source Baseline Explorer ($0 Licence)</span>
+      </div>
+      <div>
+        <a class="utility-link" href="../../">NhanNT Studio Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">VietHope Inc. &bull; Mekong&ndash;Republic of Korea Cooperation Fund (MKCF) &bull; READY LMNA</span>
+        <h1>Mekong Digital-Skills Labour Market Needs Assessment Lab</h1>
+        <p class="hero-lead">
+          Working analytical prototype engineered in <strong>Viet Nam</strong> for <strong>VietHope&rsquo;s READY Project</strong> across <strong>Cambodia, Lao PDR, Myanmar, Thailand &amp; Viet Nam</strong>: models employer importance vs. perceived graduate preparedness across all <strong>5 interdisciplinary modules</strong>, separates entry-level vs. workplace vs. specialist skills (Q2), enforces ToR Sec. 4.2 honest sampling limits &amp; Sec. 7 separate-consent de-identification.
+        </p>
+        <div class="notice-pill" role="note">
+          <strong>Pre-Fieldwork Scoping Disclosure (ToR Sec. 4.3):</strong> Module importance &amp; preparedness figures below are illustrative scoping calibrations prior to D1 Inception approval &amp; Year 1 fieldwork (Jan&ndash;May 2027). Employer perceptions measure perceived preparedness gaps, not direct psychometric tests of graduate competence.
+        </div>
+      </div>
+
+      <div class="hero-kpis" aria-label="READY LMNA engagement highlights">
+        <div class="kpi-card">
+          <span class="kpi-label">Regional Scope (5 Nations)</span>
+          <span class="kpi-val">KH &bull; LA &bull; MM &bull; TH &bull; VN</span>
+          <span class="kpi-sub">Tiered Hub-and-Spoke Sampling</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">5 READY Modules (Sec. 6)</span>
+          <span class="kpi-val">M1&ndash;M5 Framework</span>
+          <span class="kpi-sub">Info, Comms, Data, AI &amp; Safety</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Year 1 Firm Quotation</span>
+          <span class="kpi-val">$18,000 USD</span>
+          <span class="kpi-sub">40d @ $450/d ($2k Under $20k Cap)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">3-Year Potential Total</span>
+          <span class="kpi-val">$36,000 USD</span>
+          <span class="kpi-sub">$18k / $4.5k / $13.5k (vs. $40k Cap)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrap" aria-label="READY LMNA workspace">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-gaps" data-tab="gaps" aria-controls="panel-gaps" aria-selected="true">1. 5-Module Gap &amp; Priority</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-sampling" data-tab="sampling" aria-controls="panel-sampling" aria-selected="false">2. 5-Country Mekong Sample</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-tasks" data-tab="tasks" aria-controls="panel-tasks" aria-selected="false">3. Competency Tasks &amp; CSV</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-ethics" data-tab="ethics" aria-controls="panel-ethics" aria-selected="false">4. Ethics, Consent &amp; WCAG</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-budget" data-tab="budget" aria-controls="panel-budget" aria-selected="false">5. 3-Yr MKCF Budget ($36k)</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- TAB 1: 5-MODULE EMPLOYER GAP & PRIORITISATION -->
+    <section id="panel-gaps" class="panel is-active" role="tabpanel" aria-labelledby="tab-gaps">
+      <div class="section-header">
+        <div>
+          <h2>Employer Expectations, Perceived Preparedness Gaps &amp; 5-Module Priorities (Q1&ndash;Q5)</h2>
+          <p class="section-sub">Compare employer importance (1&ndash;5) against perceived graduate preparedness (1&ndash;5) across all 5 indicative READY digital-skills areas and separate entry-level vs. workplace vs. specialist capabilities.</p>
+        </div>
+        <div>
+          <button type="button" id="btnAllMekong" class="btn btn-primary">All 5 Mekong Countries</button>
+          <button type="button" id="btnVietNam" class="btn btn-outline">Focus: Viet Nam Deep-Dive</button>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="selCountry">Mekong Country / Regional Lens</label>
+            <select id="selCountry"></select>
+          </div>
+          <div class="field">
+            <label for="selEmpSize">Employer Segment Filter</label>
+            <select id="selEmpSize"></select>
+          </div>
+          <div class="field">
+            <label for="rngGapWeight">Gap-Severity Priority Weight: <span id="lblGapWeight">45%</span></label>
+            <input type="range" id="rngGapWeight" min="20" max="70" step="5" value="45" />
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-live="polite">
+          <div class="stat-box">
+            <span class="k">Top Priority READY Module</span>
+            <span class="v" id="kpiTopMod">&mdash;</span>
+            <span class="s" id="kpiTopScore">Priority Index: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Mean Employer Importance</span>
+            <span class="v" id="kpiAvgImp">&mdash;</span>
+            <span class="s">5-point entry-level expectation scale</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Mean Perceived Preparedness</span>
+            <span class="v" id="kpiAvgPrep">&mdash;</span>
+            <span class="s" id="kpiAvgGap">Mean Gap: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Planned Employer Coverage</span>
+            <span class="v" id="kpiSample">&mdash;</span>
+            <span class="s" id="kpiSampleNote">Survey + KII target</span>
+          </div>
+        </div>
+
+        <div class="grid-sim">
+          <div>
+            <div class="chart-wrap">
+              <svg id="lmnaSvg" viewBox="0 0 680 265" role="img" aria-label="Illustrative employer importance versus perceived graduate preparedness across READY five interdisciplinary digital skills modules"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#0F354C;"></span>Employer Importance (1&ndash;5)</span>
+                <span><span class="legend-dot" style="background:#00687A;"></span>Perceived Preparedness (1&ndash;5)</span>
+                <span><span class="legend-dot" style="background:#9A4D00;"></span>Perceived Skills Gap (&Delta; Label)</span>
+              </div>
+            </div>
+
+            <div class="card card-teal" style="margin-bottom:0;">
+              <h3>Prioritised Module Ranking Index (Q5 &mdash; Feeds READY Modules 1&ndash;5)</h3>
+              <p class="muted">Combines employer demand, perceived gap severity, cross-country transferability &amp; university-level teachability into transparent priority rankings.</p>
+              <div id="priorityBars"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card card-green" style="margin-bottom:0;">
+              <h3>Q2 Competency Classification (Entry vs. Workplace vs. Out-of-Scope)</h3>
+              <p class="muted">Prevents curriculum overload by distinguishing university-ready foundational tasks from on-the-job or specialist skills.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Module</th>
+                      <th>Entry-Level (READY Core)</th>
+                      <th>Out-of-Scope Specialist</th>
+                    </tr>
+                  </thead>
+                  <tbody id="classTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 5-COUNTRY TIERED SAMPLING & REPRESENTATIVENESS GUARD -->
+    <section id="panel-sampling" class="panel" role="tabpanel" aria-labelledby="tab-sampling">
+      <div class="section-header">
+        <div>
+          <h2>5-Country Tiered Hub-and-Spoke Sampling &amp; Employer Access (Template Sec. C)</h2>
+          <p class="section-sub">Explicitly distinguishes confirmed local base from prospective regional access, documents local-language adaptation &amp; enforces ToR Sec. 4.2 non-representativeness discipline.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th>Intensity Tier</th>
+                <th class="num">Surveys</th>
+                <th class="num">KIIs</th>
+                <th class="num">95% MoE</th>
+                <th>Access Status (Confirmed vs. Prospective) &amp; Limitations</th>
+              </tr>
+            </thead>
+            <tbody id="countryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-teal" style="margin-bottom:0;">
+          <h3>1. Consistent Common Protocol</h3>
+          <p class="muted"><strong>Year 1 &harr; Year 3 Comparability:</strong> Shared core definitions, Likert scales &amp; module indicator codes enable reliable baseline-to-follow-up tracking even as country fieldwork intensities flex to local feasibility.</p>
+        </div>
+        <div class="card card-green" style="margin-bottom:0;">
+          <h3>2. Honest Sampling Limits</h3>
+          <p class="muted"><strong>Zero Overclaiming (ToR Sec. 4.2):</strong> Country cells with <code>n&lt;50</code> (Cambodia, Thailand, Lao PDR, Myanmar) are explicitly badged as directional purposive evidence triangulated with ILO/ADB/ASEAN desk data.</p>
+        </div>
+        <div class="card card-ochre" style="margin-bottom:0;">
+          <h3>3. University&ndash;Industry Loop (Q6)</h3>
+          <p class="muted"><strong>Actionable Engagement:</strong> Tests practical employer formats &mdash; micro-brief case challenges, guest reviews of READY capstone tasks &amp; annual advisory pulse &mdash; aligned directly with READY Hub &amp; UNCA findings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPETENCY TASKS & OWASP-SAFE CSV -->
+    <section id="panel-tasks" class="panel" role="tabpanel" aria-labelledby="tab-tasks">
+      <div class="section-header">
+        <div>
+          <h2>Practical Workplace Tasks &amp; Competency Mapping Ledger (Deliverable D3 / D5)</h2>
+          <p class="section-sub">Focuses strictly on practical workplace tasks expected of new graduates (ToR Sec. 4.3), separating READY core skills from workplace-developed &amp; specialist capabilities.</p>
+        </div>
+        <div>
+          <button type="button" id="btnExportCsv" class="btn btn-primary">Export OWASP-Safe D5 CSV</button>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr;">
+          <div class="field">
+            <label for="inpTaskSearch">Search Workplace Tasks, Modules or Skills</label>
+            <input type="text" id="inpTaskSearch" placeholder="e.g. AI, Excel, phishing, Decree 13, cloud, pivot..." />
+          </div>
+          <div class="field">
+            <label for="selLevelFilter">Q2 Classification Filter</label>
+            <select id="selLevelFilter">
+              <option value="all">All Classifications (10 Indicative Tasks)</option>
+              <option value="Entry-Level">Entry-Level (READY Core)</option>
+              <option value="Workplace-Developed">Workplace-Developed</option>
+              <option value="Advanced">Advanced / Specialist (Out of Scope)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Module</th>
+                <th>Q2 Classification</th>
+                <th>Practical Workplace Task (Q1)</th>
+                <th>Cross-Mekong Transferability (Q4)</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <h3>OWASP RFC 4180 Formula-Safe CSV Preview (Deliverable D5)</h3>
+        <pre id="csvPreview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: ETHICS, SEPARATE CONSENT, BOUNDED-VISIT PII GUARD & WCAG -->
+    <section id="panel-ethics" class="panel" role="tabpanel" aria-labelledby="tab-ethics">
+      <div class="section-header">
+        <div>
+          <h2>ToR Sec. 7 Ethics &amp; Bounded-Visit PII Validator + READY WCAG 2.1 Calibration</h2>
+          <p class="section-sub">Enforces separate future-contact consent (Sec. 7.1), de-identified D5 handover (Sec. 7.2), bounded-visit (<code>&le;2000</code> nodes) active-stack DAG-safe cycle &amp; depth (<code>&le;16</code>) PII scanning, and exact <code>0.04045</code> contrast checks.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>D5 De-Identification &amp; Separate Consent Validator</h3>
+          <div class="field">
+            <label for="txtD5Json">Test Deliverable D5 Baseline Dataset JSON</label>
+            <textarea id="txtD5Json" rows="7"></textarea>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValJson" class="btn btn-primary">Validate D5 Dataset</button>
+            <button type="button" id="btnTestPii" class="btn btn-outline">Test Nested HR PII Block</button>
+          </div>
+          <div id="jsonResult" class="result-banner res-pass" aria-live="polite">Ready to validate de-identified D5 baseline payload.</div>
+        </div>
+
+        <div class="card card-ochre">
+          <h3>D5 Handover Path Guard (Pre-Trim Control &amp; Pass-1 Guard)</h3>
+          <div class="field">
+            <label for="inpD5Path">Test D5 Deliverable File Path</label>
+            <input type="text" id="inpD5Path" value="ready_lmna_d5/baseline/mekong_y1_deidentified_2027.csv" />
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValPath" class="btn btn-teal">Validate Path</button>
+            <button type="button" id="btnTestDouble" class="btn btn-outline">Test Double-Encoding Block</button>
+          </div>
+          <div id="pathResult" class="result-banner res-pass" aria-live="polite">ALLOWED_D5_FILE: ready_lmna_d5/baseline/mekong_y1_deidentified_2027.csv</div>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <h3>READY &times; VietHope &times; MKCF Brand WCAG 2.1 Calibration (<code>0.04045</code> Threshold)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>UI Token (Sampled from Official READY RFP Banner)</th>
+                <th>Foreground / Background</th>
+                <th class="num">Computed Ratio</th>
+                <th>WCAG Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="wcagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 3-YEAR MKCF BUDGET ($36,000 vs $40,000 CAP) -->
+    <section id="panel-budget" class="panel" role="tabpanel" aria-labelledby="tab-budget">
+      <div class="section-header">
+        <div>
+          <h2>3-Year MKCF Consultancy Budget ($36,000 USD vs. $40,000 Cap &mdash; Template Sec. G)</h2>
+          <p class="section-sub">All-inclusive USD quotation inside MKCF&rsquo;s $300&ndash;$500/day reference rate (40 / 10 / 30 days) with genuine MKCF timesheets, Year 1 authorised initially, and open-source D5 explorer gifted at $0.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr 1fr;">
+          <div class="field">
+            <label for="rngDayRate">MKCF Reference Daily Rate ($300&ndash;$500): <span id="lblDayRate">$450 / day</span></label>
+            <input type="range" id="rngDayRate" min="300" max="500" step="25" value="450" />
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">3-Year Potential Quotation</span>
+            <span class="v" id="kpiTotalUsd">$36,000</span>
+            <span class="s" id="kpiHeadroomUsd">$4,000 (10.0%) under $40k ceiling</span>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Year 1 Firm Baseline</span>
+            <span class="v" id="kpiY1Usd">$18,000</span>
+            <span class="s">Authorised Initially (Max $20,000)</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Scope &amp; Authorisation Status (ToR Sec. 10)</th>
+                <th class="num">Days</th>
+                <th class="num">Ceiling (USD)</th>
+                <th class="num">Quoted (USD)</th>
+                <th class="num">Headroom</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>NhanNT Studio (Thanh Nhan Nguyen, Quang Ngai, Viet Nam)</strong> &bull; Working Prototype for VietHope Inc. READY LMNA (MKCF) &bull; Zero CDN Dependencies</span>
+      <span><a href="../../">Back to NhanNT Studio</a> &bull; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+  <div class="ready-ribbon" aria-hidden="true"></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
