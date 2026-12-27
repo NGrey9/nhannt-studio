@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Money Charity — Monitoring, Evaluation &amp; Learning (MEL) Partner Workbench</title>
+  <meta name="description" content="Zero-dependency MEL analytics & hybrid paper/digital QA prototype built for The Money Charity (UK Financial Capability Charity): verbatim 2025 Impact Report baseline (39,717 attendances, 7,589 surveys), 2025–2028 strategy scale-up, confidence-gated HITL paper/QR pipeline, 4 flagship partnerships, UK GDPR active-stack cycle/depth guard & 3 VAT-inclusive budget tiers." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="tmc-ribbon" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="utility-badge">THE MONEY CHARITY</span>
+        <span>Monitoring, Evaluation &amp; Learning (MEL) Partner Prototype &bull; 2025&ndash;2028 Strategy</span>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <span>Included Embedded Workbench (&pound;0 Add-On Fee)</span>
+      </div>
+      <div>
+        <a class="utility-link" href="../../">NhanNT Studio Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">The Money Charity &bull; MEL Partner ITT (Dec 2026) &bull; UK Financial Wellbeing Analytics</span>
+        <h1>Monitoring, Evaluation &amp; Learning Partner Workbench</h1>
+        <p class="hero-lead">
+          Working MEL prototype built directly from The Money Charity&rsquo;s <strong>2025 Impact Report</strong> (39,717 attendances, 7,589 surveys, 1,892 hours) &amp; <strong>17 Dec 2026 ITT FAQs</strong>: models the <strong>2025&ndash;2028 scale-up</strong> (3,000 YP hrs, 1,000 Community hrs), cuts manual Excel data processing from <strong>60% &rarr; ~14&ndash;20%</strong> via a confidence-gated paper/QR HITL pipeline, and unifies all <strong>4 flagship partnerships</strong> under one Theory of Change.
+        </p>
+        <div class="notice-pill" role="note">
+          <strong>Empirical Baseline &amp; Transparency:</strong> 2025 attendances, survey volumes &amp; Before/After Likert scores are cited verbatim from TMC&rsquo;s published 2025 Impact Report; 2027&ndash;2028 scale-up &amp; HITL processing savings are transparent planning estimates pending Q1 2027 onboarding.
+        </div>
+      </div>
+
+      <div class="hero-kpis" aria-label="TMC MEL partnership highlights">
+        <div class="kpi-card">
+          <span class="kpi-label">Verbatim 2025 Baseline</span>
+          <span class="kpi-val">39,717 / 7,589</span>
+          <span class="kpi-sub">Attendances / Surveys (19% Sample)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">HITL Time Shift (FAQ Q2)</span>
+          <span class="kpi-val">60% &rarr; ~14&ndash;20%</span>
+          <span class="kpi-sub">Frees 40%+ for Learning &amp; Stories</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Recommended Tier 2</span>
+          <span class="kpi-val">&pound;33,600 / yr</span>
+          <span class="kpi-sub">56d/yr (&pound;67.2k 2-Yr &bull; &pound;0 UK VAT)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">All 3 Budget Scenarios</span>
+          <span class="kpi-val">&pound;24k / &pound;33.6k / &pound;43.2k</span>
+          <span class="kpi-sub">Under &pound;25k / &pound;35k / &pound;45k Caps</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrap" aria-label="MEL partner workspace">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-impact" data-tab="impact" aria-controls="panel-impact" aria-selected="true">1. 2025 Impact &amp; 2028 Scale</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-hybrid" data-tab="hybrid" aria-controls="panel-hybrid" aria-selected="false">2. Hybrid Paper/Digital QA</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-programmes" data-tab="programmes" aria-controls="panel-programmes" aria-selected="false">3. 4 Flagship Partnerships</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-governance" data-tab="governance" aria-controls="panel-governance" aria-selected="false">4. UK GDPR Stack &amp; WCAG</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-budget" data-tab="budget" aria-controls="panel-budget" aria-selected="false">5. 3 Budget Tiers (2-Yr)</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- TAB 1: 2025 IMPACT & 2028 SCALE-UP SIMULATOR -->
+    <section id="panel-impact" class="panel is-active" role="tabpanel" aria-labelledby="tab-impact">
+      <div class="section-header">
+        <div>
+          <h2>2025 Verified Impact Outcomes &amp; 2025&ndash;2028 Strategy Capacity Simulator</h2>
+          <p class="section-sub">Visualises verbatim 2025 Before &rarr; After money management gains across all 6 workshop strands and models survey processing capacity as TMC doubles Young People (3,000 hrs) &amp; triples Community (1,000 hrs).</p>
+        </div>
+        <div>
+          <button type="button" id="btnStrategy2028" class="btn btn-primary">2028 Strategy Targets</button>
+          <button type="button" id="btnLegacyToggle" class="btn btn-outline">Toggle Hybrid HITL vs. Manual</button>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="rngYpHrs">Young People Target: <span id="lblYpHrs">3,000 hrs</span></label>
+            <input type="range" id="rngYpHrs" min="1500" max="3600" step="100" value="3000" />
+          </div>
+          <div class="field">
+            <label for="rngCommHrs">Community Target: <span id="lblCommHrs">1,000 hrs</span></label>
+            <input type="range" id="rngCommHrs" min="350" max="1400" step="50" value="1000" />
+          </div>
+          <div class="field">
+            <label for="rngDigPct">Digital QR Share (2026: 60%): <span id="lblDigPct">60%</span></label>
+            <input type="range" id="rngDigPct" min="30" max="90" step="5" value="60" />
+          </div>
+          <div class="field">
+            <label for="selHitlMode">Survey Processing Pipeline (FAQ Q2/Q3)</label>
+            <select id="selHitlMode">
+              <option value="hybrid" selected>Confidence-Gated Hybrid HITL (95%)</option>
+              <option value="legacy">Legacy Manual Excel Entry (60% Time)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-live="polite">
+          <div class="stat-box">
+            <span class="k">Projected Annual Surveys</span>
+            <span class="v" id="kpiSurveys">&mdash;</span>
+            <span class="s" id="kpiSplit">Digital / Paper split</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Processing Time Share</span>
+            <span class="v" id="kpiProcShare">&mdash;</span>
+            <span class="s" id="kpiStratShare">Strategic learning &amp; storytelling share</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Manual Hours Saved / Yr</span>
+            <span class="v" id="kpiHrsSaved">&mdash;</span>
+            <span class="s" id="kpiAccuracy">QA Accuracy: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Paper HITL Review Queue</span>
+            <span class="v" id="kpiHitlQueue">&mdash;</span>
+            <span class="s">Edge cases verified by human analyst</span>
+          </div>
+        </div>
+
+        <div class="grid-sim">
+          <div>
+            <div class="chart-wrap">
+              <svg id="impactSvg" viewBox="0 0 680 265" role="img" aria-label="Verbatim 2025 Before and After workshop money management scores out of 5 across 6 Money Charity delivery strands"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#8E9BC4;"></span>Before Workshop (Score / 5)</span>
+                <span><span class="legend-dot" style="background:#1642D6;"></span>After Workshop (Score / 5)</span>
+                <span><span class="legend-dot" style="background:#0B6B5E;"></span>Percentage Gain Label (+% Verbatim 2025)</span>
+              </div>
+            </div>
+
+            <div class="card card-cobalt" style="margin-bottom:0;">
+              <h3>Partner Effort Split: Manual Processing vs. Strategic Learning</h3>
+              <p class="muted">Reverses the legacy 60% data-entry / 40% reporting split (FAQ Q2) so TMC&rsquo;s 12 central staff &amp; 20 freelance consultants gain live insights without sacrificing paper survey inclusion.</p>
+              <div id="effortBars"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card card-teal" style="margin-bottom:0;">
+              <h3>2025 Quarterly Sample &amp; Low-n CI Audit (Report p. 5)</h3>
+              <p class="muted">Flags volatile quarterly cells (e.g. Q3 Workplace <code>n=24</code>) using Wilson 95% confidence intervals so Board &amp; funder packs avoid noisy percentage swings.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>2025 Strand</th>
+                      <th class="num">Q3 n</th>
+                      <th class="num">2025 n</th>
+                      <th class="num">Sample</th>
+                      <th>CI Guard</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quarterlyTableBody"></tbody>
+                </table>
+              </div>
+              <p class="muted" style="margin-top:8px;margin-bottom:0;"><strong>Reconciliation Catch:</strong> Single-source CRM-to-survey join eliminates the cross-table drift spotted in 2025&rsquo;s manual Excel tables (p.5 <code>35,146</code> YP vs. p.6 <code>33,331</code> vs. p.30 <code>26,598</code>; p.6 Primary <code>5,215</code> vs. p.11 <code>5,256</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HYBRID PAPER/DIGITAL QA PIPELINE -->
+    <section id="panel-hybrid" class="panel" role="tabpanel" aria-labelledby="tab-hybrid">
+      <div class="section-header">
+        <div>
+          <h2>Confidence-Gated Hybrid Paper (40%) + Digital QR (60%) QA Pipeline (FAQ Q1&ndash;Q3)</h2>
+          <p class="section-sub">Solves past automation accuracy concerns without forcing schools or community groups off paper: structured QR-anchored OMR/OCR forms route any &lt;95% confidence field straight to human verification.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr 1fr 1fr;">
+          <div class="field">
+            <label for="rngHitlThresh">Human Verification Confidence Gate: <span id="lblHitlThresh">95%</span></label>
+            <input type="range" id="rngHitlThresh" min="85" max="99" step="1" value="95" />
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Paper Auto-Verified</span>
+            <span class="v" id="qaAutoPaper">&mdash;</span>
+            <span class="s">High-confidence OMR ticks</span>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Human QA Review Queue</span>
+            <span class="v" id="qaHitlPaper">&mdash;</span>
+            <span class="s">Handwriting / low confidence</span>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Verified Pipeline Accuracy</span>
+            <span class="v" id="qaAcc">&mdash;</span>
+            <span class="s">With CRM attendance parity</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pipeline Stage</th>
+                <th>Paper Surveys (~40% Schools / Community)</th>
+                <th>Digital QR Surveys (~60% Workplace / F2F)</th>
+                <th>Automated Quality Gate &amp; Human Oversight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Capture</strong></td>
+                <td>Pre-coded QR session ID printed on 1-page OMR bubble + short-comment card; freelance trainer snaps batch scan.</td>
+                <td>Mobile-first WCAG 2.2 AA QR form pre-tagged with CRM Workshop ID (zero manual session re-typing).</td>
+                <td><span class="pill pill-teal">Zero Consultant Admin</span> Eliminates missing school/session tags across 20 freelance trainers.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Verification</strong></td>
+                <td>Structured bubble marks scored with confidence threshold (&ge;95% auto-pass; ambiguous marks &amp; handwritten comments queued).</td>
+                <td>Schema validation checks Likert bounds (1&ndash;5), response-shift Then-Now consistency &amp; duplicate-submit throttle.</td>
+                <td><span class="pill pill-cobalt">HITL Guard (&lt;95%)</span> Directly fixes TMC&rsquo;s prior unreliable OCR issue via mandatory human check on edge cases.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Reconciliation</strong></td>
+                <td>Batch counts joined directly to TMC CRM attendance records per workshop ID; flags &gt;100% or missing returns.</td>
+                <td>Live response-rate monitor alerts Senior Programme Ops Manager when quarterly strand sample dips &lt;50.</td>
+                <td><span class="pill pill-violet">0 Table Drift</span> Eliminates manual Google Sheets / Excel copy-paste mismatches across report chapters.</td>
+              </tr>
+              <tr>
+                <td><strong>4. UK GDPR &amp; Storytelling</strong></td>
+                <td>Trainer/pupil names auto-scrubbed from open comments before thematic coding (UK-resident storage only).</td>
+                <td>Structured quote tagging links anonymised participant voices cleanly to funder &amp; Theory of Change themes.</td>
+                <td><span class="pill pill-teal">UK GDPR First</span> Personal data stays in UK London workspace; zero unapproved AI retention.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-cobalt" style="margin-bottom:0;">
+          <h3>1. Light-Touch One-Off Baselining</h3>
+          <p class="muted"><strong>Solves ITT Sec. 2/3 Challenge:</strong> Uses paired retrospective &ldquo;Then-Now&rdquo; scales inside single-session forms (eliminating pre-session response-shift bias where learners overestimate prior skill) without adding survey length.</p>
+        </div>
+        <div class="card card-teal" style="margin-bottom:0;">
+          <h3>2. 90-Day Behaviour Follow-Up</h3>
+          <p class="muted"><strong>Beyond Immediate Intent:</strong> On sustained programmes (L&amp;G Workplace, Fellowships), an optional 3-question 90-day SMS/email pulse tests whether 89%&ndash;95% action intentions convert into real budgeting &amp; saving habits.</p>
+        </div>
+        <div class="card card-violet" style="margin-bottom:0;">
+          <h3>3. Zero Overload on 12 Staff</h3>
+          <p class="muted"><strong>Practical Charity Capacity (FAQ Q4):</strong> Marco Alidoro &amp; team invest &le;1 hr/week in data review; automated quarterly drafts &amp; CRM checks cut internal coordination overhead while expanding insight depth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 4 FLAGSHIP PARTNERSHIPS & TOC MATRIX -->
+    <section id="panel-programmes" class="panel" role="tabpanel" aria-labelledby="tab-programmes">
+      <div class="section-header">
+        <div>
+          <h2>Theory of Change Alignment Across All 4 Flagship Partnerships &amp; Core Streams (FAQ Q5)</h2>
+          <p class="section-sub">Maps individual participant &amp; organisational-level outcomes across Capital Group, Aberdeen, Legal &amp; General/LWF, St. James&rsquo;s Place &amp; 2025&ndash;2028 core delivery.</p>
+        </div>
+        <div>
+          <button type="button" id="btnExportCsv" class="btn btn-primary">Export OWASP-Safe CSV</button>
+        </div>
+      </div>
+
+      <div class="card card-cobalt">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr;">
+          <div class="field">
+            <label for="inpProgSearch">Search Programmes, Funders or Evaluation Methods</label>
+            <input type="text" id="inpProgSearch" placeholder="e.g. Capital Group, Legal &amp; General, Aberdeen, St. James's Place, OMR..." />
+          </div>
+          <div class="field">
+            <label for="selLevelFilter">Outcome Measurement Level</label>
+            <select id="selLevelFilter">
+              <option value="all">All 6 Programme Streams</option>
+              <option value="Organisational">Organisational / Whole-School Ripple</option>
+              <option value="Individual">Individual Participant Core</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Programme &amp; Funder</th>
+                <th>Measurement Level</th>
+                <th>Theory of Change Outcome</th>
+                <th>Tailored MEL Method &amp; Tier</th>
+              </tr>
+            </thead>
+            <tbody id="progTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <h3>OWASP CSV Formula Sanitization Preview (RFC 4180)</h3>
+        <pre id="csvPreview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: UK GDPR ACTIVE-STACK GUARD & WCAG -->
+    <section id="panel-governance" class="panel" role="tabpanel" aria-labelledby="tab-governance">
+      <div class="section-header">
+        <div>
+          <h2>UK GDPR Active-Stack PII Guard (FAQ Q7) &amp; Live Brand WCAG 2.1 Calibration</h2>
+          <p class="section-sub">Upgraded active-stack <code>WeakSet</code> validator permits shared non-circular DAG objects while blocking cyclic references (<code>CIRCULAR_REFERENCE_DETECTED</code>), excessive nesting (&gt;16 <code>DEPTH_LIMIT_EXCEEDED</code>) &amp; nested participant/pupil PII.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>UK-First Recursive PII &amp; CRM Reconciliation Validator</h3>
+          <div class="field">
+            <label for="txtMelJson">Test Aggregate Workshop Session Export JSON</label>
+            <textarea id="txtMelJson" rows="7"></textarea>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValJson" class="btn btn-primary">Validate MEL Export</button>
+            <button type="button" id="btnTestPii" class="btn btn-outline">Test Nested Pupil PII Block</button>
+          </div>
+          <div id="jsonResult" class="result-banner res-pass" aria-live="polite">Ready to validate UK-resident aggregate MEL export.</div>
+        </div>
+
+        <div class="card card-crimson">
+          <h3>UK Vault Dataset Path Guard (Pass-1 Double-Encoding)</h3>
+          <div class="field">
+            <label for="inpMelPath">Test UK Vault Dataset Path</label>
+            <input type="text" id="inpMelPath" value="tmc_uk_vault/surveys/q1_2027_workshops_anon.csv" />
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValPath" class="btn btn-cobalt">Validate Path</button>
+            <button type="button" id="btnTestDouble" class="btn btn-outline">Test Double-Encoding Block</button>
+          </div>
+          <div id="pathResult" class="result-banner res-pass" aria-live="polite">ALLOWED_UK_VAULT_FILE: tmc_uk_vault/surveys/q1_2027_workshops_anon.csv</div>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <h3>The Money Charity Live Palette WCAG 2.1 Calibration (<code>0.04045</code> Threshold)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>UI Token (Audited from <code>themoneycharity.org.uk</code>)</th>
+                <th>Foreground / Background</th>
+                <th class="num">Computed Ratio</th>
+                <th>WCAG Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="wcagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 3 BUDGET TIERS & VAT-INCLUSIVE VALUE COMPARISON -->
+    <section id="panel-budget" class="panel" role="tabpanel" aria-labelledby="tab-budget">
+      <div class="section-header">
+        <div>
+          <h2>All 3 Annual Budget Scenarios (ITT Sec. 7 &mdash; Initial 2-Year Partnership, VAT-Inclusive Caps)</h2>
+          <p class="section-sub">Explore Core (&pound;24k/yr), Recommended Core + Learning (&pound;33.6k/yr) &amp; Expanded (&pound;43.2k/yr) options &mdash; plus how &pound;0 supplier-charged UK VAT delivers +20% more senior MEL days inside TMC&rsquo;s inclusive caps.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid" style="grid-template-columns: 1.4fr 1.3fr 1fr 1fr;">
+          <div class="field">
+            <label for="selBudgetTier">ITT Section 7 Budget Scenario</label>
+            <select id="selBudgetTier">
+              <option value="tier1_core">Tier 1: Core Partnership (&pound;24,000/yr &mdash; &pound;25k Cap)</option>
+              <option value="tier2_recommended" selected>Tier 2: Core + Strategic Learning (&pound;33,600/yr &mdash; &pound;35k Cap)</option>
+              <option value="tier3_expanded">Tier 3: Expanded Partnership (&pound;43,200/yr &mdash; &pound;45k Cap)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selVatCompare">VAT-Inclusive Cap Comparison</label>
+            <select id="selVatCompare">
+              <option value="outside_uk_scope" selected>NhanNT Studio (&pound;0 Supplier-Charged UK VAT)</option>
+              <option value="uk_vat_20_domestic">UK 20% VAT-Registered Agency Comparator</option>
+            </select>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Annual / 2-Year Fee</span>
+            <span class="v" id="kpiAnnualFee">&pound;33,600 / yr</span>
+            <span class="s" id="kpiTwoYrFee">2-Yr: &pound;67,200 (&pound;1.4k/yr under cap)</span>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Effective Senior Days/Yr</span>
+            <span class="v" id="kpiEffDays">56.0 days</span>
+            <span class="s" id="kpiVatDelta">+9.3 extra days vs. 20% VAT agency</span>
+          </div>
+        </div>
+
+        <p id="tierSummaryText" class="muted" style="margin-bottom:10px;"></p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>MEL Area of Work (ITT Sec. 5 &amp; 7)</th>
+                <th class="num">Indicative Days / Yr</th>
+                <th class="num">Annual Cost (&pound;600/d)</th>
+                <th class="num">Share</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>NhanNT Studio (Thanh Nhan Nguyen)</strong> &bull; Working MEL Prototype for The Money Charity (Charity No. 1106941) &bull; Zero CDN Dependencies</span>
+      <span><a href="../../">Back to NhanNT Studio</a> &bull; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+  <div class="tmc-ribbon" aria-hidden="true"></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
