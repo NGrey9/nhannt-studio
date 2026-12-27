@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Active Kent &amp; Medway — Place Universal Offer (PUO) MEL Framework Workbench (Demo #49)</title>
+  <meta name="description" content="Zero-dependency Place Universal Offer (PUO) MEL Framework, Realist CMO Studio, 4-Place Evidence Map & UK GDPR Small-Place Disclosure Workbench for Active Kent &amp; Medway." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <nav class="utility-bar" aria-label="NhanNT Studio navigation">
+    <div class="utility-inner">
+      <div class="utility-links">
+        <a href="../../">&larr; NhanNT Studio (49 Builds)</a>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <a href="../../cv/">Printable A4 CV</a>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/NGrey9/nhannt-studio" target="_blank" rel="noopener">Open-Source MIT Code</a>
+      </div>
+      <span class="utility-badge">Demo #49 &bull; Active Kent &amp; Medway PUO MEL Workbench &bull; Zero External Deps</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">Active Kent &amp; Medway &bull; Sport England Place Universal Offer (PUO) &bull; Consultation &amp; Framework Prototype</div>
+      <h1>Place Universal Offer (PUO) Portfolio MEL &amp; CMO Learning Workbench</h1>
+      <p class="hero-sub">Co-produced portfolio Monitoring, Evaluation &amp; Learning (MEL) companion across <strong>Ashford</strong>, <strong>Dartford</strong>, <strong>Folkestone &amp; Hythe</strong>, and <strong>Maidstone</strong> &mdash; aligning Context&ndash;Mechanism&ndash;Outcome (CMO) hypotheses, proportionate Common vs. Optional evidence tiers, Sport England / NELP reporting, and UK GDPR small-place disclosure controls.</p>
+      <div class="hero-notice">
+        <strong>Methodological Honesty Guard (ITT Sec. 3.1 &amp; 6.1):</strong> District pathway figures shown below are <em>illustrative pre-consultation scoping calibrations</em> pending D1/D2 co-design &mdash; intentionally avoiding unsupported population-level physical activity attribution.
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="tab-bar" role="tablist" aria-label="PUO MEL Workbench Views">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="cmo">1. Portfolio Pathways &amp; CMOs</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="evidence">2. 4-Place Evidence &amp; NELP Map</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="testlearn">3. Test &amp; Learn Prioritisation</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="gdpr">4. UK GDPR &amp; Small-Cell Guard</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="budget">5. 9-Week Plan &amp; &pound;15k Cap</button>
+    </div>
+
+    <!-- TAB 1: PORTFOLIO PATHWAYS & REALIST CMOs -->
+    <section id="panel-cmo" class="panel active" role="tabpanel">
+      <div class="controls-row">
+        <div class="ctrl">
+          <label for="sel-place">Kent Focus Place Filter (ITT Sec. 3)</label>
+          <select id="sel-place"></select>
+        </div>
+        <div class="ctrl">
+          <label for="sel-pop">Priority Population Lens (ITT Sec. 6.1)</label>
+          <select id="sel-pop"></select>
+        </div>
+        <div class="ctrl">
+          <label for="sel-tier">Evidence Proportionality Tier</label>
+          <select id="sel-tier">
+            <option value="all">All CMO Hypotheses (Core + Optional)</option>
+            <option value="core">Core Portfolio Common Only</option>
+            <option value="optional">Place / Test &amp; Learn Optional Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-row"></div>
+
+      <div class="split-grid">
+        <div class="card" style="margin-bottom:0;">
+          <h2>4-Place Participation Pathway &amp; Local Capability Scoping</h2>
+          <p class="card-sub">Tracks credible pathways from <em>Awareness &amp; Trust</em> &rarr; <em>First Participation</em> &rarr; <em>Repeat Return (3+ visits)</em> &amp; <em>Partner Capability</em> without claiming population-level attribution (illustrative scoping pending D1).</p>
+          <div class="svg-wrap" id="pathway-svg-wrap"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h2>Priority Population Inclusive Voice Protocol</h2>
+          <p class="card-sub" id="pop-lens-sub"></p>
+          <div class="callout-grid" style="grid-template-columns:1fr;margin-top:6px;" id="pop-lens-cards"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Emerging Portfolio Context&ndash;Mechanism&ndash;Outcome (CMO) Register (ITT Sec. 1.1 &amp; 6.1)</h2>
+        <p class="card-sub">Treats emerging explanations as testable hypotheses, pairing each CMO with an explicit contradictory-evidence test and a Continue / Adapt / Stop learning trigger.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:15%;">CMO &amp; Portfolio Priority</th>
+                <th style="width:20%;">Context (C)</th>
+                <th style="width:21%;">Mechanism (M) &rarr; Outcome (O)</th>
+                <th style="width:22%;">Contradictory-Evidence Test</th>
+                <th style="width:22%;">Learning-to-Action Trigger &amp; NELP</th>
+              </tr>
+            </thead>
+            <tbody id="cmo-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 4-PLACE EVIDENCE & RESPONSIBILITY MAP -->
+    <section id="panel-evidence" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>4-Place Context, Proportionality &amp; Small-Place Disclosure Register (ITT Sec. 3 &amp; 9.2)</h2>
+        <p class="card-sub">Preserves local distinctiveness across Ashford, Dartford, Folkestone &amp; Hythe, and Maidstone while enforcing uniform UK GDPR small-cell suppression (<code>n &lt; 10</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">Focus Place</th>
+                <th style="width:29%;">Local Context &amp; Place Characteristics</th>
+                <th style="width:26%;">Priority Emphasis &amp; System Anchors</th>
+                <th style="width:10%;" class="num">Scoping T&amp;Ls</th>
+                <th style="width:19%;">Small-Place Disclosure Rule</th>
+              </tr>
+            </thead>
+            <tbody id="places-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Common vs. Optional Evidence &amp; 3-Actor Responsibility Map (ITT Sec. 7.1 D4 &amp; Sec. 8)</h2>
+        <p class="card-sub">Defines proportionate evidence requirements, ownership, and UK GDPR safeguards across Delivery Partners, the Evaluation &amp; Learning Partner, and Active Kent &amp; Medway &mdash; supporting Sport England &amp; NELP without compliance bloat.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:15%;">Evidence Type &amp; Tier</th>
+                <th style="width:11%;">Rhythm</th>
+                <th style="width:20%;">Delivery Partners</th>
+                <th style="width:20%;">Evaluation &amp; Learning Partner</th>
+                <th style="width:17%;">Active Kent &amp; Medway</th>
+                <th style="width:17%;">UK GDPR / Disclosure</th>
+              </tr>
+            </thead>
+            <tbody id="evidence-tbody"></tbody>
+          </table>
+        </div>
+        <div class="callout-grid">
+          <div class="callout"><strong>1. Proportionate Common Core</strong>All 4 places share 4 lightweight core metrics (reach, repeat return, voice pulse, adaptation log) to keep VCS partner burden minimal.</div>
+          <div class="callout leaf"><strong>2. NELP Without Compliance Bloat</strong>Each core indicator maps cleanly into Sport England &amp; NELP reporting while driving live district learning-huddle decisions.</div>
+          <div class="callout ochre"><strong>3. Clear Scope Boundaries (Sec. 6.1)</strong>Explicitly excludes routine partner data entry, universal survey admin, individual project audits &amp; population-level attribution claims.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TEST & LEARN PRIORITISATION -->
+    <section id="panel-testlearn" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Proportionate Test &amp; Learn Prioritisation Engine (ITT Sec. 9 &amp; Sec. 11.3)</h2>
+        <p class="card-sub">Balances <em>Learning Value</em>, <em>Equity Reach</em>, and <em>Delivery Burden</em> so deeper qualitative inquiry focuses strictly on high-learning Test &amp; Learns rather than over-burdening every grassroots group.</p>
+        <div class="controls-row" style="grid-template-columns:1fr 1fr;margin-bottom:10px;">
+          <div class="ctrl">
+            <label for="rng-learning">Learning-Value vs. Equity Weighting: <span id="lbl-weight">60% Learning / 40% Equity</span></label>
+            <input id="rng-learning" type="range" min="25" max="85" step="5" value="60" />
+          </div>
+          <div class="ctrl">
+            <label>Export OWASP-Safe Prioritisation CSV</label>
+            <div class="btn-row" style="margin:2px 0 0;">
+              <button type="button" class="btn" id="btn-export-csv">Download Formula-Safe CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Illustrative Test &amp; Learn Concept</th>
+                <th>District</th>
+                <th>Maturity</th>
+                <th class="num">Learning</th>
+                <th class="num">Equity</th>
+                <th class="num">Burden</th>
+                <th class="num">Priority Score</th>
+                <th>Proportionate MEL Tier</th>
+              </tr>
+            </thead>
+            <tbody id="tl-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UK GDPR, CHILD ASSENT & SMALL-PLACE DISCLOSURE SANDBOX -->
+    <section id="panel-gdpr" class="panel" role="tabpanel">
+      <div class="split-grid">
+        <div class="card" style="margin-bottom:0;">
+          <h2>UK GDPR, Youth Assent &amp; Small-Cell Disclosure Validator (ITT Sec. 9.2)</h2>
+          <p class="card-sub">Enforces bounded-visit (<code>&le; 2,000</code> nodes) active-stack DAG-safe cycle checks, depth bounds (<code>&le; 16</code>), child/parent dual consent-and-assent attestation, small-place <code>n &lt; 10</code> deductive-disclosure suppression, and recursive PII blocking (names, emails, UK postcodes, NHS/phone IDs).</p>
+          <div class="ctrl" style="margin-bottom:8px;">
+            <label for="inp-path">Evidence Export Path Guard (Sandbox: <code>kent_puo_mel/</code>)</label>
+            <input id="inp-path" type="text" value="kent_puo_mel/ashford_q1_summary.csv" />
+          </div>
+          <div class="ctrl">
+            <label for="txt-payload">Portfolio MEL JSON Payload</label>
+            <textarea id="txt-payload" rows="9"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-run-gdpr">Validate Payload &amp; Path</button>
+            <button type="button" class="btn sec" id="btn-load-clean">Load Clean UK GDPR Pack</button>
+            <button type="button" class="btn sec" id="btn-load-pii">Inject Small-Cell + Postcode Risk</button>
+          </div>
+          <div id="gdpr-output" class="status-box status-ok">Ready &mdash; click Validate Payload &amp; Path.</div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h2>Active Kent &amp; Medway Brand WCAG 2.1 Contrast Audit (0.04045)</h2>
+          <p class="card-sub">Every UI &amp; PDF colour token mathematically calibrated against WCAG 2.1 relative luminance (exact <code>0.04045</code> piecewise threshold) for inclusive CYP &amp; SEND readability (ITT Sec. 9.1).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Hex Pair</th>
+                  <th class="num">Ratio</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="wcag-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 9-WEEK WORKPLAN & £15K VAT-INC CAP -->
+    <section id="panel-budget" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Phase 1 Consultation &amp; Framework Budget Modeller (&le; &pound;15,000 VAT-Inc. Cap &mdash; ITT Sec. 1 &amp; 11.9)</h2>
+        <p class="card-sub">Models the 8&ndash;10 week consultation &amp; framework build strictly beneath Active Kent &amp; Medway&rsquo;s <strong>&pound;15,000 inclusive of VAT and all expenses</strong> cap. Per ITT Sec. 7.1 &amp; 11.9, <em>no subsequent Phase 2 evaluation work is priced here</em>.</p>
+        <div class="controls-row" style="grid-template-columns:1fr 1fr;">
+          <div class="ctrl">
+            <label for="rng-rate">Principal MEL Specialist Day Rate (&pound;400&ndash;&pound;600): <strong id="lbl-rate">&pound;540/day</strong></label>
+            <input id="rng-rate" type="range" min="400" max="600" step="10" value="540" />
+          </div>
+          <div class="ctrl">
+            <label for="rng-days">Planned Consultation &amp; Build Days (18&ndash;30d): <strong id="lbl-days">25 days (9 weeks)</strong></label>
+            <input id="rng-days" type="range" min="18" max="30" step="1" value="25" />
+          </div>
+        </div>
+        <div class="kpi-grid" id="budget-kpis"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">Deliverable (ITT Sec. 7.1)</th>
+                <th style="width:12%;">Timeline</th>
+                <th style="width:10%;" class="num">Days</th>
+                <th style="width:54%;">Minimum Requirement &amp; Practical Audience Value</th>
+              </tr>
+            </thead>
+            <tbody id="workplan-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>NhanNT Studio</strong> (Thanh Nhan Nguyen) &bull; Open-Source MIT Companion Prototype for Active Kent &amp; Medway PUO MEL ITT (Due 5 Feb 2027)</span>
+    <span>Zero external CDN scripts &bull; WCAG 2.1 AA/AAA calibrated &bull; 14/14 automated invariant tests</span>
+  </footer>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
