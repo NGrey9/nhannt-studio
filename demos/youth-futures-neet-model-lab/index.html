@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Youth Futures Foundation (YFFIE00125) — England 16–24 NEET Transitions &amp; Policy Lever Lab</title>
+  <meta name="description" content="Zero-dependency interactive prototype of the optional Browser Scenario-Runner Interface for Youth Futures Foundation ITT YFFIE00125: multistate 16–24 NEET transitions, 10 Milburn policy levers, overlap/displacement rules, MSA nowcasting, ONS SRS disclosure guard, SARIMAX 2036 refresh & AQuA Book QA." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="yff-mosaic" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="utility-badge">YFFIE00125 PROTOTYPE</span>
+        <span>Youth Futures Foundation &bull; England 16–24 NEET Model</span>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <span>Optional Browser Scenario-Runner (ITT p.15 &amp; p.18)</span>
+      </div>
+      <div class="utility-right">
+        <a class="utility-link" href="../../">NhanNT Studio Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">What Works Centre for Youth Employment &bull; Technical Architecture Prototype</span>
+        <h1>England 16–24 NEET Transitions, Policy Lever &amp; Milburn Scenario Lab</h1>
+        <p class="hero-lead">
+          Working browser prototype demonstrating the 5-state discrete-time Markov transition engine, all 10 indicative policy levers with multiplicative zero-double-counting composition, Goal-Seek target solver, Mayoral Strategic Authority nowcasting, ONS SRS disclosure-control validation, and HM Treasury AQuA Book reproducibility designed for <strong>Youth Futures Foundation</strong>.
+        </p>
+        <div class="notice-pill" role="note">
+          <strong>Honest Prototype Disclosure:</strong> Baseline figures below use an illustrative synthetic calibration (~12.5% England NEET) pending disclosure-controlled ONS SRS LEO Stage 1/2 transition tables &amp; Youth Futures Toolkit cNMA parameters.
+        </div>
+      </div>
+
+      <div class="hero-kpis" aria-label="Architecture and tender highlights">
+        <div class="kpi-card">
+          <span class="kpi-label">Model Architecture</span>
+          <span class="kpi-val">5-State Markov</span>
+          <span class="kpi-sub">Unemp, Inact &amp; No-Rec States</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Policy Lever Space</span>
+          <span class="kpi-val">10 Levers</span>
+          <span class="kpi-sub">Zero Double Counting + Goal-Seek</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Core Contract (0% VAT)</span>
+          <span class="kpi-val">&pound;132,000</span>
+          <span class="kpi-sub">220d Fixed (Incl. &pound;12k SARIMAX 2B)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Headroom vs &pound;241k Cap</span>
+          <span class="kpi-val">&pound;109,000</span>
+          <span class="kpi-sub">Open Licence &bull; Zero Supplier Infra</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrap" aria-label="NEET model workspace sections">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-simulator" data-tab="simulator" aria-controls="panel-simulator" aria-selected="true">1. Stocks, Flows &amp; Policy Lab</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-levers" data-tab="levers" aria-controls="panel-levers" aria-selected="false">2. 10-Lever Library &amp; SimPaths</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-geography" data-tab="geography" aria-controls="panel-geography" aria-selected="false">3. MSA Nowcast &amp; SRS Guard</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-qa" data-tab="qa" aria-controls="panel-qa" aria-selected="false">4. SARIMAX 2036 &amp; AQuA QA</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-costing" data-tab="costing" aria-controls="panel-costing" aria-selected="false">5. Plan, Risks &amp; Costing</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- TAB 1: SIMULATOR -->
+    <section id="panel-simulator" class="panel is-active" role="tabpanel" aria-labelledby="tab-simulator">
+      <div class="section-header">
+        <div>
+          <h2>Multistate Transition Projection, Policy Packages &amp; Goal-Seek Solver</h2>
+          <p class="section-sub">Compare baseline vs. multi-lever Milburn Review &amp; Jobs Guarantee packages over 5–10 years without double counting, with 90% uncertainty bands &amp; plain-language driver decomposition.</p>
+        </div>
+        <div>
+          <button type="button" id="btnPresetMilburn" class="btn btn-primary">Milburn Core Package</button>
+          <button type="button" id="btnResetLevers" class="btn btn-outline">Clear Levers</button>
+        </div>
+      </div>
+
+      <div class="card card-berry">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="selRegion">Geography (Region / Pilot MSA)</label>
+            <select id="selRegion"></select>
+          </div>
+          <div class="field">
+            <label for="selSubgroup">Demographic / Risk Group</label>
+            <select id="selSubgroup"></select>
+          </div>
+          <div class="field">
+            <label for="selScenario">Economic Scenario Path</label>
+            <select id="selScenario"></select>
+          </div>
+          <div class="field">
+            <label for="rngVacancy">Regional Vacancy Shock: <span id="lblVacancy">0%</span></label>
+            <input type="range" id="rngVacancy" min="-20" max="20" step="2" value="0" />
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-live="polite">
+          <div class="stat-box">
+            <span class="k">2036 Baseline NEET Rate</span>
+            <span class="v" id="kpiBaseRate">—</span>
+            <span class="s" id="kpiBaseCount">—</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">2036 Policy Package Rate</span>
+            <span class="v" id="kpiPolRate">—</span>
+            <span class="s" id="kpiPolCi">90% Interval: —</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Net Policy Reduction (2036)</span>
+            <span class="v" id="kpiNetDiff">—</span>
+            <span class="s" id="kpiDoubleCount">Overlap/disp. saved: —</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Annual Sustained Exits / Spells</span>
+            <span class="v" id="kpiExits">—</span>
+            <span class="s" id="kpiReturnRisk">Return risk / cum. spells: —</span>
+          </div>
+        </div>
+
+        <div class="grid-sim">
+          <div>
+            <div class="chart-wrap">
+              <svg id="projectionSvg" viewBox="0 0 680 285" role="img" aria-label="2027 to 2036 projected NEET rate comparing aligned baseline against selected policy package with 90 percent uncertainty interval"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#5B1237;"></span>Aligned Baseline Projection</span>
+                <span><span class="legend-dot" style="background:#02697A;"></span>Policy Package Central Path</span>
+                <span><span class="legend-dot" style="background:rgba(2,105,122,0.22);border:1px solid #02697A;"></span>90% Combined Uncertainty Band (Sampling + Effect Size + Scenario)</span>
+              </div>
+            </div>
+
+            <div class="card card-teal" style="margin-bottom:0;">
+              <h3>Plain-Language Driver Decomposition (2027 &rarr; 2036 Briefing View)</h3>
+              <p class="muted">Exact accounting breakdown for non-technical briefings (ITT p.9 &amp; p.14): Population/Cohort Mix + Economy/Vacancies + Net Policy Package = Total NEET Change.</p>
+              <div id="decompContainer"></div>
+              <div id="uncertaintyBreakdown" class="muted" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card card-terra" style="margin-bottom:14px;">
+              <h3>10 Indicative Policy Levers (ITT pp. 13–14)</h3>
+              <p class="muted">Multiplicative survival + labour-market displacement prevents double counting when multiple levers target overlapping cohorts.</p>
+              <div id="leverChecklist" class="lever-grid"></div>
+            </div>
+
+            <div class="card card-berry" style="margin-bottom:0;">
+              <h3>Goal-Seek Target NEET Solver (ITT p.3 &amp; p.8)</h3>
+              <p class="muted">&ldquo;What would it take to reach a target NEET rate?&rdquo; Solves required reach scaling across active levers.</p>
+              <div class="goal-row">
+                <div class="field" style="flex:1;min-width:130px;">
+                  <label for="inpGoalRate">Target 2036 NEET Rate (%)</label>
+                  <input type="number" id="inpGoalRate" min="4" max="25" step="0.2" value="10.5" />
+                </div>
+                <button type="button" id="btnGoalSeek" class="btn btn-terra">Solve Target</button>
+              </div>
+              <div id="goalSeekResult" class="goal-output goal-pass" aria-live="polite">Click &ldquo;Solve Target&rdquo; to compute required reach across selected levers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 10-LEVER EVIDENCE LIBRARY & SIMPATHS -->
+    <section id="panel-levers" class="panel" role="tabpanel" aria-labelledby="tab-levers">
+      <div class="section-header">
+        <div>
+          <h2>10-Lever Evidence-to-Parameter Library &amp; SimPaths Exchange Schema</h2>
+          <p class="section-sub">Maps Youth Employment Toolkit (Sept 2026 cNMA), Evidence &amp; Gap Map, DfE, NEET Risk Index, ASHE/LFS &amp; University of Essex SimPaths with explicit evidence-strength ratings.</p>
+        </div>
+        <div>
+          <button type="button" id="btnExportCsv" class="btn btn-primary">Export OWASP-Safe CSV</button>
+        </div>
+      </div>
+
+      <div class="card card-berry">
+        <div class="controls-grid" style="grid-template-columns: 1.4fr 1fr 1fr;">
+          <div class="field">
+            <label for="inpLeverSearch">Filter Levers / Policies / Sources</label>
+            <input type="text" id="inpLeverSearch" placeholder="e.g. Milburn, IPS, Apprenticeship, SimPaths, ASHE..." />
+          </div>
+          <div class="field">
+            <label for="selStrength">Evidence-Strength Filter</label>
+            <select id="selStrength">
+              <option value="all">All Evidence Tiers</option>
+              <option value="UK Experimental">UK Experimental</option>
+              <option value="cNMA Toolkit">cNMA Toolkit</option>
+              <option value="Quasi-Experimental">Quasi-Experimental</option>
+              <option value="International Evidence">International Evidence</option>
+              <option value="Macro-Elasticity">Macro-Elasticity</option>
+              <option value="Breakeven Assumption">Breakeven Assumption</option>
+              <option value="SimPaths External Hook">SimPaths External Hook</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selPriority">Milburn Priority Filter</label>
+            <select id="selPriority">
+              <option value="all">All 10 Levers</option>
+              <option value="priority">Priority Milburn Levers Only (7)</option>
+              <option value="secondary">Secondary / Later-Phase Levers (3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Policy Lever &amp; Example Policies</th>
+                <th>Transitions Changed</th>
+                <th>Primary Evidence Source</th>
+                <th>Evidence Strength</th>
+                <th class="num">Proto. Effect &plusmn; CI</th>
+              </tr>
+            </thead>
+            <tbody id="leverTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>SimPaths / UKMOD Exchange Validator (ITT p.4 &amp; p.12)</h3>
+          <p>Validates welfare-reform transition deltas supplied by the University of Essex SimPaths team (e.g. Youth Allowance reform) and blocks any ONS SRS individual-level PII fields or unrounded small cells (<code>&lt; 10</code>).</p>
+          <div class="field">
+            <label for="txtSimPaths">SimPaths Exchange JSON Payload</label>
+            <textarea id="txtSimPaths" rows="8"></textarea>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValidateSimPaths" class="btn btn-primary">Validate Schema &amp; SRS Guard</button>
+            <button type="button" id="btnTestPiiBreach" class="btn btn-outline">Test PII / Small-Cell Block</button>
+          </div>
+          <div id="simPathsResult" class="goal-output goal-pass" aria-live="polite" style="margin-top:10px;">Ready to validate SimPaths / UKMOD JSON exchange contract.</div>
+        </div>
+
+        <div class="card card-terra">
+          <h3>OWASP CSV Formula Sanitization Preview</h3>
+          <p>Every spreadsheet export guards leading formula characters (<code>/^\s*[=+\-@\t\r]/</code>) before quoting per RFC 4180 so Excel / LibreOffice analysts never trigger formula execution.</p>
+          <pre id="csvPreview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LOCAL AUTHORITY NOWCAST & SRS PIPELINE -->
+    <section id="panel-geography" class="panel" role="tabpanel" aria-labelledby="tab-geography">
+      <div class="section-header">
+        <div>
+          <h2>Current-Year Local Estimates (Nowcasting) &amp; LEO Stage 1/2 SRS Pipeline</h2>
+          <p class="section-sub">Rolls lagged LEO (2+ years behind) forward via Empirical Bayes raking against DfE NEET/&ldquo;not known&rdquo;, DWP Universal Credit, APS &amp; ONS population estimates with reliability gates.</p>
+        </div>
+      </div>
+
+      <div class="card card-berry">
+        <h3>2 Mayoral Strategic Authority Pilots &amp; Local Authority Reliability Gate</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ONS Code</th>
+                <th>Area / Pilot Tier</th>
+                <th class="num">Lagged LEO (2024)</th>
+                <th class="num">Nowcast (2026)</th>
+                <th class="num">90% Interval</th>
+                <th class="num">Inflow / Duration Split</th>
+                <th class="num">DfE Not Known</th>
+                <th>Reliability Gate</th>
+              </tr>
+            </thead>
+            <tbody id="msaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>Hardened ONS SRS LEO Export Path Guard</h3>
+          <p>Enforces pass-1 <code>REJECTED_DOUBLE_ENCODING</code>, traversal, scheme, and stage-directory allowlisting for every versioned disclosure-controlled file entering the Python pipeline.</p>
+          <div class="field">
+            <label for="inpLeoPath">Test LEO Stage 1 / Stage 2 Export Path</label>
+            <input type="text" id="inpLeoPath" value="leo_exports/stage2/transitions_england_2024.parquet" />
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnCheckLeoPath" class="btn btn-primary">Validate Export Path</button>
+            <button type="button" id="btnTestDoubleEnc" class="btn btn-outline">Test Double-Encoding Attack</button>
+          </div>
+          <div id="leoPathResult" class="goal-output goal-pass" aria-live="polite" style="margin-top:10px;">Allowed: <code>leo_exports/stage2/transitions_england_2024.parquet</code></div>
+        </div>
+
+        <div class="card card-terra">
+          <h3>LEO Stage 1 &amp; Stage 2 Export Cycle Plan (3 Cycles, Zero SRS Access Needed)</h3>
+          <ul>
+            <li><strong>Cycle 0 (Month 1, Feb–Mar 2027):</strong> Synthetic test input file agreed with LEO provider (plus YFF Outcomes Framework 2005/06–2012/13 aggregate tables) to validate schema &amp; end-to-end feasibility before Break Point 1.</li>
+            <li><strong>Cycle 1 (May–Jun 2027):</strong> Disclosure-controlled national/regional transition coefficients (with covariance/SE), starting stocks (unemployed, inactive, no recorded activity), and 2015+ back-test tables.</li>
+            <li><strong>Cycle 2 (Jul 2027):</strong> Final progressive drop — 2 pilot MSA + LA counts/flows, NEET spell-duration hazards, younger cohort risk profiles, and SHA-256 audit manifest.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SARIMAX 2036 & AQUA BOOK QA -->
+    <section id="panel-qa" class="panel" role="tabpanel" aria-labelledby="tab-qa">
+      <div class="section-header">
+        <div>
+          <h2>Phase 2B SARIMAX (2036) &amp; 4-Quarter Update + HM Treasury AQuA Book QA</h2>
+          <p class="section-sub">Reconciles Youth Futures&rsquo; published forecasting models with the new transition model under open-source, reproducible Python tooling owned 100% by Youth Futures.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-berry">
+          <h3>Phase 2B Forecasting Refresh (Separate Cost Line: &pound;12,000 / 20d)</h3>
+          <ul>
+            <li><strong>Geographic Parity:</strong> Extend existing UK-level SARIMAX (2036) &amp; 4-quarter NatCen forecasting tool to output consistent <strong>England + UK</strong> series side by side.</li>
+            <li><strong>Rates &amp; Headcounts Together:</strong> Publish both NEET rates (%) and counts using single reconciled ONS mid-year &amp; SNP population denominators.</li>
+            <li><strong>Recession Downturn + Recovery Path:</strong> Add reproducible 2-year demand contraction &amp; 3-year recovery shock scenario shared identically with the Phase 3 transition engine.</li>
+            <li><strong>Automated Reconciliation:</strong> CI check asserting SARIMAX England totals match the aligned baseline projection within agreed Break Point 1 tolerance.</li>
+          </ul>
+        </div>
+
+        <div class="card card-teal">
+          <h3>HM Treasury AQuA Book &amp; Open-Licence Stack</h3>
+          <ul>
+            <li><strong>100% Open Source (MIT / BSD / Apache-2.0):</strong> Python 3.12+, <code>numpy</code>, <code>scipy</code>, <code>pandas</code>, <code>statsmodels</code>, <code>pydantic</code>, <code>pytest</code>, <code>uv</code>/Docker lockfile — <strong>zero proprietary dependencies or supplier infrastructure</strong>.</li>
+            <li><strong>YFF-Owned Git Repository from Day 1:</strong> Every LEO export pinned by SHA-256 hash, YAML scenario config, seeded RNG, and automated assumption log.</li>
+            <li><strong>Independent Code Review Ready:</strong> Type-annotated modules, docstring spec, back-test vs out-of-sample separation, and sub-5-minute local scenario runtimes (minutes, not hours or days!).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-terra">
+        <h3>WCAG 2.1 / 2.2 Level AA+ Palette Verification (Exact <code>0.04045</code> Linearization)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>UI Token</th>
+                <th>Foreground / Background</th>
+                <th class="num">Computed Ratio</th>
+                <th>WCAG Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="wcagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WORK PLAN, RISK MATRIX & COSTING -->
+    <section id="panel-costing" class="panel" role="tabpanel" aria-labelledby="tab-costing">
+      <div class="section-header">
+        <div>
+          <h2>3-Phase Delivery Plan, Feasibility Risk Matrix &amp; Firm Pricing (0% UK VAT)</h2>
+          <p class="section-sub">Firm deliverable-linked pricing across Phases 1–3 + Support with separate Phase 2B SARIMAX line, Break Points 1 &amp; 2 protection, and optional Browser UI toggle.</p>
+        </div>
+      </div>
+
+      <div class="card card-berry">
+        <div class="controls-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+          <div class="field">
+            <label for="chkOptUi">Separately Costed Optional Interface (ITT p.15 &amp; p.18)</label>
+            <label class="lever-toggle" style="margin:0;">
+              <input type="checkbox" id="chkOptUi" />
+              <span><strong class="lever-title">Include Optional Browser Scenario-Runner UI (+&pound;12,000 / 20d)</strong><span class="lever-meta">Zero supplier infrastructure (static local UI over Python CLI)</span></span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="selVat">UK VAT Treatment</label>
+            <select id="selVat">
+              <option value="zero_export">0% UK VAT — Cross-Border Service Export (NhanNT Studio Actual)</option>
+              <option value="uk_standard_20">20% UK VAT Comparison (Domestic VAT-Registered Agency)</option>
+            </select>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Total Payable (Incl. Selected VAT)</span>
+            <span class="v" id="costTotalDisplay">&pound;132,000</span>
+            <span class="s" id="costHeadroomDisplay">&pound;109,000 below &pound;241k ITT cap</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase &amp; Deliverable Gate</th>
+                <th>Indicative Window</th>
+                <th class="num">Days (@ &pound;600/d)</th>
+                <th class="num">Fee Excl. VAT</th>
+                <th class="num">Share of Core</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <h3>At-Risk Targets &amp; Pre-Agreed Fallback Deliverables (Explicit ITT p.15 Requirement)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Feasibility Target (ITT p.15)</th>
+                <th>Risk Level</th>
+                <th>Root Data / Method Risk</th>
+                <th>Guaranteed Fallback Deliverable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>All-LA &times; Subgroup Projections</strong></td>
+                <td><span class="pill pill-fail">High Risk</span></td>
+                <td>ONS SRS disclosure suppression (&lt;10 counts) &amp; sampling noise in small rural LAs.</td>
+                <td>Full projections for 9 Regions + 2 Pilot MSAs + large LAs passing reliability gate; Empirical Bayes clustered estimates for small LAs.</td>
+              </tr>
+              <tr>
+                <td><strong>Evidence-Based Wage Floor (Lever 9)</strong></td>
+                <td><span class="pill pill-warn">Medium-High</span></td>
+                <td>LEO lacks hourly pay; ASHE/LFS youth sub-samples have wide confidence intervals.</td>
+                <td>Software supports Lever 9 natively; calibrated via ASHE age-band pay distribution + explicit breakeven / sensitivity bands.</td>
+              </tr>
+              <tr>
+                <td><strong>Regional / Sector Vacancy Elasticity</strong></td>
+                <td><span class="pill pill-warn">Medium</span></td>
+                <td>Regional/sector youth vacancy elasticity is thinly evidenced in UK series.</td>
+                <td>National + regional vacancy shock input via ONS Vacancy Survey; sector dimension delivered as scenario sensitivity where data pass back-test.</td>
+              </tr>
+              <tr>
+                <td><strong>Sustained Exits, Returns &amp; Cumulative Spells</strong></td>
+                <td><span class="pill pill-teal">Low-Medium</span></td>
+                <td>Requires multi-quarter LEO hazard persistence and spell-duration exports.</td>
+                <td>Full 12-month sustained exit, return probability &amp; cumulative spell metrics from discrete Markov absorbing/semi-Markov chains.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>NhanNT Studio (Thanh Nhan Nguyen)</strong> &bull; Working Prototype for Youth Futures Foundation ITT <code>YFFIE00125</code> &bull; Zero External Dependencies &bull; Open Licence Ready</span>
+      <span><a href="../../">Back to NhanNT Studio</a> &bull; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+  <div class="yff-mosaic" aria-hidden="true"></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
