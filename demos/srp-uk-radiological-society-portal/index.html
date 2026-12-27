@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Society for Radiological Protection (SRP) &amp; UK RPC — New Website Prototype</title>
+  <meta name="description" content="White-labelled WCAG 2.2 AA/AAA prototype for The Society for Radiological Protection (srp-uk.org) and UK Radiation Protection Council (ukrpc.org.uk) with RBAC DMS, AI-crawler protection, Stripe conference booking, CPD & EDI member portal.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="charter-ribbon">
+    <div class="container ribbon-row">
+      <span>Incorporated by Royal Charter 2007 &middot; Registered Charity No. 1122804 &middot; UK Associate Society of IRPA &middot; White-Label UK GDPR Architecture</span>
+      <span>Prepared for Chair of SRP IT Committee &middot; <a href="../../">Engineering Portfolio</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main-content" aria-label="The Society for Radiological Protection Prototype">
+        <div class="trefoil-mark" aria-hidden="true">SRP</div>
+        <div>
+          <div class="brand-title">The Society for Radiological Protection</div>
+          <div class="brand-sub">srp-uk.org &amp; ukrpc.org.uk &middot; WCAG 2.2 AA/AAA Platform</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="SRP platform prototype sections">
+        <button type="button" class="nav-tab" role="tab" aria-selected="true" data-tab="dms">Document Vault</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="ukrpc">UK RPC Register</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="events">Conference &amp; Stripe</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="member">CPD &amp; EDI</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="audit">Live Audit</button>
+      </nav>
+
+      <button type="button" id="headerLoginBtn" class="btn-login-pill">Role: SRP Member</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: RBAC DOCUMENT VAULT & AI-CRAWLER FIREWALL -->
+    <section id="panel-dms" class="panel active" aria-labelledby="h1-dms">
+      <div class="hero-band">
+        <h1 id="h1-dms">SRP Knowledge Hub &amp; RBAC Document Management System</h1>
+        <p class="hero-lead">Replaces legacy PHP 7.4 storage with role-filtered paginated search across ~200 Society documents &amp; ~800 archived event presentations, exact filename retention, retrospective keyword tagging, server-enforced AI-crawler blocking, and a 3-month+ Action Monitor audit log.</p>
+      </div>
+
+      <div class="layout-main">
+        <div class="card">
+          <h2>1. Role-Based Document Vault (~1,000 Migrated Files)</h2>
+          <p class="muted" style="margin-bottom:8px;">Switch user role to inspect live RBAC filtering &amp; AI-crawler exclusion policies (Sec. 6 &amp; Sec. 7):</p>
+          <div id="rbacRoleBar" class="chip-bar" role="group" aria-label="Simulate SRP RBAC user role"></div>
+          <div id="dmsRoleBanner"></div>
+
+          <div class="controls-row">
+            <div>
+              <label class="field-label" for="dmsSearch">Search by Filename, Partial String or Admin Keyword</label>
+              <input id="dmsSearch" type="search" placeholder="e.g., irr17, dosimetry, emf, conference, minutes">
+            </div>
+            <div>
+              <label class="field-label" for="dmsYear">Document Year</label>
+              <select id="dmsYear">
+                <option value="all">All Years</option>
+                <option value="2027">2027</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:36%;">Original Filename &amp; Collection</th><th style="width:24%;">Access Scope &amp; AI Policy</th><th style="width:24%;">Admin Keywords</th><th class="num" style="width:16%;">Action</th></tr>
+              </thead>
+              <tbody id="dmsTableBody"></tbody>
+            </table>
+          </div>
+          <div id="dmsPager" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;"></div>
+        </div>
+
+        <aside class="card" aria-label="Action Monitor Audit Log">
+          <h2>2. Action Monitor Audit Log</h2>
+          <p class="muted" style="margin-bottom:10px;">Searchable immutable change history retained &gt;= 90 days by default (Sec. 6), hosted in UK London (<code>eu-west-2</code>) with 24h point-in-time rollback.</p>
+          <div class="kpi-strip">
+            <div class="kpi-box"><span class="k">Server Region (UK GDPR)</span><span class="v">London UK</span></div>
+            <div class="kpi-box"><span class="k">Rollback &amp; Uptime SLA</span><span class="v">24h / 99.9%</span></div>
+          </div>
+          <div id="actionLogList" class="audit-log-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: UK RADIATION PROTECTION COUNCIL SUBSIDIARY WEBSITE -->
+    <section id="panel-ukrpc" class="panel" aria-labelledby="h2-ukrpc">
+      <div class="ukrpc-banner">
+        <h2 id="h2-ukrpc">UK Radiation Protection Council (ukrpc.org.uk) — Searchable Public Register</h2>
+        <p>Upgraded subsidiary platform under the SRP Royal Charter preserving UK RPC identity, resolving live HTTP 406 / jQuery / alt-text defects, and exposing a fast searchable register across CRadP, IRadP &amp; TechRadP tiers.</p>
+      </div>
+
+      <div class="card">
+        <div class="controls-row">
+          <div>
+            <label class="field-label" for="rpcSearch">Search Registrant Name, Reg Number, Sector or UK Region</label>
+            <input id="rpcSearch" type="search" placeholder="e.g., Vance, Nuclear, Medical, Scotland, UKRPC-CR">
+          </div>
+          <div>
+            <label class="field-label" for="rpcLevel">Professional Registration Level</label>
+            <select id="rpcLevel">
+              <option value="all">All Registration Levels</option>
+              <option value="CRadP">CRadP — Chartered Radiation Protection Professional</option>
+              <option value="IRadP">IRadP — Incorporated Radiation Protection Professional</option>
+              <option value="TechRadP">TechRadP — Technical Radiation Protection Professional</option>
+            </select>
+          </div>
+        </div>
+        <p id="rpcCount" class="muted" style="margin:0 0 10px;"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:16%;">Reg No.</th><th style="width:22%;">Registrant</th><th style="width:12%;">Tier</th><th style="width:28%;">Sector &amp; Region</th><th style="width:22%;">Verification Status</th></tr>
+            </thead>
+            <tbody id="rpcTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANNUAL CONFERENCE MICROSITE & STRIPE PAYMENT PORTAL -->
+    <section id="panel-events" class="panel" aria-labelledby="h2-events">
+      <div class="hero-band">
+        <h2 id="h2-events" style="font-family:Georgia,serif;font-size:1.6rem;color:#111820;margin:0 0 6px;">SRP Annual Conference May 2027 — Customisable Events Microsite &amp; Stripe Portal</h2>
+        <p class="hero-lead">Multi-option booking (registration, accommodation, gala dinner, workshops), Stripe checkout with automated UK VAT receipts, abstract peer-review workflow, safe CSV spreadsheet export, and auto-emailed attendance certificates post-feedback (Sec. 5 &amp; 6).</p>
+      </div>
+
+      <div class="layout-2col">
+        <div class="card">
+          <h2>1. Multi-Option Delegate Booking &amp; Stripe VAT Receipt</h2>
+          <div id="confOptions"></div>
+          <div id="confSummary" style="margin-top:10px;"></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" id="submitFeedbackBtn" class="btn-teal">Simulate Delegate Feedback &rarr; Auto-Certificate</button>
+          </div>
+          <div id="certStatus" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>2. Spreadsheet Booking Export (OWASP CSV-Safe)</h2>
+          <p class="muted" style="margin-bottom:8px;">Event managers can record attendance, review abstracts, delete bookings, and download sanitized spreadsheet exports compliant with UK GDPR:</p>
+          <pre id="csvPreview" class="code-block"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MEMBER PORTAL — CPD, EDI & SAVE-AND-RESUME APPLICATIONS -->
+    <section id="panel-member" class="panel" aria-labelledby="h2-member">
+      <div class="hero-band">
+        <h2 id="h2-member" style="font-family:Georgia,serif;font-size:1.6rem;color:#111820;margin:0 0 6px;">SRP Member Self-Service: Annual CPD, EDI Data &amp; Linked Applications</h2>
+        <p class="hero-lead">Supports annual CPD declarations with migrated historical records, UK GDPR special-category EDI self-reporting, and linked Membership + Professional Registration forms with non-member save-and-resume drafts (Sec. 6).</p>
+      </div>
+
+      <div class="layout-2col">
+        <div class="card">
+          <h2>1. Annual CPD Declaration &amp; Migrated Record Upload</h2>
+          <div id="cpdStatusBox"></div>
+          <p class="muted">Upload evidence certificates directly (auto-resized WebP/PDF with original filename retention) and submit your signed annual CPD declaration.</p>
+          <button type="button" id="addCpdBtn" class="btn-teal">+ Log Verified CPD Activity (+5 pts)</button>
+        </div>
+
+        <div class="card">
+          <h2>2. Linked Membership + Registration (Non-Member Save &amp; Resume)</h2>
+          <p class="muted" style="margin-bottom:10px;">Applicants without an existing SRP login can save partially completed applications securely via encrypted resume token (30-day UK GDPR retention):</p>
+          <div class="controls-row">
+            <div>
+              <label class="field-label" for="draftEmail">Applicant Email</label>
+              <input id="draftEmail" type="email" placeholder="applicant@nhs.net">
+            </div>
+            <div>
+              <label class="field-label" for="draftLevel">Target Registration Tier</label>
+              <select id="draftLevel">
+                <option value="CRadP">CRadP (Chartered)</option>
+                <option value="IRadP">IRadP (Incorporated)</option>
+                <option value="TechRadP">TechRadP (Technical)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="saveDraftBtn" class="btn-teal" style="margin-bottom:10px;">Save Draft for Later</button>
+          <div id="draftStatusBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: EMPIRICAL LIVE AUDIT, SECURITY & WCAG 2.2 AA -->
+    <section id="panel-audit" class="panel" aria-labelledby="h2-audit">
+      <div class="hero-band">
+        <h2 id="h2-audit" style="font-family:Georgia,serif;font-size:1.6rem;color:#111820;margin:0 0 6px;">Empirical Live Audit of srp-uk.org &amp; ukrpc.org.uk (Dec 27, 2026)</h2>
+        <p class="hero-lead">Direct security, accessibility, and legacy-stack diagnostics paired with hardened route validation and verified WCAG 2.2 AA/AAA contrast ratios.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h2>1. Live Security &amp; Accessibility Findings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:20%;">Audit Area</th><th style="width:54%;">Empirical Finding Observed Live on srp-uk.org &amp; ukrpc.org.uk</th><th style="width:12%;">Severity</th><th style="width:14%;">ITT Ref</th></tr></thead>
+            <tbody id="liveAuditBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="layout-2col">
+        <div class="card">
+          <h2>2. Hardened Route Resolver &amp; Organization JSON-LD</h2>
+          <div class="chip-bar">
+            <button type="button" class="chip-btn" data-rprobe="/documents">/documents</button>
+            <button type="button" class="chip-btn" data-rprobe="/cpd">/cpd</button>
+            <button type="button" class="chip-btn" data-rprobe="/register">/register</button>
+            <button type="button" class="chip-btn" data-rprobe="//evil.example/phish">Security Probe</button>
+          </div>
+          <label class="field-label" for="routeProbeInput">Test Incoming SRP Path</label>
+          <input id="routeProbeInput" type="text" value="/documents" style="margin-bottom:9px;">
+          <div id="routeOutput"></div>
+          <pre id="jsonLdCode" class="code-block"></pre>
+        </div>
+
+        <div class="card">
+          <h2>3. Verified WCAG 2.2 AA/AAA Palette Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:38%;">UI Element Pairing</th><th style="width:30%;">Colours</th><th class="num" style="width:14%;">Ratio</th><th style="width:18%;">Status</th></tr></thead>
+              <tbody id="wcagTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container ribbon-row">
+      <span><strong>The Society for Radiological Protection</strong> &middot; DS009 Dartington Hall, Devon TQ9 6EN &middot; Registered Charity No. 1122804 (100% White-Label Architecture)</span>
+      <span>UK London Hosting (UK GDPR) &middot; WCAG 2.2 AA/AAA &middot; Zero External CDNs</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
