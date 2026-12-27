@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Heights Renaissance (boldnewheights.org) — Campaign-Style Collective Impact &amp; WCAG 2.2 AA Hub (Prototype)</title>
+  <meta name="description" content="Zero-dependency WCAG 2.2 AA campaign website redesign prototype built for Park Heights Renaissance (Baltimore, MD) by NhanNT Studio." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="phr-ribbon" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-meta">
+        <span><strong>Park Heights Renaissance, Inc.</strong> &middot; 4301 Park Heights Ave, Suite A, Baltimore, MD 21215</span>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <a href="https://boldnewheights.org/" target="_blank" rel="noopener noreferrer">Live Site Audited Dec 27, 2026 ↗</a>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <a href="../../index.html#demos">← NhanNT Studio (Demo #43)</a>
+      </div>
+      <div class="lang-switcher" role="group" aria-label="Multilingual Architecture Preview (RFP Sec. F)">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge" id="heroBadge">BALTIMORE COMMUNITY QUARTERBACK • PROTOTYPE (DEMO #43)</span>
+        <h1 id="heroTitle">Bold New Heights for Park Heights — Collective Impact in Action</h1>
+        <p class="hero-lead" id="heroLead">Campaign-style WordPress 6.7+ Block Theme prototype for Park Heights Renaissance (boldnewheights.org): unifying 6 collective-impact pillars, staff-updatable impact data, WCAG 2.2 AA accessibility, EN/ES/FR readiness, and zero-bloat performance ahead of March 31, 2027.</p>
+        <div class="hero-actions">
+          <a href="https://boldnewheights.networkforgood.com/projects/30977-phr-website" target="_blank" rel="noopener noreferrer" class="btn btn-lime" id="ctaDonate">Support Park Heights (Network for Good) ↗</a>
+          <button type="button" class="btn btn-outline-light" id="ctaPartner">Partner or Volunteer →</button>
+        </div>
+      </div>
+
+      <aside class="hero-metrics" aria-label="Live boldnewheights.org empirical audit summary">
+        <h2 class="hero-metrics-title">LIVE AUDIT → TARGET REDESIGN</h2>
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini">
+            <strong>63 → 28–36</strong>
+            <span>Pages (10 Reusable Templates)</span>
+          </div>
+          <div class="kpi-mini">
+            <strong>0 → 1</strong>
+            <span>Homepage H1 Restored</span>
+          </div>
+          <div class="kpi-mini">
+            <strong>1/6 → 6/6</strong>
+            <span>OWASP Security Headers</span>
+          </div>
+          <div class="kpi-mini">
+            <strong>16 + 3</strong>
+            <span>404s &amp; Misdirects Rescued</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="tabs-shell" aria-label="Prototype Workspace Sections">
+    <div class="container tab-list" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-impact" aria-controls="panel-impact" aria-selected="true" data-tab="impact">1. Campaign &amp; Impact Data</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false" data-tab="events">2. Events &amp; Media Room</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-accessibility" aria-controls="panel-accessibility" aria-selected="false" data-tab="accessibility">3. Intake &amp; WCAG Contrast Lab</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-architecture" aria-controls="panel-architecture" aria-selected="false" data-tab="architecture">4. Sitemap, Templates &amp; 301</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false" data-tab="audit">5. Live Audit &amp; 3-Tier Pricing</button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: CAMPAIGN & IMPACT DASHBOARD -->
+    <section id="panel-impact" class="panel" role="tabpanel" aria-labelledby="tab-impact">
+      <div class="section-header">
+        <div>
+          <h2 id="pillarHeading">Collective Impact Pillars &amp; Staff-Updatable Outcomes</h2>
+          <p class="section-sub" id="pillarNote">Illustrative prototype metrics modeled for staff updates via native WordPress block fields or validated CSV/JSON upload ($0 third-party chart license).</p>
+        </div>
+        <span class="badge badge-info">RFP Sec. A, B, D &amp; F</span>
+      </div>
+
+      <div class="chip-row" id="pillarChips" role="group" aria-label="Filter collective impact pillars"></div>
+      <div class="pillar-grid" id="pillarGrid"></div>
+
+      <div class="card">
+        <div class="section-header" style="margin-bottom:8px;">
+          <div>
+            <h2 id="supportHeading" style="font-size:1.18rem;">Support PHR — Donations, Sponsorships &amp; Philanthropic Partnerships</h2>
+            <p class="section-sub">Replaces orphaned legacy GiveWP pages (donor-dashboard / donation-failed) with unified conversion funnels tied directly to PHR's live Network for Good portal.</p>
+          </div>
+          <span class="badge badge-pass">Zero Vendor Markup</span>
+        </div>
+        <div class="support-grid">
+          <article class="support-card">
+            <h3>Individual &amp; Monthly Giving</h3>
+            <p>Frictionless handoff to PHR’s live Network for Good campaign with GA4 outbound donation conversion tracking (currently 0 GA4 tags on live site).</p>
+            <a href="https://boldnewheights.networkforgood.com/projects/30977-phr-website" target="_blank" rel="noopener noreferrer" class="btn btn-pine">Donate via Network for Good ↗</a>
+          </article>
+          <article class="support-card">
+            <h3>Impact Summit &amp; Gala Sponsorships</h3>
+            <p>Clear sponsorship deck downloads, vendor applications &amp; journal ad forms (fixes live typo slug <code>request-from</code> → <code>request-form</code>).</p>
+            <button type="button" class="btn btn-secondary" data-jump-intake="Grant / Sponsorship Proposal">Open Sponsorship Intake →</button>
+          </article>
+          <article class="support-card">
+            <h3>Resident Volunteer &amp; Partner Action</h3>
+            <p>Rescues live <code>/volunteer/</code> and <code>/partner/</code> 404s with departmental routing, encrypted attachments &amp; quarterly data-retention cleanup.</p>
+            <button type="button" class="btn btn-secondary" data-jump-intake="Volunteer Engagement">Volunteer / Partner Form →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVENTS & MEDIA ROOM -->
+    <section id="panel-events" class="panel" role="tabpanel" aria-labelledby="tab-events" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Events Calendar, Archives &amp; Media Coverage Gallery</h2>
+          <p class="section-sub">Consolidates duplicate calendar plugins (<code>the-events-calendar</code> + <code>wp-fullcalendar</code>) into one clean, searchable hub with OWASP CSV-safe staff export.</p>
+        </div>
+        <button type="button" class="btn btn-pine" id="exportCsvBtn">Export Filtered CSV (OWASP-Safe)</button>
+      </div>
+
+      <div class="card">
+        <div class="controls-bar">
+          <div class="field">
+            <label for="eventsSearch">Search Events, Press &amp; Stories</label>
+            <input type="search" id="eventsSearch" placeholder="e.g., Impact Summit, Spider Anderson, Housing, Gala..." />
+          </div>
+          <div class="field">
+            <label for="eventsType">Content Type</label>
+            <select id="eventsType">
+              <option value="All">All Types</option>
+              <option value="Event">Event</option>
+              <option value="Media Coverage">Media Coverage</option>
+              <option value="News & Updates">News &amp; Updates</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eventsPillar">Collective Impact Pillar</label>
+            <select id="eventsPillar">
+              <option value="All">All Pillars</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type &amp; Status</th>
+                <th>Title &amp; Summary</th>
+                <th>Pillar</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="csvPreviewBox" class="status-box" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACCESSIBLE INTAKE & WCAG 2.2 AA BRAND CONTRAST LAB -->
+    <section id="panel-accessibility" class="panel" role="tabpanel" aria-labelledby="tab-accessibility" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Secure Intake Form &amp; Live Brand WCAG 2.2 AA Contrast Lab</h2>
+          <p class="section-sub">Demonstrates accessible error associations (<code>aria-invalid</code> / <code>aria-describedby</code>), strict upload allowlisting, retention controls (RFP Sec. E/H), and exact WCAG 2.1 (<code>0.04045</code>) calibration of PHR's live Elementor <code>post-9.css</code> palette.</p>
+        </div>
+        <span class="badge badge-pass">WCAG 2.2 Level AA</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--pine-900);">Departmental Intake &amp; Secure File Validator</h3>
+          <form id="intakeForm" novalidate>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="inName">Full Name *</label>
+              <input id="inName" name="name" type="text" autocomplete="name" aria-describedby="err-name" required />
+              <span class="field-error" id="err-name"></span>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="inEmail">Email Address *</label>
+              <input id="inEmail" name="email" type="email" autocomplete="email" aria-describedby="err-email" required />
+              <span class="field-error" id="err-email"></span>
+            </div>
+            <div class="controls-bar" style="margin-bottom:10px;">
+              <div class="field">
+                <label for="inType">Inquiry Type</label>
+                <select id="inType" name="inquiryType">
+                  <option value="Partnership / Sponsorship">Partnership / Sponsorship</option>
+                  <option value="Grant / Sponsorship Proposal">Grant / Sponsorship Proposal</option>
+                  <option value="Volunteer Engagement">Volunteer Engagement</option>
+                  <option value="Media & Press Inquiry">Media &amp; Press Inquiry</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inDept">Target PHR Department</label>
+                <select id="inDept" name="department">
+                  <option value="Community Partnerships">Community Partnerships</option>
+                  <option value="Communications & Media">Communications &amp; Media</option>
+                  <option value="Housing & Economic Development">Housing &amp; Economic Development</option>
+                  <option value="Workforce & Education">Workforce &amp; Education</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="inMessage">Inquiry Details *</label>
+              <textarea id="inMessage" name="message" rows="3" aria-describedby="err-message" placeholder="Describe your sponsorship, partnership, volunteer availability, or community question..."></textarea>
+              <span class="field-error" id="err-message"></span>
+            </div>
+            <div class="controls-bar" style="margin-bottom:6px;">
+              <div class="field">
+                <label for="inAttachment">Optional File Attachment Test (PDF/DOCX/PNG/JPG, &le;10 MB)</label>
+                <input id="inAttachment" name="attachment" type="text" placeholder="e.g., proposal.pdf (try shell.php.pdf to test block)" aria-describedby="err-attachment" />
+                <span class="field-error" id="err-attachment"></span>
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="inConsent" aria-describedby="err-consent" />
+              <label for="inConsent">I acknowledge PHR's documented form-data retention &amp; automated purge schedule (90d general / 365d grants, TLS 1.3 + AES-256).</label>
+            </div>
+            <span class="field-error" id="err-consent" style="display:block; margin-bottom:10px;"></span>
+            <button type="submit" class="btn btn-pine">Validate &amp; Simulate Secure Intake</button>
+          </form>
+          <div id="intakeStatus" class="status-box" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--pine-900);">Live <code>post-9.css</code> Palette → WCAG 2.2 AA Calibration</h3>
+          <p class="section-sub" style="margin-bottom:10px;">4 of 5 live Elementor global colors on <code>boldnewheights.org</code> fail WCAG 2.2 AA normal text (&ge;4.5:1) on white. Calibrated tokens preserve PHR brand recognition while passing AA/AAA.</p>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Brand Token</th>
+                  <th>Live Ratio</th>
+                  <th>Calibrated Target</th>
+                </tr>
+              </thead>
+              <tbody id="paletteTableBody"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin:0 0 8px; font-size:0.9rem; color:var(--pine-900);">Interactive WCAG 2.2 Hex Tester (Exact 0.04045 Formula)</h4>
+          <div class="controls-bar" style="margin-bottom:8px;">
+            <div class="field">
+              <label for="wcagFg">Foreground Hex</label>
+              <input id="wcagFg" class="mono" value="#0B4B44" />
+            </div>
+            <div class="field">
+              <label for="wcagBg">Background Hex</label>
+              <input id="wcagBg" class="mono" value="#FFFFFF" />
+            </div>
+          </div>
+          <div id="wcagTesterOut" class="status-box" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SITEMAP, 10 TEMPLATES & HARDENED 301 RESCUE -->
+    <section id="panel-architecture" class="panel" role="tabpanel" aria-labelledby="tab-architecture" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Recommended Sitemap (28–36 Pages / 10 Templates) &amp; 301 Redirect Rescue</h2>
+          <p class="section-sub">Directly fulfills RFP Page 5: consolidates 63 bloated pages (15+ <code>citygov</code> demo stubs) into 10 clean WordPress 6.7+ block templates and rescues 3 live canonical-guess misdirects + 16 live 404s.</p>
+        </div>
+        <span class="badge badge-pass">0 Elementor / LayerSlider</span>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--pine-900);">10 Reusable WordPress 6.7+ Block Templates</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Template</th>
+                  <th>Est. Pages</th>
+                  <th>Scope &amp; Staff Capability</th>
+                </tr>
+              </thead>
+              <tbody id="templatesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--pine-900);">Hardened 301 Redirect &amp; Open-Redirect Security Lab</h3>
+          <p class="section-sub" style="margin-bottom:10px;">Test live broken URLs (<code>/housing/</code>, <code>/about/</code>, <code>/fr/</code>, <code>/privacy-policy/</code>) or adversarial payloads (<code>//evil.com</code>, <code>/%252f%252fevil.com</code>).</p>
+          <div class="controls-bar">
+            <div class="field">
+              <label for="redirectInput">Path to Resolve</label>
+              <input id="redirectInput" class="mono" value="/housing/" />
+            </div>
+            <button type="button" class="btn btn-pine" id="resolveRedirectBtn">Resolve Path</button>
+          </div>
+          <div class="chip-row" id="redirectQuickChips"></div>
+          <div id="redirectOutput" class="status-box" aria-live="polite"></div>
+
+          <h4 style="margin:14px 0 8px; font-size:0.88rem; color:var(--pine-900);">Critical Live Misdirects &amp; 404s Verified Dec 27, 2026</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Live Path</th>
+                  <th>Current Live Defect</th>
+                  <th>Hardened 301 Target</th>
+                </tr>
+              </thead>
+              <tbody id="redirectSummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE AUDIT & EXACT 3-CATEGORY PRICING -->
+    <section id="panel-audit" class="panel" role="tabpanel" aria-labelledby="tab-audit" hidden>
+      <div class="section-header">
+        <div>
+          <h2>Empirical Live Audit (<code>boldnewheights.org</code>) &amp; 3-Category Pricing Calculator</h2>
+          <p class="section-sub">Structured verbatim to RFP Page 9: (1) Itemized Base Fee, (2) Optional Enhancements (incl. RFP Sec. J 60-day extended support &amp; EN/ES/FR translation), and (3) Ongoing Monthly/Annual Costs.</p>
+        </div>
+        <span class="badge badge-info">$0 Upfront • Milestone Billed</span>
+      </div>
+
+      <div class="pricing-kpis" id="pricingKpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--pine-900);">Category 1: Itemized Base Development Fee ($28,800)</h3>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phase (Jan 8 → Mar 31, 2027)</th>
+                  <th>Days</th>
+                  <th>Fee (USD)</th>
+                </tr>
+              </thead>
+              <tbody id="basePhasesBody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:0 0 8px; color:var(--pine-900);">Category 2: Optional Enhancements (Select to Model)</h3>
+          <div class="check-list" id="enhancementsList"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--pine-900);">Category 3: Ongoing Hosting &amp; Maintenance Plan</h3>
+          <div class="controls-bar">
+            <div class="field">
+              <label for="carePlanSelect">Optional Maintenance &amp; Security Care Plan (RFP Sec. H)</label>
+              <select id="carePlanSelect">
+                <option value="annual">Annual Prepaid Care Plan ($2,700/yr — Saves $300/yr)</option>
+                <option value="monthly">Monthly Care Plan ($250/mo = $3,000/yr)</option>
+                <option value="none">Self-Managed (Included 30-Day Warranty Only — $0/yr)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hostingSelect">WordPress Hosting Option (PHR Retains 100% Admin)</label>
+              <select id="hostingSelect">
+                <option value="existing">Hardened Existing Hosting ($0 Extra)</option>
+                <option value="managed">Managed WP Hosting Upgrade (~$480/yr Direct, 0% Markup)</option>
+              </select>
+            </div>
+          </div>
+
+          <h3 style="margin:14px 0 8px; color:var(--pine-900);">Dec 27, 2026 Empirical Audit Evidence</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Verified Live Signal</th>
+                  <th>Current Live State</th>
+                  <th>Target Redesign State</th>
+                </tr>
+              </thead>
+              <tbody id="auditEvidenceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Park Heights Renaissance Redesign Prototype (Demo #43)</strong> — Built by Thanh Nhan Nguyen (<a href="https://ngrey9.github.io/nhannt-studio/" target="_blank" rel="noopener noreferrer">NhanNT Studio</a>). Zero external CDN dependencies.</span>
+      <span>Illustrative impact counters labeled clearly; zero fabricated metrics.</span>
+    </div>
+  </footer>
+  <div class="phr-ribbon" aria-hidden="true"></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
