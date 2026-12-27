@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLIR Sustainability Lens — Nonprofit Revenue Model &amp; Constituent Priorities Workbench (Demo #51) | NhanNT Studio</title>
+  <meta name="description" content="Zero-dependency workbench analysing public Form 990 revenue resilience, stress-testing nonprofit revenue models, and modelling constituent survey priorities with Wilson 95% CIs and small-cell disclosure control." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to workbench</a>
+
+  <header class="site-header">
+    <div class="header-wrap">
+      <div class="top-rail">
+        <div class="top-rail-left">
+          <span class="rail-pill">DEMO #51 &bull; NONPROFIT SUSTAINABILITY</span>
+          <span>CLIR Organizational Renewal (70th anniversary, 10-year plan)</span>
+          <span class="rail-sep" aria-hidden="true">&middot;</span>
+          <span>Public IRS Form 990 data, FY2017&ndash;FY2024</span>
+        </div>
+        <a href="../../index.html#demos" class="back-link">&larr; Back to NhanNT Studio (51 Builds)</a>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="brand-lockup">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="9" fill="#5E0A26" stroke="#E8C9A0" stroke-width="1.5" />
+              <rect x="9" y="24" width="4.5" height="8" rx="1" fill="#E8C9A0" />
+              <rect x="15.5" y="18" width="4.5" height="14" rx="1" fill="#F3DCBC" />
+              <rect x="22" y="13" width="4.5" height="19" rx="1" fill="#FFFFFF" />
+              <path d="M8 17 L16 12 L23 15 L32 8" stroke="#E8C9A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="32" cy="8" r="2.4" fill="#FFFFFF" />
+            </svg>
+            <h1>CLIR Sustainability Lens &mdash; Revenue Model &amp; Constituent Priorities Workbench</h1>
+          </div>
+          <p class="hero-sub">
+            A working prototype for the <em>nonprofit sustainability consultant</em> stream of CLIR&rsquo;s organizational renewal: public Form 990 revenue-resilience baseline, revenue-model stress testing, and a constituent survey modeller with Wilson 95% confidence intervals and small-cell disclosure control.
+          </p>
+          <div class="hero-notice">
+            <strong>Data provenance:</strong> Tab 1 uses CLIR&rsquo;s public IRS Form 990 Part I totals (EIN 52-1576808, via ProPublica Nonprofit Explorer). Tab 2 scenarios and Tab 3 survey figures are <strong>illustrative pre-fieldwork calibrations</strong>, not CLIR forecasts or survey results. Zero external CDN calls.
+          </div>
+        </div>
+
+        <div class="kpi-strip" aria-label="Key Form 990 indicators">
+          <div class="kpi-tile"><span class="kpi-val" id="kpiContrib">87.9%</span><span class="kpi-lbl">Revenue from contributions &amp; grants (8-yr aggregate)</span></div>
+          <div class="kpi-tile"><span class="kpi-val" id="kpiCv">47.1%</span><span class="kpi-lbl">Revenue coefficient of variation, FY2017&ndash;FY2024</span></div>
+          <div class="kpi-tile"><span class="kpi-val" id="kpiDeficit">4 of 8</span><span class="kpi-lbl">Fiscal years with expenses above revenue</span></div>
+          <div class="kpi-tile"><span class="kpi-val" id="kpiBid">$48,000</span><span class="kpi-lbl">Proposed fee (80 days; $2,000 under $50k cap)</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <nav class="tab-bar" role="tablist" aria-label="Workbench modules">
+      <button type="button" class="tab-btn is-active" role="tab" id="tab-baseline" aria-selected="true" aria-controls="panel-baseline" data-tab="baseline">1. Form 990 Resilience Baseline</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-models" aria-selected="false" aria-controls="panel-models" data-tab="models">2. Revenue Model Stress Test</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-survey" aria-selected="false" aria-controls="panel-survey" data-tab="survey">3. Constituent Survey Modeller</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan" data-tab="plan">4. Workplan, Fee &amp; Guards</button>
+    </nav>
+
+    <section id="panel-baseline" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-baseline">
+      <div class="grid-4" id="statCards"></div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Revenue vs. Expenses, FY2017&ndash;FY2024</h2>
+            <span class="card-meta">FORM 990 PART I &bull; USD</span>
+          </div>
+          <div class="chart-box" id="revExpChart"></div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Research Questions This Stream Answers</h2>
+            <span class="card-meta">VERBATIM FROM CLIR CALL</span>
+          </div>
+          <ul class="rq-list" id="rqList"></ul>
+          <p class="lead-copy" style="margin-top:12px;">The swings between surplus and deficit years are consistent with multi-year grants being recognised in the year awarded. Phase 1 will test that hypothesis against audited statements before any conclusion is drawn.</p>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Year-by-Year Indicators</h2>
+          <span class="card-meta">NET ASSETS INCLUDE RESTRICTED FUNDS</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fiscal year</th>
+                <th class="num">Revenue</th>
+                <th class="num">Expenses</th>
+                <th class="num">Surplus / (deficit)</th>
+                <th class="num">Contributions share</th>
+                <th class="num">Program service share</th>
+                <th class="num">Net assets (months of expenses)</th>
+              </tr>
+            </thead>
+            <tbody id="filingTable"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="panel-models" class="tab-panel" role="tabpanel" aria-labelledby="tab-models">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Revenue Concentration &amp; Downturn Stress Test</h2>
+          <span class="card-meta">ILLUSTRATIVE SCENARIOS &bull; NOT FORECASTS</span>
+        </div>
+        <p class="lead-copy">Compares the observed Form 990 revenue mix with three illustrative association revenue models. Concentration uses the Herfindahl&ndash;Hirschman Index (0&ndash;10,000); the stress test applies one downturn severity to each stream&rsquo;s assumed sensitivity.</p>
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="severity">Downturn severity: <span id="severityVal">100%</span></label>
+            <input type="range" id="severity" min="0" max="100" step="5" value="100" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Revenue mix</th>
+                <th class="num">HHI</th>
+                <th>Concentration</th>
+                <th class="num">Revenue retained</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioTable"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Revenue Retained Under Stress</h2>
+          <span class="card-meta">SVG &bull; LIVE</span>
+        </div>
+        <div class="chart-box" id="stressChart"></div>
+      </article>
+    </section>
+
+    <section id="panel-survey" class="tab-panel" role="tabpanel" aria-labelledby="tab-survey">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Phase 1 Constituent Survey Modeller</h2>
+          <span class="card-meta">ILLUSTRATIVE CALIBRATION &bull; WILSON 95% CI</span>
+        </div>
+        <p class="lead-copy">Shows how Phase 1 results would be reported by constituent segment. Any segment below the disclosure floor is suppressed automatically (see the HBCU Library Alliance row, <code>n=9</code>), protecting respondents in small communities.</p>
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="floor">Disclosure floor</label>
+            <select id="floor">
+              <option value="10">Suppress n &lt; 10 (default)</option>
+              <option value="15">Suppress n &lt; 15 (strict)</option>
+              <option value="5">Suppress n &lt; 5 (minimum)</option>
+            </select>
+          </div>
+          <button type="button" class="btn" id="csvBtn">Export OWASP-safe CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Constituent segment</th>
+                <th class="num">n</th>
+                <th>Reporting financial strain</th>
+                <th>Value CLIR programs highly</th>
+                <th>Willing to pay for new services</th>
+              </tr>
+            </thead>
+            <tbody id="surveyTable"></tbody>
+          </table>
+        </div>
+        <div class="guard-result" id="csvStatus" aria-live="polite" style="display:none;"></div>
+      </article>
+    </section>
+
+    <section id="panel-plan" class="tab-panel" role="tabpanel" aria-labelledby="tab-plan">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">18-Month Workplan &amp; Fee</h2>
+            <span class="card-meta">MAR 2027 &ndash; AUG 2028</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Phase</th><th>Window</th><th class="num">Days</th><th class="num">Fee (USD)</th></tr></thead>
+              <tbody id="phaseTable"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Dataset Ingest Guard</h2>
+            <span class="card-meta">ZERO-TRUST PATHS</span>
+          </div>
+          <p class="lead-copy">Blocks traversal, encoded separators (<code>%2f</code>/<code>%5c</code>), double encoding and control characters before any survey file is read.</p>
+          <div class="controls-row">
+            <div class="control-group" style="flex:1 1 240px;">
+              <label for="pathInput">Relative dataset path</label>
+              <input type="text" id="pathInput" value="phase1/constituent_survey_2027.csv" />
+            </div>
+            <button type="button" class="btn" id="pathBtn">Validate</button>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-secondary" data-sample="phase1/constituent_survey_2027.csv">Valid CSV</button>
+            <button type="button" class="btn btn-secondary" data-sample="phase1/..%2fdonors.csv">Attack: %2f</button>
+            <button type="button" class="btn btn-secondary" data-sample="phase1/%252e%252e/env.json">Attack: %252e</button>
+          </div>
+          <div class="guard-result" id="pathOut" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>NhanNT Studio</strong> &bull; Demo #51, MIT open source</span>
+    <span>Prepared for CLIR&rsquo;s Research Consultants for Organizational Renewal call &bull; WCAG 2.2 AA &bull; No external CDNs</span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
