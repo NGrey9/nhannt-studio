@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Town of Fayetteville, WV — WCAG 2.1/2.2 AA Civic &amp; Gorge Gateway Hub (Prototype)</title>
+  <meta name="description" content="Zero-dependency WCAG 2.1/2.2 Level AA municipal website prototype for the Town of Fayetteville, West Virginia — Gateway to the New River Gorge." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="proto-bar">
+    <div class="container proto-bar-inner">
+      <span class="proto-pill">WORKING RFP PROTOTYPE &bull; TOWN OF FAYETTEVILLE, WV (RFP DUE JAN 21, 2027)</span>
+      <span>Built by <a class="proto-link" href="../../">NhanNT Studio</a> &middot; 100% Native WCAG 2.1/2.2 AA &middot; Zero Accessibility Overlay</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-content" class="brand" aria-label="Town of Fayetteville Prototype Home">
+        <svg class="brand-seal" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="#0F2E22" stroke="#EBBD48" stroke-width="2" />
+          <path d="M6 27 Q20 12 34 27" stroke="#EBBD48" stroke-width="2.4" fill="none" />
+          <line x1="12" y1="22" x2="12" y2="29" stroke="#D8ECE1" stroke-width="1.6" />
+          <line x1="20" y1="19" x2="20" y2="29" stroke="#D8ECE1" stroke-width="1.6" />
+          <line x1="28" y1="22" x2="28" y2="29" stroke="#D8ECE1" stroke-width="1.6" />
+          <line x1="6" y1="29" x2="34" y2="29" stroke="#FFFFFF" stroke-width="1.6" />
+        </svg>
+        <span>
+          <span class="brand-name">Town of Fayetteville, WV</span>
+          <span class="brand-sub">New River Gorge Gateway &middot; ADA Title II Prototype</span>
+        </span>
+      </a>
+
+      <nav class="tab-nav" role="tablist" aria-label="Fayetteville Prototype Modules">
+        <button type="button" role="tab" class="tab-btn" id="tab-services" data-tab="services" aria-controls="panel-services" aria-selected="true">2-Click Services</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-records" data-tab="records" aria-controls="panel-records" aria-selected="false" tabindex="-1">Meetings &amp; Docs</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-contrast" data-tab="contrast" aria-controls="panel-contrast" aria-selected="false" tabindex="-1">Brand Contrast Lab</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-cms" data-tab="cms" aria-controls="panel-cms" aria-selected="false" tabindex="-1">CMS &amp; 301 Rescue</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-audit" data-tab="audit" aria-controls="panel-audit" aria-selected="false" tabindex="-1">Live Audit &amp; TCO</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-kicker">DOJ ADA TITLE II &bull; WCAG 2.1 / 2.2 LEVEL AA &bull; ZERO VENDOR LOCK-IN</p>
+        <h1 id="hero-title">Every Town service in two clicks — built for rural mobile &amp; every resident.</h1>
+        <p class="hero-lead">
+          Working WordPress 6.7+ architectural prototype for Fayetteville, West Virginia (~2,800 residents &amp; year-round New River Gorge visitors). Replaces 36 legacy WP Engine staging/HTTP links, calibrates 6 failing brand colors to AA/AAA, and integrates Xpress-pay, American Legal Publishing, Facebook &amp; GTM (<code>GTM-TGBMWPD</code>).
+        </p>
+        <div class="hero-badges">
+          <span class="hero-badge">Zero Overlay / Widget</span>
+          <span class="hero-badge">400% Zoom Reflow Safe</span>
+          <span class="hero-badge">Town Owns 100% Code &amp; Host</span>
+          <span class="hero-badge">Fixed Base: $31,200</span>
+        </div>
+      </div>
+
+      <div class="hero-metrics" aria-label="Live fayettevillewv.gov empirical findings resolved">
+        <div class="metric-tile">
+          <span class="metric-val">36 &rarr; 0</span>
+          <span class="metric-lbl">WP Engine Staging &amp; HTTP Leaks Fixed</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-val">6/6 AA+</span>
+          <span class="metric-lbl">Failing Legacy Colors Calibrated</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-val">50 / 57 / 800</span>
+          <span class="metric-lbl">Live Pages, Posts &amp; Media Audited</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-val">14 &rarr; 301</span>
+          <span class="metric-lbl">Resident 404 Shortcuts Rescued</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: 2-CLICK SERVICES & ACCESSIBLE FORM -->
+    <section id="panel-services" class="panel" role="tabpanel" aria-labelledby="tab-services">
+      <div class="section-head">
+        <div>
+          <h2>2-Click Municipal Services &amp; Audience Hub</h2>
+          <p class="section-sub" id="servicesCount">Showing 8 of 8 core municipal pathways (all &lt;= 2 clicks)</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chip-group" role="group" aria-label="Filter services by Town audience">
+          <button type="button" class="chip-btn" data-audience="all" aria-pressed="true">All Audiences</button>
+          <button type="button" class="chip-btn" data-audience="residents" aria-pressed="false">Residents</button>
+          <button type="button" class="chip-btn" data-audience="visitors" aria-pressed="false">Gorge Visitors</button>
+          <button type="button" class="chip-btn" data-audience="businesses" aria-pressed="false">Businesses</button>
+          <button type="button" class="chip-btn" data-audience="staff" aria-pressed="false">Town Staff</button>
+        </div>
+        <div class="search-wrap">
+          <label for="serviceSearch" class="sr-only">Search Town services</label>
+          <input id="serviceSearch" type="search" class="input-field" placeholder="Search payments, permits, Bridge Day, ordinances..." />
+        </div>
+      </div>
+
+      <div id="servicesGrid" class="grid-2" style="margin-bottom:24px;"></div>
+
+      <div class="card">
+        <span class="tag tag-pass">RFP REQ #8 &amp; PAGE 3 ACCESSIBILITY STATEMENT BARRIER REPORTING</span>
+        <h3>Accessible Resident Service Request &amp; ADA Barrier Report Form</h3>
+        <p>Full keyboard navigation, programmatic <code>aria-invalid</code> + <code>aria-describedby</code> error binding, instant confirmation receipt, and staff notification routing.</p>
+        <form id="accessibleRequestForm" novalidate>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="req-name">Full Name (required)</label>
+              <input id="req-name" name="reqName" type="text" class="input-field" aria-describedby="err-name" placeholder="e.g., Jordan Ellis" />
+              <span id="err-name" class="field-err" role="alert"></span>
+            </div>
+            <div class="form-row">
+              <label for="req-email">Email Address (required)</label>
+              <input id="req-email" name="reqEmail" type="email" class="input-field" aria-describedby="err-email" placeholder="resident@example.org" />
+              <span id="err-email" class="field-err" role="alert"></span>
+            </div>
+            <div class="form-row">
+              <label for="req-type">Request Category</label>
+              <select id="req-type" name="reqType" class="select-field">
+                <option value="barrier">Report Website Accessibility Barrier (ADA Title II)</option>
+                <option value="service">Municipal Service / Permit / Shelter Question</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="req-pageUrl">Page Path (optional)</label>
+              <input id="req-pageUrl" name="reqPage" type="text" class="input-field" aria-describedby="err-pageUrl" placeholder="/departments/parks/" />
+              <span id="err-pageUrl" class="field-err" role="alert"></span>
+            </div>
+            <div class="form-row full">
+              <label for="req-details">Details or Requested Accessible Format (required)</label>
+              <textarea id="req-details" name="reqDetails" class="textarea-field" aria-describedby="err-details" placeholder="Describe your service request or assistive-technology barrier..."></textarea>
+              <span id="err-details" class="field-err" role="alert"></span>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-primary">Validate &amp; Log Confirmation Receipt</button>
+          </div>
+          <div id="formResult" class="alert-box" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: MEETINGS, DOCUMENTS & EVENTS -->
+    <section id="panel-records" class="panel" role="tabpanel" aria-labelledby="tab-records" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Public Meetings, Document Library &amp; Events Calendar</h2>
+          <p class="section-sub" id="recordsCount">Showing 8 of 8 public records &amp; calendar entries</p>
+        </div>
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export Filtered CSV (OWASP-Safe)</button>
+      </div>
+
+      <div class="toolbar">
+        <div style="min-width:210px;">
+          <label for="recordCategory" class="sr-only">Filter by record category</label>
+          <select id="recordCategory" class="select-field">
+            <option value="all">All Categories</option>
+            <option value="Agenda & Minutes">Agenda &amp; Minutes</option>
+            <option value="Business & Permits">Business &amp; Permits</option>
+            <option value="Events & Meetings">Events &amp; Meetings</option>
+            <option value="Procurement / RFP">Procurement / RFP</option>
+          </select>
+        </div>
+        <div class="search-wrap">
+          <label for="recordSearch" class="sr-only">Search meetings, documents, and events</label>
+          <input id="recordSearch" type="search" class="input-field" placeholder="Filter by Bridge Day, Council, B&O Tax, PDF..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Title</th>
+              <th scope="col">Category</th>
+              <th scope="col">Department</th>
+              <th scope="col">Format</th>
+              <th scope="col">Accessibility / Status</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
+      </div>
+      <pre id="csvPreview" class="code-block" hidden></pre>
+    </section>
+
+    <!-- TAB 3: BRAND CONTRAST CALIBRATION LAB -->
+    <section id="panel-contrast" class="panel" role="tabpanel" aria-labelledby="tab-contrast" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Fayetteville Brand Contrast Calibration &amp; Third-Party Matrix</h2>
+          <p class="section-sub">Directly addresses RFP Page 4 ("describe how they handle a brand palette that does not meet WCAG contrast requirements") — 25% evaluation weight.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Live Theme Color (<code>style.css</code>)</th>
+              <th scope="col">Current Contrast on #FFFFFF</th>
+              <th scope="col">Calibrated AA/AAA Token</th>
+              <th scope="col">New Contrast Ratio</th>
+              <th scope="col">Semantic Usage Guardrail</th>
+            </tr>
+          </thead>
+          <tbody id="contrastAuditBody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="tag tag-pass">EXACT WCAG 2.1 FORMULA (0.04045 sRGB)</span>
+          <h3>Interactive Brand Hex Contrast Verifier</h3>
+          <p>Test any Town brand foreground and background hex combination in real time before approving a design token.</p>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="fgHexInput">Foreground Hex</label>
+              <input id="fgHexInput" type="text" class="input-field" value="#14532D" />
+            </div>
+            <div class="form-row">
+              <label for="bgHexInput">Background Hex</label>
+              <input id="bgHexInput" type="text" class="input-field" value="#FFFFFF" />
+            </div>
+          </div>
+          <div id="contrastLabResult" class="alert-box alert-ok"></div>
+          <div id="contrastPreviewBox" class="contrast-preview"></div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-ochre">ZERO OVERLAY COMMITMENT (RFP PAGE 3 &amp; 5)</span>
+          <h3>Automated + Manual + Independent 3rd-Party QA</h3>
+          <p>Proposals relying on an accessibility overlay or widget are automatically non-responsive. Our methodology bakes compliance into native HTML templates:</p>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--slate-ink);">
+            <li><strong>Automated CI Gate:</strong> axe-core, Pa11y CI &amp; Playwright keyboard/focus-order assertions on every build.</li>
+            <li><strong>Manual Assistive-Tech Matrix:</strong> NVDA + Firefox, VoiceOver + Safari, Narrator/JAWS + Edge, Voice Control, and 400% zoom reflow.</li>
+            <li><strong>Independent 3rd-Party Evaluation:</strong> Pre-launch audit coordinated with WVATS (WVU Center for Excellence in Disabilities) or an IAAP CPACC/WAS-certified auditor ($1,800 allowance included at 0% markup).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag tag-ochre">RFP PAGE 3 — DIVISION OF RESPONSIBILITY</span>
+        <h3>Third-Party Integration Accessibility Flagging Matrix</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Third-Party Service</th>
+                <th scope="col">Control Boundary</th>
+                <th scope="col">Accessible Flagging &amp; Resident Fallback</th>
+              </tr>
+            </thead>
+            <tbody id="thirdPartyMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CMS GUARDRAILS & 301/LEAK RESCUE -->
+    <section id="panel-cms" class="panel" role="tabpanel" aria-labelledby="tab-cms" hidden>
+      <div class="section-head">
+        <div>
+          <h2>WordPress 6.7+ Staff Guardrails &amp; Hardened 301 Rescue</h2>
+          <p class="section-sub">Keeps routine Town staff publishing accessible without developer help and blocks staging/HTTP link regressions.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-pass">PRE-PUBLISH ACCESSIBILITY GATE</span>
+          <h3>Staff Block-Editor Guardrail Simulator</h3>
+          <p>Test how the WordPress pre-publish checklist catches missing alt text, skipped headings, vague link labels, or leaked <code>wpengine.com</code> URLs before going live.</p>
+          <form id="cmsGuardForm">
+            <div class="form-row" style="margin-bottom:10px;">
+              <label for="cmsTitle">Notice / Page Title</label>
+              <input id="cmsTitle" class="input-field" type="text" value="Town Park Pavilion Summer Hours" />
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label for="cmsHeadings">Heading Structure</label>
+              <select id="cmsHeadings" class="select-field">
+                <option value="H1 -> H2 -> H3">Valid: H1 &rarr; H2 &rarr; H3</option>
+                <option value="H1 -> H3 (Skipped H2)" selected>Broken: H1 &rarr; H3 (Skipped H2)</option>
+                <option value="No H1">Broken: No H1 Present</option>
+              </select>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label for="cmsAlt">Featured Image Alt Text</label>
+              <input id="cmsAlt" class="input-field" type="text" value="Logo" />
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label for="cmsLinkText">CTA Link Label</label>
+              <input id="cmsLinkText" class="input-field" type="text" value="Click here" />
+            </div>
+            <div class="form-row" style="margin-bottom:12px;">
+              <label for="cmsUrl">Target Document / Link URL</label>
+              <input id="cmsUrl" class="input-field" type="text" value="http://fayettestage.wpengine.com/wp-content/uploads/2020/08/FPD-employment-application.pdf" />
+            </div>
+            <button type="submit" class="btn btn-primary">Run Pre-Publish Guardrail Check</button>
+          </form>
+          <div id="cmsGuardResult" class="alert-box"></div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-ochre" id="redirectMapCount">15 verified 301 rescue routes preloaded</span>
+          <h3>Hardened 301 Redirect &amp; Staging-Leak Resolver</h3>
+          <p>Rescues all 14 live 404 resident shortcuts and rewrites Fayetteville's 36 legacy WP Engine links onto canonical HTTPS paths while rejecting open redirects and double-encoded bypasses.</p>
+          <div class="form-row" style="margin-bottom:10px;">
+            <label for="redirectInput">Test Legacy Path, Staging URL, or Attack Payload</label>
+            <input id="redirectInput" class="input-field" type="text" value="https://fayettestage.wpengine.com/tourism-information/" />
+          </div>
+          <div class="toolbar" style="margin-bottom:10px;">
+            <button type="button" id="redirectTestBtn" class="btn btn-primary">Resolve Route</button>
+            <button type="button" class="chip-btn" data-redir-preset="/pay/">/pay/ (404)</button>
+            <button type="button" class="chip-btn" data-redir-preset="/accessibility/">/accessibility/</button>
+            <button type="button" class="chip-btn" data-redir-preset="http://fayettevillewv.wpengine.com/departments/parks/town-park/">HTTP WPE Leak</button>
+            <button type="button" class="chip-btn" data-redir-preset="/%252f%252fevil.example">Double-Encode Attack</button>
+          </div>
+          <div id="redirectResult" class="alert-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE AUDIT & 3-YEAR TCO -->
+    <section id="panel-audit" class="panel" role="tabpanel" aria-labelledby="tab-audit" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Empirical Live Audit (Dec 27, 2026) &amp; 3-Year General Fund TCO</h2>
+          <p class="section-sub">Verified directly against live <code>https://fayettevillewv.gov/</code> under both browser and default user agents.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-warn">FORENSIC BASELINE — fayettevillewv.gov</span>
+          <h3>9 Verified Defects Eliminated at Launch</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--slate-ink);display:flex;flex-direction:column;gap:7px;">
+            <li><strong>36 WP Engine Host Leaks across 14/17 Pages:</strong> 2 <code>fayettestage.wpengine.com</code> links (including homepage Visit Fayetteville) + 34 <code>fayettevillewv.wpengine.com</code> links (21 unencrypted <code>http://</code> mixed content).</li>
+            <li><strong>0 / 17 Skip Links &amp; 43 / 68 Missing/Empty Alt Tags:</strong> Site header <code>TOF_Logo.svg</code> lacks an <code>alt</code> attribute on every page; 18 missing <code>alt</code> + 25 empty <code>alt=""</code>.</li>
+            <li><strong>6 Failing Legacy Color Tokens:</strong> <code>#0CC13D</code> (2.41:1), <code>#219653</code> (3.78:1), <code>#EBBD48</code> (1.76:1), <code>#1C8D3B</code> (4.27:1), <code>#828282</code> (3.84:1), <code>#678FA8</code> (3.46:1) all fail AA on white.</li>
+            <li><strong>0 / 6 OWASP Security Headers + 5 Exposed WP REST Users:</strong> Missing HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; public <code>/wp-json/wp/v2/users</code> exposes 5 author slugs.</li>
+            <li><strong>14 High-Intent Resident 404s:</strong> <code>/pay/</code>, <code>/permits/</code>, <code>/ordinances/</code>, <code>/agendas/</code>, <code>/minutes/</code>, <code>/accessibility/</code>, <code>/bids/</code>, <code>/forms/</code>, etc.</li>
+            <li><strong>Retired Plugins &amp; Rural-Mobile Drag:</strong> Discontinued <code>atomic-blocks</code> (2020), duplicate FontAwesome, <code>modernizr 2.8.3</code> (2014), <code>Crawl-delay: 10</code> in <code>robots.txt</code>, and duplicated <code>&lt;title&gt;</code> suffix.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-pass">0% HOSTING MARKUP &middot; TOWN OWNS 100% CODE</span>
+          <h3>Interactive 3-Year General Fund TCO Calculator</h3>
+          <p>Fixed base scope: <strong>$31,200</strong> (49 eng days @ $600/d + $1,800 independent 3rd-party IAAP/WVATS audit allowance, $0 upfront). Toggle optional wish-list items:</p>
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" id="optPdf" />
+              <span><strong>WL-1: Legacy PDF WCAG Remediation Pack (+$2,250)</strong> — Tagging, reading order &amp; alt text for 50 high-traffic Council minutes &amp; business packets.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="optMap" />
+              <span><strong>WL-2: Bridge Day &amp; Gorge Accessible Parking/Trailhead Map (+$1,800)</strong> — Offline-resilient SVG + keyboard table.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="optLang" />
+              <span><strong>WL-3: Spanish Visitor &amp; Emergency Alert Toggle (+$1,500)</strong> — Accessible bilingual visitor notices.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="optSupport" checked />
+              <span><strong>Optional Ongoing Support &amp; Quarterly WCAG Retainer ($2,880/yr)</strong> — Security updates, 4 hrs/mo care, monthly GA4/GTM review, quarterly accessibility checks.</span>
+            </label>
+          </div>
+          <div class="form-row" style="margin-top:12px;">
+            <label for="optHostCost">Direct Town-Owned Hosting Est. ($/yr, 0% vendor markup)</label>
+            <input id="optHostCost" type="number" class="input-field" min="0" max="5000" step="60" value="480" />
+          </div>
+          <div class="tco-summary-grid">
+            <div class="tco-kpi">
+              <span>One-Time Build + Selected Options</span>
+              <strong id="tcoOneTime">$31,200</strong>
+            </div>
+            <div class="tco-kpi">
+              <span>Annual Recurring (Support + Direct Host)</span>
+              <strong id="tcoAnnual">$3,360/yr</strong>
+            </div>
+            <div class="tco-kpi tco-kpi-dark">
+              <span>Total 3-Year General Fund TCO</span>
+              <strong id="tcoThreeYr">$41,280</strong>
+            </div>
+            <div class="tco-kpi">
+              <span>Est. 3-Yr Savings vs Gov SaaS ($14.5k/yr)</span>
+              <strong id="tcoSavings">$30,220</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Town of Fayetteville, WV (Prototype)</strong> &middot; Prepared exclusively for RFP evaluation by <a href="../../">NhanNT Studio</a>. Non-official demonstration; zero Town endorsement implied.</span>
+      <span>100% Native WCAG 2.1/2.2 AA &middot; Zero CDN Dependencies &middot; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
