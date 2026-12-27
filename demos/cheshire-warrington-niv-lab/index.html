@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheshire &amp; Warrington Nature Investment Vehicle (C&amp;W_NIV) — HM Treasury Five-Case &amp; Stackability Lab</title>
+  <meta name="description" content="Zero-dependency interactive prototype for Enterprise Cheshire and Warrington ITT C&W_NIV: HM Treasury Five-Case appraisal across Options A–D, 8 Cheshire & Warrington pipeline schemes, anti-double-counting revenue stackability, 4-tier market validation, recursive UK GDPR PII guard & Social Value open tool." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="ecw-ribbon" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="utility-badge">ECW REF: C&amp;W_NIV</span>
+        <span>Enterprise Cheshire &amp; Warrington &bull; CWCA &amp; LNRS Funded</span>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <span>Open-Source Social Value Decision Tool (&pound;0 Licence)</span>
+      </div>
+      <div>
+        <a class="utility-link" href="../../">NhanNT Studio Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">Enterprise Cheshire &amp; Warrington &bull; Nature Investment Vehicle Prototype</span>
+        <h1>Cheshire &amp; Warrington NIV &mdash; HM Treasury Five-Case &amp; Stackability Lab</h1>
+        <p class="hero-lead">
+          Working interactive appraisal engine built for <strong>Enterprise Cheshire &amp; Warrington (ECW)</strong>, CWCA, and the LNRS team: compares Options A&ndash;D across weighted ITT criteria, aggregates all 8 named Cheshire &amp; Warrington nature pipelines with anti-double-counting revenue stackability, models 4-tier buyer demand, and enforces recursive UK GDPR governance.
+        </p>
+        <div class="notice-pill" role="note">
+          <strong>Honest Scoping Disclosure:</strong> Pipeline capital costs, credit yields &amp; conversion rates below are illustrative scoping calibrations designed to test the HM Treasury Five-Case &amp; stackability framework ahead of Workstream 1&ndash;3 validation.
+        </div>
+      </div>
+
+      <div class="hero-kpis" aria-label="Tender and appraisal metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Delivery Models (WS1)</span>
+          <span class="kpi-val">Options A&ndash;D</span>
+          <span class="kpi-sub">Hosted, CIC, CLG &amp; CLS Appraisal</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Named Pipelines (WS3)</span>
+          <span class="kpi-val">8 Schemes</span>
+          <span class="kpi-sub">BNG + Water + Carbon Stackability</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Fixed Fee (Excl. VAT)</span>
+          <span class="kpi-val">&pound;66,000</span>
+          <span class="kpi-sub">110d Fixed (&pound;14k Below &pound;80k Cap)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Social Value Gift (Sec. 6.7)</span>
+          <span class="kpi-val">&pound;0 Licence</span>
+          <span class="kpi-sub">MIT Open Tool for CWCA &amp; Councils</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrap" aria-label="NIV appraisal workspace">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-appraisal" data-tab="appraisal" aria-controls="panel-appraisal" aria-selected="true">1. Five-Case &amp; Options A&ndash;D</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-pipeline" data-tab="pipeline" aria-controls="panel-pipeline" aria-selected="false">2. 8-Scheme Stackability</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-market" data-tab="market" aria-controls="panel-market" aria-selected="false">3. Market Validation &amp; Steering</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-governance" data-tab="governance" aria-controls="panel-governance" aria-selected="false">4. UK GDPR Guard &amp; WCAG</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-costing" data-tab="costing" aria-controls="panel-costing" aria-selected="false">5. D1&ndash;D9 Plan &amp; Price Schedule</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- TAB 1: FIVE-CASE & OPTIONS APPRAISAL -->
+    <section id="panel-appraisal" class="panel is-active" role="tabpanel" aria-labelledby="tab-appraisal">
+      <div class="section-header">
+        <div>
+          <h2>HM Treasury Five-Case Appraisal &amp; Options A&ndash;D Decision Engine (WS1, WS4 &amp; WS5)</h2>
+          <p class="section-sub">Compare all 4 ITT delivery models and legal structures with live Green Book 3.5% NPV, BCR, reserve &amp; community-benefit surplus recycling.</p>
+        </div>
+        <div>
+          <button type="button" id="btnSelectCore6" class="btn btn-primary">Launch Portfolio (6 Schemes)</button>
+          <button type="button" id="btnSelectAll8" class="btn btn-outline">Full 8-Scheme Portfolio</button>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="selOption">Delivery Model (WS1 Options A&ndash;D)</label>
+            <select id="selOption"></select>
+          </div>
+          <div class="field">
+            <label for="selLegal">Outline Legal Structure (WS4)</label>
+            <select id="selLegal"></select>
+          </div>
+          <div class="field">
+            <label for="rngHaircut">Stacking Additionality Haircut: <span id="lblHaircut">15%</span></label>
+            <input type="range" id="rngHaircut" min="0" max="40" step="5" value="15" />
+          </div>
+          <div class="field">
+            <label for="selHorizon">Appraisal Horizon (Green Book 3.5%)</label>
+            <select id="selHorizon">
+              <option value="10" selected>10 Years (Standard OBC)</option>
+              <option value="5">5 Years (Early Launch Window)</option>
+              <option value="15">15 Years (Long-Term Stewardship)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-live="polite">
+          <div class="stat-box">
+            <span class="k">Green Book BCR (3.5% DR)</span>
+            <span class="v" id="kpiBcr">&mdash;</span>
+            <span class="s" id="kpiNpv">NPV: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Net Stackable Annual Yield</span>
+            <span class="v" id="kpiYield">&mdash;</span>
+            <span class="s" id="kpiOverlap">Overlap avoided: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Minimum Viable Launch Gate</span>
+            <span class="v" id="kpiViable">&mdash;</span>
+            <span class="s" id="kpiMinDemand">Threshold: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Year 3 Community Surplus</span>
+            <span class="v" id="kpiSurplus">&mdash;</span>
+            <span class="s" id="kpiReserve">Reserve allocation: &mdash;</span>
+          </div>
+        </div>
+
+        <div class="grid-sim">
+          <div>
+            <div class="chart-wrap">
+              <svg id="cashflowSvg" viewBox="0 0 680 275" role="img" aria-label="Multi-year Cheshire and Warrington Nature Investment Vehicle stackable annual revenue vs operating costs and community benefit surplus"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#0C6E77;"></span>Net Stackable Revenue (Annual)</span>
+                <span><span class="legend-dot" style="background:#1B1B26;"></span>NIV Operating Cost (Opex)</span>
+                <span><span class="legend-dot" style="background:#245B26;"></span>Recycled Community &amp; Nature Surplus</span>
+              </div>
+            </div>
+
+            <div class="card card-teal" style="margin-bottom:0;">
+              <h3>WS1 Weighted Options Appraisal Score (Options A&ndash;D)</h3>
+              <p class="muted">Scores all 4 mandatory ITT delivery models across Risk-Benefit, Scalability, Governance, Capability, and Cost/Risk Ownership.</p>
+              <div id="optionsRankingBars"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card card-green" style="margin-bottom:14px;">
+              <h3>Toggle 8 Cheshire &amp; Warrington Schemes (WS3)</h3>
+              <p class="muted">Select launch portfolio schemes to test minimum viable demand, revenue stackability, and BNG/Water/Carbon diversification.</p>
+              <div id="schemeChecklist" class="scheme-grid"></div>
+            </div>
+
+            <div class="card card-ochre" style="margin-bottom:0;">
+              <h3>WS4 Governance &amp; Reinvestment Rules</h3>
+              <div id="legalSummaryBox" class="muted"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 8-SCHEME PIPELINE & STACKABILITY -->
+    <section id="panel-pipeline" class="panel" role="tabpanel" aria-labelledby="tab-pipeline">
+      <div class="section-header">
+        <div>
+          <h2>Environmental Investment Pipeline &amp; Revenue Stackability Ledger (WS3 &mdash; Deliverable D4)</h2>
+          <p class="section-sub">Reviews all 8 mandatory named Cheshire &amp; Warrington programmes for landowner readiness, buyer alignment, funding routes &amp; anti-double-counting revenue stackability.</p>
+        </div>
+        <div>
+          <button type="button" id="btnExportCsv" class="btn btn-primary">Export OWASP-Safe CSV</button>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr 1fr;">
+          <div class="field">
+            <label for="inpSchemeSearch">Search Schemes / Partners / Growth Enablers</label>
+            <input type="text" id="inpSchemeSearch" placeholder="e.g. Gowy, Deescapes, Mersey, LNRS, Housing, Flood..." />
+          </div>
+          <div class="field">
+            <label for="selStageFilter">Maturity Stage Filter</label>
+            <select id="selStageFilter">
+              <option value="all">All 8 Mandatory Schemes</option>
+              <option value="launch">Launch Candidates &amp; Mature (6)</option>
+              <option value="emerging">Emerging Year 2&ndash;3 Cohorts (2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chkStackCarbon">Stackability Guardrails</label>
+            <label class="scheme-toggle" style="margin:0;">
+              <input type="checkbox" id="chkStackCarbon" checked />
+              <span><strong class="scheme-title">Stack Carbon + Social Value (w/ Additionality Haircut)</strong></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cheshire &amp; Warrington Scheme &amp; Lead Partner</th>
+                <th>Maturity Stage</th>
+                <th class="num">Est. Capex</th>
+                <th class="num">Annual BNG</th>
+                <th class="num">Water / NFM</th>
+                <th class="num">Carbon + SV</th>
+                <th>Growth Enabler (WS5)</th>
+              </tr>
+            </thead>
+            <tbody id="pipelineTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <h3>OWASP CSV Formula Sanitization Preview (RFC 4180)</h3>
+        <p>Every spreadsheet export neutralizes leading formula characters (<code>/^\s*[=+\-@\t\r]/</code>) before quoting so council &amp; analyst Excel imports remain safe.</p>
+        <pre id="csvPreview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: MARKET VALIDATION & STEERING GROUP -->
+    <section id="panel-market" class="panel" role="tabpanel" aria-labelledby="tab-market">
+      <div class="section-header">
+        <div>
+          <h2>4-Tier Market Validation Funnel (WS2) &amp; 10-Stakeholder Steering Group (WS1)</h2>
+          <p class="section-sub">Categorises utilities, developers, infrastructure operators, major employers &amp; delivery partners into ITT&rsquo;s 4 demand tiers plus consensus governance across all 10 named partners.</p>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <h3>Buyer Demand Validation Matrix (Deliverable D3 &mdash; Probability-Weighted Launch Demand)</h3>
+        <div class="stat-strip" id="marketStats"></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Buyer Segment (ITT WS2)</th>
+                <th>Demand Category (ITT 4-Tier)</th>
+                <th class="num">Gross Appetite</th>
+                <th class="num">Conv. Weight</th>
+                <th class="num">Risk-Weighted Demand</th>
+                <th>Primary Commercial Driver</th>
+              </tr>
+            </thead>
+            <tbody id="marketTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <h3>Core Steering Group &amp; Task-and-Finish Governance (All 10 Mandatory Stakeholders, WS1)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Mandatory Stakeholder Group (ITT Lines 35&ndash;44)</th>
+                <th>Strategic Input &amp; Alignment Role</th>
+                <th>Engagement Mechanism</th>
+              </tr>
+            </thead>
+            <tbody id="steeringTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RECURSIVE UK GDPR GUARD & WCAG -->
+    <section id="panel-governance" class="panel" role="tabpanel" aria-labelledby="tab-governance">
+      <div class="section-header">
+        <div>
+          <h2>UK GDPR Recursive PII Guard, Hardened Dataset Validator &amp; WCAG 2.2 AA+ Calibration</h2>
+          <p class="section-sub">Protects landowner privacy across nested JSON exchanges (Sec. 6 UK GDPR), enforces pass-1 double-encoding path defense, and verifies ECW brand accessibility.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>Recursive UK GDPR PII &amp; NIV Schema Validator</h3>
+          <p>Recursively inspects top-level AND nested objects/arrays to block personal landowner PII (<code>email</code>, <code>phone</code>, <code>landowner_name</code>, <code>bank_iban</code>, <code>ni_number</code>) in aggregate NIV datasets.</p>
+          <div class="field">
+            <label for="txtNivPayload">Test NIV Pipeline Exchange JSON</label>
+            <textarea id="txtNivPayload" rows="8"></textarea>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValidateNiv" class="btn btn-primary">Validate Schema &amp; GDPR Guard</button>
+            <button type="button" id="btnTestNestedPii" class="btn btn-outline">Test Nested PII Injection</button>
+          </div>
+          <div id="nivPayloadResult" class="result-banner res-pass" aria-live="polite">Ready to validate aggregate NIV pipeline payload.</div>
+        </div>
+
+        <div class="card card-ochre">
+          <h3>Hardened NIV Dataset Path Validator (Pass-1 Guard)</h3>
+          <p>Blocks traversal (<code>..</code>), URI schemes, null bytes, and nested double percent-encoding (<code>REJECTED_DOUBLE_ENCODING</code>) on every LNRS/catchment/OBC file import.</p>
+          <div class="field">
+            <label for="inpNivPath">Test Dataset Path</label>
+            <input type="text" id="inpNivPath" value="niv_data/lnrs/weaver_gowy_pipeline_2027.geojson" />
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnCheckPath" class="btn btn-teal">Validate Dataset Path</button>
+            <button type="button" id="btnTestDoubleEnc" class="btn btn-outline">Test Double-Encoding Attack</button>
+          </div>
+          <div id="nivPathResult" class="result-banner res-pass" aria-live="polite">ALLOWED_NIV_DATA: niv_data/lnrs/weaver_gowy_pipeline_2027.geojson</div>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <h3>ECW Brand Palette WCAG 2.1 / 2.2 AA+ Calibration (Exact <code>0.04045</code> Threshold)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>UI Token</th>
+                <th>Foreground / Background</th>
+                <th class="num">Computed Ratio</th>
+                <th>WCAG Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="wcagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DELIVERABLES D1-D9 & PRICE SCHEDULE -->
+    <section id="panel-costing" class="panel" role="tabpanel" aria-labelledby="tab-costing">
+      <div class="section-header">
+        <div>
+          <h2>5-Month Work Plan (Feb&ndash;Jul 2027), Deliverables D1&ndash;D9 &amp; Appendix 2 Price Schedule</h2>
+          <p class="section-sub">Firm fixed fee of &pound;66,000 excl. VAT (110 principal days @ &pound;600/d, 17.5% below &pound;80k cap), valid 120+ days, &pound;0 upfront, plus MIT open-source NIV tool at &pound;0.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid" style="grid-template-columns: 1.4fr 1fr 1fr;">
+          <div class="field">
+            <label for="selVatMode">VAT Treatment Comparison</label>
+            <select id="selVatMode">
+              <option value="outside_uk_scope">&pound;0 Supplier-Charged UK VAT (Outside UK VAT Scope — NhanNT Studio)</option>
+              <option value="uk_standard_20">20% UK VAT Comparison (Domestic UK VAT-Registered Supplier)</option>
+            </select>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Total Invoiced Fee</span>
+            <span class="v" id="costTotalDisplay">&pound;66,000</span>
+            <span class="s" id="costCapDisplay">&pound;14,000 (17.5%) below &pound;80k cap</span>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Social Value Act 2012 Gift</span>
+            <span class="v">&pound;0.00</span>
+            <span class="s">Open-Source NIV Web Tool (MIT)</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Workstream</th>
+                <th>Deliverables (D1&ndash;D9) &amp; Acceptance Milestone</th>
+                <th>Month (2027)</th>
+                <th class="num">Principal Days</th>
+                <th class="num">Fee Excl. VAT</th>
+                <th class="num">Share</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>NhanNT Studio (Thanh Nhan Nguyen)</strong> &bull; Working Prototype for Enterprise Cheshire &amp; Warrington ITT <code>C&amp;W_NIV</code> &bull; Zero External Dependencies &bull; MIT Open Social Value Tool</span>
+      <span><a href="../../">Back to NhanNT Studio</a> &bull; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+  <div class="ecw-ribbon" aria-hidden="true"></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
