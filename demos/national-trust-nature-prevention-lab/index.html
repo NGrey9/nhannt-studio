@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nature Towns &amp; Cities (National Trust &amp; The Crown Estate) — Economic Value of Nature-Based Prevention Lab</title>
+  <meta name="description" content="Zero-dependency interactive economic appraisal prototype for National Trust & The Crown Estate's Nature Towns and Cities Study on the Economic Value of Nature-Based Prevention: Cost of Inaction, Cashable vs Non-Cashable vs Wellbeing value, Who-Pays vs Who-Benefits distributional matrix, 6 outcome domains & depth-guarded UK GDPR validation." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="nt-ribbon" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span class="utility-badge">NATURE TOWNS &amp; CITIES</span>
+        <span>National Trust &amp; The Crown Estate &bull; Economic Value of Nature-Based Prevention</span>
+        <span class="utility-sep" aria-hidden="true">&middot;</span>
+        <span>Open-Source Appraisal Prototype (&pound;0 Licence)</span>
+      </div>
+      <div>
+        <a class="utility-link" href="../../">NhanNT Studio Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">National Trust &times; The Crown Estate &bull; HM Treasury Prevention Economics Prototype</span>
+        <h1>Economic Value of Urban Nature-Based Prevention Lab</h1>
+        <p class="hero-lead">
+          Working browser appraisal tool built for the <strong>Nature Towns and Cities</strong> coalition and <strong>The Crown Estate</strong>: models the escalating cost of under-investment (Q1), separates <strong>cashable</strong>, <strong>non-cashable</strong> &amp; <strong>wider wellbeing benefits</strong> across rain gardens, tree canopy, ecotherapy &amp; urban green spaces (Q2), and quantifies the <em>&ldquo;wrong-pocket&rdquo;</em> who-pays vs. who-benefits gap (Q3).
+        </p>
+        <div class="notice-pill" role="note">
+          <strong>Honest Scoping Disclosure:</strong> Archetype costs, avoided damages &amp; WELLBY values below are illustrative scoping calibrations anchored to HM Treasury Green Book (3.5% DR) &amp; ENCA frameworks ahead of formal WP1&ndash;WP2 evidence synthesis (Feb&ndash;Mar 2027).
+        </div>
+      </div>
+
+      <div class="hero-kpis" aria-label="Study and tender highlights">
+        <div class="kpi-card">
+          <span class="kpi-label">Value Taxonomy (Q2)</span>
+          <span class="kpi-val">3 Fiscal Tiers</span>
+          <span class="kpi-sub">Cashable, Non-Cashable &amp; WELLBY</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Distributional Lens (Q3)</span>
+          <span class="kpi-val">6 Public Actors</span>
+          <span class="kpi-sub">Wrong-Pocket Mismatch Solver</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Fixed Fee (Excl. VAT)</span>
+          <span class="kpi-val">&pound;26,400</span>
+          <span class="kpi-sub">44d Fixed (&pound;3.6k Below &pound;30k Cap)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">8-Week Sprint Window</span>
+          <span class="kpi-val">Feb&ndash;Mar 2027</span>
+          <span class="kpi-sub">Interim End Feb &bull; Final End Mar</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav-wrap" aria-label="Nature prevention appraisal workspace">
+    <div class="tab-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tab-simulator" data-tab="simulator" aria-controls="panel-simulator" aria-selected="true">1. Cost of Inaction &amp; Value</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-distribution" data-tab="distribution" aria-controls="panel-distribution" aria-selected="false">2. Who Pays vs. Benefits (Q3)</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-evidence" data-tab="evidence" aria-controls="panel-evidence" aria-selected="false">3. 6-Domain Evidence &amp; Limits</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-governance" data-tab="governance" aria-controls="panel-governance" aria-selected="false">4. UK GDPR Depth &amp; WCAG</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-costing" data-tab="costing" aria-controls="panel-costing" aria-selected="false">5. 8-Week Plan &amp; &pound;26.4k</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- TAB 1: SIMULATOR -->
+    <section id="panel-simulator" class="panel is-active" role="tabpanel" aria-labelledby="tab-simulator">
+      <div class="section-header">
+        <div>
+          <h2>Urban Nature-Based Prevention Economics &amp; Cost of Inaction (Questions 1 &amp; 2)</h2>
+          <p class="section-sub">Quantify 10-year Green Book (3.5% DR) cashable savings, non-cashable capacity gains, wider WELLBY value, and compounding under-investment damages.</p>
+        </div>
+        <div>
+          <button type="button" id="btnAll4" class="btn btn-primary">Full 4-Intervention Portfolio</button>
+          <button type="button" id="btnFiscalOnly" class="btn btn-outline">Toggle Wellbeing Value</button>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="selArchetype">Urban Place Archetype (England)</label>
+            <select id="selArchetype"></select>
+          </div>
+          <div class="field">
+            <label for="selHorizon">Appraisal Horizon (Green Book 3.5%)</label>
+            <select id="selHorizon">
+              <option value="10" selected>10 Years (Core Appraisal)</option>
+              <option value="5">5 Years (Spending Review)</option>
+              <option value="15">15 Years (Asset Lifecycle)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rngBias">HM Treasury Optimism Bias: <span id="lblBias">15%</span></label>
+            <input type="range" id="rngBias" min="0" max="35" step="5" value="15" />
+          </div>
+          <div class="field">
+            <label for="selWellbeing">Wider Wellbeing (WELLBY) Toggle</label>
+            <select id="selWellbeing">
+              <option value="yes" selected>Included (Full Green Book Welfare)</option>
+              <option value="no">Excluded (Public Fiscal Savings Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-live="polite">
+          <div class="stat-box">
+            <span class="k">Total Green Book BCR</span>
+            <span class="v" id="kpiTotalBcr">&mdash;</span>
+            <span class="s" id="kpiFiscalBcr">Fiscal-only BCR: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">PV Preventative Value</span>
+            <span class="v" id="kpiTotalBen">&mdash;</span>
+            <span class="s" id="kpiNpv">Net Present Value: &mdash;</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">PV Cost of Inaction (Q1)</span>
+            <span class="v" id="kpiInaction">&mdash;</span>
+            <span class="s">Compounding under-investment damages</span>
+          </div>
+          <div class="stat-box">
+            <span class="k">Wrong-Pocket Mismatch (Q3)</span>
+            <span class="v" id="kpiMismatch">&mdash;</span>
+            <span class="s">Cost-bearer vs. benefit-recipient gap</span>
+          </div>
+        </div>
+
+        <div class="grid-sim">
+          <div>
+            <div class="chart-wrap">
+              <svg id="preventionSvg" viewBox="0 0 680 275" role="img" aria-label="10-year stacked preventative benefits separating cashable savings, non-cashable public service savings, and wider wellbeing value against compounding cost of inaction"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#00293E;"></span>Cashable Fiscal Savings</span>
+                <span><span class="legend-dot" style="background:#04667B;"></span>Non-Cashable Capacity Gains</span>
+                <span><span class="legend-dot" style="background:#00612F;"></span>Wider Economic &amp; WELLBY Value</span>
+                <span><span class="legend-dot" style="background:#7A5600;"></span>Cost of Inaction Trajectory (Dashed)</span>
+              </div>
+            </div>
+
+            <div class="card card-oak" style="margin-bottom:0;">
+              <h3>3-Tier Value Breakdown (HM Treasury Prevention Framework)</h3>
+              <p class="muted">Explicitly separates hard cashable budget savings from freed capacity and wider societal wellbeing so Treasury &amp; council finance teams can test fiscal realism.</p>
+              <div id="tierBars"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card card-teal" style="margin-bottom:0;">
+              <h3>4 Urban Nature-Based Interventions (Brief Scope)</h3>
+              <p class="muted">Toggle interventions named in the National Trust &amp; Crown Estate commission to model fiscal vs. wider welfare returns.</p>
+              <div id="interventionList" class="check-stack"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DISTRIBUTION (Q3) -->
+    <section id="panel-distribution" class="panel" role="tabpanel" aria-labelledby="tab-distribution">
+      <div class="section-header">
+        <div>
+          <h2>Who Bears the Costs vs. Who Captures the Savings? (Core Question 3)</h2>
+          <p class="section-sub">Quantifies the &ldquo;wrong-pocket&rdquo; public-finance problem: local councils fund ~60%+ of upfront urban greening while the NHS, water utilities, HM Treasury &amp; households capture ~85%+ of downstream savings.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Institutional Actor (Public / Utility / Community)</th>
+                <th class="num">PV Cost Borne</th>
+                <th class="num">Cost Share</th>
+                <th class="num">PV Value Captured</th>
+                <th class="num">Benefit Share</th>
+                <th class="num">Net Fiscal Position</th>
+                <th>Wrong-Pocket Signal</th>
+              </tr>
+            </thead>
+            <tbody id="distTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-oak" style="margin-bottom:0;">
+          <h3>1. NHS ICB Prevention Pooling</h3>
+          <p class="muted"><strong>Closes Health Wrong-Pocket Gap:</strong> Where councils fund green social prescribing &amp; parks (59.5% cost) while NHS ICBs capture 28.1% of downstream savings, Section 75 pooled prevention budgets transfer recurring revenue directly into urban green maintenance.</p>
+        </div>
+        <div class="card card-teal" style="margin-bottom:0;">
+          <h3>2. Water Utility AMP8 Co-Investment</h3>
+          <p class="muted"><strong>Closes Climate / SuDS Gap:</strong> Surface-water rain gardens avoid sewer-overflow penalties and flood asset repairs; co-financing via water-company PR24/AMP8 drainage partnerships shares capital cost proportionately with hydrological risk reduction.</p>
+        </div>
+        <div class="card card-ochre" style="margin-bottom:0;">
+          <h3>3. HM Treasury &amp; Coalition Blending</h3>
+          <p class="muted"><strong>Closes Wider-Welfare Gap:</strong> Households, employers &amp; HM Treasury capture &gt;40% of total welfare and tax/productivity uplift; catalytic seed capital (Nature Towns &amp; Cities &pound;1bn ambition) bridges municipal capital constraints under Green Book rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 6-DOMAIN EVIDENCE LEDGER -->
+    <section id="panel-evidence" class="panel" role="tabpanel" aria-labelledby="tab-evidence">
+      <div class="section-header">
+        <div>
+          <h2>6-Domain Evidence Strength &amp; Limitations Ledger (WP1 Synthesis)</h2>
+          <p class="section-sub">Covers all 6 ITT domains (Health &amp; Wellbeing, Climate Resilience, Education, Environmental Quality, Employment, Productivity) with explicit evidence-strength ratings &amp; limitations.</p>
+        </div>
+        <div>
+          <button type="button" id="btnExportCsv" class="btn btn-primary">Export OWASP-Safe CSV</button>
+        </div>
+      </div>
+
+      <div class="card card-oak">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr;">
+          <div class="field">
+            <label for="inpDomainSearch">Search Outcome Domains / Metrics / Limitations</label>
+            <input type="text" id="inpDomainSearch" placeholder="e.g. WELLBY, NHS, Flood, PM2.5, Education, Productivity..." />
+          </div>
+          <div class="field">
+            <label for="selStrength">Evidence-Strength Filter</label>
+            <select id="selStrength">
+              <option value="all">All 6 Domains</option>
+              <option value="High">High Strength (Green Book / ENCA / EA)</option>
+              <option value="Medium">Medium Strength (Quasi-Exp / Eval)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Outcome Domain</th>
+                <th>Preventative Pathway</th>
+                <th>Cashable vs. Wider Valuation Metric</th>
+                <th>Evidence Strength &amp; Limitations</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <h3>OWASP CSV Formula Sanitization Preview (RFC 4180)</h3>
+        <pre id="csvPreview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: UK GDPR DEPTH GUARD & WCAG -->
+    <section id="panel-governance" class="panel" role="tabpanel" aria-labelledby="tab-governance">
+      <div class="section-header">
+        <div>
+          <h2>Depth-Guarded Recursive UK GDPR PII Validator &amp; WCAG 2.2 AA+ Palette</h2>
+          <p class="section-sub">Enforces recursive PII scanning with explicit nesting depth limit (<code>DEPTH_LIMIT_EXCEEDED</code>) &amp; circular-object protection, pass-1 double-encoding path blocking, and exact 0.04045 contrast verification.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-teal">
+          <h3>Recursive UK GDPR PII &amp; Depth-Limit Validator</h3>
+          <div class="field">
+            <label for="txtEvidenceJson">Test Aggregate Case-Study Evidence JSON</label>
+            <textarea id="txtEvidenceJson" rows="7"></textarea>
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValJson" class="btn btn-primary">Validate Evidence Payload</button>
+            <button type="button" id="btnTestPii" class="btn btn-outline">Test Nested NHS PII Block</button>
+          </div>
+          <div id="jsonResult" class="result-banner res-pass" aria-live="polite">Ready to validate aggregate evidence payload.</div>
+        </div>
+
+        <div class="card card-ochre">
+          <h3>Hardened Evidence Path Validator (Pass-1 Guard)</h3>
+          <div class="field">
+            <label for="inpEvPath">Test Evidence Dataset Path</label>
+            <input type="text" id="inpEvPath" value="ntc_evidence/enca/urban_canopy_england_2026.csv" />
+          </div>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btnValPath" class="btn btn-oak">Validate Path</button>
+            <button type="button" id="btnTestDouble" class="btn btn-outline">Test Double-Encoding Block</button>
+          </div>
+          <div id="pathResult" class="result-banner res-pass" aria-live="polite">ALLOWED_EVIDENCE_FILE: ntc_evidence/enca/urban_canopy_england_2026.csv</div>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <h3>National Trust &times; The Crown Estate Palette WCAG 2.1 Calibration (<code>0.04045</code>)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>UI Token</th>
+                <th>Foreground / Background</th>
+                <th class="num">Computed Ratio</th>
+                <th>WCAG Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="wcagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 8-WEEK TIMETABLE & BUDGET -->
+    <section id="panel-costing" class="panel" role="tabpanel" aria-labelledby="tab-costing">
+      <div class="section-header">
+        <div>
+          <h2>8-Week Delivery Plan (1 Feb &ndash; 31 Mar 2027) &amp; Firm Budget (&pound;26,400 Excl. VAT)</h2>
+          <p class="section-sub">Interim report by end February 2027, Final report by end March 2027 — &pound;3,600 (12.0%) below the &pound;30,000 ceiling, &pound;0 upfront, plus MIT open-source appraisal tool gifted at &pound;0.</p>
+        </div>
+      </div>
+
+      <div class="card card-navy">
+        <div class="controls-grid" style="grid-template-columns: 1.5fr 1fr 1fr;">
+          <div class="field">
+            <label for="selVatMode">VAT Treatment Comparison</label>
+            <select id="selVatMode">
+              <option value="outside_uk_scope">&pound;0 Supplier-Charged UK VAT (Outside UK VAT Scope &mdash; NhanNT Studio)</option>
+              <option value="uk_standard_20">20% UK VAT Comparison (Domestic UK VAT-Registered Supplier)</option>
+            </select>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Total Invoiced Fee</span>
+            <span class="v" id="costTotalDisplay">&pound;26,400</span>
+            <span class="s" id="costCapDisplay">&pound;3,600 (12.0%) below &pound;30k cap</span>
+          </div>
+          <div class="stat-box" style="margin:0;">
+            <span class="k">Open Appraisal Tool (MIT)</span>
+            <span class="v">&pound;0.00</span>
+            <span class="s">Interactive Explorer for Coalition</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>WP</th>
+                <th>Work Package &amp; Key Deliverable</th>
+                <th>8-Week Window</th>
+                <th>Milestone</th>
+                <th class="num">Days</th>
+                <th class="num">Fee Excl. VAT</th>
+                <th class="num">Share</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>NhanNT Studio (Thanh Nhan Nguyen)</strong> &bull; Working Prototype for National Trust &amp; The Crown Estate (Nature Towns &amp; Cities) &bull; Zero CDN Dependencies &bull; MIT Open Tool</span>
+      <span><a href="../../">Back to NhanNT Studio</a> &bull; <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a></span>
+    </div>
+  </footer>
+  <div class="nt-ribbon" aria-hidden="true"></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
