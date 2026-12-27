@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightLink 5-Nation VCSE Data Hub &amp; Harmonisation Workbench — Demo #50 | NhanNT Studio</title>
+  <meta name="description" content="Interactive 5-Nation UK & Ireland VCSE data infrastructure harmonisation, All-Island State of the Sector survey modeller, NISRA/CSO disclosure control & PEACEPLUS pricing workbench." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main workbench</a>
+
+  <header class="site-header">
+    <div class="header-wrap">
+      <div class="top-rail">
+        <div class="top-rail-left">
+          <span class="rail-pill">DEMO #50 &bull; LANDMARK BUILD</span>
+          <span>NICVA InsightLink (PEACEPLUS / SEUPB Theme 6, IA 6.1)</span>
+          <span class="rail-sep" aria-hidden="true">&middot;</span>
+          <span>5 Sister Councils + 5 Associate Partners</span>
+        </div>
+        <a href="../../index.html#demos" class="back-link">&larr; Back to NhanNT Studio (50 Builds)</a>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="brand-lockup">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="9" fill="#211636" stroke="#6BD9DE" stroke-width="1.5" />
+              <line x1="12" y1="20" x2="29" y2="10" stroke="#6BD9DE" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="12" y1="20" x2="29" y2="20" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="12" y1="20" x2="28" y2="30" stroke="#E04E7B" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="12" cy="20" r="4" fill="#6BD9DE" />
+              <circle cx="29" cy="10" r="2.6" fill="#FFFFFF" />
+              <circle cx="29" cy="20" r="2.6" fill="#6BD9DE" />
+              <circle cx="28" cy="30" r="2.6" fill="#E04E7B" />
+            </svg>
+            <h1>InsightLink 5-Nation VCSE Data Hub &amp; Harmonisation Workbench</h1>
+          </div>
+          <p class="hero-sub">
+            Zero-dependency interactive research workbench uniting NICVA, The Wheel, NCVO, SCVO &amp; WCVA data infrastructure mapping, Phase 1 common/divergent metric harmonisation, Phase 2 NI &amp; Ireland State of the Sector modelling, and NISRA/CSO statistical disclosure controls.
+          </p>
+          <div class="hero-notice">
+            <strong>Illustrative Pre-Fieldwork Calibration:</strong> All Phase 2 sub-sector survey figures shown in this interactive prototype are clearly marked illustrative pre-fieldwork baselines prepared ahead of InsightLink Phase 1 discovery (25 Jan – 14 Apr 2027) and Phase 2 All-Island fielding (15 Apr – 31 Jul 2027). Zero external CDN calls; 100% browser-local execution.
+          </div>
+        </div>
+
+        <div class="kpi-strip" aria-label="Key InsightLink tender benchmarks">
+          <div class="kpi-tile">
+            <span class="kpi-val" id="kpiNations">5 / 10</span>
+            <span class="kpi-lbl">Sister Councils &amp; Total Steering Partners</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-val" id="kpiAligned">90.0%</span>
+            <span class="kpi-lbl">Metrics Harmonised or Crosswalk-Bridgeable</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-val" id="kpiBid">£60,000</span>
+            <span class="kpi-lbl">Fixed Bid (20% under £75k Cap &bull; €69,000)</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-val" id="kpiDisclosure">n &lt; 10</span>
+            <span class="kpi-lbl">NISRA/CSO Auto-Suppression + Wilson 95% CI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <nav class="tab-bar" role="tablist" aria-label="InsightLink Workbench Modules">
+      <button type="button" class="tab-btn is-active" role="tab" id="tab-infra" aria-selected="true" aria-controls="panel-infra" data-tab="infra">1. 5-Nation Infrastructure Map</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-metrics" aria-selected="false" aria-controls="panel-metrics" data-tab="metrics">2. Common &amp; Divergent Metrics</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-survey" aria-selected="false" aria-controls="panel-survey" data-tab="survey">3. NI &amp; ROI Survey Modeller</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-gov" aria-selected="false" aria-controls="panel-gov" data-tab="gov">4. Governance, Pricing &amp; Guards</button>
+    </nav>
+
+    <!-- PANEL 1: 5-NATION INFRASTRUCTURE MAP -->
+    <section id="panel-infra" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-infra">
+      <div class="nation-grid" id="nationCards" aria-label="Select a Sister Council jurisdiction"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title" id="selectedNationTitle">Jurisdiction Profile</h2>
+            <span class="card-meta" id="selectedNationMeta">PHASE 1 DISCOVERY</span>
+          </div>
+          <dl class="detail-list" id="nationDetailList"></dl>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">5-Nation Data Infrastructure Readiness</h2>
+            <span class="card-meta">BASELINE BENCHMARK (SVG)</span>
+          </div>
+          <p class="lead-copy">Comparative baseline readiness across statutory register openness, recurring survey cadence, and ICNPO alignment—highlighting concrete NCVO/SCVO/WCVA capacity-transfer levers for NICVA &amp; The Wheel.</p>
+          <div class="chart-box" id="infraChartBox"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">InsightLink 5 Associate Partners &amp; Cross-Border Governance</h2>
+          <span class="card-meta">STEERING PANEL ALIGNMENT</span>
+        </div>
+        <div class="partner-chips" id="associatePartnerList"></div>
+      </article>
+    </section>
+
+    <!-- PANEL 2: COMMON & DIVERGENT METRICS -->
+    <section id="panel-metrics" class="tab-panel" role="tabpanel" aria-labelledby="tab-metrics">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Phase 1 Proposed 5-Nation Common Metrics Taxonomy</h2>
+          <span class="card-meta" id="metricsCountBadge">10 INDICATORS</span>
+        </div>
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="domainFilter">ITT Domain</label>
+            <select id="domainFilter">
+              <option value="ALL">All 3 Phase 2 Domains</option>
+              <option value="Size & Scale">Size &amp; Scale</option>
+              <option value="Health of Sector">Health of Sector</option>
+              <option value="Contribution & Impact">Contribution &amp; Impact</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="tierFilter">Comparability Tier</label>
+            <select id="tierFilter">
+              <option value="ALL">All Tiers</option>
+              <option value="HARMONISED">Direct Harmonised</option>
+              <option value="BRIDGEABLE_WITH_CROSSWALK">Bridgeable w/ Crosswalk</option>
+              <option value="DIVERGENT_NATIONAL">Divergent / National-Unique</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Domain</th>
+                <th>Proposed Indicator</th>
+                <th>Tier</th>
+                <th class="num">Nations</th>
+                <th>Harmonisation Rule &amp; Caveat</th>
+              </tr>
+            </thead>
+            <tbody id="metricsTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Comparability Breakdown by Tier</h2>
+            <span class="card-meta">14 APR 2027 WORKSHOP INPUT</span>
+          </div>
+          <div class="chart-box" id="tierChartBox"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">National-Unique &amp; Divergent Indicators Register</h2>
+            <span class="card-meta">CONTEXT PRESERVATION</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jurisdiction</th>
+                  <th>Unique Indicator</th>
+                  <th>Analytical Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="divergentTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 3: NI & ROI SURVEY MODELLER -->
+    <section id="panel-survey" class="tab-panel" role="tabpanel" aria-labelledby="tab-survey">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Phase 2 All-Island State of the Sector Modeller (NI &amp; Ireland)</h2>
+          <span class="card-meta">ILLUSTRATIVE CALIBRATION &bull; £1 = €1.15</span>
+        </div>
+        <p class="lead-copy">
+          Demonstrates reusable Phase 2 analysis across Northern Ireland (NICVA) and Ireland (The Wheel) with live PEACEPLUS GBP/EUR equivalence, Wilson 95% confidence intervals, and automatic <strong>NISRA/CSO n &lt; 10 small-cell disclosure suppression</strong> (see Cross-Border Peace NI cell <code>n=8</code>).
+        </p>
+        <div class="controls-row">
+          <div class="control-group">
+            <label for="currencyToggle">Reporting Currency</label>
+            <select id="currencyToggle">
+              <option value="GBP">GBP (£ — PEACEPLUS Payment Currency)</option>
+              <option value="EUR">EUR (€ — Commission Rate £1 = €1.15)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="disclosureFloor">Disclosure Control Floor (n)</label>
+            <select id="disclosureFloor">
+              <option value="10">Strict NISRA/CSO (n &lt; 10 suppressed)</option>
+              <option value="15">Ultra-Strict Micro-Subsector (n &lt; 15)</option>
+              <option value="5">Minimum Statistical (n &lt; 5)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>&nbsp;</label>
+            <button type="button" class="btn" id="exportCsvBtn">Export OWASP-Safe CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>VCSE Sub-Sector</th>
+                <th class="num">NI n</th>
+                <th>NI Public Service Reliance (95% CI)</th>
+                <th class="num">ROI n</th>
+                <th>ROI Public Service Reliance (95% CI)</th>
+                <th class="num">NI Median Income</th>
+                <th class="num">ROI Median Income</th>
+              </tr>
+            </thead>
+            <tbody id="surveyTableBody"></tbody>
+          </table>
+        </div>
+        <div id="csvExportStatus" class="guard-result" aria-live="polite" style="display:none;"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">All-Island Reserves Vulnerability vs. Cost Pressure</h2>
+          <span class="card-meta">ILLUSTRATIVE PHASE 2 VISUALISATION</span>
+        </div>
+        <div class="chart-box" id="surveyChartBox"></div>
+      </article>
+    </section>
+
+    <!-- PANEL 4: GOVERNANCE, PRICING & SECURITY GUARDS -->
+    <section id="panel-gov" class="tab-panel" role="tabpanel" aria-labelledby="tab-gov">
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">ITT Sec. 8 Cost-of-Delivery &amp; Cross-Border VAT Evaluator</h2>
+            <span class="card-meta">LOWEST &times; 20 / ASSESSED</span>
+          </div>
+          <p class="lead-copy">
+            Simulates NICVA's exact commercial scoring formula (<code>20 pts</code>) and cross-border VAT advantage against a UK 20% VAT-registered agency bidding at the <code>£75,000</code> VAT-inclusive cap (<code>£62,500</code> net).
+          </p>
+          <div class="controls-row">
+            <div class="control-group">
+              <label for="studioBidInput">NhanNT Studio Bid (£ GBP)</label>
+              <input type="number" id="studioBidInput" value="60000" min="30000" max="75000" step="1000" />
+            </div>
+            <div class="control-group">
+              <label for="compBidInput">Comparator UK Agency (£ VAT-inc)</label>
+              <input type="number" id="compBidInput" value="75000" min="40000" max="75000" step="1000" />
+            </div>
+          </div>
+          <div class="guard-result is-ok" id="pricingCalcOutput"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Dataset Ingest &amp; GDPR PII Security Guard Tester</h2>
+            <span class="card-meta">ZERO-TRUST INGESTION</span>
+          </div>
+          <p class="lead-copy">
+            Test our deterministic ingest validators: blocks traversal, pre-decode <code>%2f</code>/<code>%5c</code> encoded separators, double encoding, prototype keys, and UK NI / ROI PPS / email PII leaks.
+          </p>
+          <div class="controls-row">
+            <div class="control-group" style="flex:1 1 240px;">
+              <label for="pathTestInput">Dataset Relative Path</label>
+              <input type="text" id="pathTestInput" value="phase1/ni_ccni_baseline_2027.csv" />
+            </div>
+            <div class="control-group">
+              <label>&nbsp;</label>
+              <button type="button" class="btn" id="runPathTestBtn">Validate Path</button>
+            </div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-secondary" data-sample-path="phase1/ni_ccni_baseline_2027.csv">Valid CSV</button>
+            <button type="button" class="btn btn-secondary" data-sample-path="phase1/..%2fsecrets.csv">Attack: %2f</button>
+            <button type="button" class="btn btn-secondary" data-sample-path="phase1/%252e%252e/env.json">Attack: %252e</button>
+          </div>
+          <div class="guard-result" id="pathGuardOutput" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">2-Phase PEACEPLUS Delivery Schedule &amp; Risk Register</h2>
+          <span class="card-meta">25 JAN – 31 JUL 2027 &bull; 100 DAYS</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Window</th>
+                <th class="num">Days</th>
+                <th class="num">Fee (GBP)</th>
+                <th class="num">PEACEPLUS EUR</th>
+                <th>Core Deliverables &amp; Payment Milestone</th>
+              </tr>
+            </thead>
+            <tbody id="phaseTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Key Multi-Jurisdictional Risk</th>
+                <th>Likelihood / Impact</th>
+                <th>Built-In Mitigation</th>
+              </tr>
+            </thead>
+            <tbody id="riskTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>NhanNT Studio</strong> &bull; Landmark Demo #50 (MIT Open Source gifted at £0 alongside fixed tender)</span>
+    <span>Prepared for NICVA InsightLink VCSE Data Research Project (PEACEPLUS / SEUPB) &bull; Zero External CDNs &bull; WCAG 2.2 AA/AAA</span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
