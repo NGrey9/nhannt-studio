@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellcome Global Monitor 2026 — Secondary Research &amp; Reproducible Cut Workbench</title>
+  <meta name="description" content="Zero-dependency, low-bandwidth WCAG 2.2 AA secondary analysis workbench built on published Wellcome Global Monitor 2026 CC BY factsheets, DEFF-adjusted 95% CIs, and Section 3.4 provenance guards." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="brand-cluster">
+          <span class="monogram" aria-hidden="true">WGM</span>
+          <div>
+            <span class="kicker">DEMO #53 &bull; SECONDARY RESEARCH PROTOTYPE &bull; CC BY ATTRIBUTION</span>
+            <h1>Wellcome Global Monitor 2026 — Reproducible Cut Workbench</h1>
+          </div>
+        </div>
+        <div class="badge-row" aria-label="Technical standards">
+          <span class="pill-dark pill-accent">140 COUNTRIES &bull; 143,620 ADULTS</span>
+          <span class="pill-dark">LOW-BANDWIDTH ~98 KB</span>
+          <span class="pill-dark">WCAG 2.2 AA &bull; 0 CDN</span>
+        </div>
+      </div>
+      <p class="masthead-sub">
+        <span>Independent proposal prototype by NhanNT Studio &mdash; no Wellcome trademark used</span>
+        <span class="masthead-sep" aria-hidden="true">&middot;</span>
+        <span class="masthead-notice">Data: Wellcome Global Monitor 2026 published factsheets (CC BY, DOI 10.21955/wellcomeopenres.1115455.1)</span>
+      </p>
+    </div>
+  </header>
+
+  <nav class="tab-rail-wrap" aria-label="Workbench sections">
+    <div class="tab-rail">
+      <div class="tabs" role="tablist" aria-label="Analysis views">
+        <button id="tab-geo" class="tab-btn" role="tab" type="button" aria-selected="true" aria-controls="panel-geo" data-tab="geo">Geographies</button>
+        <button id="tab-cuts" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="panel-cuts" data-tab="cuts">Topic Cuts</button>
+        <button id="tab-brief" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="panel-brief" data-tab="brief">Briefing &amp; CSV</button>
+        <button id="tab-qa" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="panel-qa" data-tab="qa">QA &amp; Audit</button>
+      </div>
+      <span class="rail-meta">Gallup PROJWT &bull; lme4 MLM &bull; Sec. 3.4 Guard</span>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: PRIORITY GEOGRAPHIES -->
+    <section id="panel-geo" class="panel" role="tabpanel" aria-labelledby="tab-geo">
+      <div class="kpi-strip" aria-label="Global 2026 headline benchmarks">
+        <div class="kpi-card">
+          <div class="kpi-label">Global Trust Science (2025)</div>
+          <div class="kpi-val">72% <span style="font-size:14px;color:var(--berry);font-weight:600;">(-8 pp)</span></div>
+          <div class="kpi-sub">Some/a lot (108-ctry trend vs. 80% in 2020)</div>
+        </div>
+        <div class="kpi-card indigo">
+          <div class="kpi-label">Healthcare Access Gap</div>
+          <div class="kpi-val">+30 pp</div>
+          <div class="kpi-sub">43% a lot (high conf.) vs. 13% (none)</div>
+        </div>
+        <div class="kpi-card berry">
+          <div class="kpi-label">Financial Stress Gap</div>
+          <div class="kpi-val">+19 pp</div>
+          <div class="kpi-sub">40% comfortable vs. 21% difficult (up from 13 pp)</div>
+        </div>
+        <div class="kpi-card terra">
+          <div class="kpi-label">Digital Treatment Paradox</div>
+          <div class="kpi-val">54% vs. 9%</div>
+          <div class="kpi-sub">Malawi (54%) vs. US/EU (9%) Q12C "a lot"</div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="geoSelect" class="control-label">Priority Geography:</label>
+          <select id="geoSelect"></select>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Metric Lens:</span>
+          <div class="chip-group" role="group" aria-label="Chart lens">
+            <button type="button" class="chip" data-lens="q3_trend" aria-pressed="true">Q3 3-Wave Trend</button>
+            <button type="button" class="chip" data-lens="institutional" aria-pressed="false">Institutional Ladder</button>
+            <button type="button" class="chip" data-lens="digital_health" aria-pressed="false">Digital Health (Q12)</button>
+          </div>
+        </div>
+        <div class="control-group" style="margin-left:auto;">
+          <button type="button" id="toggleViewMode" class="btn btn-secondary" aria-pressed="false">Show Data Table</button>
+        </div>
+      </div>
+
+      <div id="geoModeGuard" class="guard-banner" role="status" aria-live="polite"></div>
+
+      <div class="grid-2">
+        <article class="card" id="geoMainCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" id="geoChartTitle">Trust in Science — Selected Geography</h2>
+              <p class="card-sub" id="geoChartSub"></p>
+            </div>
+            <span class="tag indigo" id="geoWaveBadge">3/3 Waves</span>
+          </div>
+          <div id="geoChartContainer" class="chart-box"></div>
+          <div id="geoTableContainer" class="table-wrap" hidden></div>
+          <div class="alt-box">
+            <div class="alt-box-head">
+              <span class="mono" style="font-weight:700;font-size:11px;">WCAG 2.2 AA AUTO-GENERATED CHART ALT-TEXT (SECTION 3.1)</span>
+              <button type="button" id="copyAltBtn" class="btn btn-secondary" style="padding:4px 9px;font-size:11.5px;">Copy Alt Text</button>
+            </div>
+            <div id="geoAltText"></div>
+            <div id="copyAltStatus" class="status-line" aria-live="polite"></div>
+          </div>
+          <div id="geoSummaryStrip" style="margin-top:12px;"></div>
+        </article>
+
+        <div>
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">DEFF-Adjusted 95% CI Significance Guard</h2>
+                <p class="card-sub">Prevents over-interpreting small percentage-point gaps across clustered Gallup samples.</p>
+              </div>
+            </div>
+            <div class="control-group" style="margin-bottom:10px;">
+              <label for="compareGeoSelect" class="control-label">Compare Against:</label>
+              <select id="compareGeoSelect"></select>
+            </div>
+            <div class="control-group" style="margin-bottom:12px;">
+              <label for="deffInput" class="control-label">Study DEFF (1.0–3.0):</label>
+              <input id="deffInput" type="number" min="1.0" max="3.0" step="0.05" value="1.50" style="width:90px;" />
+              <label for="compareMetricSelect" class="control-label">Metric:</label>
+              <select id="compareMetricSelect">
+                <option value="q3_aLot">Q3: Trust Science "A lot"</option>
+                <option value="scientists">Q2C: Trust Scientists "A lot"</option>
+                <option value="doctors">Q2E: Trust Doctors/Nurses "A lot"</option>
+                <option value="digitalTreatment">Q12C: Digital Treatment "A lot"</option>
+              </select>
+            </div>
+            <div id="ciComparisonOut"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Demographic Composition &amp; QA Watchlist</h2>
+                <p class="card-sub" id="geoDemoSub">Share of adults trusting science "a lot" (2025)</p>
+              </div>
+            </div>
+            <div id="geoDemoBars"></div>
+            <p id="geoQaNote" style="margin:10px 0 0;font-size:12.5px;color:var(--muted);"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TOPIC CUTS & SECTION 3.4 PROVENANCE -->
+    <section id="panel-cuts" class="panel" role="tabpanel" aria-labelledby="tab-cuts" hidden>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="cutRoleSelect" class="control-label">Publication Gate (Fail-Closed):</label>
+          <select id="cutRoleSelect">
+            <option value="public_web">Public Web (Cleared Cuts Only)</option>
+            <option value="internal_qa">Internal Wellcome QA Review (+ Drafts)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="cutSearchInput" class="control-label">Filter Cuts:</label>
+          <input id="cutSearchInput" type="text" placeholder="e.g. Q12C, AI, gender, Gini..." />
+        </div>
+        <div class="control-group" style="margin-left:auto;">
+          <button type="button" id="toggleExternalBtn" class="chip" aria-pressed="true">Show Separated External Context (Sec. 3.4)</button>
+        </div>
+      </div>
+
+      <div id="cutSelectorGrid" class="cut-list" role="group" aria-label="Secondary research topic cuts"></div>
+
+      <div class="grid-2" id="cutDetailPanel">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag indigo" id="cutCodeTag">CUT-01</span>
+              <h2 class="card-title" id="cutTitle" style="margin-top:6px;"></h2>
+              <p class="card-sub" id="cutWaveScope"></p>
+            </div>
+            <span class="tag" id="cutItemsTag"></span>
+          </div>
+          <p id="cutHeadline" style="font-size:14px;font-weight:600;color:var(--ink);margin:0 0 12px;"></p>
+          <div id="cutSvgBox" class="chart-box"></div>
+          <div class="table-wrap" id="cutEvidenceTable"></div>
+        </article>
+
+        <div>
+          <article class="card">
+            <h2 class="card-title">Secondary Analysis Method (WGM Syntax Parity)</h2>
+            <p id="cutMethodText" style="font-size:13.5px;color:var(--ink-2);margin:8px 0 12px;"></p>
+            <div class="guard-banner warn" style="margin-bottom:0;">
+              <strong>Methodological Limitation &amp; Fidelity Guard:</strong> <span id="cutLimitationText"></span>
+            </div>
+          </article>
+
+          <article class="card" id="cutExternalCard">
+            <div class="guard-banner external" style="margin-bottom:10px;">
+              <strong id="cutExternalBadge">EXTERNAL CONTEXT — NOT WGM ESTIMATE</strong>
+            </div>
+            <p style="margin:0 0 6px;font-size:13px;"><strong>Complementary Sources:</strong> <span id="cutExternalSources"></span></p>
+            <p id="cutExternalNote" style="margin:0;font-size:13px;color:var(--muted);"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BRIEFING & REPRODUCIBLE EXPORT -->
+    <section id="panel-brief" class="panel" role="tabpanel" aria-labelledby="tab-brief" hidden>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="briefGeoSelect" class="control-label">Briefing Geography:</label>
+          <select id="briefGeoSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="briefAudienceSelect" class="control-label">Target Audience (Sec. 1.1):</label>
+          <select id="briefAudienceSelect">
+            <option value="decision_maker">Policy &amp; Funding Decision-Makers</option>
+            <option value="amplifier">Amplifiers, Media &amp; Influencers</option>
+            <option value="researcher">Academic Researchers &amp; Data Users</option>
+          </select>
+        </div>
+        <div class="control-group" style="margin-left:auto;">
+          <button type="button" id="downloadCsvBtn" class="btn">Download OWASP-Safe CSV</button>
+          <button type="button" id="downloadJsonBtn" class="btn btn-secondary">Download Handover JSON</button>
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag green">DELIVERABLE 2 &bull; SPOKESPERSON BRIEFING</span>
+              <h2 class="card-title" id="briefTitle" style="margin-top:6px;"></h2>
+              <p class="card-sub" id="briefSub"></p>
+            </div>
+          </div>
+          <ol id="briefPointsList" style="padding-left:20px;margin:0 0 14px;font-size:13.5px;color:var(--ink-2);"></ol>
+          <div class="guard-banner" style="margin-bottom:0;">
+            <strong>Section 3.4 Scope Compliance:</strong> <span id="briefOutOfScope"></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag indigo">DELIVERABLE 3 &bull; REPRODUCIBLE HANDOVER</span>
+              <h2 class="card-title" style="margin-top:6px;">Audit-Ready Handover Manifest &amp; CSV Preview</h2>
+              <p class="card-sub">Every exported cell passes OWASP 11/11 formula neutralization and carries explicit CC BY attribution.</p>
+            </div>
+          </div>
+          <pre id="briefExportPreview" class="code-out" tabindex="0"></pre>
+          <div id="exportStatus" class="status-line" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE SITE AUDIT, WCAG & SECURITY QA -->
+    <section id="panel-qa" class="panel" role="tabpanel" aria-labelledby="tab-qa" hidden>
+      <div class="grid-equal">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag berry">EMPIRICAL AUDIT &bull; 2026-12-29</span>
+              <h2 class="card-title" style="margin-top:6px;">Live wellcome.org WGM 2026 Publishing Audit</h2>
+              <p class="card-sub">Direct HTTP &amp; PDF inspection motivating our low-bandwidth, accessible secondary-cut format.</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="liveAuditTable"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag green">WCAG 2.1 / 2.2 (0.04045 sRGB)</span>
+              <h2 class="card-title" style="margin-top:6px;">Wellcome --wds-* Palette Contrast Calibration</h2>
+              <p class="card-sub">Every foreground/background pair verified programmatically; raw yellow (#FFEE00) restricted to dark surfaces.</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="wcagTable"></div>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top:18px;">
+        <div class="card-head">
+          <div>
+            <span class="tag indigo">ETHICS, DATA PROTECTION &amp; SECURITY SANDBOX</span>
+            <h2 class="card-title" style="margin-top:6px;">Interactive Path, PII, Prototype-Pollution &amp; CSV Formula Guard</h2>
+            <p class="card-sub">Validates cut-artifact paths (30/30 attack vectors), blocks respondent PII / circular / prototype keys in researcher uploads, and neutralizes OWASP CSV payloads.</p>
+          </div>
+          <button type="button" id="runSecuritySuiteBtn" class="btn">Run Built-In Security &amp; Ethics Self-Check</button>
+        </div>
+        <div class="controls-bar" style="margin-bottom:10px;">
+          <div class="control-group" style="flex:1 1 280px;">
+            <label for="pathProbeInput" class="control-label">Test Cut Path:</label>
+            <input id="pathProbeInput" type="text" value="cuts/kenya_q12_2025.json" style="flex:1 1 180px;" />
+            <button type="button" id="testPathBtn" class="btn btn-secondary">Validate Path</button>
+          </div>
+          <div class="control-group" style="flex:1 1 280px;">
+            <label for="csvProbeInput" class="control-label">Test CSV Cell:</label>
+            <input id="csvProbeInput" type="text" value="=HYPERLINK(&quot;https://evil.example&quot;,&quot;Click&quot;)" style="flex:1 1 180px;" />
+            <button type="button" id="testCsvBtn" class="btn btn-secondary">Neutralize Cell</button>
+          </div>
+        </div>
+        <pre id="securityOut" class="code-out" tabindex="0">Click "Run Built-In Security &amp; Ethics Self-Check" or test a custom path/CSV input above.</pre>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>Wellcome Global Monitor 2026 Cut Workbench</strong> (Demo #53) &bull; Independent Proposal Prototype by Thanh Nhan Nguyen (NhanNT Studio)</span>
+    <span>Data Attribution: The Wellcome Trust (2026), CC BY, DOI 10.21955/wellcomeopenres.1115455.1 &bull; Zero External Dependencies</span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
