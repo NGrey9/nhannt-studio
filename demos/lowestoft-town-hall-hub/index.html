@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lowestoft Town Hall Digital Hub &amp; Modes/Rialtas Architecture Workbench — NhanNT Studio Demo #58</title>
+  <meta name="description" content="Working WCAG 2.2 AAA technical prototype for Lowestoft Town Council's revitalised 1860 Town Hall website: differential room & co-working bookings with Rialtas nominal-code exports, Modes Spectrum 5.1 XML/CSV archive ingestion, Lowestoft Heritage Trail link monitor, and 7-stage written sign-off governance." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="shell">
+    <header class="hero" role="banner">
+      <div class="hero-top">
+        <span class="eyebrow">Working Prototype · UK FTS 114179-2026 · Demo #58</span>
+        <div class="hero-meta-pills">
+          <span class="pill">Grade II Listed 1860 Town Hall</span>
+          <span class="pill">WCAG 2.2 AAA (7/7 &ge; 7.0:1)</span>
+          <span class="pill">Zero Vendor Lock-In · 0% UK VAT</span>
+        </div>
+      </div>
+      <h1>Lowestoft Town Hall — Civic Venue, Modes Archive &amp; Heritage Gateway</h1>
+      <p class="hero-sub">
+        Interactive architecture specimen prepared by <strong>NhanNT Studio</strong> for <strong>Lowestoft Town Council</strong>
+        demonstrating the dual-voice civic &amp; heritage platform: differential room/co-working bookings with Rialtas nominal-code exports,
+        safe Modes Spectrum 5.1 digital archive ingestion, Lowestoft museum trail mapping with live link-health monitoring, and Stage 1–7 written sign-off governance.
+      </p>
+      <div class="kpi-strip" aria-label="Proposal key metrics">
+        <div class="kpi-card">
+          <div class="kpi-label">Fixed 2.8-Yr Bid (Net of VAT)</div>
+          <div class="kpi-val">&pound;14,800.00</div>
+          <div class="kpi-note">&pound;5,200 (26.0%) below &pound;20k cap</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Build + 2-Yr UK Hosting</div>
+          <div class="kpi-val">&pound;12k + &pound;2.8k</div>
+          <div class="kpi-note">&pound;0 upfront · paid in arrears</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Modes &amp; Rialtas Ready</div>
+          <div class="kpi-val">Spectrum 5.1 + CSV</div>
+          <div class="kpi-note">Auto PII strip · OWASP-safe</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Heritage Trail Audit (29 Dec)</div>
+          <div class="kpi-val">4 Named Museums</div>
+          <div class="kpi-note">Caught 1 expired domain + 1 HTTP</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice-bar" role="note">
+      <span>
+        <strong>Independent Technical Specimen:</strong> Illustrative Town Hall hire rates, Rialtas nominal codes, and Modes catalogue records are pre-loaded for evaluation. Official Lowestoft Town Hall brand assets &amp; NLHF logos are intentionally omitted here and will be applied only after Stage 1 Council sign-off.
+      </span>
+      <a href="../../index.html">&larr; Back to NhanNT Studio</a>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Lowestoft Town Hall workbench views">
+      <button type="button" class="tab-btn" role="tab" id="tab-bookings" aria-controls="panel-bookings" aria-selected="true">1. Rooms, Events &amp; Rialtas</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-modes" aria-controls="panel-modes" aria-selected="false">2. Modes Archive &amp; Ingest</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-heritage" aria-controls="panel-heritage" aria-selected="false">3. Heritage Trail &amp; Link Audit</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-governance" aria-controls="panel-governance" aria-selected="false">4. Governance, NLHF &amp; WCAG</button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <!-- TAB 1: ROOMS, CO-WORKING, CATERING & RIALTAS LEDGER -->
+      <section id="panel-bookings" class="panel active" role="tabpanel" aria-labelledby="tab-bookings">
+        <div class="grid-asymmetric">
+          <div class="card">
+            <div class="card-header">
+              <h2>Differential Room, Co-Working &amp; Catering Configurator</h2>
+              <span class="voice-tag voice-civic">Voice 1 · Town Hall &amp; Facilities</span>
+            </div>
+            <p class="muted">
+              Directly models Brief Requirements (Venue Hire, Meeting Rooms, Co-Working Desks, Courtyard Café Catering, Customer-Tier &amp; Time-Slot Differential Pricing, and Accounting/Catering Dispatch Exports).
+            </p>
+            <form id="booking-form" class="form-grid" novalidate>
+              <div class="field full">
+                <label for="space-select">Town Hall Space / Co-Working Facility</label>
+                <select id="space-select" name="spaceId"></select>
+              </div>
+              <div class="field">
+                <label for="tier-select">Customer Pricing Tier</label>
+                <select id="tier-select" name="customerTierId"></select>
+              </div>
+              <div class="field">
+                <label for="slot-select">Booking Time Slot</label>
+                <select id="slot-select" name="timeSlotId"></select>
+              </div>
+              <div class="field">
+                <label for="catering-select">Courtyard Café Catering Add-On</label>
+                <select id="catering-select" name="cateringId"></select>
+              </div>
+              <div class="field">
+                <label for="attendees-input">Attendees / Seats</label>
+                <input id="attendees-input" name="attendees" type="number" min="1" max="110" value="16" />
+              </div>
+              <div class="field">
+                <label for="date-input">Hire Date</label>
+                <input id="date-input" name="bookingDate" type="date" value="2027-05-18" />
+              </div>
+              <div class="field">
+                <label for="dietary-input">Catering Partner Dietary Notes</label>
+                <input id="dietary-input" name="dietaryNotes" type="text" value="2 Vegetarian, 1 Gluten-Free" maxlength="120" />
+              </div>
+            </form>
+            <div id="space-access-note" class="status-box" aria-live="polite"></div>
+            <div class="btn-row">
+              <button type="button" id="btn-dl-rialtas" class="btn btn-primary">Download Rialtas Journal CSV (OWASP-Safe)</button>
+              <button type="button" id="btn-dl-catering" class="btn btn-secondary">Download Catering Dispatch CSV</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Live Quote &amp; Rialtas Nominal-Code Journal Preview</h2>
+                <span class="badge badge-ok">Rialtas Ready</span>
+              </div>
+              <div class="quote-grid" id="quote-summary"></div>
+              <div class="table-wrap">
+                <table aria-label="Rialtas accounting journal export preview">
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>CC / Nom</th>
+                      <th>VAT</th>
+                      <th>Line Description</th>
+                      <th>Net (&pound;)</th>
+                      <th>Gross (&pound;)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rialtas-tbody"></tbody>
+                </table>
+              </div>
+              <h3>Catering Partner Dispatch Record</h3>
+              <p class="muted" id="catering-dispatch-preview"></p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Spring 2027 Events Calendar &amp; Ticket Sales Interrogation</h2>
+                <span class="badge badge-info">Direct Booking Ready</span>
+              </div>
+              <div class="table-wrap">
+                <table aria-label="Illustrative Town Hall ticketed events calendar">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Event &amp; Space</th>
+                      <th>Ticket</th>
+                      <th>Booked</th>
+                      <th>Sales (&pound;)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="events-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MODES DIGITAL ARCHIVE & CONTEMPORARY RECORDS -->
+      <section id="panel-modes" class="panel" role="tabpanel" aria-labelledby="tab-modes">
+        <div class="grid-asymmetric">
+          <div class="card">
+            <div class="card-header">
+              <h2>Modes Spectrum 5.1 XML / JSON Ingest &amp; PII Redactor</h2>
+              <span class="voice-tag voice-heritage">Voice 2 · Lowestoft Heritage</span>
+            </div>
+            <p class="muted">
+              Desktop <strong>Modes Compact / Complete</strong> exports XML/CSV batches. Paste a sample Modes record below to verify automatic stripping of internal donor PII/valuation fields, path-traversal blocking, and zero-duplication external YouTube linking.
+            </p>
+            <div class="field">
+              <label for="modes-input">Modes Export Snippet (XML or JSON)</label>
+              <textarea id="modes-input" spellcheck="false">&lt;Object&gt;
+  &lt;ObjectIdentity&gt;LTH.1924.112&lt;/ObjectIdentity&gt;
+  &lt;Title&gt;Lowestoft Trawl Basin Steam Drifters Postcard&lt;/Title&gt;
+  &lt;Theme&gt;Maritime &amp; Fishing&lt;/Theme&gt;
+  &lt;MediaType&gt;Photograph&lt;/MediaType&gt;
+  &lt;DateCreated&gt;1924&lt;/DateCreated&gt;
+  &lt;Creator&gt;H. Jenkins Photographics, Lowestoft&lt;/Creator&gt;
+  &lt;Description&gt;Busy herring fleet in Trawl Basin. Donated by j.smith@example.org (07700 900123, NR33 8AB).&lt;/Description&gt;
+  &lt;CreditLine&gt;Lowestoft Maritime Heritage Archive&lt;/CreditLine&gt;
+  &lt;Rights&gt;CC BY-NC 4.0&lt;/Rights&gt;
+  &lt;MediaPath&gt;archive/lth-1924-112-trawl-basin.webp&lt;/MediaPath&gt;
+  &lt;DonorEmail&gt;private-donor@example.org&lt;/DonorEmail&gt;
+  &lt;ValuationGBP&gt;450&lt;/ValuationGBP&gt;
+  &lt;StorageBay&gt;Vault-B-Rack-4&lt;/StorageBay&gt;
+&lt;/Object&gt;</textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-modes-ingest" class="btn btn-primary">Validate, Redact &amp; Publish to Archive</button>
+              <button type="button" id="btn-modes-hostile" class="btn btn-brick">Test Hostile Path / XXE Attack</button>
+              <button type="button" id="btn-modes-reset" class="btn btn-secondary">Reset Sample XML</button>
+            </div>
+            <div id="modes-ingest-result" class="status-box" aria-live="polite">
+              Ready to validate Modes Spectrum 5.1 XML or JSON exports (strips DonorEmail, DonorPhone, ValuationGBP, StorageBay automatically).
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Searchable Town Archive &amp; Contemporary Digital Records</h2>
+              <span class="badge badge-info" id="archive-count-badge">6 Records</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="archive-search">Search Archive (Title, ID, Maker)</label>
+                <input id="archive-search" type="text" placeholder="e.g. 1860, herring, RNPS, YouTube..." />
+              </div>
+              <div class="field">
+                <label for="archive-theme">Heritage Theme</label>
+                <select id="archive-theme">
+                  <option value="ALL">All Themes</option>
+                  <option value="Civic & 1860 Town Hall">Civic &amp; 1860 Town Hall</option>
+                  <option value="Maritime & Fishing">Maritime &amp; Fishing</option>
+                  <option value="Wartime & RNPS">Wartime &amp; RNPS</option>
+                  <option value="Contemporary Engagement">Contemporary Engagement</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="archive-media">Media Format</label>
+                <select id="archive-media">
+                  <option value="ALL">All Formats</option>
+                  <option value="Photograph">Photograph</option>
+                  <option value="Document">Document</option>
+                  <option value="Audio">Audio (w/ Transcript)</option>
+                  <option value="External Link / YouTube">External Link / YouTube (Zero Duplication)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="archive-rights">Rights &amp; Credit Clearance</label>
+                <select id="archive-rights">
+                  <option value="ALL">All Rights Statuses</option>
+                  <option value="Public Domain">Public Domain</option>
+                  <option value="CC BY-NC 4.0">CC BY-NC 4.0</option>
+                  <option value="In Copyright — Permission Cleared">In Copyright — Permission Cleared</option>
+                </select>
+              </div>
+            </div>
+            <div id="archive-grid" class="archive-grid" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LOWESTOFT HERITAGE TRAIL & PARTNER LINK MONITOR -->
+      <section id="panel-heritage" class="panel" role="tabpanel" aria-labelledby="tab-heritage">
+        <div class="grid-asymmetric">
+          <div class="card">
+            <div class="card-header">
+              <h2>Interactive Lowestoft Heritage Journey Map</h2>
+              <span class="voice-tag voice-heritage">Keyboard &amp; Screen-Reader Accessible</span>
+            </div>
+            <p class="muted">
+              Click or tab across pins to build a visitor heritage route anchored at <strong>Lowestoft Town Hall (High Street, 1860)</strong> connecting all four brief-named local museums and Ness Point.
+            </p>
+            <div class="map-frame">
+              <svg id="heritage-map-svg" class="map-svg" viewBox="0 0 480 290" role="img" aria-label="Stylised accessible map of Lowestoft Town Hall, Sparrows Nest museums, Ness Point, and Oulton Broad">
+                <rect x="0" y="0" width="480" height="290" fill="#EAE5D9" rx="6" />
+                <!-- North Sea coastline -->
+                <path d="M 380 0 C 392 65, 438 135, 444 190 C 446 226, 418 265, 405 290 L 480 290 L 480 0 Z" fill="#C9DFEA" />
+                <text x="434" y="54" fill="#0E2433" font-size="11" font-weight="700" text-anchor="middle">North Sea</text>
+                <!-- Oulton Broad / Lake Lothing water corridor -->
+                <path d="M 18 258 C 72 246, 138 250, 214 242 C 288 234, 344 236, 416 238 L 416 254 C 344 252, 286 252, 214 260 C 138 268, 72 268, 18 274 Z" fill="#C9DFEA" />
+                <text x="150" y="258" fill="#0E2433" font-size="10" font-weight="700">Oulton Broad / Lake Lothing</text>
+                <!-- High Street & coastal trail paths -->
+                <polyline points="86,224 215,178 266,116 318,78 368,122 416,186" fill="none" stroke="#15475C" stroke-width="2.5" stroke-dasharray="6 4" />
+                <text x="215" y="202" fill="#394D5C" font-size="10" font-weight="700" text-anchor="middle">High Street</text>
+                <text x="318" y="34" fill="#394D5C" font-size="10" font-weight="700" text-anchor="middle">Sparrows Nest Gardens</text>
+                <g id="map-pins-layer"></g>
+              </svg>
+            </div>
+            <div id="trail-summary" class="status-box ok" aria-live="polite"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Museum Directory &amp; Empirical Link-Health Monitor (29 Dec 2026)</h2>
+              <span class="badge badge-warn" id="link-health-badge">Live Audit Verified</span>
+            </div>
+            <p class="muted">
+              Every partner museum link is checked weekly by our lightweight CMS Link-Health Monitor so volunteers receive early warning when external volunteer-run sites expire or downgrade to HTTP.
+            </p>
+            <div id="dest-list" class="dest-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 7-STAGE GOVERNANCE, NLHF COMPLIANCE & WCAG 2.2 AAA AUDIT -->
+      <section id="panel-governance" class="panel" role="tabpanel" aria-labelledby="tab-governance">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>7-Stage Timetable, Written Sign-Off &amp; Payment-in-Arrears Plan</h2>
+              <span class="voice-tag voice-gov">Zero Upfront · Strict Stage Gates</span>
+            </div>
+            <p class="muted">
+              Mirrors Brief Timetable Stages 1–7 verbatim (Jan 2027 – Oct 2029). No stage commences until Lowestoft Town Council signs off the previous stage in writing.
+            </p>
+            <div class="table-wrap">
+              <table aria-label="7-stage delivery timetable and fee schedule">
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Timing</th>
+                    <th>Fee Net (&pound;)</th>
+                    <th>Written Sign-Off &amp; Payment Trigger</th>
+                  </tr>
+                </thead>
+                <tbody id="stages-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Stage-1 Branding &amp; NLHF Digital Acknowledgement Inspector</h2>
+                <span class="badge badge-ok" id="nlhf-badge">6/6 Compliant</span>
+              </div>
+              <div class="nlhf-slot">
+                <strong>Reserved Council Brand &amp; NLHF Logo Slot (Zero Unauthorised Trademarks)</strong>
+                <span class="muted">
+                  Official Lowestoft Town Hall logos &amp; National Lottery Heritage Fund stamp ("Made possible with Heritage Fund — Thanks to National Lottery players") drop in here immediately upon Stage 1 asset handover.
+                </span>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="nlhf-colour">NLHF Stamp Colour Mode</label>
+                  <select id="nlhf-colour">
+                    <option value="Teal">Approved: Teal</option>
+                    <option value="White">Approved: White (on Dark)</option>
+                    <option value="Black">Approved: Black (on Light)</option>
+                    <option value="Gold">Non-Compliant Test: Custom Gold</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="nlhf-diameter">Stamp Diameter (px, min 198px)</label>
+                  <input id="nlhf-diameter" type="number" min="100" max="400" value="204" />
+                </div>
+              </div>
+              <div id="nlhf-checks-list" class="status-box ok" aria-live="polite"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Live WCAG 2.2 AAA Contrast Audit (0.04045 sRGB)</h2>
+                <span class="badge badge-ok" id="wcag-summary-badge">7/7 AAA PASS</span>
+              </div>
+              <div class="table-wrap">
+                <table aria-label="WCAG 2.2 AAA contrast verification table">
+                  <thead>
+                    <tr>
+                      <th>UI Colour Pair</th>
+                      <th>Hex</th>
+                      <th>Ratio</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wcag-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <span>
+        Prepared by <strong>NhanNT Studio</strong> (Thanh Nhan Nguyen, Quang Ngai, Viet Nam, UTC+7) for Lowestoft Town Council · UK FTS Notice <strong>114179-2026</strong> (ocds-h6vhtk-07c92d).
+      </span>
+      <span>
+        Zero external CDNs · 100% offline-capable · MIT Open-Source Prototype · <a href="../../index.html">NhanNT Studio Portfolio</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
