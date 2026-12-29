@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scotland Sings (Alba a’ Seinn) — Song Leader Network &amp; Low-Carbon Redesign Prototype</title>
+  <meta name="description" content="Zero-dependency WCAG 2.2 AA prototype prepared for Love Music Productions Ltd (Scottish Charity SC037370) demonstrating the Scotland Sings song-leader directory, outcode-only postcode map, moderated events &amp; Stripe checkout, live-site audit, and low-carbon WordPress Block Theme architecture." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-wrap">
+      <div class="top-rail">
+        <div class="top-rail-left">
+          <span class="rail-pill">ALBA A’ SEINN &bull; SCOTLAND SINGS</span>
+          <span>Love Music Productions Ltd (SC037370)</span>
+          <span class="rail-sep" aria-hidden="true">|</span>
+          <span>sing.lovemusic.org.uk &rarr; scotlandsings.org.uk</span>
+        </div>
+        <a href="../../index.html#demos" class="back-link">&larr; NhanNT Studio Labs</a>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="brand-lockup">
+            <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <circle cx="21" cy="21" r="20" fill="#043B4F" stroke="#F2C912" stroke-width="2" />
+              <!-- Alba a' Seinn inspired sunburst rays -->
+              <g stroke="#F2C912" stroke-width="1.8" stroke-linecap="round">
+                <line x1="21" y1="5" x2="21" y2="10" />
+                <line x1="21" y1="32" x2="21" y2="37" />
+                <line x1="5" y1="21" x2="10" y2="21" />
+                <line x1="32" y1="21" x2="37" y2="21" />
+                <line x1="9.7" y1="9.7" x2="13.2" y2="13.2" />
+                <line x1="28.8" y1="28.8" x2="32.3" y2="32.3" />
+                <line x1="32.3" y1="9.7" x2="28.8" y2="13.2" />
+                <line x1="13.2" y1="28.8" x2="9.7" y2="32.3" />
+              </g>
+              <circle cx="21" cy="21" r="7.2" fill="#B3126F" stroke="#FFFFFF" stroke-width="1.5" />
+              <path d="M18.6 22.8c0-1.2 1-2 2.4-2s2.4.8 2.4 2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="21" cy="18.8" r="1.4" fill="#F2C912" />
+            </svg>
+            <h1>Scotland Sings — Song Leader Network &amp; Low-Carbon Hub</h1>
+          </div>
+          <p class="hero-sub">
+            Interactive pre-build prototype prepared for Love Music’s 2027 website tender: outcode-safe song-leader directory &amp; Scotland map, Public vs. Member RBAC permissions, moderated events &amp; Stripe booking, empirical live audit of <code>sing.lovemusic.org.uk</code>, and custom WordPress Block Theme carbon budget.
+          </p>
+          <span class="hero-notice">
+            <strong>Transparent Calibration:</strong> Live-site telemetry (71 pages, 12 posts, 204 media, 496.5 KB CSS, 0 homepage H1, 0/6 security headers) was empirically measured on 29 Dec 2026. The 10 song-leader profiles below are <em>illustrative pre-migration personas</em> demonstrating UK GDPR outcode-only mapping &amp; deputising search without exposing any real members’ details.
+          </span>
+        </div>
+
+        <div class="kpi-strip" aria-label="Key empirical and commercial highlights">
+          <div class="kpi-tile">
+            <span class="kpi-val">&minus;80.9%</span>
+            <span class="kpi-lbl">Page weight cut (~862 KB &rarr; 165 KB custom WP Block Theme)</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-val">16 Areas</span>
+            <span class="kpi-lbl">Outcode-only Scottish postcode map (EH–ZE, zero home leaks)</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-val">&pound;12,000</span>
+            <span class="kpi-lbl">Fixed bid inc. content migration (&pound;0 supplier UK VAT; &pound;3k headroom)</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-val">1 Jun 2027</span>
+            <span class="kpi-lbl">Target launch across all 10 ITT Sec. 12 stages from 16 Mar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="workspace">
+    <nav class="tab-bar" role="tablist" aria-label="Prototype sections">
+      <button type="button" class="tab-btn is-active" role="tab" id="tab-directory" aria-selected="true" aria-controls="panel-directory" data-tab="directory">1. Song Leader Directory &amp; Map</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-events" aria-selected="false" aria-controls="panel-events" data-tab="events">2. Events, Moderation &amp; Programmes</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" data-tab="audit">3. Live Audit &amp; Low-Carbon Budget</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-delivery" aria-selected="false" aria-controls="panel-delivery" data-tab="delivery">4. 10-Stage Plan, Budget &amp; Guards</button>
+    </nav>
+
+    <!-- TAB 1: DIRECTORY & SCOTLAND POSTCODE MAP -->
+    <section id="panel-directory" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-directory">
+      <div class="rbac-bar" aria-label="Public versus Member permission view switcher">
+        <div>
+          <strong style="color:var(--teal-900);font-size:13.5px;">Sec. 6.4 Permission Boundary Preview:</strong>
+          <p id="rbacExplanation" class="rbac-note">Public View (Unauthenticated): shows biography, skills, genres &amp; district outcode only. Direct contact &amp; deputising cover availability stay strictly hidden.</p>
+        </div>
+        <div class="rbac-toggle-group" role="group" aria-label="Select viewer access tier">
+          <button type="button" id="rolePublicBtn" class="role-btn is-active" aria-pressed="true">Public Visitor View</button>
+          <button type="button" id="roleMemberBtn" class="role-btn is-member" aria-pressed="false">Logged-In Network Member View</button>
+        </div>
+      </div>
+
+      <div class="grid-dir" id="viewACaptureTarget">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Scotland Sings Song Leader Network Directory</h2>
+            <span id="directoryCountMeta" class="card-meta">10 OF 10 LEADERS &bull; PUBLIC VIEW</span>
+          </div>
+          <p class="lead-copy">
+            Filter leaders by region, experience, musical genre, or keywords. Switch to <strong>Logged-In Network Member View</strong> above to unlock deputising cover search, peer-visit openness, and verified member contact channels.
+          </p>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label for="searchLeadersInput">Search name, town, skills</label>
+              <input type="text" id="searchLeadersInput" placeholder="e.g. Gaelic, Dementia, Leith, EH1" />
+            </div>
+            <div class="control-group">
+              <label for="regionSelect">Scottish Region</label>
+              <select id="regionSelect">
+                <option value="all">All 10 Illustrated Regions</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="experienceSelect">Experience Level</label>
+              <select id="experienceSelect">
+                <option value="all">All Levels</option>
+                <option value="Emerging">Emerging</option>
+                <option value="Established">Established</option>
+                <option value="Senior / Mentor">Senior / Mentor</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="genreSelect">Musical Genre</label>
+              <select id="genreSelect">
+                <option value="all">All Genres</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-row" style="justify-content:space-between;align-items:center;">
+            <label id="deputisingCheckLabel" class="check-inline is-disabled" for="deputisingOnlyCheck">
+              <input type="checkbox" id="deputisingOnlyCheck" disabled />
+              <span>Available to deputise (Member View only)</span>
+            </label>
+            <button type="button" id="exportDirectoryCsvBtn" class="btn btn-secondary btn-sm">Export OWASP-Safe CSV</button>
+          </div>
+
+          <div id="memberCardsContainer" class="member-list" aria-live="polite"></div>
+          <div id="csvExportFeedback" class="guard-result" style="display:none;" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Automatic Outcode-Only Scotland Map</h2>
+            <span class="card-meta">UK GDPR PRIVACY CENTROID</span>
+          </div>
+          <p class="lead-copy">
+            Automatically plots members from postcode entry while <strong>stripping street-level inward codes</strong> (storing e.g. <code>EH1</code>, <code>IV1</code>, <code>HS1</code> — never home addresses). Click any pin to highlight the leader.
+          </p>
+
+          <div class="map-box">
+            <svg id="scotlandMapSvg" viewBox="0 0 360 440" role="img" aria-label="Interactive outcode-only map of Scotland showing song leader network locations across mainland, Highlands, Hebrides, Orkney and Shetland"></svg>
+          </div>
+
+          <div class="map-legend">
+            <span><span class="legend-dot" style="background:#015472;"></span>Matching Song Leader</span>
+            <span><span class="legend-dot" style="background:#990c5e;"></span>Selected / Member Cover</span>
+            <span><span class="legend-dot" style="background:#f2c912;border:1px solid #0f2430;"></span>Live Postcode Preview Pin</span>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--subtle);">
+            <div class="controls-row" style="margin-bottom:6px;">
+              <div class="control-group" style="flex:1;">
+                <label for="testPostcodeInput">Test Auto-Map Postcode Entry (Sec. 6.4)</label>
+                <input type="text" id="testPostcodeInput" value="PH1 5PP" placeholder="e.g. EH1 3DG, IV1 1AA, KW1 4AS" />
+              </div>
+              <button type="button" id="plotPostcodeBtn" class="btn btn-magenta">Plot Outcode Pin</button>
+            </div>
+            <div id="postcodeGuardOutput" class="guard-result is-ok" aria-live="polite">
+              Enter any Scottish postcode — inward street characters are stripped before storage &amp; map plotting.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVENTS, MODERATION & PROGRAMMES -->
+    <section id="panel-events" class="tab-panel" role="tabpanel" aria-labelledby="tab-events">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Events Calendar &amp; Moderation Queue (Sec. 6.2)</h2>
+            <span id="eventsCountMeta" class="card-meta">5 EVENTS &bull; 1 PENDING MODERATION</span>
+          </div>
+          <p class="lead-copy">
+            Replaces static WordPress pages under <code>/events/</code> with a structured Events post type supporting forthcoming/past filters, member self-submissions pending Love Music approval, and automatic confirmations.
+          </p>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label for="eventStatusFilter">Filter Schedule</label>
+              <select id="eventStatusFilter">
+                <option value="all">All Forthcoming, Past &amp; Pending</option>
+                <option value="forthcoming">Forthcoming Published</option>
+                <option value="past">Past Event Archive</option>
+                <option value="pending">Pending Staff Moderation</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event &amp; Location</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th class="num">Fee</th>
+                  <th>Moderation</th>
+                </tr>
+              </thead>
+              <tbody id="eventsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Song-Leader Self-Submit &amp; Stripe Checkout Estimator</h2>
+            <span class="card-meta">MODERATION + SECURE PAYMENTS</span>
+          </div>
+          <p class="lead-copy">
+            Test submitting a regional song-leader listing directly into the <strong>Pending Moderation</strong> queue (never published unreviewed), or estimate net charity receipts on paid workshops via Stripe UK.
+          </p>
+
+          <form id="submitEventForm" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--subtle);">
+            <div class="controls-row" style="margin-bottom:8px;">
+              <div class="control-group" style="flex:1;">
+                <label for="newEventTitle">Event Title</label>
+                <input type="text" id="newEventTitle" value="Perthshire Autumn Harmony Day" required />
+              </div>
+              <div class="control-group">
+                <label for="newEventOutcode">Location &amp; Outcode</label>
+                <input type="text" id="newEventOutcode" value="Perth (PH1)" required />
+              </div>
+            </div>
+            <div class="controls-row" style="margin-bottom:6px;">
+              <div class="control-group">
+                <label for="newEventDate">Date (YYYY-MM-DD)</label>
+                <input type="text" id="newEventDate" value="2027-09-18" required />
+              </div>
+              <div class="control-group">
+                <label for="newEventFee">Non-Member Fee (&pound;)</label>
+                <input type="number" id="newEventFee" value="20" min="0" max="500" step="1" />
+              </div>
+              <button type="submit" class="btn btn-magenta">Submit Pending Review</button>
+            </div>
+            <div id="submitEventFeedback" class="guard-result" style="display:none;" aria-live="polite"></div>
+          </form>
+
+          <div class="controls-row" style="margin-bottom:8px;">
+            <div class="control-group">
+              <label for="stripePriceInput">Workshop Ticket (&pound;)</label>
+              <input type="number" id="stripePriceInput" value="35" min="0" max="500" step="1" />
+            </div>
+            <div class="control-group">
+              <label for="stripeQtyInput">Places</label>
+              <input type="number" id="stripeQtyInput" value="2" min="1" max="20" step="1" />
+            </div>
+            <label class="check-inline" for="stripeMemberFreeCheck">
+              <input type="checkbox" id="stripeMemberFreeCheck" />
+              <span>Scotland Sings Member (Free)</span>
+            </label>
+          </div>
+          <div id="stripeSummaryBox" class="guard-result is-ok" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Programmes, Resources &amp; Impact Cross-Linking (Sec. 6.3)</h2>
+          <span class="card-meta">STRUCTURED PROGRAMME HUB</span>
+        </div>
+        <p class="lead-copy">
+          Dedicated programme landing pages connect songbooks, artist/collaborator credits, post-event feedback, advocacy papers, and upcoming events automatically via WordPress relational taxonomies.
+        </p>
+        <div id="programmesGrid" class="programme-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE SITE AUDIT & LOW-CARBON ENGINEERING -->
+    <section id="panel-audit" class="tab-panel" role="tabpanel" aria-labelledby="tab-audit">
+      <div class="grid-4">
+        <div class="card stat-card accent-magenta">
+          <span class="stat-val">0 &rarr; 1</span>
+          <span class="stat-lbl">Homepage <code>&lt;h1&gt;</code> restored + 13/18 empty <code>alt=""</code> audited</span>
+        </div>
+        <div class="card stat-card accent-amber">
+          <span class="stat-val">0 / 6 &rarr; 6 / 6</span>
+          <span class="stat-lbl">OWASP Security Headers (HSTS, CSP, Frame, Sniff, Referrer, Permissions)</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-val">496.5 &rarr; 24 KB</span>
+          <span class="stat-lbl">CSS footprint cut &minus;95.2% by retiring HighendWP + WPBakery</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-val">71 / 12 / 204</span>
+          <span class="stat-lbl">Live pages, posts &amp; media inventoried for 301 migration to scotlandsings.org.uk</span>
+        </div>
+      </div>
+
+      <div class="grid-2" id="viewBCaptureTarget">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Sustainable Web Design v4 Carbon Budget (Sec. 4 &amp; 11)</h2>
+            <span class="card-meta">SWD v4 EMPIRICAL COMPARISON</span>
+          </div>
+          <p class="lead-copy">
+            Compares live <code>sing.lovemusic.org.uk</code> (861.8 KB est. total: 81.5 KB HTML + 496.5 KB CSS across 16 sheets + 105.4 KB JS + 60.4 KB PNGs + fonts) against our proposed <strong>165 KB custom WordPress Block Theme</strong> with zero page-builder bloat, SVG logos, and cookieless Plausible.
+          </p>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <label for="monthlyViewsRange">Monthly Pageviews: <strong id="monthlyViewsLabel">6,000</strong></label>
+              <input type="range" id="monthlyViewsRange" min="1000" max="25000" step="500" value="6000" />
+            </div>
+            <label class="check-inline" for="greenHostCheck">
+              <input type="checkbox" id="greenHostCheck" checked />
+              <span>Green UK Hosting (34SP.com renewable)</span>
+            </label>
+          </div>
+
+          <div class="chart-box">
+            <svg id="carbonChartSvg" viewBox="0 0 540 205" role="img" aria-label="Bar chart comparing page weight and grams of CO2e per view between live HighendWP/WPBakery site and proposed custom WordPress Block Theme"></svg>
+          </div>
+          <div id="carbonSummaryBox" class="guard-result is-ok" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Live Brand Palette WCAG 2.2 AA Calibration (Sec. 8)</h2>
+            <span class="card-meta">EXACT 0.04045 sRGB CONTRAST</span>
+          </div>
+          <p class="lead-copy">
+            Auditing live <code>dynamic-styles.css</code> on <code>sing.lovemusic.org.uk</code> and parent <code>lovemusic.org.uk</code> revealed three failing accent contrasts on white. All tokens are calibrated to WCAG 2.2 AA/AAA while preserving brand warmth.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Brand Token</th>
+                  <th>Live Contrast</th>
+                  <th>Calibrated Token</th>
+                  <th class="num">New Ratio</th>
+                </tr>
+              </thead>
+              <tbody id="paletteAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Empirical Technical Audit Ledger — sing.lovemusic.org.uk (29 Dec 2026)</h2>
+          <span class="card-meta">FORENSIC BASELINE + RETAINED STRENGTHS</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Audit Dimension</th>
+                <th>Observed Live Baseline</th>
+                <th>Proposed scotlandsings.org.uk Architecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Theme &amp; Page Builder</strong></td>
+                <td><code>HighendWP</code> (250.3 KB CSS) + <code>WPBakery js_composer v9.2</code> (195.0 KB CSS)</td>
+                <td>Bespoke lightweight <strong>WordPress 6.7+ Custom Block Theme</strong> (&lt;24 KB CSS, zero third-party page builders, intuitive Gutenberg block patterns for non-technical staff).</td>
+              </tr>
+              <tr>
+                <td><strong>Domain &amp; 301 Migration</strong></td>
+                <td><code>scotlandsings.org.uk</code> currently returns <code>301 &rarr; sing.lovemusic.org.uk</code>; hosted on <code>34SP.com</code> (80.82.117.252)</td>
+                <td>Reverse <code>301</code> redirect map (<code>sing.lovemusic.org.uk/* &rarr; scotlandsings.org.uk/*</code>) preserving all 71 pages, 12 posts, 2021–2026 songbooks &amp; Creative Scotland links.</td>
+              </tr>
+              <tr>
+                <td><strong>Analytics &amp; Privacy</strong></td>
+                <td>Locally proxied <strong>Plausible Analytics</strong> active (great!), but <code>CookieYes</code> (24.8 KB) &amp; external Google Fonts still load</td>
+                <td>Retain cookieless Plausible Analytics; remove unnecessary external cookie-banner JS &amp; external Google Fonts (self-hosted WOFF2 subset), simplifying UK GDPR/PECR compliance.</td>
+              </tr>
+              <tr>
+                <td><strong>Accessibility &amp; SEO</strong></td>
+                <td><code>0</code> homepage <code>&lt;h1&gt;</code>; 13/18 empty <code>alt=""</code>; image-only <code>Donate-Button-1.png</code>; legacy <em>“Love Singing”</em> meta description</td>
+                <td>Strict WCAG 2.2 AA semantics, single <code>&lt;h1&gt;</code> per template, accessible HTML donate CTA, updated Scotland Sings metadata, alt-text &amp; heading checklists inside editor.</td>
+              </tr>
+              <tr>
+                <td><strong>Security Posture</strong></td>
+                <td><code>wp/v2/users</code> locked (<code>401</code> — good!), but <code>0/6</code> OWASP headers &amp; Apache/WP version exposed</td>
+                <td>Deploy full 6/6 OWASP headers, strip generator/server banners, role-scoped nonces/capabilities for Member RBAC, daily off-site backups &amp; 2FA admin login.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 10-STAGE ROADMAP, BUDGET & SECURITY GUARDS -->
+    <section id="panel-delivery" class="tab-panel" role="tabpanel" aria-labelledby="tab-delivery">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Itemised Budget &amp; Charity VAT Economics (Sec. 14 &amp; 15)</h2>
+            <span class="card-meta">&pound;10K–&pound;15K CAP &bull; NON-VAT CHARITY</span>
+          </div>
+          <p class="lead-copy">
+            Core fixed fee of <strong>&pound;12,000.00 GBP</strong> (20 principal days @ &pound;600/day, &pound;0 upfront, <strong>content migration &amp; population INCLUDED</strong>) delivers full scope with <strong>&pound;3,000 (20.0%) headroom</strong> below the &pound;15,000 ceiling.
+          </p>
+
+          <div class="controls-row">
+            <label class="check-inline" for="optPhase2Check">
+              <input type="checkbox" id="optPhase2Check" />
+              <span>Optional: Public Singing-Group Finder (+&pound;1,800)</span>
+            </label>
+            <label class="check-inline" for="optGaelicCheck">
+              <input type="checkbox" id="optGaelicCheck" />
+              <span>Optional: Bilingual Gaelic UI Labels (+&pound;600)</span>
+            </label>
+          </div>
+          <div class="controls-row">
+            <div class="control-group" style="flex:1;">
+              <label for="slaTierSelect">Post-Launch Maintenance &amp; Outage SLA (Sec. 15)</label>
+              <select id="slaTierSelect">
+                <option value="essential" selected>Essential Care SLA — &pound;1,200/yr (&pound;100/mo)</option>
+                <option value="priority">Priority Outage + Health-Check SLA — &pound;1,800/yr (&pound;150/mo)</option>
+                <option value="payg">Pay-As-You-Go — &pound;75/hr (&pound;0 annual retainer)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="budgetSummaryBox" class="table-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Interactive 301 Path &amp; Public-View PII Guards</h2>
+            <span class="card-meta">30-VECTOR PATH + DAG-SAFE GDPR</span>
+          </div>
+          <p class="lead-copy">
+            Verifies canonical <code>sing.lovemusic.org.uk &rarr; scotlandsings.org.uk</code> redirect paths (blocking pre-decode <code>%2f</code>/<code>%5c</code> &amp; pass-1 <code>%25</code> traversal) and guards public directory payloads against accidental email, UK phone, full-postcode, or prototype-pollution leaks.
+          </p>
+
+          <div class="controls-row" style="margin-bottom:6px;">
+            <div class="control-group" style="flex:1;">
+              <label for="pathGuardInput">Test 301 Redirect Source Path</label>
+              <input type="text" id="pathGuardInput" value="/resources/songbook-2026/" />
+            </div>
+            <button type="button" id="testPathBtn" class="btn">Validate Path</button>
+          </div>
+          <div class="controls-row" style="gap:6px;margin-bottom:8px;">
+            <button type="button" class="btn btn-secondary btn-sm path-preset" data-path="/events/comfort-of-voices/">Valid: /events/comfort-of-voices/</button>
+            <button type="button" class="btn btn-secondary btn-sm path-preset" data-path="/%2e%2e%2fwp-config.php">Attack: %2f traversal</button>
+            <button type="button" class="btn btn-secondary btn-sm path-preset" data-path="/%252e%252e/etc/passwd">Attack: %25 double-encode</button>
+          </div>
+          <div id="pathGuardOutput" class="guard-result is-ok" aria-live="polite"></div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--subtle);">
+            <div class="controls-row" style="gap:6px;margin-bottom:8px;">
+              <button type="button" id="testPiiCleanBtn" class="btn btn-secondary btn-sm">Test Clean Public Profile</button>
+              <button type="button" id="testPiiLeakBtn" class="btn btn-magenta btn-sm">Test Leaked Phone + Full Postcode</button>
+              <button type="button" id="testProtoBtn" class="btn btn-secondary btn-sm">Test __proto__ Injection</button>
+            </div>
+            <div id="piiGuardOutput" class="guard-result is-ok" aria-live="polite">
+              Click any payload test above to verify bounded-visit (&le;2,000 nodes) active-stack DAG-safe GDPR enforcement.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">10-Stage Delivery Schedule — 16 March to 1 June 2027 (Sec. 12 &amp; 13)</h2>
+          <span class="card-meta">11 WEEKS &bull; DIRECT PRINCIPAL DELIVERY</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Window</th>
+                <th>Deliverable &amp; Milestone</th>
+                <th>Love Music Team Input Required</th>
+              </tr>
+            </thead>
+            <tbody id="roadmapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Prepared for Love Music Productions Ltd (Scottish Charity SC037370 &bull; Company SC377848) &bull; Scotland Sings (Alba a’ Seinn)</span>
+    <span>Zero-Dependency WCAG 2.2 AA Prototype &bull; Thanh Nhan Nguyen (NhanNT Studio)</span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
