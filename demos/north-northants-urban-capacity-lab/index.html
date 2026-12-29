@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Northamptonshire Urban Capacity &amp; Delivery Study (UCS) GIS Workbench — NhanNT Studio Demo #59</title>
+  <meta name="description" content="Working WCAG 2.2 AAA GIS & NPPF (Aug 2026) Urban Capacity and Delivery Study workbench for North Northamptonshire Council (UK FTS 121169-2026): 27 verbatim settlements, Policy HO6 10% <1ha & 1-2.5ha compliance engine, HELAA constraint & gross-to-net yield simulator, EPSG:27700 GeoJSON/CSV exports, and UK GDPR PII guard." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="shell">
+    <header class="hero" role="banner">
+      <div class="hero-top">
+        <span class="eyebrow">Working Technical Specimen · UK FTS 121169-2026 · Demo #59</span>
+        <div class="hero-pills">
+          <span class="pill">Local Plan 2024–2045 · NPPF (Aug 2026)</span>
+          <span class="pill">WCAG 2.2 AAA (7/7 &ge; 7.0:1)</span>
+          <span class="pill">EPSG:27700 GIS · MIT Open-Source</span>
+        </div>
+      </div>
+      <h1>North Northamptonshire Local Plan — Urban Capacity &amp; Delivery Study Workbench</h1>
+      <p class="hero-sub">
+        Interactive spatial capacity &amp; HELAA methodology prototype engineered by <strong>NhanNT Studio</strong> for
+        <strong>North Northamptonshire Council</strong> (Policy &amp; Projects Team): live NPPF Policy HO6 (&lt;1 ha &amp; 1&ndash;2.5 ha) compliance engine across all <strong>27 verbatim settlements</strong>, HELAA constraint &amp; gross-to-net yield proformas, OWASP-safe Brownfield CSV &amp; EPSG:27700 GeoJSON exports, and UK GDPR landowner-PII validation.
+      </p>
+      <div class="kpi-strip" aria-label="RFQ key figures">
+        <div class="kpi-card">
+          <div class="kpi-label">Fixed RFQ Bid (Excl. VAT)</div>
+          <div class="kpi-val">&pound;58,400.00</div>
+          <div class="kpi-note">&pound;21,600 (27.0%) under &pound;80k cap</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verbatim Settlement Scope</div>
+          <div class="kpi-val">27 Settlements</div>
+          <div class="kpi-note">4 Growth · 8 Market · 15 Key Villages</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Statutory Policy Alignment</div>
+          <div class="kpi-val">HO3(2) · HO6 · L3</div>
+          <div class="kpi-note">10% &lt;1 ha &amp; 10% 1&ndash;2.5 ha audit</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">16-Week Delivery Window</div>
+          <div class="kpi-val">9 Feb &ndash; 1 Jun 2027</div>
+          <div class="kpi-note">EiP-defensible GIS + GOV.UK WCAG</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice-bar" role="note">
+      <span>
+        <strong>Independent Technical Specimen:</strong> Illustrative brownfield yields &amp; specimen sites model our repeatable GIS methodology; official North Northamptonshire HELAA polygons, Brownfield Land Register entries &amp; April 2026 HENA baseline load at Contract Start (9 Feb 2027). Zero unauthorised Council logos.
+      </span>
+      <a href="../../index.html">&larr; Back to NhanNT Studio</a>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Urban Capacity Study workbench views">
+      <button type="button" class="tab-btn" role="tab" id="tab-settlements" aria-controls="panel-settlements" aria-selected="true">1. 27 Settlements &amp; NPPF HO6</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="false">2. HELAA Yield &amp; Site Proformas</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-gis" aria-controls="panel-gis" aria-selected="false">3. GIS Validator &amp; Part 2 Audit</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-governance" aria-controls="panel-governance" aria-selected="false">4. 16-Wk Plan, Pricing &amp; WCAG</button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <!-- TAB 1: 27 SETTLEMENTS & NPPF HO6 COMPLIANCE -->
+      <section id="panel-settlements" class="panel active" role="tabpanel" aria-labelledby="tab-settlements">
+        <div class="grid-asym">
+          <div class="card">
+            <div class="card-header">
+              <h2>Spatial Settlement Corridor Map (Growth &amp; Market Towns)</h2>
+              <span class="badge b-sapphire">EPSG:27700 Schematic</span>
+            </div>
+            <p class="muted">
+              Click or tab any town to inspect its legacy Part 2 Local Plan, urban capacity breakdown by size band, and windfall assumption. All 15 verbatim Key Villages are tracked below.
+            </p>
+            <div class="map-frame">
+              <svg id="nnc-map-svg" class="map-svg" viewBox="0 0 460 280" role="img" aria-label="Accessible spatial schematic of North Northamptonshire's 4 Growth Towns and 8 Market Towns">
+                <rect x="0" y="0" width="460" height="280" fill="#E9E6DD" rx="6" />
+                <!-- Simplified A14 / A45 / A43 / River Nene strategic corridors -->
+                <path d="M 30 150 C 120 148, 220 146, 355 138 L 430 124" fill="none" stroke="#85929C" stroke-width="2" stroke-dasharray="5 4" />
+                <text x="58" y="138" fill="#394D5C" font-size="9.5" font-weight="700">A14 Corridor</text>
+                <path d="M 190 224 C 245 215, 305 215, 344 138 C 362 104, 378 66, 412 36" fill="none" stroke="#174569" stroke-width="2.2" stroke-opacity="0.45" />
+                <text x="386" y="114" fill="#174569" font-size="9.5" font-weight="700">Nene Valley</text>
+                <path d="M 205 74 L 175 146 L 190 224" fill="none" stroke="#7C3312" stroke-width="2" stroke-dasharray="4 3" />
+                <g id="nnc-map-nodes"></g>
+              </svg>
+            </div>
+            <div id="selected-settlement-box" class="status-box ok" aria-live="polite"></div>
+            <h3>15 Verbatim Key Villages (Included in GIS &amp; Windfall Audit)</h3>
+            <div id="village-chips" class="village-chips"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>NPPF (Aug 2026) Policy HO6 &amp; HO3(2) Capacity Simulator</h2>
+              <span class="badge b-green" id="ho6-overall-badge">HO6 Compliant</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="need-input">Annual Housing Need (Homes/Yr)</label>
+                <input id="need-input" type="number" min="500" max="4000" value="2029" />
+              </div>
+              <div class="field">
+                <label for="density-select">NPPF Policy L3 Density Uplift Scenario</label>
+                <select id="density-select">
+                  <option value="0">Baseline Character Densities (0%)</option>
+                  <option value="10" selected>Connected Town-Centre Uplift (+10%)</option>
+                  <option value="15">High-Connectivity Rail/Bus Nodes (+15%)</option>
+                  <option value="-10">Conservative Heritage Sensitivity (-10%)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="tier-filter">Filter Settlement Capacity Table</label>
+                <select id="tier-filter">
+                  <option value="ALL">All 27 Verbatim Settlements (4 Growth · 8 Market · 15 Villages)</option>
+                  <option value="Growth Town">4 Growth Towns (Kettering, Corby, Wellingborough, Rushden)</option>
+                  <option value="Market Town">8 Market Towns (Burton Latimer..Thrapston)</option>
+                  <option value="Key Village">15 Key Villages (Bozeat..Wollaston)</option>
+                </select>
+              </div>
+            </div>
+            <div class="gauge-grid" id="ho6-gauges"></div>
+            <div class="table-wrap">
+              <table aria-label="Settlement aggregate capacity totals">
+                <thead>
+                  <tr>
+                    <th>Settlement</th>
+                    <th>Tier</th>
+                    <th class="num">&lt;1 ha</th>
+                    <th class="num">1&ndash;2.5 ha</th>
+                    <th class="num">&gt;2.5 ha</th>
+                    <th class="num">Windfall/Yr</th>
+                  </tr>
+                </thead>
+                <tbody id="settlements-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HELAA CONSTRAINTS, YIELD MODEL & SITE PROFORMAS -->
+      <section id="panel-sites" class="panel" role="tabpanel" aria-labelledby="tab-sites">
+        <div class="grid-asym">
+          <div class="card">
+            <div class="card-header">
+              <h2>Interactive HELAA Constraint &amp; Density Proforma Tester</h2>
+              <span class="badge b-sapphire">Tasks 2, 3 &amp; 4</span>
+            </div>
+            <p class="muted">
+              Select a specimen site and toggle statutory planning constraints to inspect deterministic Gross-to-Net ratios, NPPF Policy L3 density sensitivity, Suitability/Availability/Achievability, and Delivery Phasing.
+            </p>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="site-select">Specimen Urban Site</label>
+                <select id="site-select"></select>
+              </div>
+              <div class="field">
+                <label for="dph-input">Override Density (Dwellings / Net Ha)</label>
+                <input id="dph-input" type="number" min="15" max="120" value="75" />
+              </div>
+              <div class="field">
+                <label for="g2n-display">Applied Gross-to-Net Land Ratio</label>
+                <input id="g2n-display" type="text" readonly />
+              </div>
+            </div>
+            <h3>HELAA Statutory &amp; Viability Constraints</h3>
+            <div class="check-row" id="constraint-toggles">
+              <label class="check-pill"><input type="checkbox" id="chk-flood3b" /> Flood Zone 3b (Showstopper)</label>
+              <label class="check-pill"><input type="checkbox" id="chk-sssi" /> SSSI / SPA (Showstopper)</label>
+              <label class="check-pill"><input type="checkbox" id="chk-heritage" /> Heritage / Conservation (-15% dph)</label>
+              <label class="check-pill"><input type="checkbox" id="chk-contam" /> Brownfield Contamination</label>
+              <label class="check-pill"><input type="checkbox" id="chk-ransom" /> Ownership / Access Ransom</label>
+            </div>
+            <div id="site-proforma-box" class="status-box ok" aria-live="polite"></div>
+            <div class="btn-row">
+              <button type="button" id="btn-dl-blr-csv" class="btn btn-primary">Download Brownfield CSV (OWASP-Safe)</button>
+              <button type="button" id="btn-dl-geojson" class="btn btn-secondary">Download EPSG:27700 GeoJSON</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Site Appendix Database &amp; Phasing Schedule</h2>
+              <span class="badge b-green" id="sites-total-badge">6 Specimen Sites</span>
+            </div>
+            <div class="table-wrap">
+              <table aria-label="Evaluated specimen sites yield and phasing">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Settlement &amp; Typology</th>
+                    <th class="num">Gross / Net</th>
+                    <th class="num">Yield</th>
+                    <th>Delivery Phasing</th>
+                  </tr>
+                </thead>
+                <tbody id="sites-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GIS VALIDATOR & PART 2 ALLOCATION REVIEW -->
+      <section id="panel-gis" class="panel" role="tabpanel" aria-labelledby="tab-gis">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>EPSG:27700 GIS Feature &amp; UK GDPR PII Redaction Gate</h2>
+              <span class="badge b-sapphire">Art. 28 UK GDPR Safe</span>
+            </div>
+            <p class="muted">
+              Validates British National Grid coordinates (`E 460000–530000, N 245000–315000`), blocks prototype pollution &amp; `30/30` path traversal on site photo paths, and automatically strips private landowner contact details prior to public Local Plan publication.
+            </p>
+            <div class="field">
+              <label for="gis-json-input">Sample HELAA / Brownfield GIS JSON Feature</label>
+              <textarea id="gis-json-input" spellcheck="false">{
+  "siteRef": "NNC-THP-018",
+  "name": "Bridge Street Former Timber Yard (Illustrative)",
+  "settlement": "Thrapston",
+  "tier": "Market Town",
+  "typology": "inner-brownfield",
+  "grossHa": 0.92,
+  "easting": 499650,
+  "northing": 278710,
+  "photoPath": "site-photos/nnc-thp-018-bridge.webp",
+  "notes": "Brownfield yard near town centre. Owner contact owner@example.org / 07700 900456.",
+  "landownerName": "Private Estate Trustees",
+  "landownerEmail": "agent@private-estate.example",
+  "askingPriceGBP": 1250000
+}</textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-gis-validate" class="btn btn-primary">Validate, Scrub Landowner PII &amp; Score</button>
+              <button type="button" id="btn-gis-hostile" class="btn btn-iron">Test Hostile Path / Proto Pollution</button>
+              <button type="button" id="btn-gis-reset" class="btn btn-secondary">Reset Specimen JSON</button>
+            </div>
+            <div id="gis-validate-result" class="status-box" aria-live="polite">
+              Ready to validate EPSG:27700 coordinates, strip landowner PII fields, and enforce 30/30 path traversal defense.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Legacy Part 2 Local Plan Undelivered Allocation Audit</h2>
+              <span class="badge b-green">4 Legacy Plans Unified</span>
+            </div>
+            <p class="muted">
+              Demonstrates how our UCS reviews non-strategic allocations without planning permission across all four legacy Part 2 Local Plans to advise <strong>Retain &amp; Intervene</strong> vs. <strong>Deallocate</strong> ahead of Examination in Public (EiP).
+            </p>
+            <div class="table-wrap">
+              <table aria-label="Legacy Part 2 Local Plans audit matrix">
+                <thead>
+                  <tr>
+                    <th>Legacy Development Plan</th>
+                    <th>UCS Review Focus</th>
+                    <th>EiP Output</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Joint Core Strategy 2011&ndash;2031</strong><br/><span class="muted">July 2016 (Part 1)</span></td>
+                    <td>Baseline strategic growth targets &amp; urban focus hierarchy replaced up to 2045</td>
+                    <td><span class="badge b-sapphire">Unitary Baseline</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plan for Borough of Wellingborough</strong><br/><span class="muted">February 2019</span></td>
+                    <td>Audit town-centre lapsed factories &amp; Key Villages (Earls Barton, Finedon, Irchester, Wollaston, Bozeat)</td>
+                    <td><span class="badge b-green">Retain / Re-phase</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Part 2 Local Plan for Corby</strong><br/><span class="muted">September 2021</span></td>
+                    <td>Re-evaluate civic/industrial brownfield pockets &amp; Gretton village infill yields</td>
+                    <td><span class="badge b-green">Yield Uplift Test</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kettering Site Specific Part 2</strong><br/><span class="muted">December 2021</span></td>
+                    <td>Review Station Quarter, Desborough, Rothwell, Burton Latimer &amp; Broughton/Mawsley allocations</td>
+                    <td><span class="badge b-green">HO6 Small Audit</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>East Northants Local Plan Part 2</strong><br/><span class="muted">December 2023</span></td>
+                    <td>Audit Rushden, Oundle, Thrapston, Raunds, Irthlingborough, Higham Ferrers &amp; Flood 3b sites</td>
+                    <td><span class="badge b-iron">Deallocate Blocked</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 16-WEEK PLAN, PRICING & WCAG 2.2 AAA -->
+      <section id="panel-governance" class="panel" role="tabpanel" aria-labelledby="tab-governance">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>16-Week Delivery Plan &amp; RFQ Pricing Schedule (Table F / G)</h2>
+              <span class="badge b-green">&pound;58,400 Excl. VAT</span>
+            </div>
+            <p class="muted">
+              Contract window: <strong>9 February 2027 &ndash; 1 June 2027</strong> (with EiP Hearing support available as optional extension). Priced <strong>&pound;21,600 (27.0%) beneath the &pound;80,000 cap</strong>.
+            </p>
+            <div class="table-wrap">
+              <table aria-label="16-week work packages and pricing breakdown">
+                <thead>
+                  <tr>
+                    <th>WP</th>
+                    <th>Work Package &amp; Deliverable</th>
+                    <th class="nowrap">Schedule</th>
+                    <th class="num">Days</th>
+                    <th class="num">Fee (&pound;)</th>
+                  </tr>
+                </thead>
+                <tbody id="wp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h2>RFQ Section 3 Mandatory Pass/Fail Compliance</h2>
+                <span class="badge b-green">6/6 Confirmed</span>
+              </div>
+              <div class="table-wrap">
+                <table aria-label="RFQ Pass/Fail compliance checklist">
+                  <thead>
+                    <tr><th>RFQ Question</th><th>Response</th><th>Verification Basis</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Q3 Insurance (Pass/Fail)</strong></td><td><span class="badge b-green">PASS</span></td><td>EL &pound;5M N/A Sole Trader (RFQ p.18); &pound;5M PL &amp; &pound;2M PI bound pre-award</td></tr>
+                    <tr><td><strong>Q4 Modern Slavery 2015</strong></td><td><span class="badge b-green">YES</span></td><td>Zero forced labour / full supply-chain compliance confirmed</td></tr>
+                    <tr><td><strong>Q5 UK GDPR &amp; DPA 2018</strong></td><td><span class="badge b-green">YES</span></td><td>Art. 28 processor clauses + automated landowner PII redaction</td></tr>
+                    <tr><td><strong>Q6&ndash;Q8 Carbon Plan 2050</strong></td><td><span class="badge b-green">YES</span></td><td>NNC Carbon Management Plan read 29 Dec 2026; remote Net Zero 2035</td></tr>
+                    <tr><td><strong>Q10 Armed Forces Covenant</strong></td><td><span class="badge b-sapphire">YES</span></td><td>Aware of Northamptonshire pledge &amp; willing to sign if awarded</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Live WCAG 2.2 AAA Contrast Audit (0.04045 sRGB)</h2>
+                <span class="badge b-green" id="wcag-badge">7/7 AAA PASS</span>
+              </div>
+              <div class="table-wrap">
+                <table aria-label="WCAG 2.2 AAA contrast ratios">
+                  <thead>
+                    <tr><th>UI Colour Pair</th><th>Hex</th><th>Ratio</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="wcag-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <span>
+        Prepared by <strong>NhanNT Studio</strong> (Thanh Nhan Nguyen, Quang Ngai, Viet Nam, UTC+7) for North Northamptonshire Council · UK FTS Notice <strong>121169-2026</strong> (ocds-h6vhtk-07d7c8).
+      </span>
+      <span>
+        Zero external CDNs · 100% offline-capable · MIT Open-Source Prototype · <a href="../../index.html">NhanNT Studio Portfolio</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
