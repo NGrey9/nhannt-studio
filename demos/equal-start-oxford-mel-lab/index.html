@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equal Start Oxford — Impact Evaluation &amp; NHS Commissioning MEL Workbench</title>
+  <meta name="description" content="Zero-dependency WCAG 2.1 AAA pre-build MEL, Midwife Workload, NHS BOB ICB Commissioning &amp; UK GDPR Art. 9 Workbench for Equal Start Oxford (Flo's &amp; OUH NHS Foundation Trust)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-kicker">PRE-BUILD OPEN-SOURCE MEL SPECIMEN &bull; DEMO #63 &bull; ZERO EXTERNAL CDNS</div>
+        <h1>Equal Start Oxford — Impact &amp; Commissioning MEL Workbench</h1>
+        <p class="topbar-sub">Flo's – The Place in the Park (CBS 7713) &amp; Oxford University Hospitals (OUH) NHS Foundation Trust &bull; OX4 First 1,001 Days</p>
+      </div>
+      <div class="topbar-badges">
+        <span class="pill">WCAG 2.1 AAA</span>
+        <span class="pill">UK GDPR ART. 9 GUARD</span>
+        <span class="pill">0 LICENCE COST</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="honesty-banner" role="note">
+      <strong>Pre-Build Demonstration Notice:</strong> All indicator rates and midwife workload defaults below are <strong>illustrative synthetic placeholders</strong> built directly from the December 2026 Equal Start Oxford ITT (Sec. 2.1–2.7, 5.1–6.1) and Theory of Change. Real OX4 cohort baselines and OUH Finance unit costs replace placeholders during Phase 1 Inception.
+    </div>
+
+    <section class="kpi-strip" aria-label="Evaluation summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">ESO Delivery Strands</div>
+        <div class="kpi-val" id="kpiStrands">7 Strands</div>
+        <div class="kpi-note">ITT Sec. 2.1–2.7 mapped to ToC</div>
+      </div>
+      <div class="kpi-card nhs">
+        <div class="kpi-label">4-Level Outcome Matrix</div>
+        <div class="kpi-val" id="kpiIndicators">24 Indicators</div>
+        <div class="kpi-note">Wilson 95% CI + n &lt; 10 GDPR guard</div>
+      </div>
+      <div class="kpi-card clay">
+        <div class="kpi-label">Midwife Capacity (Est.)</div>
+        <div class="kpi-val" id="kpiMidwifeHrs">225.0 hrs/yr</div>
+        <div class="kpi-note">Conservative 25% optimism haircut</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">UK GDPR Art. 9 Privacy</div>
+        <div class="kpi-val" id="kpiGdpr">Fail-Closed</div>
+        <div class="kpi-note">3-layer consent &amp; PII scrubber</div>
+      </div>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Workbench sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-toc" aria-selected="true" aria-controls="panel-toc">1. Theory of Change &amp; 4-Level MEL</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-value" aria-selected="false" aria-controls="panel-value">2. Midwife Workload &amp; ICB Value</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-rep" aria-selected="false" aria-controls="panel-rep">3. Oxfordshire Replication &amp; Policy</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-gdpr" aria-selected="false" aria-controls="panel-gdpr">4. Digital MEL &amp; UK GDPR Art. 9</button>
+    </nav>
+
+    <!-- TAB 1: THEORY OF CHANGE & 4-LEVEL MEL -->
+    <section id="panel-toc" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-toc">
+      <div class="panel" style="margin-bottom: 16px;">
+        <h2>
+          <span>7 Interconnected Equal Start Oxford Strands (ITT Sec. 2.1–2.7)</span>
+          <span class="badge">OX4 First 1,001 Days</span>
+        </h2>
+        <div id="strandGrid" class="strand-grid"></div>
+      </div>
+
+      <div class="grid-asymm">
+        <div class="panel">
+          <h2>
+            <span>4-Level Impact Register (24 Verbatim Indicators)</span>
+            <span class="badge nhs">Wilson 95% CI</span>
+          </h2>
+          <div class="controls-row">
+            <label for="levelFilter"><strong>Level:</strong></label>
+            <select id="levelFilter" class="select-ctrl">
+              <option value="ALL">All 4 Levels (A–D, 24 indicators)</option>
+              <option value="A">Level A — Individual &amp; Family (6)</option>
+              <option value="B">Level B — Early Years / 1,001 Days (7)</option>
+              <option value="C">Level C — Community Impact (5)</option>
+              <option value="D">Level D — Health System / OUH &amp; ICB (6)</option>
+            </select>
+            <label for="strandFilter"><strong>Strand:</strong></label>
+            <select id="strandFilter" class="select-ctrl">
+              <option value="ALL">All 7 Strands</option>
+            </select>
+            <button type="button" id="exportCsvBtn" class="btn secondary">Export OWASP-Safe CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Level / Strand</th>
+                  <th>Verbatim Outcome Indicator</th>
+                  <th>Illustrative Rate &amp; 95% CI (n &lt; 10 Guard)</th>
+                  <th>Low-Burden Tool</th>
+                </tr>
+              </thead>
+              <tbody id="indicatorTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>Outcome Rates &amp; 95% CI Visualisation</span>
+            <span class="badge clay">Synthetic Demo Data</span>
+          </h2>
+          <div id="melChartBox" class="svg-box"></div>
+          <h3>UK GDPR Small-Cell Disclosure Protection</h3>
+          <p style="font-size:13px; color:var(--ink-muted); margin:4px 0 8px;">
+            Indicator <strong>C5</strong> demonstrates automatic fail-closed suppression when cohort <code>n &lt; 10</code> (preventing indirect re-identification within OX4 migrant &amp; East Timorese communities).
+          </p>
+          <div id="csvPreview" class="status-out" aria-live="polite">Click "Export OWASP-Safe CSV" to preview formula-neutralised CSV rows.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MIDWIFE WORKLOAD & NHS BOB ICB VALUE -->
+    <section id="panel-value" class="tab-panel" role="tabpanel" aria-labelledby="tab-value">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>
+            <span>Midwife Workload &amp; Commissioning Assumptions</span>
+            <span class="badge nhs">HM Treasury Prudence</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Answers ITT p.8 &amp; Sec. 5.3 transparently: separates <strong>non-cashable clinical midwife capacity released</strong> from avoided appointment friction, applying an explicit optimism-bias haircut.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slFamilies">Active OX4 Families Supported / Year</label>
+              <span class="val" id="valFamilies">120 families</span>
+            </div>
+            <input type="range" id="slFamilies" min="60" max="280" step="10" value="120" />
+            <div class="slider-help">Across antenatal classes, 1:1 advocacy, postnatal drop-ins &amp; early years.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slMins">Social-Casework Minutes Diverted per Family (Full Pathway)</label>
+              <span class="val" id="valMins">150 min</span>
+            </div>
+            <input type="range" id="slMins" min="60" max="300" step="15" value="150" />
+            <div class="slider-help">Housing, food, immigration &amp; interpreting navigation handled by ESO Advocates instead of NHS midwives.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slDna">Avoided DNAs / Re-Booked Interpreted Appointments per Family</label>
+              <span class="val" id="valDna">1.4 appts</span>
+            </div>
+            <input type="range" id="slDna" min="0.4" max="3.0" step="0.2" value="1.4" />
+            <div class="slider-help">Supported by Tetum/multilingual reminders, co-located Flo's clinic &amp; community interpreting pool.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slBias">HM Treasury Optimism-Bias Haircut</label>
+              <span class="val" id="valBias">25%</span>
+            </div>
+            <input type="range" id="slBias" min="0" max="50" step="5" value="25" />
+            <div class="slider-help">Conservative downward adjustment so ICB finance leads trust every figure.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>3-Tier Separated NHS &amp; System Value Output</span>
+            <span class="badge clay">Zero Over-Claiming</span>
+          </h2>
+          <div id="valueTiersBox"></div>
+          <div id="valueChartBox" class="svg-box" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OXFORDSHIRE REPLICATION & POLICY CROSSWALK -->
+    <section id="panel-rep" class="tab-panel" role="tabpanel" aria-labelledby="tab-rep">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>
+            <span>7 Public Sector &amp; NHS Commissioning Priorities (ITT Sec. 5.3)</span>
+            <span class="badge nhs">BOB ICB / LMNS / OCC</span>
+          </h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>National / Local Policy Anchor</th>
+                  <th>Primary Commissioners</th>
+                  <th>ESO Evidence Bridge</th>
+                </tr>
+              </thead>
+              <tbody id="policyTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>Oxfordshire Replication Readiness Matrix</span>
+            <span class="badge">OX4 to Countywide</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Scores 5 replication prerequisites (Co-located Hub, OUH Midwife Link, Bilingual Advocates, Lived-Experience Co-Production, Multi-Year Funding) out of 25.
+          </p>
+          <div id="repChartBox" class="svg-box" style="margin-bottom:12px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Oxfordshire Locality</th>
+                  <th>Readiness</th>
+                  <th>Est. Families / Yr</th>
+                  <th>Indic. Cost / Family</th>
+                  <th>Scale-Up Requirement</th>
+                </tr>
+              </thead>
+              <tbody id="repTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DIGITAL MEL & UK GDPR ART. 9 GUARD -->
+    <section id="panel-gdpr" class="tab-panel" role="tabpanel" aria-labelledby="tab-gdpr">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>
+            <span>3-Layer Informed Consent &amp; Fail-Closed Withdrawal</span>
+            <span class="badge">Trauma-Informed Ethics</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Service access is <strong>never</strong> conditioned on research consent. Withdrawing MEL consent immediately locks analytics &amp; quotes while keeping full advocacy support open.
+          </p>
+          <div class="check-row">
+            <input type="checkbox" id="chkService" checked disabled />
+            <label for="chkService"><strong>Layer 1 — ESO Service Support:</strong> Antenatal, advocacy, drop-in &amp; early years access (always unconditional).</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="chkMel" checked />
+            <label for="chkMel"><strong>Layer 2 — Pseudonymised MEL Analysis:</strong> Tokenised outcomes with <code>n &lt; 10</code> suppression.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="chkStory" />
+            <label for="chkStory"><strong>Layer 3 — Lived-Experience Quote / Story:</strong> Separate opt-in reviewed with participant before publication.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="chkWithdraw" />
+            <label for="chkWithdraw"><strong>Simulate Participant Withdrawal Request:</strong> Fail-closed exclusion from MEL &amp; stories.</label>
+          </div>
+          <div class="controls-row" style="margin-top:8px;">
+            <label for="selLang"><strong>Consent Language:</strong></label>
+            <select id="selLang" class="select-ctrl">
+              <option value="English">English (Easy-Read)</option>
+              <option value="Tetum">Tetum (East Timorese OX4 cohort)</option>
+              <option value="Urdu">Urdu</option>
+              <option value="Arabic">Arabic</option>
+              <option value="Somali">Somali</option>
+            </select>
+          </div>
+          <div id="consentOut" class="status-out" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>UK GDPR Art. 9 Special-Category PII Scrubber</span>
+            <span class="badge clay">Client-Side Redaction</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Strips NHS numbers, UK postcodes, mobile numbers, emails, immigration/BRP references and refuge markers before any case note leaves ESO's workspace.
+          </p>
+          <label for="piiInput" style="font-weight:700; font-size:13px; display:block; margin-bottom:5px;">Sample Advocate Case Note (Synthetic Test Text):</label>
+          <textarea id="piiInput" class="text-ctrl">Mother in OX4 3JZ (NHS 485 777 3456, mobile 07700 900123, email mother.test@example.org) referred from OUH clinic; BRP-AB1234567 renewal support + safe house signposting completed in Tetum.</textarea>
+          <div class="controls-row" style="margin-top:8px;">
+            <button type="button" id="runScrubBtn" class="btn">Scrub Art. 9 PII</button>
+            <label for="exportSlug" style="font-weight:700; font-size:13px;">Export File:</label>
+            <input type="text" id="exportSlug" class="text-ctrl" value="eso_q2_mel_summary.csv" style="width:210px;" />
+            <button type="button" id="checkPathBtn" class="btn secondary">Verify Safe Path</button>
+          </div>
+          <div id="piiOut" class="status-out" aria-live="polite"></div>
+          <div id="pathOut" class="status-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Built by <strong>NhanNT Studio</strong> (Thanh Nhan Nguyen) &bull; Pre-build MIT Open-Source MEL Specimen for Equal Start Oxford (Flo's &amp; OUH NHS Trust)</span>
+      <span><a href="../../">Back to NhanNT Studio Portfolio (63 Live Builds)</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
