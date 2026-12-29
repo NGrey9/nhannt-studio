@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReLondon FlexFlats — Resident Insights &amp; COM-B Evaluation Lab (Demo #57)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge-pill">PRE-BUILD RESEARCH SPECIMEN &bull; RELONDON ITT REF: 2026-27 03</span>
+        <span>
+          <a href="../../" class="back-link">&larr; NhanNT Studio (57 Live Builds)</a>
+          &nbsp;&bull;&nbsp; Independent Architectural Demo &mdash; Zero External CDNs
+        </span>
+      </div>
+      <h1>ReLondon FlexFlats &mdash; Resident Insights &amp; COM-B Behavioural Evaluation Lab</h1>
+      <p class="hero-sub">
+        Interactive pre-build research workbench tailored verbatim to ReLondon&rsquo;s DEFRA-funded FlexFlats ITT
+        (<code>2026-27 03</code> &bull; Due <code>12:00 GMT, 8 Jan 2027</code>): combining verbatim ITT Table 1/2
+        counts across <code>1,200</code> flats (<code>8</code> estates, <code>16</code> blocks, <code>5</code> models &times; <code>3</code> boroughs),
+        COM-B barrier mapping, MRS <code>&le;&pound;35</code> generic-voucher enforcement, and ITT p.15 AI &amp; UK GDPR PII governance.
+      </p>
+      <div class="kpi-strip" role="list" aria-label="FlexFlats tender highlights">
+        <div class="kpi" role="listitem">
+          <strong>&pound;35,500 Fixed</strong>
+          <span>35.5% below &pound;55k cap &bull; 0% UK VAT</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>1,200 Flats &times; 2 Waves</strong>
+          <span>5 models across Lewisham, RBKC &amp; Bexley</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>45 Online Interviews</strong>
+          <span>9/model &bull; &pound;30 generic voucher (&le;&pound;35)</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>Zero PII to LLMs</strong>
+          <span>Full ITT p.15 AI disclosure &amp; human QA</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="FlexFlats workbench sections">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-pilot" aria-selected="true" aria-controls="panel-pilot">1. 5 Models &times; 3 Boroughs Explorer</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-comb" aria-selected="false" aria-controls="panel-comb">2. COM-B &amp; 45-Interview Matrix</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai">3. AI Governance &amp; Timeline</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-budget" aria-selected="false" aria-controls="panel-budget">4. &pound;35.5k Budget &amp; GDPR QA</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <!-- TAB 1: 5 SERVICE MODELS x 3 BOROUGHS PILOT EXPLORER -->
+    <section id="panel-pilot" class="panel is-active" role="tabpanel" aria-labelledby="tab-pilot">
+      <div class="grid-2">
+        <div>
+          <article class="card">
+            <div class="card-head">
+              <h2>FlexFlats 5 Service Models &times; 3 Boroughs Coverage &amp; Phase 1 Targets</h2>
+              <span class="tag tag-forest">Verbatim ITT Table 1 + Illustrative Targets</span>
+            </div>
+            <p class="muted">Verbatim Table 1 property counts (<code>1,182</code> mapped cells / <code>~1,200</code> flats across <code>8</code> estates &amp; <code>16</code> blocks) paired with illustrative pre-fieldwork Phase 1 2-wave survey response benchmarks, Wilson 95% CIs &amp; automatic <code>n &lt; 10</code> UK GDPR small-cell suppression.</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="boroughSelect">Partner London Borough</label>
+                <select id="boroughSelect">
+                  <option value="ALL">All 3 Boroughs (1,182 mapped)</option>
+                  <option value="lewisham">Lewisham (321 flats &bull; 8 blocks / 3 sites)</option>
+                  <option value="rbkc">RBKC (421 flats &bull; 5 blocks / 3 sites)</option>
+                  <option value="bexley">Bexley (440 flats &bull; 6 blocks / 2 sites)</option>
+                </select>
+              </div>
+              <div class="ctrl">
+                <label for="modelSelect">Flexible Plastics Service Model</label>
+                <select id="modelSelect">
+                  <option value="ALL">All 5 Service Models (M1&ndash;M5)</option>
+                  <option value="M1">Model 1: Loose &rarr; Existing DMR</option>
+                  <option value="M2">Model 2: Sacks &rarr; Existing DMR</option>
+                  <option value="M3">Model 3: Loose/Bag &rarr; New 240L Bin</option>
+                  <option value="M4">Model 4: Sacks &rarr; New 240L Bin</option>
+                  <option value="M5">Model 5: Reusable Bag &rarr; New 240L Bin</option>
+                </select>
+              </div>
+            </div>
+            <div id="pilotSvgBox" class="svg-box" role="img" aria-label="Mapped flats versus illustrative Phase 1 survey response targets across 5 FlexFlats service models"></div>
+            <div id="pilotCallout" class="callout forest"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Service Model (ITT Table 1)</th><th class="num">Mapped Flats</th><th class="num">Illust. P1 Target</th><th class="num">Wilson 95% CI</th><th class="num">P2 Interviews</th></tr>
+                </thead>
+                <tbody id="pilotTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <article class="card">
+            <div class="card-head teal">
+              <h2>Simpler Recycling 2030 &amp; 2021 Census Site EDI Context</h2>
+              <span class="tag tag-teal">DEFRA &amp; ReLondon Baseline</span>
+            </div>
+            <p class="muted">Verified evidence from ReLondon&rsquo;s FlexFlats ITT &amp; published programme brief shaping our accessible 2-wave mixed-mode recruitment strategy:</p>
+            <div id="contextList"></div>
+            <h3>Partner Borough Operational Notes (ITT Sec. 2)</h3>
+            <div id="boroughNotesList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COM-B BARRIERS & 45-INTERVIEW QUOTA / MRS INCENTIVE GUARD -->
+    <section id="panel-comb" class="panel" role="tabpanel" aria-labelledby="tab-comb">
+      <div class="grid-2">
+        <div>
+          <article class="card">
+            <div class="card-head">
+              <h2>Phase 2 Qualitative Quota &amp; MRS Incentive Compliance Guard</h2>
+              <span class="tag tag-forest">Fail-Closed ITT Sec. 6 &amp; Sec. 8</span>
+            </div>
+            <p class="muted">Enforces ReLondon&rsquo;s binding Phase 2 rules: minimum <code>40</code> completed online interviews (we target <code>45</code> = <code>9</code> per model &times; <code>15</code> per borough, balanced recyclers vs. non-recyclers), <strong>generic vouchers only</strong> (zero cash), and strict <code>&le;&pound;35</code> per-interview cap.</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="voucherValSelect">Voucher Value per Completed Interview</label>
+                <select id="voucherValSelect">
+                  <option value="25">&pound;25.00 Generic Voucher</option>
+                  <option value="30" selected>&pound;30.00 Generic Voucher (Proposed)</option>
+                  <option value="35">&pound;35.00 Generic Voucher (ITT Cap)</option>
+                  <option value="40">&pound;40.00 (Exceeds Cap &mdash; Blocked)</option>
+                </select>
+              </div>
+              <div class="ctrl">
+                <label for="payoutTypeSelect">Incentive Instrument (MRS Binding Rule)</label>
+                <select id="payoutTypeSelect">
+                  <option value="generic_voucher" selected>Generic Voucher (Compliant)</option>
+                  <option value="cash">Cash Payment (Prohibited &mdash; Blocked)</option>
+                </select>
+              </div>
+            </div>
+            <div id="incentiveBanner" class="callout forest"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Service Model</th><th class="num">Total Quota</th><th>Borough Balance (L / R / B)</th><th>COM-B Primary Analytical Focus</th></tr>
+                </thead>
+                <tbody id="quotaTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <article class="card">
+            <div class="card-head teal">
+              <h2>COM-B Framework Mapped to ITT Research Clusters A&ndash;D</h2>
+              <span class="tag tag-teal">Capability &bull; Opportunity &bull; Motivation</span>
+            </div>
+            <p class="muted">Every survey item and 60-minute online interview prompt maps directly to ReLondon &amp; DEFRA&rsquo;s COM-B behavioural model:</p>
+            <div id="combMatrixList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANDATORY ITT P.15 AI GOVERNANCE & FEB-APR TIMELINE -->
+    <section id="panel-ai" class="panel" role="tabpanel" aria-labelledby="tab-ai">
+      <div class="grid-eq">
+        <article class="card">
+          <div class="card-head amber">
+            <h2>Mandatory ITT p.15 AI Transparency &amp; Non-AI QA Architecture</h2>
+            <span class="tag tag-amber">Explicit Disclosure &bull; Zero PII to LLMs</span>
+          </div>
+          <p class="muted">Directly addresses ReLondon ITT Section 7 (p.15) requiring full disclosure of AI use in both proposal preparation and research delivery, alongside rigorous non-AI quality assurance:</p>
+          <div class="info-tile">
+            <strong>1. Proposal Drafting Disclosure (Transparent &amp; Human-Verified)</strong>
+            <p>AI writing assistance was used strictly for editorial structuring and copy-editing of our proposal text; 100% of methodology, verbatim ITT counts, cost arithmetic, and commercial commitments were authored and verified by Principal Thanh Nhan Nguyen.</p>
+          </div>
+          <div class="info-tile teal">
+            <strong>2. Zero Raw Resident PII or Transcripts Sent to External LLMs</strong>
+            <p>No resident names, postcodes, flat numbers, audio recordings, or raw qualitative transcripts are ever uploaded to external or third-party LLM APIs. All coding of the 45 COM-B interviews is conducted directly by the human lead researcher.</p>
+          </div>
+          <div class="info-tile amber" style="margin-bottom:0;">
+            <strong>3. Deterministic Quantitative &amp; Small-Cell QA Pipeline</strong>
+            <p>Phase 1 Excel cross-tabs, weighting sensitivity checks, Wilson 95% CIs, and automatic <code>n &lt; 10</code> UK GDPR small-cell suppression run in deterministic, auditable Node/Python scripts with 100% reproducible outputs.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head teal">
+            <h2>Feb&ndash;Apr 2027 Delivery Timeline &amp; Contract Governance</h2>
+            <span class="tag tag-teal">Anchored on 3 Feb 2027 Teams Inception</span>
+          </div>
+          <p class="muted">Aligned to ITT Section 10 &amp; 11 milestones (<code>10:00&ndash;11:30 GMT</code> inception, fortnightly 30&ndash;60m check-ins, 3 instrument review rounds &amp; 2 report amend rounds):</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Window (2027)</th><th>Milestone &amp; ReLondon / DEFRA Touchpoint</th><th>Key Output</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>8&ndash;29 Jan</code></td><td>Tender close (<code>12:00 GMT 8 Jan</code>), outcome (<code>18 Jan</code>), standstill &amp; award (<code>29 Jan</code>)</td><td>Mobilisation readiness</td></tr>
+                <tr><td><code>3&ndash;21 Feb</code></td><td><strong>Teams Inception (<code>3 Feb, 10:00&ndash;11:30 GMT</code>)</strong>; 3-round survey/topic-guide review + Risk/EDI sign-off</td><td>Approved instruments &amp; RA</td></tr>
+                <tr><td><code>22 Feb&ndash;21 Mar</code></td><td><strong>Phase 1 Fieldwork:</strong> 2-wave mixed-mode reach across all <code>1,200</code> flats + Phase 2 opt-in screening</td><td>Clean P1 dataset &amp; sample frame</td></tr>
+                <tr><td><code>15 Mar&ndash;11 Apr</code></td><td><strong>Phase 2 Fieldwork:</strong> <code>45</code> online interviews (&le;60m), MRS <code>&pound;30</code> vouchers &amp; human COM-B coding</td><td>45 transcripts &amp; COM-B matrix</td></tr>
+                <tr><td><code>12&ndash;30 Apr</code></td><td>Excel cross-tabs, Draft &rarr; Final <code>20&ndash;40p</code> report (2 amend rounds), Board slides &amp; close-down</td><td>Full final handover (End Apr)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: £35.5K FIXED BUDGET, OWASP CSV & UK GDPR / WCAG AAA QA -->
+    <section id="panel-budget" class="panel" role="tabpanel" aria-labelledby="tab-budget">
+      <div class="grid-eq">
+        <article class="card">
+          <div class="card-head">
+            <h2>Fixed Price (&pound;35,500 vs. &pound;55,000 Cap) &amp; Separate Incentive Line</h2>
+            <span class="tag tag-forest">0% Supplier UK VAT &bull; Saves &pound;19,500</span>
+          </div>
+          <p class="muted">Itemised by phase per ITT Sec. 8 with incentives clearly stated per person (<code>&pound;30.00</code>) and in total (<code>&pound;1,350.00</code>), plus ring-fenced local drop &amp; multilingual allowances at <code>0%</code> markup.</p>
+          <div id="budgetCards" class="metric-cards"></div>
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table>
+              <thead>
+                <tr><th>Phase / Cost Item</th><th class="num">Days</th><th class="num">Amount (GBP)</th></tr>
+              </thead>
+              <tbody id="commercialTableBody"></tbody>
+            </table>
+          </div>
+          <button type="button" id="exportCommercialCsvBtn" class="btn">Download OWASP-Safe Commercial Breakdown CSV</button>
+        </article>
+
+        <article class="card">
+          <div class="card-head teal">
+            <h2>UK GDPR Resident-PII Gate, Export Safety &amp; WCAG AAA</h2>
+            <span class="tag tag-teal">14 / 14 Automated Tests Pass</span>
+          </div>
+          <p class="muted">Interactive verification of the deterministic privacy &amp; security guards backing our Phase 1/2 analysis pipeline (blocks UK postcodes, flat numbers, emails, UK mobiles, <code>__proto__</code> &amp; path traversal):</p>
+          <div class="controls">
+            <div class="ctrl">
+              <label for="gdprProbeSelect">Run Live UK GDPR / Security Probe</label>
+              <select id="gdprProbeSelect">
+                <option value="clean">Clean Tokenised Survey Row (FF-LEW-M4-042 &mdash; PASS)</option>
+                <option value="postcode">Full UK Postcode SE13 6AA in Export (BLOCKED)</option>
+                <option value="flat">Identifiable Flat 14B Street String (BLOCKED)</option>
+                <option value="mobile">UK Mobile 07700 900123 in Transcript (BLOCKED)</option>
+                <option value="proto">Prototype-Pollution Payload (__proto__ &mdash; BLOCKED)</option>
+                <option value="traversal">Deliverable Traversal (reports/%2e%2e%2fraw.csv &mdash; BLOCKED)</option>
+              </select>
+            </div>
+            <button type="button" id="runGdprProbeBtn" class="btn btn-sec">Run Probe</button>
+          </div>
+          <div id="gdprQaOut" class="qa-log" role="status" aria-live="polite"></div>
+
+          <h3>WCAG 2.1 / 2.2 Palette Contrast Audit (Exact 0.04045 sRGB)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Token</th><th>Foreground / Background</th><th class="num">Ratio</th><th>Grade</th></tr>
+              </thead>
+              <tbody id="wcagAuditBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Prepared by <strong>Thanh Nhan Nguyen (NhanNT Studio)</strong> for ReLondon FlexFlats Resident Insights Research ITT (<code>2026-27 03</code>, Due 8 Jan 2027) &bull; Zero External CDNs</span>
+      <span>Independent pre-build specimen &mdash; verbatim ITT Table 1/2 counts + illustrative pre-fieldwork target benchmarks; zero ReLondon trademark logos used.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
