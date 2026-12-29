@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Girls Friendly Society (Charity 1054310) — Remote Managed IT &amp; M365 Security Hub — Demo #61 | NhanNT Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">Demo #61 &middot; Girls Friendly Society (Charity 1054310) IT Support ITT &middot; MIT Open Source</span>
+        <a class="back-link" href="../../index.html">&larr; Back to NhanNT Studio (61 Live Builds)</a>
+      </div>
+      <h1>Girls Friendly Society &mdash; Remote Managed IT, M365 &amp; Security Workbench</h1>
+      <p>
+        Interactive remote fleet topology, Microsoft 365 charity-licensing optimiser, SLA escalation desk, and safeguarding-first UK GDPR ticket guard built verbatim from GFS&rsquo;s December 2026 Managed IT Support ITT (27 remote laptops across 5 departments, 24&times; M365 Business Premium, 1&times; Teams Premium, Datto Backupify &amp; Sophos Security).
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi-card"><div class="kpi-label">Verbatim Remote Estate</div><div class="kpi-val">27 Laptops &bull; 5 Depts</div></div>
+        <div class="kpi-card"><div class="kpi-label">3-Year Managed Support</div><div class="kpi-val">&pound;710/mo (0% UK VAT)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Crossover &rarr; Go-Live</div><div class="kpi-val">1 Mar &rarr; 1 Jun 2027</div></div>
+        <div class="kpi-card"><div class="kpi-label">Licensing Optimisation</div><div class="kpi-val">Defender + 10 Grants</div></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="GFS Managed IT Support Hub sections">
+      <button class="tab-btn" id="tab-fleet" role="tab" aria-selected="true" aria-controls="panel-fleet">1. Fleet, M365 &amp; Cost Optimiser</button>
+      <button class="tab-btn" id="tab-sla" role="tab" aria-selected="false" aria-controls="panel-sla">2. SLA Desk &amp; Crossover Plan</button>
+      <button class="tab-btn" id="tab-sec" role="tab" aria-selected="false" aria-controls="panel-sec">3. Safeguarding &amp; PII Guard</button>
+      <button class="tab-btn" id="tab-tco" role="tab" aria-selected="false" aria-controls="panel-tco">4. Pricing Boundary &amp; WCAG</button>
+    </nav>
+
+    <main id="main-content">
+      <!-- TAB 1 -->
+      <section class="panel active" id="panel-fleet" role="tabpanel" aria-labelledby="tab-fleet">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Remote 5-Department Endpoint &amp; M365 Security Topology</h2>
+              <span class="pill p-teal">Zero-Touch Intune Autopilot</span>
+            </div>
+            <p class="muted">
+              Click any of GFS&rsquo;s 5 verbatim departments to inspect laptop allocation, licence profile, and safeguarding RBAC isolation across England &amp; Wales.
+            </p>
+            <div class="svg-wrap">
+              <svg id="gfs-svg" viewBox="0 0 760 336" role="img" aria-label="Girls Friendly Society 5-department remote laptop and Microsoft 365 security architecture">
+                <g id="gfs-edges"></g>
+                <g id="gfs-hub"></g>
+                <g id="gfs-nodes"></g>
+              </svg>
+            </div>
+            <div id="dept-detail"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Charity M365 Licensing &amp; Multi-Year Savings Lab</h2>
+              <span class="pill p-sage" id="tco-term-badge">3-Year Term (&minus;10%)</span>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label for="sel-term">Managed Support Contract Term</label>
+                <select id="sel-term"></select>
+              </div>
+              <div>
+                <label for="rng-laptops">Remote Staff Laptops: <span id="lbl-laptops">27</span></label>
+                <input id="rng-laptops" type="range" min="27" max="42" step="1" value="27" />
+              </div>
+            </div>
+            <div class="check-row">
+              <label class="check-chip"><input type="checkbox" id="chk-defender" checked /> Consolidate Sophos &rarr; Built-In M365 Defender for Business</label>
+              <label class="check-chip"><input type="checkbox" id="chk-grants" checked /> Apply 10 Free Microsoft Nonprofit M365 BP Grants</label>
+            </div>
+
+            <div class="metric-row" id="tco-metrics"></div>
+            <div class="detail-box teal" id="tco-breakdown"></div>
+            <div class="action-row">
+              <button class="btn" id="btn-export-csv" type="button">Download OWASP-Safe Cost &amp; SLA CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section class="panel" id="panel-sla" role="tabpanel" aria-labelledby="tab-sla">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Committed Helpdesk SLA &amp; Escalation Matrix</h2>
+              <span class="pill p-plum">UK VoIP + Email + Teams</span>
+            </div>
+            <p class="muted">
+              Responsive day-to-day support built for GFS&rsquo;s dispersed England &amp; Wales team: daily <strong>08:00&ndash;13:00 GMT</strong> live UK overlap, UK VoIP phone ingress, automated ticketing &amp; scheduled UK afternoon P1 escalation pager until 17:30 GMT.
+            </p>
+            <div class="table-scroll">
+              <table aria-label="GFS Managed IT Support Service Level Agreements">
+                <thead>
+                  <tr><th>Priority</th><th>Trigger Examples</th><th>Response</th><th>Target Fix</th></tr>
+                </thead>
+                <tbody id="sla-tbody"></tbody>
+              </table>
+            </div>
+            <div class="detail-box plum" style="margin-top:10px;">
+              <p><strong>Zero-Touch Hardware Fault &amp; New Starter Flow:</strong> Approved laptops ship directly from UK VAT-registered authorised OEM/resellers (0% studio markup) pre-registered in GFS&rsquo;s <strong>Microsoft Intune Windows Autopilot</strong> tenant &mdash; staff simply unbox, connect to home Wi-Fi, sign in with M365 MFA, and all apps, BitLocker encryption &amp; policies configure automatically.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Zero-Downtime Crossover Plan (1 Mar &ndash; 31 May 2027)</h2>
+              <span class="pill p-teal">Go-Live: 1 June 2027</span>
+            </div>
+            <p class="muted">
+              Structured 3-month handover from the outgoing IT provider prior to the 31 May 2027 contract expiry with zero interruption to weekly girls&rsquo; groups.
+            </p>
+            <div id="crossover-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section class="panel" id="panel-sec" role="tabpanel" aria-labelledby="tab-sec">
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head">
+              <h2>Safeguarding-First RBAC &amp; Backup Continuity Controls</h2>
+              <span class="pill p-berry">Zero Routine Safeguarding Access</span>
+            </div>
+            <div class="detail-box berry">
+              <p><strong>Strict Child-Safeguarding Boundary:</strong> As a remote technical administrator with zero unsupervised contact with children, IT support operates under least-privilege RBAC &mdash; Safeguarding SharePoint libraries remain locked exclusively to GFS&rsquo;s Safeguarding Lead &amp; DPO. Any emergency recovery requires explicit written break-glass authorisation logged immutably in Microsoft Purview.</p>
+            </div>
+            <div class="detail-box">
+              <p><strong>Datto Backupify &amp; Auditor Readiness:</strong> Automated daily verification of SharePoint, Exchange &amp; OneDrive backups plus quarterly non-destructive restore drills documented in plain English for GFS&rsquo;s Trustees and external financial/data auditors.</p>
+            </div>
+            <div class="detail-box teal">
+              <p><strong>UK GDPR &amp; Cyber Essentials Alignment:</strong> Enforced MFA/Conditional Access, full-disk BitLocker encryption escrowed in Entra ID, automated weekly OS/app patching, and phishing-simulation readiness across all 27 remote laptops.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Fail-Closed Support Ticket &amp; UK GDPR PII Guard</h2>
+              <span class="pill p-sage">Live Validation Engine</span>
+            </div>
+            <p class="muted">
+              Tests live ticket payloads: blocks prototype pollution, unsafe attachment paths, unauthorised Safeguarding SharePoint access, and strips child/parent/donor PII + UK mobiles &amp; postcodes automatically.
+            </p>
+            <label for="ticket-json">Support Ticket JSON Payload</label>
+            <textarea id="ticket-json" spellcheck="false"></textarea>
+            <div class="action-row">
+              <button class="btn" id="btn-val-ticket" type="button">Validate &amp; Redact PII</button>
+              <button class="btn sec" id="btn-hostile-ticket" type="button">Test Safeguarding / Attack Block</button>
+              <button class="btn sec" id="btn-reset-ticket" type="button">Reset Clean Ticket</button>
+              <button class="btn sec" id="btn-export-ticket" type="button">Export Redacted JSON</button>
+            </div>
+            <div class="detail-box" id="ticket-result" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section class="panel" id="panel-tco" role="tabpanel" aria-labelledby="tab-tco">
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head">
+              <h2>Included vs. Additional Charges Boundary</h2>
+              <span class="pill p-plum">100% Transparent VAT-Incl.</span>
+            </div>
+            <p class="muted">
+              Clearly separates standard monthly support deliverables from extra/pass-through items per GFS ITT Budget section. All studio fees carry <strong>0% supplier UK VAT</strong> (overseas digital export).
+            </p>
+            <div class="table-scroll">
+              <table aria-label="Included versus Additional Charges Matrix">
+                <thead><tr><th>Service Element</th><th>Billing Basis</th><th>Clarification</th></tr></thead>
+                <tbody id="boundary-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Programmatic WCAG 2.1 AAA Contrast Audit</h2>
+              <span class="pill p-sage" id="wcag-badge">7/7 AAA Verified</span>
+            </div>
+            <p class="muted">
+              Verified live via exact IEC 61966-2-1 sRGB luminance (<code>0.04045</code>) using Girls Friendly Society&rsquo;s own deep plum (<code>#330968</code>) and teal (<code>#004A59</code>) brand palette.
+            </p>
+            <div class="table-scroll">
+              <table aria-label="WCAG 2.1 AAA Contrast Table">
+                <thead><tr><th>Foreground / Background Pair</th><th>Hex</th><th class="num">Ratio</th><th>Grade</th></tr></thead>
+                <tbody id="wcag-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>NhanNT Studio &bull; Demo #61 &bull; Girls Friendly Society (Charity 1054310) Managed IT Support Specimen</span>
+      <span>Prepared for Nic Shoults, Head of Finance &amp; Support Services &bull; Zero CDNs &bull; MIT Licence</span>
+    </footer>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
