@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AHDB Soil Health Scorecard &amp; Benchmarking Review Lab — NhanNT Studio (Demo #62)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Soil Health Scorecard Lab</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-kicker">Demo #62 &bull; Independent Prototype for AHDB Soil Health Scorecard Review (England, Wales &amp; Scotland)</div>
+        <h1>AHDB Soil Health Scorecard &amp; Benchmarking Lab</h1>
+        <p class="topbar-sub">Unified, WCAG 2.1 AAA browser replacement for AHDB v1.3 desktop Excel workbooks (England &amp; Wales + Scotland): continuous-interval RAG thresholds, PR656 (2026) early indicators, Wilson 95% CI evidence synthesis &amp; on-farm economic value modelling.</p>
+      </div>
+      <div class="topbar-badges">
+        <span class="top-pill">EW RB209 + Scotland Mod. Morgan</span>
+        <span class="top-pill">Zero External CDNs &bull; MIT</span>
+        <a class="top-link" href="../../index.html">Portfolio Index (62)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <nav class="tabs" role="tablist" aria-label="Scorecard Review Lab Views">
+      <button class="tab-btn" role="tab" id="tab-scorecard" aria-controls="panel-scorecard" aria-selected="true" data-tab="scorecard">1. Scorecard &amp; Dual-Region RAG</button>
+      <button class="tab-btn" role="tab" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false" data-tab="evidence">2. Evidence CIs &amp; Farm Value</button>
+      <button class="tab-btn" role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false" data-tab="audit">3. v1.3 Excel Audit &amp; PR656</button>
+      <button class="tab-btn" role="tab" id="tab-governance" aria-controls="panel-governance" aria-selected="false" data-tab="governance">4. WCAG AAA, Privacy &amp; Export</button>
+    </nav>
+
+    <section class="kpi-strip" id="kpi-strip" aria-label="Live Scorecard Summary"></section>
+
+    <!-- VIEW 1: SCORECARD & DUAL-REGION RAG -->
+    <section id="panel-scorecard" role="tabpanel" aria-labelledby="tab-scorecard">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Field &amp; Lab Sample Inputs <span class="badge Fixed" id="nation-badge">England &amp; Wales</span></h2>
+          <p class="muted" style="margin:0 0 8px;">Select a real UK farm preset or adjust inputs to test continuous thresholds, peat scope guards &amp; rotational deltas.</p>
+          <div class="preset-row" id="preset-row"></div>
+          <div class="form-grid" id="input-form">
+            <div class="field full">
+              <label for="in-region">GB Nation &amp; Rainfall / Climate Region</label>
+              <select id="in-region"></select>
+            </div>
+            <div class="field full">
+              <label for="in-landuse">Land Use &amp; Rotation</label>
+              <select id="in-landuse"></select>
+            </div>
+            <div class="field">
+              <label for="in-texture">Topsoil Character</label>
+              <select id="in-texture"></select>
+            </div>
+            <div class="field">
+              <label for="in-spade">Spade Width (cm) / Mode</label>
+              <div style="display:flex;gap:4px;">
+                <input id="in-spade" type="number" min="10" max="30" step="1" aria-label="Spade width cm" />
+                <select id="in-spademode" aria-label="Spade scaling mode">
+                  <option value="linear">20/w</option>
+                  <option value="area">(20/w)^2</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="in-vess">VESS Mean (Sq 1.0–5.0)</label>
+              <input id="in-vess" type="number" min="1" max="5" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="in-ph">Soil pH</label>
+              <input id="in-ph" type="number" min="3.5" max="9.0" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="in-p" id="lbl-p">Extractable P (mg/L)</label>
+              <input id="in-p" type="number" min="0" max="150" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="in-k" id="lbl-k">Extractable K (mg/L)</label>
+              <input id="in-k" type="number" min="0" max="600" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="in-mg" id="lbl-mg">Extractable Mg (mg/L)</label>
+              <input id="in-mg" type="number" min="0" max="1500" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="in-worms">Earthworms (mean/pit)</label>
+              <input id="in-worms" type="number" min="0" max="80" step="1" />
+            </div>
+            <div class="field">
+              <label for="in-som">SOM — LOI (%)</label>
+              <input id="in-som" type="number" min="0.2" max="45" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="in-pmn">PMN (mg/kg — PR656)</label>
+              <input id="in-pmn" type="number" min="0" max="150" step="0.5" />
+            </div>
+            <div class="field" id="wrap-scot-lq">
+              <label for="in-scot-lq">Scotland SoilFinder LQ (%)</label>
+              <input id="in-scot-lq" type="number" min="0.5" max="20" step="0.1" />
+            </div>
+            <div class="field" id="wrap-scot-med">
+              <label for="in-scot-med">Scotland SoilFinder Median (%)</label>
+              <input id="in-scot-med" type="number" min="0.5" max="25" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="in-agg">Aggregate Stability (% PR656)</label>
+              <input id="in-agg" type="number" min="0" max="100" step="1" />
+            </div>
+            <div class="field">
+              <label for="in-poxc">Active Carbon POXC (mg/kg)</label>
+              <input id="in-poxc" type="number" min="50" max="1500" step="10" />
+            </div>
+            <div class="field">
+              <label for="in-co2">CO2-C Burst (mg/kg)</label>
+              <input id="in-co2" type="number" min="10" max="400" step="5" />
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <label class="check-row"><input id="in-calc" type="checkbox" /> Calcareous Soil Caveat</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="panel">
+            <h2>Benchmarked Soil Health Scorecard (Non-Colour-Only WCAG AAA)</h2>
+            <div id="scope-alerts"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Indicator</th>
+                    <th>Measured</th>
+                    <th>Status (Symbol + Label)</th>
+                    <th>Linked Management Note &amp; Action</th>
+                  </tr>
+                </thead>
+                <tbody id="scorecard-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Rotational 4–5 Year Geo-Located Trajectory (Baseline vs. Year 5 Revisit)</h2>
+            <div class="svg-box" id="rotational-svg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: STATISTICAL EVIDENCE CIs & ON-FARM VALUE -->
+    <section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" class="hidden">
+      <div class="grid-even">
+        <div class="panel">
+          <h2>Objective 1: AHDB Evidence Base &amp; Wilson 95% CI Gap Detector</h2>
+          <p class="muted" style="margin:0 0 10px;">Statistical review across AHDB 91140002 (SBSH), 91240007 (Baselining Pilot — 178 GB farms), 21140093 (RR101b Cover Crops) &amp; 91250004 (PR656 Early Indicators). Strata with n &lt; 30 auto-flag for gap review.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>AHDB Code &amp; Study</th>
+                  <th>n</th>
+                  <th>Evidence 95% CI</th>
+                  <th>Grade &amp; Gap Status</th>
+                </tr>
+              </thead>
+              <tbody id="evidence-tbody"></tbody>
+            </table>
+          </div>
+          <h3>Benchmark Revision Priorities (England, Wales &amp; Scotland)</h3>
+          <div class="svg-box" id="ci-svg"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Objective 2: Indicative On-Farm Economic Benefit Modeller</h2>
+          <p class="muted" style="margin:0 0 10px;">Models indicative annual £/ha &amp; whole-farm economic gains from remediating active Investigate/Review flags on the selected field profile (ranges to be meta-analysed in Objective 2).</p>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field">
+              <label for="in-hectares">Target Farm / Block Area (hectares)</label>
+              <input id="in-hectares" type="number" min="1" max="5000" step="10" value="120" />
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <div class="kpi-val" id="econ-headline" style="font-size:20px;color:#14532D;">£0 / yr</div>
+            </div>
+          </div>
+          <div class="svg-box" id="econ-svg" style="margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Remediation Pathway</th>
+                  <th>Current Flag</th>
+                  <th>Low–Mid–High (£/ha/yr)</th>
+                  <th>Farm Mid (£/yr)</th>
+                </tr>
+              </thead>
+              <tbody id="econ-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: v1.3 EXCEL AUDIT & PR656 -->
+    <section id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" class="hidden">
+      <div class="panel">
+        <h2>Empirical Audit of Live AHDB v1.3 Production Excel Workbooks (Dec 2026)</h2>
+        <p class="muted" style="margin:0 0 10px;">Forensic formula and UX audit of AHDB_soil_health_scorecard_tool_England_Wales_v1.3.xlsx (2.5 MB, 129 columns B:DY) and Scotland_v1.3.xlsx (2.6 MB).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Workbook &amp; Cell</th>
+                <th>Verified Live Defect / Gap</th>
+                <th>Trigger Example</th>
+                <th>2027 Web &amp; Protocol Resolution</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: WCAG AAA, PRIVACY & EXPORT -->
+    <section id="panel-governance" role="tabpanel" aria-labelledby="tab-governance" class="hidden">
+      <div class="grid-even">
+        <div class="panel">
+          <h2>WCAG 2.1 AAA Contrast Audit (0.04045 sRGB Formula)</h2>
+          <p class="muted" style="margin:0 0 10px;">All status badges pair high-contrast text with geometric symbols (&#9650; Investigate, &#9670; Review, &#9679; Monitor) so colour-vision-deficient users never rely on hue alone.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pairing</th>
+                  <th>Hex Pair</th>
+                  <th>Contrast</th>
+                  <th>AAA (&ge;7.0:1)</th>
+                </tr>
+              </thead>
+              <tbody id="wcag-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Grower Privacy Scrubber &amp; OWASP-Safe CSV Export</h2>
+          <p class="muted" style="margin:0 0 8px;">Strips what3words, UK postcodes, OS grid references, emails &amp; farm names for anonymised AHDB research collation, while neutralising Excel formula injection (=, +, -, @).</p>
+          <div class="field full" style="margin-bottom:8px;">
+            <label for="in-pii-sample">Raw Grower Field Note (test live redaction)</label>
+            <input id="in-pii-sample" type="text" value="Farm: Fenview Mixed Farm, ///barley.furrow.loam, PE14 8AB, TF 4215 0982, grower@fenview.co.uk" />
+          </div>
+          <div class="action-bar">
+            <button class="btn" id="btn-export-anon" type="button">Generate Anonymised OWASP CSV</button>
+            <button class="btn secondary" id="btn-export-farm" type="button">Generate On-Farm CSV</button>
+          </div>
+          <pre class="code-out" id="csv-preview" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Independent prototype built by NhanNT Studio (Quang Ngai, Viet Nam) for AHDB Soil Health Scorecard Review — zero AHDB endorsement implied.</span>
+      <span>MIT Open Source &bull; Zero External CDNs &bull; 100% Client-Side Deterministic Engine</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
