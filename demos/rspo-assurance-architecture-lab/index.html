@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSPO Assurance System Architecture &amp; Risk-Based Transition Lab — Demo #60 | NhanNT Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">Demo #60 &middot; RSPO Assurance Architecture ToR (15 Dec 2026) &middot; MIT Open Source</span>
+        <a class="back-link" href="../../index.html">&larr; Back to NhanNT Studio (60 Live Builds)</a>
+      </div>
+      <h1>RSPO Assurance System Architecture &amp; Risk-Based Transition Lab</h1>
+      <p>
+        Interactive architecture flowchart, cost-driver simulator, and corporate-group risk roll-up specimen built directly from the RSPO Terms of Reference &amp; Synthesis Paper (<em>RSPO 3-Year Operating Plan 2026&ndash;2028 &amp; Vision 2030</em>). Uses illustrative specimen scenarios &mdash; zero confidential member data.
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi-card"><div class="kpi-label">Verbatim Ecosystem Scope</div><div class="kpi-val">9 Assurance Mechanisms</div></div>
+        <div class="kpi-card"><div class="kpi-label">Strategic Options Modelled</div><div class="kpi-val">5 + Phased 2030</div></div>
+        <div class="kpi-card"><div class="kpi-label">Delivery Window (4 Mos)</div><div class="kpi-val">Mar &ndash; 30 Jun 2027</div></div>
+        <div class="kpi-card"><div class="kpi-label">Firm Fixed Review Fee</div><div class="kpi-val">$33,600 USD</div></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="RSPO Assurance Architecture Lab sections">
+      <button class="tab-btn" id="tab-flow" role="tab" aria-selected="true" aria-controls="panel-flow">1. Assurance Ecosystem &amp; Flowchart</button>
+      <button class="tab-btn" id="tab-sim" role="tab" aria-selected="false" aria-controls="panel-sim">2. Strategic Options &amp; Cost Drivers</button>
+      <button class="tab-btn" id="tab-risk" role="tab" aria-selected="false" aria-controls="panel-risk">3. Corporate Risk &amp; prisma Guard</button>
+      <button class="tab-btn" id="tab-plan" role="tab" aria-selected="false" aria-controls="panel-plan">4. 4-Month Plan, Budget &amp; WCAG</button>
+    </nav>
+
+    <main id="main-content">
+      <!-- TAB 1 -->
+      <section class="panel active" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Interactive 9-Mechanism Assurance Architecture Flowchart</h2>
+              <span class="pill p-emerald" id="flow-mode-badge">To-Be: Integrated prisma Risk Spine</span>
+            </div>
+            <p class="muted">
+              Sample flowchart format requested in ToR Section 6. Toggle between the current siloed architecture and the proposed integrated, risk-based digital model; click any of the 9 mechanisms to inspect gaps &amp; API interoperability contracts.
+            </p>
+            <div class="mode-toggle" role="group" aria-label="Architecture view mode">
+              <button class="btn sec active-mode" id="btn-mode-tobe" type="button">To-Be: Integrated Risk-Based Model</button>
+              <button class="btn sec" id="btn-mode-asis" type="button">As-Is: Siloed Multi-Mechanism Flow</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="arch-svg" viewBox="0 0 760 390" role="img" aria-label="RSPO 9-Mechanism Assurance System Architecture Flowchart">
+                <defs>
+                  <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#374D45"></path>
+                  </marker>
+                  <marker id="arrow-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D5236"></path>
+                  </marker>
+                </defs>
+                <g id="arch-edges"></g>
+                <g id="arch-hub"></g>
+                <g id="arch-nodes"></g>
+              </svg>
+            </div>
+            <div class="metric-row" id="flow-kpis"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Selected Mechanism Diagnostic</h2>
+              <span class="pill p-teal" id="mech-pillar-pill">Core Certification</span>
+            </div>
+            <div id="mech-detail"></div>
+            <h3>All 9 Verbatim RSPO Assurance Mechanisms</h3>
+            <div class="table-scroll">
+              <table aria-label="RSPO 9 Assurance Mechanisms Summary">
+                <thead>
+                  <tr><th>Code</th><th>Mechanism</th><th class="num">Dupl.</th><th class="num">Admin %</th></tr>
+                </thead>
+                <tbody id="mech-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Strategic Options &amp; Cost-Driver Transition Simulator</h2>
+              <span class="pill p-emerald" id="sim-option-badge">Phased 2026&ndash;2030</span>
+            </div>
+            <p class="muted">
+              Model all 5 verbatim Synthesis Paper options (Options 1&ndash;5) plus the Recommended Phased Roadmap against entity profile, sustainability risk tier, and <em>prisma</em> digital interoperability maturity.
+            </p>
+            <div class="form-grid">
+              <div>
+                <label for="sel-option">Strategic Option (Synthesis Paper Sec. 5 &amp; 6)</label>
+                <select id="sel-option"></select>
+              </div>
+              <div>
+                <label for="sel-entity">Certificate / Member Profile</label>
+                <select id="sel-entity"></select>
+              </div>
+              <div>
+                <label for="sel-risk">Sustainability Risk Profile</label>
+                <select id="sel-risk">
+                  <option value="high">High Risk (Deforestation / Labour / Land Conflict)</option>
+                  <option value="medium">Moderate Risk (Mixed Supply Base)</option>
+                  <option value="low">Lower Risk (Verified Low-Risk Administrative)</option>
+                </select>
+              </div>
+              <div>
+                <label for="rng-digital"><em>prisma</em> Digital Interoperability Maturity: <span id="lbl-digital">80%</span></label>
+                <input id="rng-digital" type="range" min="20" max="100" step="5" value="80" />
+              </div>
+            </div>
+
+            <div class="detail-box info" id="sim-summary-box"></div>
+            <div class="metric-row" id="sim-metrics"></div>
+
+            <h3>Audit Effort Rebalancing (Compliance Paperwork vs. Outcome Verification)</h3>
+            <div id="sim-bars"></div>
+            <div class="action-row">
+              <button class="btn" id="btn-export-csv" type="button">Download OWASP-Safe Stakeholder CSV</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>5-Stakeholder Experience Readiness (Synthesis Sec. 3)</h2>
+              <span class="pill p-teal">Outcome Focus</span>
+            </div>
+            <p class="muted">
+              Evaluates projected administrative relief and credibility gains across all five stakeholder groups highlighted in the RSPO Synthesis Paper.
+            </p>
+            <div class="table-scroll">
+              <table aria-label="RSPO 5 Stakeholder Groups Impact Matrix">
+                <thead>
+                  <tr><th>Stakeholder Group</th><th>Current Pain Point</th><th class="num">Readiness</th></tr>
+                </thead>
+                <tbody id="stakeholder-tbody"></tbody>
+              </table>
+            </div>
+            <h3>Strategic Options Benchmark Table</h3>
+            <div class="table-scroll">
+              <table aria-label="RSPO Strategic Options Comparison">
+                <thead>
+                  <tr><th>Option</th><th>Horizon</th><th class="num">Cycle Cut</th><th class="num">Cost Relief</th></tr>
+                </thead>
+                <tbody id="options-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section class="panel" id="panel-risk" role="tabpanel" aria-labelledby="tab-risk">
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head">
+              <h2>Corporate-Group Risk Roll-Up (Essential Q6)</h2>
+              <span class="pill p-ochre">Group-Level Visibility</span>
+            </div>
+            <p class="muted">
+              Addresses Synthesis Paper Sec. 2E: aggregates LUCA alerts, open RaCP liabilities, Complaints severity, and Shared Responsibility gaps from individual certification units up to the Parent Corporate Group ID.
+            </p>
+            <div id="corp-groups-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2><em>prisma</em> API Interoperability &amp; Whistleblower PII Guard</h2>
+              <span class="pill p-emerald">Fail-Closed Security</span>
+            </div>
+            <p class="muted">
+              Test live JSON payload validation: blocks prototype pollution, circular/deep payloads, unsafe evidence paths, and automatically strips confidential worker/complainant PII before cross-mechanism sync.
+            </p>
+            <label for="prisma-json">Interoperability JSON Payload</label>
+            <textarea id="prisma-json" spellcheck="false"></textarea>
+            <div class="action-row">
+              <button class="btn" id="btn-validate-json" type="button">Validate &amp; Scrub PII</button>
+              <button class="btn sec" id="btn-load-hostile" type="button">Test Hostile Payload</button>
+              <button class="btn sec" id="btn-reset-json" type="button">Reset Clean Specimen</button>
+              <button class="btn sec" id="btn-export-json" type="button">Export Sanitized JSON</button>
+            </div>
+            <div class="detail-box" id="validator-output" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section class="panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+        <div class="grid-eq">
+          <div class="card">
+            <div class="card-head">
+              <h2>4-Month Delivery Plan &amp; Milestone Budget (USD)</h2>
+              <span class="pill p-emerald">$33,600 Fixed Core</span>
+            </div>
+            <p class="muted">
+              Aligned verbatim to ToR Section 4 (March &ndash; June 2027, completing before 30 June 2027) and Section 6 itemised USD milestones. ASEAN remote overlap (Viet Nam UTC+7 &harr; Kuala Lumpur MYT UTC+8, 1-hour offset).
+            </p>
+            <div class="table-scroll">
+              <table aria-label="RSPO 4-Month Milestone Schedule and USD Budget">
+                <thead>
+                  <tr><th>Ref</th><th>Window &amp; Deliverable</th><th class="num">Days</th><th class="num">Fee (USD)</th></tr>
+                </thead>
+                <tbody id="budget-tbody"></tbody>
+              </table>
+            </div>
+            <h3>6 Essential Questions Traceability (Synthesis Sec. 6)</h3>
+            <div class="table-scroll">
+              <table aria-label="RSPO 6 Essential Questions Traceability">
+                <thead><tr><th>Ref</th><th>Synthesis Paper Essential Question &amp; Review Output</th></tr></thead>
+                <tbody id="eq-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Live Programmatic WCAG 2.1 AAA Contrast Audit</h2>
+              <span class="pill p-emerald" id="wcag-badge">7/7 AAA Verified</span>
+            </div>
+            <p class="muted">
+              Computed live via exact IEC 61966-2-1 sRGB threshold (<code>0.04045</code>) so Board of Governors, Secretariat, smallholders &amp; screen-reader users experience zero accessibility friction.
+            </p>
+            <div class="table-scroll">
+              <table aria-label="WCAG 2.1 AAA Color Contrast Table">
+                <thead><tr><th>Token Pair</th><th>Hex</th><th class="num">Ratio</th><th>Grade</th></tr></thead>
+                <tbody id="wcag-tbody"></tbody>
+              </table>
+            </div>
+            <div class="detail-box info" style="margin-top:12px;">
+              <p><strong>Zero Fabrications &amp; Open Handover:</strong> Built specifically for RSPO&rsquo;s 15 December 2026 Terms of Reference. All specimen groups and unit figures are clearly labelled illustrative; zero third-party CDNs, zero trackers, MIT open-source handover gifted to RSPO Secretariat at $0 extra fee.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>NhanNT Studio &bull; Milestone Demo #60 &bull; RSPO Assurance System Architecture Review Specimen</span>
+      <span>Built for Aryo Gustomo, Director of Assurance (RSPO Secretariat Sdn Bhd, Kuala Lumpur) &bull; Zero CDNs &bull; MIT Licence</span>
+    </footer>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
