@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We Are The Lake District — Climate Action Evaluation &amp; Learning Lab (Demo #55)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge-pill">PRE-BUILD ACCESSIBLE OUTPUT SPECIMEN &bull; LAKE DISTRICT FOUNDATION ITT</span>
+        <span>
+          <a href="../../" class="back-link">&larr; NhanNT Studio (55 Live Builds)</a>
+          &nbsp;&bull;&nbsp; Independent Prototype &mdash; Illustrative Baseline Figures
+        </span>
+      </div>
+      <h1>We Are The Lake District &mdash; Climate Action Evaluation &amp; Learning Lab</h1>
+      <p class="hero-sub">
+        Accessible, zero-dependency evaluation workbench tailored to Lake District Foundation&rsquo;s <em>We Are The Lake District: Our Landscape, Our Future</em>
+        Climate Action Fund ITT (Years 1&ndash;2, <code>&pound;20,000</code> max fee): testing who takes part and who is missing (Q1), tracing resident and youth
+        decision influence (Q2), separating direct Years 1&ndash;2 attribution from long-term ecological lag (Q3), and enforcing separate story/image consent &amp; UK GDPR guards.
+      </p>
+      <div class="kpi-strip" role="list" aria-label="Programme evaluation headline parameters">
+        <div class="kpi" role="listitem">
+          <strong>&pound;18,000 Fixed</strong>
+          <span>&pound;7.2k Yr 1 + &pound;10.8k Yr 2 &bull; 0% UK VAT</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>6 Coalition Partners</strong>
+          <span>LDF, WCRT, NT, LDNPA, Spring North, Creative Communities</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>1,500 / 600 / 50</strong>
+          <span>5-yr people, volunteers &amp; paid traineeships</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>7 / 7 WCAG AAA</strong>
+          <span>n &lt; 10 disclosure guard &bull; Separate consent ledger</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Evaluation workbench views">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-equity" aria-selected="true" aria-controls="panel-equity">1. Participation &amp; Q1 Equity</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-influence" aria-selected="false" aria-controls="panel-influence">2. Q2 Decision Influence Tracer</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-attribution" aria-selected="false" aria-controls="panel-attribution">3. Q3 Landscape Attribution</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-consent" aria-selected="false" aria-controls="panel-consent">4. Consent, Budget &amp; UK GDPR QA</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <!-- TAB 1: Q1 WHO TAKES PART, WHO IS MISSING AND WHY? -->
+    <section id="panel-equity" class="panel is-active" role="tabpanel" aria-labelledby="tab-equity">
+      <div class="grid-2">
+        <div>
+          <article class="card">
+            <div class="card-head">
+              <h2>Q1: Who Takes Part, Who Is Missing &amp; Transport Lift</h2>
+              <span class="tag tag-slate">Wilson 95% CI &bull; n &lt; 10 Guard</span>
+            </div>
+            <p class="muted">Tests whether community transport pickups and trusted local hubs in <strong>Barrow</strong> and <strong>Morecambe</strong> lift first-time attendance, repeat participation, volunteering, and paid traineeship applications (illustrative Year 1 monitoring specimen).</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="corridorSelect">Filter Gateway Corridor</label>
+                <select id="corridorSelect">
+                  <option value="ALL">All Corridors (Full Partnership View)</option>
+                  <option value="Barrow-in-Furness">Barrow-in-Furness</option>
+                  <option value="Morecambe & North Lancashire">Morecambe &amp; North Lancashire</option>
+                  <option value="West Cumbria">West Cumbria</option>
+                  <option value="Park-Wide & Gateways">Park-Wide &amp; Gateways</option>
+                </select>
+              </div>
+              <div class="ctrl">
+                <label for="disclosureMode">Small-Group Disclosure Control (UK GDPR)</label>
+                <select id="disclosureMode">
+                  <option value="public">Public Report View (Suppress n &lt; 10 cells)</option>
+                  <option value="internal">Internal Partner Monitoring View (Show all)</option>
+                </select>
+              </div>
+            </div>
+            <div id="equitySvgBox" class="svg-box" role="img" aria-label="Return attendance percentage across gateway cohorts comparing sessions with and without transport"></div>
+            <div id="equityCallout" class="callout moss"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Cohort &amp; Partner</th><th>Transport</th><th class="num">First Visit</th><th class="num">Return (95% CI)</th><th class="num">Volunteer %</th><th>Who Is Missing / Friction</th></tr>
+                </thead>
+                <tbody id="equityTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <article class="card">
+            <div class="card-head moss">
+              <h2>6-Partner Coalition &amp; Shared Data Map</h2>
+              <span class="tag tag-moss">Month 1 Inception Baseline</span>
+            </div>
+            <p class="muted">Each partner keeps lightweight capture inside trusted local activities (paper cards, phone check-ins, or 1-tap offline QR) mapped to one shared quarterly learning calendar.</p>
+            <div id="partnerGrid" class="partner-grid"></div>
+            <div class="callout ochre" style="margin-bottom:0;">
+              <strong>Honest Remote + Local Partner Co-Delivery:</strong> Zero consultant rail/hotel overhead (&pound;0 travel). In-person sessions run through LDF&rsquo;s 6 already-trusted local partners using our editable Easy-Read cards, freephone interview guides &amp; &pound;900 ring-fenced participant access allowance.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Q2 DECISION INFLUENCE TRACER -->
+    <section id="panel-influence" class="panel" role="tabpanel" aria-labelledby="tab-influence">
+      <article class="card">
+        <div class="card-head">
+          <h2>Q2: Resident &amp; Youth Decision-Influence Audit Trail</h2>
+          <span class="tag tag-slate">Idea &rarr; Action &rarr; Public Explanation</span>
+        </div>
+        <p class="muted">Traces every resident or young-adult suggestion from its source through what the partnership did (adopted, adapted, or transparently declined) and how the decision was fed back in plain English.</p>
+        <div class="controls">
+          <div class="ctrl">
+            <label for="decisionCorridorSelect">Filter by Corridor</label>
+            <select id="decisionCorridorSelect">
+              <option value="ALL">All Corridors</option>
+              <option value="Barrow-in-Furness">Barrow-in-Furness</option>
+              <option value="Morecambe & North Lancashire">Morecambe &amp; North Lancashire</option>
+              <option value="West Cumbria">West Cumbria</option>
+              <option value="Park-Wide & Gateways">Park-Wide &amp; Gateways</option>
+            </select>
+          </div>
+        </div>
+        <div id="decisionMetricsGrid" class="metric-cards"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Corridor &amp; Originator</th><th>Resident / Youth Suggestion</th><th>Stage</th><th>What Partnership Did &amp; How It Was Explained</th></tr>
+            </thead>
+            <tbody id="decisionTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: Q3 LANDSCAPE ATTRIBUTION BOUNDARY & THEORY OF CHANGE -->
+    <section id="panel-attribution" class="panel" role="tabpanel" aria-labelledby="tab-attribution">
+      <div class="grid-2">
+        <div>
+          <article class="card">
+            <div class="card-head moss">
+              <h2>Q3: Landscape Evidence &amp; Honest Attribution Boundaries</h2>
+              <span class="tag tag-moss">Zero Ecological Over-Claiming</span>
+            </div>
+            <p class="muted">Explicitly separates what can be credibly attributed inside Years 1&ndash;2 from early contribution signals and 3&ndash;5+ year ecological lags so LDF&rsquo;s Year 1, Month 24, and National Lottery reports stay watertight.</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="horizonSelect">Filter Evidence Horizon</label>
+                <select id="horizonSelect">
+                  <option value="ALL">All Three Attribution Horizons</option>
+                  <option value="Direct Yrs 1–2">Direct Yrs 1–2 Attribution</option>
+                  <option value="Early Contribution">Early Leading Indicators (Contribution)</option>
+                  <option value="Long-Term Lag (Yrs 3–5+)">Long-Term Ecological Lag (Yrs 3–5+)</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Domain &amp; Partner</th><th>Horizon</th><th>Measurable Yrs 1&ndash;2 Indicator</th><th>Attribution Claim &amp; Honest Lag Caveat</th></tr>
+                </thead>
+                <tbody id="attributionTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <article class="card">
+            <div class="card-head ochre">
+              <h2>Separate Story/Image Consent &amp; Withdrawal Ledger</h2>
+              <span class="tag tag-ochre">Fail-Closed UK GDPR Control</span>
+            </div>
+            <p class="muted">Per ITT Page 2: participation consent never auto-grants permission to publish a story or photograph, and any withdrawal immediately removes a record from all outputs.</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="consentPurposeSelect">Simulated Output Channel</label>
+                <select id="consentPurposeSelect">
+                  <option value="aggregate">Aggregate Monitoring Counts (Anonymous)</option>
+                  <option value="story">Public Case Study / Plain-English Story</option>
+                  <option value="image">Named Photograph + Public Story</option>
+                </select>
+              </div>
+            </div>
+            <div id="consentBanner" class="callout ochre"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Ref</th><th>Channel</th><th>Cleared Summary</th></tr>
+                </thead>
+                <tbody id="consentTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BUDGET, VAT ADVANTAGE, SECURITY QA & WCAG AAA -->
+    <section id="panel-consent" class="panel" role="tabpanel" aria-labelledby="tab-consent">
+      <div class="grid-eq">
+        <article class="card">
+          <div class="card-head moss">
+            <h2>2-Year Fixed Budget (&pound;18,000) &amp; 0% UK VAT Advantage</h2>
+            <span class="tag tag-moss">Exact 40% Yr 1 / 60% Yr 2 Split</span>
+          </div>
+          <p class="muted">Our non-UK cross-border studio charges <code>0%</code> UK VAT, delivering <strong>&pound;1,333.33 more net evaluation value</strong> than a 20% VAT-registered UK consultancy billing the full &pound;20,000 cap&mdash;while saving LDF <strong>&pound;2,000</strong>.</p>
+          <div class="controls">
+            <div class="ctrl">
+              <label for="coFacRange">Optional Local Cumbrian Co-Facilitator Days (&pound;250/d pass-through): <strong id="coFacVal">0</strong></label>
+              <input type="range" id="coFacRange" min="0" max="8" step="1" value="0" />
+            </div>
+          </div>
+          <div id="budgetSummaryGrid" class="metric-cards"></div>
+          <div id="budgetSvgBox" class="svg-box" role="img" aria-label="Comparison of NhanNT Studio 0% VAT fee versus 20% VAT UK agency at £20,000 cap"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="exportBudgetCsvBtn" class="btn">Download OWASP-Safe Milestone Budget CSV</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>UK GDPR Safeguarding Guard, Handover Safety &amp; WCAG AAA</h2>
+            <span class="tag tag-slate">14 / 14 Automated Tests Pass</span>
+          </div>
+          <p class="muted">Live verification probes mirroring our automated test suite: blocks raw UK postcodes, participant names, mobile numbers, prototype pollution, and archive path traversal before handover.</p>
+          <div class="controls">
+            <div class="ctrl">
+              <label for="qaProbeSelect">Run Live UK GDPR / Security Verification Probe</label>
+              <select id="qaProbeSelect">
+                <option value="clean">Clean Anonymised Partner Record (LDF-PART-101 &mdash; PASS)</option>
+                <option value="postcode">Full UK Postcode LA9 7RL Leak (BLOCKED)</option>
+                <option value="mobile">UK Mobile Number 07497 816091 Leak (BLOCKED)</option>
+                <option value="proto">Prototype-Pollution Payload (__proto__ &mdash; BLOCKED)</option>
+                <option value="traversal">Handover Path Traversal (reports/%2e%2e%2fsecret.csv &mdash; BLOCKED)</option>
+              </select>
+            </div>
+            <button type="button" id="runProbeBtn" class="btn btn-sec">Run Probe</button>
+          </div>
+          <div id="qaOutput" class="qa-log" role="status" aria-live="polite"></div>
+
+          <h3>WCAG 2.1 / 2.2 Palette Contrast Audit (Exact 0.04045 sRGB)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Token</th><th>Foreground / Background</th><th class="num">Ratio</th><th>Grade</th></tr>
+              </thead>
+              <tbody id="wcagBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Prepared by <strong>Thanh Nhan Nguyen (NhanNT Studio)</strong> for Lake District Foundation Climate Action Fund ITT (Nov 2026 / Due 4 Jan 2027) &bull; Zero External CDNs &bull; Full Editable IP Handover</span>
+      <span>Independent pre-build accessible output specimen &mdash; illustrative sample figures only; zero LDF or National Lottery trademark logos used.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
