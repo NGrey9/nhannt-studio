@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCF M365 Digital Ecosystem &amp; Governance Blueprint Lab — NhanNT Studio (Demo #54)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge-pill">PRE-BUILD ARCHITECTURE PROTOTYPE &bull; VCF M365 TOR (DEC 2026)</span>
+        <span>
+          <a href="../../" class="back-link">&larr; NhanNT Studio (54 Live Builds)</a>
+          &nbsp;&bull;&nbsp; Independent Architectural Demo &mdash; Zero Vendor Lock-In
+        </span>
+      </div>
+      <h1>VCF Microsoft 365 Digital Ecosystem &amp; Governance Blueprint Lab</h1>
+      <p class="hero-sub">
+        Interactive pre-build architectural workbench aligned verbatim to Sections 1&ndash;11 of Vijayavahini Charitable Foundation&rsquo;s
+        Microsoft 365 Digital Transformation, Information Management &amp; Business Process Automation ToR (<code>24 Dec 2026</code>):
+        SharePoint Hub &amp; 4-tier RBAC, 12-Module Statutory/DPDP Compliance Hub, <em>Lakshyam 2031</em> anti-double-counting AWP,
+        strictly separated Organisational vs. Programmatic Asset Registers, and a <code>$0/yr</code> mandatory extra-licence 3-Year TCO calculator.
+      </p>
+      <div class="kpi-strip" role="list" aria-label="Architecture key performance metrics">
+        <div class="kpi" role="listitem">
+          <strong>$0 / yr Extra</strong>
+          <span>Mandatory M365 recurring licences (Standard Connectors)</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>12 Modules + 8 Flows</strong>
+          <span>FCRA, ROC, GST/TDS, Donor UCs, POSH &amp; DPDP Act 2023</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>2 Strict Registers</strong>
+          <span>VCF-Owned Fixed Assets vs. FPO/SHG Programmatic Assets</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <strong>$24,750 Fixed</strong>
+          <span>10 line items &bull; 4 mos + 60d stabilisation &bull; 0% markup</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Blueprint workbench views">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-hub" aria-selected="true" aria-controls="panel-hub">1. SharePoint Hub &amp; RBAC</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-compliance" aria-selected="false" aria-controls="panel-compliance">2. 12-Module Compliance Hub</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-awp" aria-selected="false" aria-controls="panel-awp">3. Lakshyam 2031 &amp; Dual Assets</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-tco" aria-selected="false" aria-controls="panel-tco">4. 3-Yr TCO &amp; DPDP Security QA</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <!-- TAB 1: SHAREPOINT HUB, 7 DEPT + 5 THEME SITES, RBAC & EXISTING STACK -->
+    <section id="panel-hub" class="panel is-active" role="tabpanel" aria-labelledby="tab-hub">
+      <div class="grid-2">
+        <div>
+          <article class="card">
+            <div class="card-head">
+              <h2>Central SharePoint Hub &amp; Site Taxonomy (Sec. 3.2)</h2>
+              <span class="tag tag-teal">8 Departmental + 5 Programme Sites</span>
+            </div>
+            <p class="muted">Single enterprise SharePoint Hub inside VCF&rsquo;s existing M365 tenant (<code>vijayavahini-org.mail.protection.outlook.com</code>) uniting governance, search, SOPs, dashboards, and deep links without replacing existing core systems.</p>
+            <h3>Departmental Sites (7 Core Units + Common Resources)</h3>
+            <div id="deptSiteGrid" class="site-grid"></div>
+            <h3>Thematic Programme Sites (5 Core Themes &times; 11 Standard Libraries)</h3>
+            <div id="themeSiteGrid" class="site-grid"></div>
+            <div class="callout sage">
+              <strong>Standard 11-Library Programme Template (Sec. 3.2):</strong> Every programme site inherits identical naming standards, metadata columns, draft/approved versioning, retention policies, and external-sharing locks:
+              <div id="progLibChips" class="lib-chips"></div>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <article class="card">
+            <div class="card-head terra">
+              <h2>Fail-Closed 4-Tier Sensitivity &amp; RBAC Simulator (Sec. 3.9)</h2>
+              <span class="tag tag-terra">Public &bull; Internal &bull; Confidential &bull; Restricted</span>
+            </div>
+            <p class="muted">Select any VCF role to inspect least-privilege Entra ID group visibility. Unauthorised <code>Restricted</code> Board, POSH, and DPDP records are blocked <em>before</em> search matching to prevent filter side-channels.</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="rbacRoleSelect">Simulated VCF Entra ID Role</label>
+                <select id="rbacRoleSelect"></select>
+              </div>
+              <div class="ctrl">
+                <label for="rbacSearchInput">Search Repository Records</label>
+                <input type="search" id="rbacSearchInput" placeholder="Search POSH, DPDP, QPR..." />
+              </div>
+            </div>
+            <div id="rbacSummaryBanner" class="callout"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Record</th><th>Class</th><th>Status</th></tr>
+                </thead>
+                <tbody id="rbacTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head sage">
+              <h2>Zero-Duplication Integration Map (Sec. 2)</h2>
+              <span class="tag tag-sage">Complement, Never Duplicate</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Existing System</th><th>System of Record</th><th>Controlled M365 Bridge</th></tr>
+                </thead>
+                <tbody id="stackBridgeBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 12-MODULE COMPLIANCE HUB & 8 REUSABLE WORKFLOWS -->
+    <section id="panel-compliance" class="panel" role="tabpanel" aria-labelledby="tab-compliance">
+      <article class="card">
+        <div class="card-head">
+          <h2>Compliance &amp; Governance Hub &mdash; All 12 Mandatory Modules (Sec. 3.3)</h2>
+          <span class="tag tag-teal">Maker-Checker &bull; Audit Trail &bull; Escalations</span>
+        </div>
+        <p class="muted">Every statutory, donor, audit, Board, policy, risk, HR/labour, and DPDP obligation runs on shared Microsoft Lists + standard Power Automate calendars. VCF and its professional advisers retain legal interpretation authority.</p>
+        <div class="controls">
+          <div class="ctrl">
+            <label for="ragFilterSelect">Filter by RAG Status</label>
+            <select id="ragFilterSelect">
+              <option value="ALL">All 12 Modules</option>
+              <option value="Red">Red &mdash; Escalated (&le; 7 Days)</option>
+              <option value="Amber">Amber &mdash; Action Due (&le; 20 Days)</option>
+              <option value="Green">Green &mdash; On Track / Verified</option>
+            </select>
+          </div>
+          <div class="ctrl">
+            <label for="complianceSearch">Search Statutory / Governance Keyword</label>
+            <input type="search" id="complianceSearch" placeholder="FCRA, POSH, DPDP, AGM, UC..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Module</th><th>Functional Coverage (Verbatim Sec. 3.3)</th><th>Maker &rarr; Checker</th><th>Due</th><th>RAG / Status</th></tr>
+            </thead>
+            <tbody id="complianceTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head sage">
+          <h2>8 Reusable Standard-Connector Workflows (Sec. 3.7)</h2>
+          <span class="tag tag-sage">$0 Premium Connector Fees</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Reusable Pattern</th><th>Priority VCF Processes Covered</th><th>Connector Tier</th></tr>
+            </thead>
+            <tbody id="workflowTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: AWP, LAKSHYAM 2031 ANTI-DOUBLE-COUNTING & DUAL ASSET REGISTERS -->
+    <section id="panel-awp" class="panel" role="tabpanel" aria-labelledby="tab-awp">
+      <div class="grid-2">
+        <div>
+          <article class="card">
+            <div class="card-head">
+              <h2>Annual Work Plan, BLI Budget &amp; <em>Lakshyam 2031</em> Rollup (Sec. 3.4)</h2>
+              <span class="tag tag-teal">Anti-Double-Counting Guard</span>
+            </div>
+            <p class="muted">Supports cumulative, non-cumulative, percentage, and milestone indicators while importing Finance actuals from Tally by BLI without replacing accounting ledgers.</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="themeFilterSelect">Filter Programme Theme</label>
+                <select id="themeFilterSelect">
+                  <option value="ALL">All 5 Themes (Consolidated Foundation View)</option>
+                  <option value="THM-AGRI">Agriculture-Based Livelihoods</option>
+                  <option value="THM-CRAFTS">Crafts Ecosystem</option>
+                  <option value="THM-WASH">WaSH</option>
+                  <option value="THM-NUTR">Nutrition</option>
+                  <option value="THM-HLTH">Health</option>
+                </select>
+              </div>
+            </div>
+            <div id="awpSvgBox" class="svg-box" role="img" aria-label="Plan versus actual physical and financial progress chart"></div>
+            <div id="lakshyamCallout" class="callout sage"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>BLI / Grant</th><th>Indicator &amp; Type</th><th>Lakshyam Code</th><th class="num">Plan vs Actual</th><th class="num">Budget Util.</th><th>RAG</th></tr>
+                </thead>
+                <tbody id="awpTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div>
+          <article class="card">
+            <div class="card-head terra">
+              <h2>Strictly Separated Dual Asset Registers (Sec. 3.5 vs. Sec. 3.6)</h2>
+              <span class="tag tag-terra">Zero Fixed-Asset Accounting Bleed</span>
+            </div>
+            <p class="muted">Separates <strong>VCF-Owned Organisational Assets</strong> (reconciled with Finance fixed-asset books &amp; free QR codes) from <strong>Programmatic Distributed Assets</strong> (FPOs, SHGs, Gram Panchayats, with beneficiary PII tokenised under India&rsquo;s DPDP Act 2023).</p>
+            <div class="controls">
+              <div class="ctrl">
+                <label for="assetRegisterSelect">Active Asset Register Schema</label>
+                <select id="assetRegisterSelect">
+                  <option value="org">Sec. 3.5 &mdash; Organisational Assets (VCF-Owned Fixed Assets)</option>
+                  <option value="prog">Sec. 3.6 &mdash; Programmatic Assets (FPO / SHG / Community Transfers)</option>
+                </select>
+              </div>
+            </div>
+            <div id="assetPolicyBanner" class="callout terra"></div>
+            <div class="table-wrap">
+              <table id="assetTable">
+                <thead id="assetTableHead"></thead>
+                <tbody id="assetTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ZERO-EXTRA-LICENCE 3-YEAR TCO & DPDP / SECURITY QA -->
+    <section id="panel-tco" class="panel" role="tabpanel" aria-labelledby="tab-tco">
+      <div class="grid-eq">
+        <article class="card">
+          <div class="card-head sage">
+            <h2>3-Year TCO &amp; M365 Connector Optimiser (Sec. 2, 8 &amp; 9)</h2>
+            <span class="tag tag-sage">30% Evaluation Weight</span>
+          </div>
+          <p class="muted">Model VCF&rsquo;s exact 3-year Total Cost of Ownership using standard M365 connectors (<code>$0/yr</code> extra) versus a typical agency Dataverse/Premium-connector build requiring mandatory AMC.</p>
+          <div class="controls">
+            <div class="ctrl">
+              <label for="staffRange">Active M365 Staff Users: <strong id="staffVal">65</strong></label>
+              <input type="range" id="staffRange" min="25" max="150" step="5" value="65" />
+            </div>
+            <div class="ctrl">
+              <label for="pbiRange">Optional Power BI Pro Viewers ($3/mo Nonprofit): <strong id="pbiVal">0</strong></label>
+              <input type="range" id="pbiRange" min="0" max="20" step="1" value="0" />
+            </div>
+            <div class="ctrl">
+              <label for="amcSelect">Optional Post-Stabilisation AMC (Not Mandatory)</label>
+              <select id="amcSelect">
+                <option value="no">$0 &mdash; Internal VCF Admin Self-Sufficiency (Recommended)</option>
+                <option value="yes">$2,400/yr Optional Lightweight Advisory (Yrs 2&ndash;3)</option>
+              </select>
+            </div>
+          </div>
+          <div id="tcoSummaryGrid" class="tco-summary"></div>
+          <div id="tcoSvgBox" class="svg-box" role="img" aria-label="Three-year total cost of ownership comparison chart"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="exportCsvBtn" class="btn">Download OWASP-Safe 10-Line-Item CSV</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>DPDP Act 2023 PII Guard, Path Safety &amp; WCAG AAA Audit</h2>
+            <span class="tag tag-teal">Sec. 3.9 Verified Controls</span>
+          </div>
+          <p class="muted">Live client-side security &amp; accessibility verification mirroring our automated test suite (<code>14 / 14 PASS</code>): blocks Aadhaar/PAN/email/phone PII leaks, prototype pollution, SharePoint path traversal, and CSV formula injection.</p>
+          <div class="controls">
+            <div class="ctrl">
+              <label for="dpdpTestSelect">Run Live Security / DPDP Validation Probe</label>
+              <select id="dpdpTestSelect">
+                <option value="clean">Clean Programmatic Asset Token (FPO-AP-PRK-014 &mdash; PASS)</option>
+                <option value="aadhaar">Beneficiary Record Containing 12-Digit Aadhaar (BLOCKED)</option>
+                <option value="pan">Vendor Record Containing Indian PAN ABCDE1234F (BLOCKED)</option>
+                <option value="proto">Prototype-Pollution Payload (__proto__ key &mdash; BLOCKED)</option>
+                <option value="traversal">SharePoint Export Path Traversal (%2e%2e%2fsecret &mdash; BLOCKED)</option>
+              </select>
+            </div>
+            <button type="button" id="runQaProbeBtn" class="btn btn-sec">Run Probe</button>
+          </div>
+          <div id="qaProbeOutput" class="qa-log" role="status" aria-live="polite"></div>
+
+          <h3>WCAG 2.1 / 2.2 Palette Contrast Verification (Exact 0.04045 sRGB)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Token</th><th>Pair</th><th class="num">Ratio</th><th>Grade</th></tr>
+              </thead>
+              <tbody id="wcagTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Prepared by <strong>Thanh Nhan Nguyen (NhanNT Studio)</strong> for Vijayavahini Charitable Foundation M365 Digital Transformation ToR (Dec 2026) &bull; Zero External CDNs &bull; Offline-Capable</span>
+      <span>Independent pre-build prototype &mdash; illustrative sample figures for architectural verification only; zero VCF/Tata Trusts trademark logos used.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
