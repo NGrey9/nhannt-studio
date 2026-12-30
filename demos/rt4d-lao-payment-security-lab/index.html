@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT4D / Bank of the Lao PDR Payment Security &amp; Interoperability Lab — Milestone Demo #70</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317492A'/%3E%3Cpath d='M16 5l9 4v7c0 5-3.8 9.2-9 11-5.2-1.8-9-6-9-11V9l9-4z' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cpath d='M12 16l3 3 5-6' fill='none' stroke='%236BB83B' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Pre-Build Open-Source Project Design Companion &bull; Milestone Demo #70 &bull; Zero External CDNs</div>
+      <h1>RT4D / Bank of the Lao PDR — Payment System Security, Fraud Prevention &amp; Interoperability Lab</h1>
+      <p class="hero-sub">Interactive companion to RT4D&rsquo;s RISP Project Design RFP (17 Dec 2026; Australia DFAT &amp; New Zealand MFAT) &mdash; LAPNet &amp; 14-Bank Readiness Matrix, AI Fraud Typology Scorer, 11-Section RT4D Design &amp; MEL/GEDSI Blueprint, Law No. 87/NA &amp; RCEP Art. 12.2/12.7 Compliance</p>
+      <div class="pill-row">
+        <span class="pill">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill">RCEP ART. 12.2 &amp; 12.7</span>
+        <span class="pill">LAO LAW NO. 87/NA</span>
+        <span class="pill">11-SECTION RT4D BLUEPRINT</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="notice-bar">
+      <strong>Pre-Build Illustrative Design Specimen Notice (RT4D RISP ToR 17 Dec 2026):</strong> Institution readiness indices and fraud-scenario scores below are <strong>illustrative pre-consultation benchmarks</strong> demonstrating the exact diagnostic architecture proposed for the 2-month (15-day) RT4D Project Design with the Payment Systems Oversight Department, Bank of the Lao PDR (BOL). Zero confidential BOL, LAPNet, or commercial-bank supervisory data are used.
+    </div>
+
+    <section class="kpi-grid" aria-label="Lao PDR payment system readiness indicators">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Ecosystem Cohort</div>
+        <div class="kpi-val" id="kpiCount">10 Profiles</div>
+        <div class="kpi-sub" id="kpiSub">BOL, LAPNet, 14 Banks &amp; Domestic PBOs</div>
+      </div>
+      <div class="kpi-card navy">
+        <div class="kpi-label">Mean Readiness Index</div>
+        <div class="kpi-val" id="kpiMean">72.9 / 100</div>
+        <div class="kpi-sub" id="kpiMeanSub">5 weighted API / QR / AI / DLT / Law 87 pillars</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Meeting Target Bar</div>
+        <div class="kpi-val" id="kpiReady">5 / 10</div>
+        <div class="kpi-sub" id="kpiReadySub">Target threshold: 75 / 100</div>
+      </div>
+      <div class="kpi-card ochre">
+        <div class="kpi-label">RT4D Design Scope</div>
+        <div class="kpi-val">15 Days / 8 Wks</div>
+        <div class="kpi-sub">Jan&ndash;Mar 2027 &bull; 11/11 Template Sections</div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="RT4D Lao Payment Security Modules">
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">1. LAPNet &amp; 14-Bank Readiness</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2">2. AI Fraud Typology &amp; Safe CSV</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3">3. RT4D 11-Sec Blueprint &amp; MEL/GEDSI</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4">4. PII Scrubber, Egnyte &amp; 8-Wk DAG</button>
+    </div>
+
+    <!-- TAB 1: LAPNET & 14-BANK READINESS -->
+    <section id="panel-1" class="tab-panel" role="tabpanel" aria-labelledby="tab-1">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>LAPNet Cross-Border QR &amp; 14-Bank Ecosystem Readiness Diagnostic (Objectives 1 &amp; 3)</h2>
+          <span class="tag">RCEP Art. 12.2/12.7 + Law No. 87/NA</span>
+        </div>
+
+        <div class="filter-row" id="cohortFilters" role="group" aria-label="Filter ecosystem entities by cohort">
+          <button type="button" class="filter-btn" data-cohort="ALL" aria-pressed="true">All Ecosystem (10)</button>
+          <button type="button" class="filter-btn" data-cohort="Tier-1 Bank" aria-pressed="false">Named Tier-1 Banks (4)</button>
+          <button type="button" class="filter-btn" data-cohort="Peer Bank" aria-pressed="false">Peer Banks 5&ndash;14 (2)</button>
+          <button type="button" class="filter-btn" data-cohort="Domestic PBO" aria-pressed="false">Domestic PBOs (2)</button>
+        </div>
+
+        <div class="slider-bar">
+          <label for="targetSlider"><strong>BOL Readiness Target Bar (50&ndash;95):</strong></label>
+          <input type="range" id="targetSlider" min="50" max="95" step="5" value="75" />
+          <span class="badge pass" id="targetValBadge">75 / 100</span>
+          <span style="color:var(--muted);">Weights: API Security 25% &bull; QR Interop 20% &bull; AI Fraud 20% &bull; Law 87/NA 20% &bull; DLT Gov 15%</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="svg-box" id="readinessSvgWrap"></div>
+            <div class="recon-bar" id="readinessSummaryBar"></div>
+            <div class="card-mini" style="margin-top:12px;line-height:1.52;">
+              <strong>Regulatory &amp; Interoperability Crosswalk (BOL ToR pp. 3&ndash;4)</strong>
+              <div style="margin-top:4px;"><strong>RCEP Art. 12.2 &amp; 12.7:</strong> Aligns domestic electronic transaction frameworks, consumer trust, and cross-border digital commerce safeguards across ASEAN/RCEP corridors.</div>
+              <div style="margin-top:4px;"><strong>2025 Law on Cybersecurity No. 87/NA:</strong> Translates statutory cyber-resilience duties into actionable technical controls and incident-response workflows for BOL, law enforcement, and PBOs.</div>
+              <div style="margin-top:4px;"><strong>LAPNet &amp; 14 Banking Partners:</strong> Covers BCEL, JDB, LDB, ACLEDA, peer banks, and domestic payment operators transitioning to fully digital services over the next 3&ndash;5 years.</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Entity Profile</th>
+                  <th class="num">API</th>
+                  <th class="num">QR</th>
+                  <th class="num">AI Fraud</th>
+                  <th class="num">Law 87</th>
+                  <th class="num">Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="readinessBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Four Verbatim BOL Project Objectives &amp; Implemented Outcomes (ToR pp. 3&ndash;5)</h2>
+          <span class="tag">3&ndash;5 Year Digital Financial Services Shift</span>
+        </div>
+        <div class="four-col">
+          <div class="card-mini">
+            <strong>1. Regulatory Harmonization</strong>
+            Internationally aligned API security, open banking, blockchain integration &amp; cross-border QR guidelines complying with RCEP Art. 12.2 &amp; 12.7.
+          </div>
+          <div class="card-mini">
+            <strong>2. AI Fraud Mitigation</strong>
+            Evidence-based transnational fraud typology study driving AI-assisted fraud monitoring, detection &amp; standardized BOL incident reporting.
+          </div>
+          <div class="card-mini">
+            <strong>3. Institutional Capacity</strong>
+            Elevates cybersecurity prevention, real-time incident response &amp; practical enforcement of Lao PDR&rsquo;s 2025 Law on Cybersecurity No. 87/NA.
+          </div>
+          <div class="card-mini">
+            <strong>4. GEDSI Consumer Trust</strong>
+            Localized digital literacy &amp; accessible scam-awareness campaigns empowering women, children, older persons, persons with disabilities &amp; MSMEs.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI FRAUD TYPOLOGY & SAFE CSV -->
+    <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Transnational Digital Fraud Typology Scorer &amp; BOL Incident SLA Simulator (Objective 2)</h2>
+          <span class="tag">AI Detection + Mandatory Consumer Controls</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="control-grid">
+              <div class="field">
+                <label for="fraudSelect">Select Fraud Typology Vector</label>
+                <select id="fraudSelect">
+                  <option value="quishing" selected>Cross-Border QR Tampering &amp; Quishing</option>
+                  <option value="mule-layering">Transnational Mule-Account Layering</option>
+                  <option value="api-abuse">Open-Banking API Credential Stuffing</option>
+                  <option value="social-impersonation">Impersonation &amp; Fake Bank/Gov Scam</option>
+                  <option value="synthetic-kyc">Synthetic-ID PBO Onboarding Fraud</option>
+                  <option value="cross-border-split">Cross-Border Velocity Splitting</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="aiCovInput">AI Fraud Monitoring Coverage (0&ndash;100%)</label>
+                <input type="number" id="aiCovInput" min="0" max="100" step="5" value="70" />
+              </div>
+              <div class="field">
+                <label for="ctrlSelect">BOL-Mandated Consumer App Controls</label>
+                <select id="ctrlSelect">
+                  <option value="yes" selected>Enabled (Limits + Instant Freeze)</option>
+                  <option value="no">Not Yet Mandated</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="button" class="action-btn" id="runFraudBtn">Recalculate Residual Risk</button>
+              </div>
+            </div>
+
+            <div class="recon-bar" id="fraudOutBar"></div>
+
+            <div class="panel" style="margin-top:14px;margin-bottom:0;padding:12px 14px;">
+              <strong style="color:var(--forest);display:block;margin-bottom:6px;">Confidential Bank Diagnostic Survey &mdash; Wilson 95% CI (n &lt; 5 Suppressed)</strong>
+              <div class="control-grid" style="margin-bottom:8px;">
+                <div class="field">
+                  <label for="wilsonK">Banks / PBOs Reporting Control Ready (k)</label>
+                  <input type="number" id="wilsonK" min="0" max="50" value="11" />
+                </div>
+                <div class="field">
+                  <label for="wilsonN">Total Institutions Surveyed (n)</label>
+                  <input type="number" id="wilsonN" min="1" max="50" value="14" />
+                </div>
+              </div>
+              <div class="recon-bar" id="wilsonOut" style="margin-top:0;"></div>
+            </div>
+
+            <div class="card-mini" style="margin-top:12px;line-height:1.52;">
+              <strong>Design-to-Implementation Safeguards (BOL ToR pp. 4&ndash;5)</strong>
+              <div style="margin-top:4px;"><strong>Standardized Incident Taxonomy:</strong> Harmonizes P1 (&le;1h), P2 (&le;4h), and P3 (&le;24h) reporting schemas across BOL, LAPNet, 14 banks, and law enforcement.</div>
+              <div style="margin-top:4px;"><strong>Zero Bank-Attribution Leakage:</strong> Small sub-cohorts (n &lt; 5) are automatically suppressed in diagnostic reports to encourage candid vulnerability disclosure.</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fraud Typology</th>
+                  <th>BOL SLA Tier</th>
+                  <th>Key AI Signal &amp; Consumer Control</th>
+                </tr>
+              </thead>
+              <tbody id="fraudTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>OWASP CWE-1236 Neutralised BOL Fraud Incident Register CSV Export</h2>
+          <button type="button" class="action-btn secondary" id="genCsvBtn">Refresh OWASP-Safe CSV</button>
+        </div>
+        <p style="margin:0 0 8px;font-size:13px;color:var(--muted);">Neutralises spreadsheet formula injection (=, +, -, @, tab, and multi-line CRLF bypasses) before incident logs are opened by BOL oversight analysts or commercial bank security teams.</p>
+        <div class="code-out" id="csvPreviewBox"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RT4D 11-SECTION BLUEPRINT & MEL/GEDSI -->
+    <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>RT4D 11-Section Project Design Template Completeness &amp; Cross-Cutting Gate (ToR p.6)</h2>
+          <span class="tag">RT4D + BOL + Australia DFAT Approval</span>
+        </div>
+        <div class="two-col">
+          <div class="check-list" id="templateChecklist"></div>
+          <div>
+            <div class="recon-bar" id="designStatusBar" style="margin-top:0;"></div>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>RT4D MEL Indicator (&ldquo;Number of... / Percent of...&rdquo; Format)</th>
+                    <th>Target</th>
+                  </tr>
+                </thead>
+                <tbody id="melBody"></tbody>
+              </table>
+            </div>
+            <div class="card-mini" style="margin-top:12px;line-height:1.52;">
+              <strong>GEDSI, DFAT PSEAH &amp; Child Protection Mainstreaming (ToR pp. 6, 8&ndash;9)</strong>
+              <div style="margin-top:4px;"><strong>Accessible Multi-Channel Literacy:</strong> Plain-Lao infographics, short social video with captions, and accessible community audio broadcasts tailored for women, children, older persons, and persons with disabilities.</div>
+              <div style="margin-top:4px;"><strong>Do-No-Harm &amp; Feedback Loop:</strong> Embeds DFAT Child Protection &amp; PSEAH checks into youth outreach plus a toll-free/SMS consumer feedback channel for BOL oversight refinement.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PII SCRUBBER, EGNYTE GUARD & 8-WEEK DAG -->
+    <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Lao PDR Payment PII Scrubber &amp; RT4D Egnyte Repository Path Guard (ToR Sec. X)</h2>
+          <span class="tag">Confidentiality Deed + Law No. 87/NA</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="field">
+              <label for="piiInput">Test Incident / Consultation Note PII Scrubber (100% Client-Side)</label>
+              <textarea id="piiInput">Incident note: victim acct BCEL-0102948512 transferred via terminal LAOQR-TERM-88412, phone +856 20 5541 8820, email user.ops@bank-example.la, citizen ID LAO-NID-44819203.</textarea>
+            </div>
+            <button type="button" class="action-btn" id="runPiiBtn" style="margin-top:8px;">Scrub Lao Payment &amp; Consumer PII</button>
+            <div class="code-out" id="piiOutput"></div>
+          </div>
+          <div>
+            <div class="field">
+              <label for="pathInput">Test RT4D Egnyte Controlled-Repository Relative Path</label>
+              <input type="text" id="pathInput" value="risp/bol-payment-design/v2_project_design_draft.docx" />
+            </div>
+            <button type="button" class="action-btn secondary" id="runPathBtn" style="margin-top:8px;">Validate Egnyte Path</button>
+            <div class="recon-bar" id="pathResult"></div>
+            <div class="card-mini" style="margin-top:12px;line-height:1.52;">
+              <strong>RT4D Sec. X Information Security &amp; Governance Compliance</strong>
+              All consultation summaries, draft designs, and feedback matrices are stored exclusively on RT4D&rsquo;s access-controlled <strong>Egnyte</strong> workspace under signed Code of Conduct, Deed of Confidentiality, and Conflict-of-Interest Declaration.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>8-Week RT4D / BOL / DFAT Milestone DAG (&le; 2,000-Node Guard) &amp; WCAG 2.1 AAA Audit</h2>
+          <span class="tag">Tasks 1.1 &ndash; 4.5 (15 Person-Days)</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="recon-bar" id="dagStatusBar" style="margin-top:0;"></div>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead>
+                  <tr><th>Seq</th><th>Task ID</th><th>RT4D / BOL / DFAT Gate</th></tr>
+                </thead>
+                <tbody id="dagBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>WCAG 2.1 AAA Token Pair</th><th>Hex Pair</th><th class="num">Ratio</th><th>AAA (&ge;7.0)</th></tr>
+              </thead>
+              <tbody id="wcagBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>NhanNT Studio (Thanh Nhan Nguyen)</strong> &bull; Independent Open-Source Pre-Build Specimen (MIT License, $0 Cost) &bull; Milestone Demo #70 for RT4D / Bank of the Lao PDR RISP RFP &bull; Zero External CDNs
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
