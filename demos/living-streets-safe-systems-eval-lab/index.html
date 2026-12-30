@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Streets — Safe Systems &amp; Urban Infrastructure Evaluation Lab</title>
+  <meta name="description" content="Zero-dependency, WCAG 2.1 AAA complex-systems evaluation workbench tailored to Living Streets and Transport Scotland's Safe Systems and Urban Infrastructure Project (to 15 October 2027)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C355E'/%3E%3Crect x='6' y='21' width='4' height='5' rx='1' fill='%23FFFFFF'/%3E%3Crect x='14' y='21' width='4' height='5' rx='1' fill='%23FFFFFF'/%3E%3Crect x='22' y='21' width='4' height='5' rx='1' fill='%23FFFFFF'/%3E%3Cpath d='M16 6l8 4v5c0 4-3.2 6.8-8 8-4.8-1.2-8-4-8-8v-5l8-4z' fill='none' stroke='%23E06B22' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Living Streets (Charity 1108448 / SC039808) &bull; Transport Scotland Grant &bull; Safe Systems Evaluation</div>
+      <h1>Safe Systems &amp; Urban Infrastructure — Complex Systems Evaluation Lab</h1>
+      <p class="hero-sub">
+        Interactive, zero-dependency evaluation companion supporting independent process, outcome, and systems-leadership evaluation of Living Streets&rsquo; Transport Scotland-funded urban street redesign project (through 15 October 2027).
+      </p>
+      <div class="pill-row" role="list" aria-label="Core evaluation and technical highlights">
+        <span class="pill" role="listitem">Transport Scotland Systems Leadership</span>
+        <span class="pill" role="listitem">6 International Street Benchmarks</span>
+        <span class="pill" role="listitem">4 Quarterly Reviews</span>
+        <span class="pill" role="listitem">Road Safety Framework 2030</span>
+        <span class="pill" role="listitem">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill" role="listitem">Zero External CDNs</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <div class="notice-bar" role="note">
+      <strong>Illustrative Evaluation Companion (Pre-Inception):</strong> All international transferability indices, systems-change scenarios, and stakeholder interview cohorts below are structured illustrative datasets prepared for Living Streets&rsquo; Safe Systems &amp; Urban Infrastructure evaluation tender. Live baselines and causal contribution narratives are co-validated during Inception with Living Streets and Transport Scotland stakeholders.
+    </div>
+
+    <section class="kpi-grid" aria-label="Core evaluation metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">International Benchmarks</span>
+        <strong class="kpi-val" id="kpiBenchmarks">6 / 6 Cities</strong>
+        <span class="kpi-sub">Oslo, Helsinki, Utrecht, Pontevedra, Paris, Hoboken</span>
+      </article>
+      <article class="kpi-card terracotta">
+        <span class="kpi-label">Evaluation Horizon</span>
+        <strong class="kpi-val">Jan&ndash;15 Oct 2027</strong>
+        <span class="kpi-sub">15.0 Days &bull; 4 Quarterly Review Sessions</span>
+      </article>
+      <article class="kpi-card pine">
+        <span class="kpi-label">Evidence Architecture</span>
+        <strong class="kpi-val">6 Core Sources</strong>
+        <span class="kpi-sub">Process Fidelity &bull; Systems Change &bull; Learning</span>
+      </article>
+      <article class="kpi-card plum">
+        <span class="kpi-label">Governance &amp; A11y</span>
+        <strong class="kpi-val" id="kpiAudit">10/10 AAA</strong>
+        <span class="kpi-sub">UK GDPR n&lt;5 Mask &bull; CWE-1236 &bull; Vault Guard</span>
+      </article>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Safe Systems evaluation modules">
+      <button type="button" class="tab-btn is-active" role="tab" id="tabBtnBenchmarks" aria-selected="true" aria-controls="panelBenchmarks" data-tab="benchmarks">
+        1. International Street Benchmarks
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnSystems" aria-selected="false" aria-controls="panelSystems" data-tab="systems">
+        2. Systems Leadership &amp; Safe CSV
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnMatrix" aria-selected="false" aria-controls="panelMatrix" data-tab="matrix">
+        3. Scope Matrix &amp; Quarterly Rhythm
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnSecurity" aria-selected="false" aria-controls="panelSecurity" data-tab="security">
+        4. UK GDPR, Vault, 10-Mo DAG &amp; AAA
+      </button>
+    </nav>
+
+    <!-- TAB 1: INTERNATIONAL SAFE-SYSTEM STREET DESIGN BENCHMARKS -->
+    <section id="panelBenchmarks" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnBenchmarks">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>International Urban Street Redesign Exemplars &amp; Scottish Transferability</h2>
+            <p class="card-desc">Compare international street design and management approaches that dramatically reduced pedestrian and wheeling KSI fatalities against prevailing UK practice and Scotland&rsquo;s Road Safety Framework (RSF) to 2030.</p>
+          </div>
+          <div class="controls-inline">
+            <label class="field-inline">
+              <span>Safe System Pillar</span>
+              <select id="pillarFilter" aria-label="Filter by Safe System pillar">
+                <option value="all">All Safe System Pillars</option>
+                <option value="roads">Safe Roads &amp; Forgiving Streets</option>
+                <option value="speeds">Safe Speeds (20mph / 30km/h)</option>
+                <option value="wheeling">Walking &amp; Wheeling Priority</option>
+                <option value="leadership">Systems Leadership &amp; Governance</option>
+              </select>
+            </label>
+            <label class="field-inline">
+              <span>Scotland Transferability</span>
+              <select id="transferFilter" aria-label="Filter by Scottish policy transferability">
+                <option value="all">All Transferability Tiers</option>
+                <option value="High">High (Immediate RSF Fit)</option>
+                <option value="Moderate">Moderate (Design Standard Shift)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="subpanel">
+            <h3>Pedestrian KSI Impact vs. Scottish Transferability Index (0&ndash;100)</h3>
+            <div id="benchmarkSvgWrap" class="svg-wrap" aria-live="polite"></div>
+            <p class="caption" id="benchmarkSummary"></p>
+          </div>
+
+          <div class="subpanel">
+            <h3>Key Scottish Urban Street Friction Points to Evaluate</h3>
+            <div id="frictionCards" class="mini-grid"></div>
+            <div class="callout-box" id="scotlandCallout"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">International Exemplar</th>
+                <th scope="col">Signature Street Intervention</th>
+                <th scope="col">Reported Safety / Liveability Signal</th>
+                <th scope="col">Contrast with Prevailing UK Practice</th>
+                <th scope="col">Scotland Fit</th>
+                <th scope="col">Index</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Four Evaluation Lenses Anchoring Living Streets&rsquo; Transport Scotland Commission</h2>
+        <p class="card-desc">Every interview, document review, and quarterly reflection session tests whether international street-design evidence shifts real institutional leadership rather than sitting as a static report.</p>
+        <div class="four-col" id="evaluationLensesGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SYSTEMS LEADERSHIP CONTRIBUTION MODELLER & SAFE CSV -->
+    <section id="panelSystems" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSystems">
+      <div class="card">
+        <h2>Transport Scotland Systems Leadership &amp; Contribution Analysis Simulator</h2>
+        <p class="card-desc">Applies John Mayne&rsquo;s <em>Contribution Analysis</em> and Kania &amp; Kramer&rsquo;s <em>Six Conditions of Systems Change</em> (Structural, Relational, and Mental Models) to diagnose how Living Streets&rsquo; activities shift decision-making across Transport Scotland and Scottish local authorities.</p>
+
+        <div class="two-col">
+          <div class="subpanel">
+            <h3>Systems-Influence Lever Inputs</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>International Evidence Translation: <strong id="valEvidence">78</strong>/100</span>
+                <input type="range" id="slEvidence" min="10" max="100" step="1" value="78" />
+              </label>
+              <label class="field">
+                <span>Stakeholder &amp; Wheeling Co-Design: <strong id="valCodesign">74</strong>/100</span>
+                <input type="range" id="slCodesign" min="10" max="100" step="1" value="74" />
+              </label>
+              <label class="field">
+                <span>Road Safety Framework Policy Fit: <strong id="valPolicy">82</strong>/100</span>
+                <input type="range" id="slPolicy" min="10" max="100" step="1" value="82" />
+              </label>
+              <label class="field">
+                <span>Cross-Agency Convening (TS / SCOTS): <strong id="valConvening">70</strong>/100</span>
+                <input type="range" id="slConvening" min="10" max="100" step="1" value="70" />
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <label class="check-label">
+                <input type="checkbox" id="chkCriticalFriend" checked />
+                <span>Embed Quarterly Independent Critical-Friend Reflection Sessions (adaptive course-correction)</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="chkWheelingAudit" checked />
+                <span>Include Disabled &amp; Wheeling Lived-Experience Audits alongside Highway Engineers</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="subpanel" aria-live="polite">
+            <h3>Systems Change &amp; Contribution Diagnostic</h3>
+            <div class="metric-strip" id="systemsMetrics"></div>
+            <div class="callout-box" id="systemsGuidance"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Stakeholder Consultation Synthesis (Wilson 95% CI &amp; n&lt;5 Masking) + OWASP CWE-1236 Safe CSV</h2>
+            <p class="card-desc">Aggregates stakeholder perceptions on adopting international Safe System street standards in Scotland with automatic small-cell confidentiality suppression (<code>n &lt; 5</code>) and CRLF-safe CSV formula neutralisation.</p>
+          </div>
+          <div class="controls-inline">
+            <button type="button" class="btn-primary" id="btnRefreshCsv">Generate CWE-1236 Safe CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Scottish Stakeholder Cohort</th>
+                <th scope="col">Interviewed / Surveyed (n)</th>
+                <th scope="col">Reporting Shifted Safe-System Thinking</th>
+                <th scope="col">Rate &amp; Wilson 95% CI</th>
+                <th scope="col">UK GDPR Disclosure Guard</th>
+              </tr>
+            </thead>
+            <tbody id="wilsonTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="csv-box">
+          <label for="csvPreview" class="mono-label">CWE-1236 Neutralised CSV Output (neutralises leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> &amp; post-CRLF formula payloads)</label>
+          <textarea id="csvPreview" rows="8" readonly aria-label="Neutralised CSV export preview"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EVALUATION MATRIX, 6 EVIDENCE SOURCES & QUARTERLY RHYTHM -->
+    <section id="panelMatrix" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMatrix">
+      <div class="card">
+        <h2>Three Verbatim Scope Pillars Mapped to Six Evidence Sources (Brief pp. 2&ndash;3)</h2>
+        <p class="card-desc">Ensures complete triangulation across process accountability for Transport Scotland, systems-leadership outcomes, and pragmatic organisational learning for Living Streets.</p>
+        <div class="three-col" id="scopePillarsGrid"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Six Verbatim Sources of Evidence &amp; Triangulation Plan</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Brief Source of Evidence</th>
+                  <th scope="col">Analytical Method &amp; Independent Challenge Role</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Quarterly Review &amp; Reflection Cadence (Jan&ndash;15 Oct 2027)</h2>
+          <div id="quarterlyCards" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UK GDPR PII SCRUBBER, VAULT GUARD, 10-MONTH DAG & WCAG AAA -->
+    <section id="panelSecurity" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSecurity">
+      <div class="two-col">
+        <div class="card">
+          <h2>UK GDPR Stakeholder Interview PII Scrubber</h2>
+          <p class="card-desc">Automatically redacts Scottish/UK postcodes, UK telephone numbers, personal/gov.scot email addresses, and named stakeholder references prior to qualitative coding and thematic synthesis.</p>
+          <label for="piiInput" class="mono-label">Sample Stakeholder Interview Transcript Excerpt</label>
+          <textarea id="piiInput" rows="4">Interviewee REF-TS-042 (fiona.campbell@transport-example.gov.scot, +44 7700 900412) at Victoria Quay, Edinburgh EH6 6QQ noted junction daylighting trials near Glasgow G2 4AA faced local maintenance resistance; follow-up via 0131 555 0198.</textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnScrubPii">Scrub UK PII</button>
+          </div>
+          <div class="output-pre" id="piiOutput" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h2>Evaluation Evidence Vault Path-Traversal Guard</h2>
+          <p class="card-desc">Confines all interview transcripts, consent logs, and draft reports strictly inside <code>LivingStreets-SafeSystems-Eval/</code>, blocking <code>..</code>, encoded traversal, backslashes, and null bytes.</p>
+          <label for="pathInput" class="mono-label">Candidate Evidence Repository Path</label>
+          <input type="text" id="pathInput" value="LivingStreets-SafeSystems-Eval/Q2_Reflection/Stakeholder_Synthesis_Anonymised.docx" />
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnCheckPath">Validate Vault Path</button>
+            <button type="button" class="btn-secondary" id="btnAttackPath">Test Traversal Attack</button>
+          </div>
+          <div class="output-pre" id="pathOutput" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>10-Month Evaluation Milestone DAG (&le; 2,000 Nodes)</h2>
+          <p class="card-desc">Prototype-pollution-safe (<code>Object.create(null)</code>) topological validator mapping all evaluation activities from Inception (Jan/Feb) through final completion on <strong>15 October 2027</strong> (<code>15.0</code> Principal Days, bounded to <code>2,000</code> nodes).</p>
+          <div id="dagSummary" class="callout-box"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Milestone</th>
+                  <th scope="col">Timing (2027)</th>
+                  <th scope="col">Days</th>
+                  <th scope="col">Depends On</th>
+                </tr>
+              </thead>
+              <tbody id="dagTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live WCAG 2.1 AAA Contrast Audit (&ge; 7.0:1 Exact sRGB)</h2>
+          <p class="card-desc">Verifies all 10 foreground/background token pairs at runtime using the exact IEC 61966-2-1 <code>0.04045</code> linearisation threshold.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">UI Token Pair</th>
+                  <th scope="col">Swatch</th>
+                  <th scope="col">Ratio</th>
+                  <th scope="col">WCAG 2.1</th>
+                </tr>
+              </thead>
+              <tbody id="contrastTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>NhanNT Studio &bull; Thanh Nhan Nguyen &bull; Independent Evaluation Companion for Living Streets (Safe Systems &amp; Urban Infrastructure)</span>
+      <span>Zero Dependencies &bull; MIT Open-Source &bull; WCAG 2.1 AAA Verified</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
