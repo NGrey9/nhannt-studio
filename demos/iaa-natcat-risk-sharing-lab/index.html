@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAA NatCat Risk-Sharing Decision Framework Lab — Pre-Build Specimen (Demo #67)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2301447D'/%3E%3Cpath d='M7 22L13 13L18 17L25 9' stroke='%23FFFFFF' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Pre-Build Open-Source Actuarial Specimen &bull; Demo #67 &bull; Zero External CDNs</div>
+      <h1>Natural Catastrophe Risk-Sharing Decision Framework Lab</h1>
+      <p class="hero-sub">Interactive companion to the International Actuarial Association (IAA) Commissioned Research RFP (30 Nov 2026) — Flood Principal Application, Standard-Excel Zero-VBA Parity &amp; IAIS/OECD Supervisory Triggers</p>
+      <div class="pill-row">
+        <span class="pill">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill">3 MANDATORY CASE ARCHETYPES</span>
+        <span class="pill">ZERO-VBA EXCEL PARITY</span>
+        <span class="pill">7 MEASURABLE REVIEW TRIGGERS</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="notice-bar">
+      <strong>Stylised Calibration &amp; Scope Notice (RFP Sec. 3.2 &amp; 4):</strong> All monetary figures in this interactive specimen are <strong>transparent stylised calibrations</strong> illustrating how actuaries, insurance supervisors, and policymakers separate hazard uncertainty from risk-sharing policy choices. Final deliverables ship in standard Microsoft Word &amp; zero-VBA Microsoft Excel using published IAIS, OECD, World Bank, and Full Member Association data; no catastrophe models are built or ranked.
+    </div>
+
+    <section class="kpi-grid" aria-label="Live financial sustainability indicators">
+      <div class="kpi-card">
+        <div class="kpi-label">Stressed Gross Loss</div>
+        <div class="kpi-val" id="kpiGrossLoss">$4,830M</div>
+        <div class="kpi-sub" id="kpiGrossSub">Includes +15% hazard uplift</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Uninsured / Residual Gap</div>
+        <div class="kpi-val" id="kpiGapPct">21.4%</div>
+        <div class="kpi-sub" id="kpiGapSub">Unfunded &amp; post-event aid exposure</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Sovereign Fiscal Exposure</div>
+        <div class="kpi-val" id="kpiSovPct">0.65%</div>
+        <div class="kpi-sub" id="kpiSovSub">Backstop + 45% implicit aid / budget</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Governance Trigger Status</div>
+        <div class="kpi-val" id="kpiStatus">REVIEW</div>
+        <div class="kpi-sub" id="kpiStatusSub">1 breach &bull; 1 watch across 7 triggers</div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="IAA Framework Modules">
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">1. Risk-Allocation Waterfall &amp; Stress Lab</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2">2. Governance Triggers &amp; Safe CSV</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3">3. Non-Duplication &amp; Supervisor Checklist</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4">4. Scope Control, PII Guard &amp; IAA DAG</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="panel-1" class="tab-panel" role="tabpanel" aria-labelledby="tab-1">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Select Mandatory RFP Section 4 Case-Study Archetype</h2>
+          <span class="tag">3 / 3 Worked Archetypes</span>
+        </div>
+        <div class="case-grid" id="caseSelector" role="group" aria-label="Case study archetype selector"></div>
+        <div class="recon-bar" id="caseMetaBar"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Uncertainty &amp; Risk-Layer Controls</h2>
+            <span class="tag">RFP Sec. 3.1 &amp; 3.2</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slSeverity">Event Return-Period Severity Multiple</label>
+              <span class="slider-val" id="valSeverity">1.00x</span>
+            </div>
+            <input type="range" id="slSeverity" min="0.5" max="2.0" step="0.05" value="1.0" />
+            <div class="slider-help">Tests routine events (0.5x) through severe-but-plausible tail losses (2.0x).</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slUncertainty">Hazard / Non-Stationarity Uplift</label>
+              <span class="slider-val" id="valUncertainty">+15%</span>
+            </div>
+            <input type="range" id="slUncertainty" min="-20" max="60" step="5" value="15" />
+            <div class="slider-help">Separates changing loss estimates from policy choices on who bears risk.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slDeductible">Household / Business Retention (%)</label>
+              <span class="slider-val" id="valDeductible">8%</span>
+            </div>
+            <input type="range" id="slDeductible" min="0" max="25" step="1" value="8" />
+            <div class="slider-help">Higher deductibles reduce pool cost but pressure affordability &amp; take-up.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slPoolScale">Pool &amp; Reinsurance Limit Scale (%)</label>
+              <span class="slider-val" id="valPoolScale">100%</span>
+            </div>
+            <input type="range" id="slPoolScale" min="30" max="100" step="5" value="100" />
+            <div class="slider-help">Models attachment/exhaustion sizing of the public-private pooling tower.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slReHaircut">Global Reinsurance Capacity Haircut (%)</label>
+              <span class="slider-val" id="valReHaircut">10%</span>
+            </div>
+            <input type="range" id="slReHaircut" min="0" max="45" step="5" value="10" />
+            <div class="slider-help">Stress-tests hard-market reinsurance withdrawal &amp; counterparty dependency.</div>
+          </div>
+
+          <div class="recon-bar" style="margin-top:14px;display:block;line-height:1.55;">
+            <strong style="color:#01447D;display:block;margin-bottom:4px;">Standard-Excel Zero-VBA Formula Parity (RFP Sec. 4)</strong>
+            <div><code>L1_Retain = Covered * Deductible%</code></div>
+            <div><code>L2_Insurer = MIN(Rem1, Covered * InsurerShare)</code></div>
+            <div><code>L3_PoolRe = MIN(Rem2, PoolCap * Scale * (1 - Haircut))</code></div>
+            <div><code>L4_CatMkt = MIN(Rem3, CatCap * (1 - 0.4 * Haircut))</code></div>
+            <div><code>L5_Backstop = MIN(Rem4, SovereignCap)</code></div>
+            <div><code>L6_Gap = MAX(0, GrossLoss - SUM(L1:L5))</code></div>
+            <div style="margin-top:4px;color:#004A59;"><strong>Check:</strong> <code>ABS(GrossLoss - SUM(L1:L6)) &lt; 0.01</code> (Zero macros/add-ins)</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>6-Stakeholder Loss Allocation Waterfall</h2>
+            <span class="tag">Exact Reconciliation</span>
+          </div>
+          <div class="svg-box" id="waterfallWrap"></div>
+          <div class="recon-bar" id="reconBar"></div>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sustainability Metric (Sec. 3.1.3)</th>
+                  <th class="num">Current Value</th>
+                  <th>Supervisory Interpretation</th>
+                </tr>
+              </thead>
+              <tbody id="metricsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Seven Measurable Governance &amp; Recalibration Triggers (RFP Sec. 3.1.4)</h2>
+          <span class="tag">Auto-Evaluated</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Governance Trigger</th>
+                <th>Measurable Indicator</th>
+                <th class="num">Stressed Value</th>
+                <th class="num">Threshold</th>
+                <th>Status</th>
+                <th>Policy / Supervisory Action</th>
+              </tr>
+            </thead>
+            <tbody id="triggersBody"></tbody>
+          </table>
+        </div>
+        <div class="recon-bar" id="phaseOutBox" style="margin-top:12px;"></div>
+        <div class="action-row">
+          <label for="exportFilename" style="font-weight:700;font-size:13.5px;">Safe Export File:</label>
+          <input type="text" id="exportFilename" class="input-field" style="max-width:300px;" value="iaa_natcat_triggers.csv" />
+          <button type="button" class="action-btn" id="btnExportCsv">Generate OWASP-Safe CSV Preview</button>
+          <span id="filenameStatus" style="font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="output-box" id="csvPreview" aria-live="polite">Click "Generate OWASP-Safe CSV Preview" to verify CWE-1236 formula neutralization and filename path-traversal checks.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Non-Duplication Map Across Supranational &amp; IAA Bodies (RFP Sec. 8.3)</h2>
+          <span class="tag">Mandatory Entry Check</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">Institution / IAA Group</th>
+                <th style="width:38%;">Existing Published Scope</th>
+                <th style="width:38%;">Distinct Actuarial Value-Add of This Framework</th>
+              </tr>
+            </thead>
+            <tbody id="nonDupBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="eq-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Product 3: Supervisor &amp; Policymaker Checklist</h2>
+            <span class="tag" id="chkScoreBadge">6 / 6 Verified</span>
+          </div>
+          <div class="chk-list" id="checklistWrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Incomplete-Data Wilson 95% CI Guard (Sec. 3.2)</h2>
+            <span class="tag">Anti-False-Precision</span>
+          </div>
+          <p style="margin-top:0;font-size:13.5px;">Demonstrates how data-constrained emerging markets suppress thin samples (<strong>n &lt; 10</strong>) rather than presenting unstable take-up or claim-frequency rates as exact numbers.</p>
+          <div class="action-row" style="margin-top:8px;">
+            <label for="wilsonK" style="font-size:13px;font-weight:700;">Insured (k):</label>
+            <input type="number" id="wilsonK" class="input-field" style="width:90px;" min="0" max="500" value="14" />
+            <label for="wilsonN" style="font-size:13px;font-weight:700;">Sample (n):</label>
+            <input type="number" id="wilsonN" class="input-field" style="width:90px;" min="1" max="500" value="120" />
+            <button type="button" class="action-btn secondary" id="btnThinSample">Test Thin n=7</button>
+          </div>
+          <div class="output-box" id="wilsonOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="eq-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>RFP Sec. 3.2 Scope-Control Guard</h2>
+            <span class="tag">9 Out-of-Scope Boundaries</span>
+          </div>
+          <label for="scopeInput" style="font-weight:700;font-size:13.5px;display:block;margin-bottom:6px;">Test a proposed research question against RFP Sec. 3.2 exclusions:</label>
+          <input type="text" id="scopeInput" class="input-field" value="Compare catastrophe model vendors and build a hydrological model for flood mapping" />
+          <div class="action-row">
+            <button type="button" class="action-btn" id="btnCheckScope">Evaluate Scope Boundary</button>
+            <button type="button" class="action-btn secondary" id="btnValidScope">Load In-Scope Query</button>
+          </div>
+          <div class="output-box" id="scopeOut" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Confidential Policyholder PII Scrubber</h2>
+            <span class="tag">Zero Raw PII in Templates</span>
+          </div>
+          <label for="piiInput" style="font-weight:700;font-size:13.5px;display:block;margin-bottom:6px;">Paste anonymisation test note (Policy ID, National ID, IBAN, Phone, Email):</label>
+          <textarea id="piiInput" class="textarea-field">Claimant POL-984120 (ID 412-558-901, IBAN GB29NWBK60161331926819, tel +44-207-946-0912, user@example.org) suffered repeat basement flood loss.</textarea>
+          <div class="action-row">
+            <button type="button" class="action-btn" id="btnScrubPii">Scrub Sensitive Identifiers</button>
+          </div>
+          <div class="output-box" id="piiOut" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>IAA Panel &amp; Working-Group Peer-Review DAG (Bounded &le; 2,000 Nodes)</h2>
+          <span class="tag" id="dagBadge">10 Nodes &bull; Acyclic &bull; Verified</span>
+        </div>
+        <p style="margin-top:0;font-size:13.5px;">Validates the 12-month IAA milestone, consultation, and Panel peer-review sequence using a prototype-pollution-safe (`Object.create(null)`) Kahn topological engine capped at 2,000 nodes.</p>
+        <div class="output-box" id="dagOut" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>NhanNT Studio &bull; Pre-Build Open-Source (MIT) Specimen for International Actuarial Association RFP (30 Nov 2026) &bull; Zero External CDNs</span>
+      <a href="../../index.html">Back to NhanNT Studio Portfolio</a>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
