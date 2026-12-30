@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centre for Disaster Protection — Disaster Finance Data Visualisation Studio (Demo #78)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1D24'/%3E%3Crect x='10' y='34' width='10' height='20' rx='2' fill='%23D93829'/%3E%3Crect x='27' y='22' width='10' height='32' rx='2' fill='%232DD4BF'/%3E%3Crect x='44' y='12' width='10' height='42' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="hero">
+    <div class="container">
+      <div class="kicker">CENTRE FOR DISASTER PROTECTION (UK AID / DAI GLOBAL UK) &bull; DATA VISUALISATION PORTFOLIO SPECIMEN (CLOSING 7 JAN 2027)</div>
+      <h1>Disaster Finance Data Visualisation &amp; Accessible Chart Studio</h1>
+      <p class="hero-sub">Interactive, zero-dependency editorial data-visualisation workbench demonstrating accurate crisis-financing charts, brief-challenging visual critique, raw-spreadsheet cleaning, Flourish-ready OWASP CWE-1236 CSV preparation &amp; WCAG 2.1 AAA colour-contrast engineering.</p>
+      <div class="pill-row" id="hero-pills">
+        <span class="pill">Pre-Arranged Financing (PAF)</span>
+        <span class="pill">Challenge the Brief Audit</span>
+        <span class="pill">Flourish-Ready CSV &amp; CI</span>
+        <span class="pill">CVD-Safe Palettes</span>
+        <span class="pill">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill">Zero CDNs / MIT</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="notice-bar" aria-label="Analytical Scope Notice">
+      <strong>Verbatim CDP ToR Context + Illustrative Research Datasets:</strong> All strategic goals (2025&ndash;2030), Data Visualisation Designer requirements (colour contrast, non-distorting accuracy, raw spreadsheets, Flourish-compatible interactivity, 2-working-day responsiveness), and DAI Global UK 12-month call-off terms (&le; 20 days) follow <code>261203 Creative Communication professionals ToR.pdf</code> verbatim. Chart datasets below are clearly marked illustrative disaster-risk-financing models built to demonstrate editorial critique and accessible visual engineering prior to assignment commissioning.
+    </section>
+
+    <section class="kpi-grid" aria-label="Key Studio Metrics">
+      <article class="kpi-card crimson">
+        <span class="kpi-label">Strategic Alignment</span>
+        <strong class="kpi-val">3 CDP Goals</strong>
+        <span class="kpi-sub">Plan &amp; Pay, Pre-Arranged, Architecture</span>
+      </article>
+      <article class="kpi-card teal">
+        <span class="kpi-label">Data Integrity</span>
+        <strong class="kpi-val">Wilson 95% CI</strong>
+        <span class="kpi-sub">Zero-Baseline &amp; n &lt; 5 Disclosure Guard</span>
+      </article>
+      <article class="kpi-card navy">
+        <span class="kpi-label">Call-Off Cadence</span>
+        <strong class="kpi-val">&le; 20 Days / Yr</strong>
+        <span class="kpi-sub">&pound;480/d Gross &bull; &pound;0 UK VAT &bull; 2-Day SLA</span>
+      </article>
+      <article class="kpi-card slate">
+        <span class="kpi-label">Accessibility &amp; Safety</span>
+        <strong class="kpi-val">10/10 AAA</strong>
+        <span class="kpi-sub">WCAG &ge; 7.0:1 &bull; CWE-1236 &bull; PII Guard</span>
+      </article>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Studio Workbenches">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-charts" id="tab-charts" data-tab="charts">1. PAF Chart Studio &amp; Critique</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-pipeline" id="tab-pipeline" data-tab="pipeline">2. Spreadsheet, CI &amp; Flourish CSV</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-portfolio" id="tab-portfolio" data-tab="portfolio">3. ToR Fit, Portfolio &amp; Call-Off</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-governance" id="tab-governance" data-tab="governance">4. PII, Vault, 20-Day DAG &amp; AAA</button>
+    </nav>
+
+    <!-- TAB 1: PAF CHART STUDIO & CHALLENGE THE BRIEF -->
+    <section id="panel-charts" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-charts">
+      <div class="card">
+        <div class="card-head">
+          <h2>Interactive Disaster Finance Visuals &amp; &ldquo;Challenge the Brief&rdquo; Redesign</h2>
+          <p class="muted">Demonstrates turning complex technical research into clear, honest visuals while proactively spotting distortion risks (truncated axes, overstated gaps, inaccessible colour encodings) before publication.</p>
+        </div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label for="scenario-select">Disaster Risk Financing Dataset (Illustrative)</label>
+            <select id="scenario-select"></select>
+          </div>
+          <div class="control-group">
+            <label for="mode-select">Editorial Presentation Mode</label>
+            <select id="mode-select">
+              <option value="accurate">Accurate Editorial Redesign (Zero-Baseline, Direct Labels, CVD-Safe)</option>
+              <option value="draft">Common Flawed Draft (Truncated Axis &amp; Distortion Audit Flags)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col" id="tab1-subpanels">
+          <div class="subpanel">
+            <h3 id="chart-title">Pre-Arranged Financing Profile</h3>
+            <div id="chart-wrap" class="svg-box"></div>
+            <p id="chart-caption" class="small-note"></p>
+          </div>
+          <div class="subpanel">
+            <h3>Editorial Critique &amp; Visual Integrity Checklist (ToR pp. 1&ndash;2)</h3>
+            <div id="critique-grid" class="mini-grid"></div>
+            <div id="editorial-takeaway" class="takeaway-box"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicator / Instrument</th>
+                <th>Primary Metric</th>
+                <th>Comparator / Benchmark</th>
+                <th>Gap / Delta</th>
+                <th>Editorial Integrity Rule Enforced</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Centre for Disaster Protection &mdash; Three Strategic Goals (2025&ndash;2030, ToR p. 1)</h2>
+          <p class="muted">Every chart, brief graphic and interactive web asset is framed to advance clear, evidence-based crisis financing decisions without overstating certainty.</p>
+        </div>
+        <div class="three-col" id="goals-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPREADSHEET CLEANER, WILSON 95% CI & FLOURISH CSV -->
+    <section id="panel-pipeline" class="tab-panel" role="tabpanel" aria-labelledby="tab-pipeline">
+      <div class="card">
+        <div class="card-head">
+          <h2>Multi-Channel Visual Specification &amp; Accuracy Stress-Tester</h2>
+          <p class="muted">Configures chart architecture across Print Reports, Interactive Web / Flourish embeds, and Social Cards while enforcing non-distorting visual accuracy and colour-contrast compliance.</p>
+        </div>
+
+        <div class="two-col" id="tab2-subpanels">
+          <div class="subpanel">
+            <h3>Publication Channel &amp; Encoding Controls</h3>
+            <div class="form-grid">
+              <div>
+                <label for="channel-select">Target Output Channel</label>
+                <select id="channel-select">
+                  <option value="flourish">Interactive Web / Flourish Embed</option>
+                  <option value="report">Flagship Report / Print PDF (A4)</option>
+                  <option value="social">Social Media &amp; Policy Brief Card</option>
+                </select>
+              </div>
+              <div>
+                <label for="instrument-select">Financing Instrument Lens</label>
+                <select id="instrument-select">
+                  <option value="all">All Pre-Arranged Instruments</option>
+                  <option value="insurance">Sovereign &amp; Regional Risk Pools</option>
+                  <option value="credit">Contingent Credit &amp; Cat-DDOs</option>
+                  <option value="anticipatory">Anticipatory Humanitarian Action</option>
+                </select>
+              </div>
+              <div>
+                <label for="series-slider">Data Series Count: <strong id="series-val">4 series</strong></label>
+                <input id="series-slider" type="range" min="2" max="8" step="1" value="4" />
+              </div>
+              <div>
+                <label for="sample-slider">Min Cohort Guard (n): <strong id="sample-val">n &ge; 5</strong></label>
+                <input id="sample-slider" type="range" min="3" max="15" step="1" value="5" />
+              </div>
+            </div>
+            <div class="check-row">
+              <label><input type="checkbox" id="ci-toggle" checked /> Display Wilson 95% Uncertainty Intervals &amp; Source Notes</label>
+              <label><input type="checkbox" id="cvd-toggle" checked /> Enforce Redundant CVD-Safe Encoding (Direct Labels + Pattern/Contrast &ge; 7.0:1)</label>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h3>Deterministic Design &amp; Accessibility Verdict</h3>
+            <div class="metric-strip" id="pipeline-metrics"></div>
+            <div id="pipeline-verdict" class="takeaway-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Raw Spreadsheet Audit, Wilson 95% CI &amp; Flourish-Ready OWASP CWE-1236 CSV</h2>
+          <p class="muted">Demonstrates cleaning messy research spreadsheets into accurate, uncertainty-bounded, disclosure-checked datasets safe for direct upload into Flourish or publication tables (with CRLF-safe formula neutralisation).</p>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn-primary" id="export-csv-btn">Generate Flourish-Ready CWE-1236 Safe CSV</button>
+          <span class="small-note" id="csv-status">Click to generate neutralised Flourish-ready CSV from raw programme table.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Crisis Financing Cohort (Illustrative)</th>
+                <th>Events (n)</th>
+                <th>Pre-Arranged Timely</th>
+                <th>Share &amp; Wilson 95% CI</th>
+                <th>Disclosure &amp; Audit Guard</th>
+              </tr>
+            </thead>
+            <tbody id="evidence-body"></tbody>
+          </table>
+        </div>
+        <label for="csv-output" class="small-label">Flourish-Ready CWE-1236 Neutralised CSV (blocks leading =, +, -, @ &amp; post-CRLF spreadsheet formula payloads)</label>
+        <textarea id="csv-output" rows="7" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 3: TOR FIT, PORTFOLIO & CALL-OFF TERMS -->
+    <section id="panel-portfolio" class="tab-panel" role="tabpanel" aria-labelledby="tab-portfolio">
+      <div class="card">
+        <div class="card-head">
+          <h2>Curated Portfolio Showcase (ToR p. 3 Item #1 &mdash; 3 Live Interactive Works)</h2>
+          <p class="muted">Every portfolio specimen below is live, zero-dependency, WCAG 2.1 AAA verified, and immediately inspectable in the browser alongside our full 78-build public archive.</p>
+        </div>
+        <div class="three-col" id="portfolio-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Verbatim ToR Requirements &amp; DAI Global UK 12-Month Call-Off Alignment</h2>
+          <p class="muted">Maps every essential and data-visualisation requirement from ToR pp. 1&ndash;3 alongside transparent UK Aid rate-controlled terms (&pound;480/day gross, &pound;0 supplier UK VAT, &le; 20 days Jan 2027&ndash;Jan 2028).</p>
+        </div>
+        <div class="two-col">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Verbatim ToR Requirement</th>
+                  <th>Verified Delivery Proof</th>
+                </tr>
+              </thead>
+              <tbody id="tor-fit-body"></tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Call-Off Assignment Slot</th>
+                  <th>Quarter</th>
+                  <th>Indic. Days</th>
+                  <th>Gross (&pound;480/d)</th>
+                </tr>
+              </thead>
+              <tbody id="calloff-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PII, VAULT, 20-DAY DAG & WCAG AAA -->
+    <section id="panel-governance" class="tab-panel" role="tabpanel" aria-labelledby="tab-governance">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Pre-Publication Spreadsheet PII Scrubber</h2>
+            <p class="muted">Redacts beneficiary household IDs, GPS coordinates, emails, UK postcodes &amp; phone numbers before raw research spreadsheets enter Flourish or public web visuals.</p>
+          </div>
+          <label for="pii-input" class="small-label">Raw Field / Programme Note (Test Payload)</label>
+          <textarea id="pii-input" rows="4">Household HH-2027-88412 at GPS 15.8801, 108.3380 reported payout delay; contact lead analyst jane.doe@example.org, London EC3M 1DT, tel +44 20 7946 0192.</textarea>
+          <div class="action-bar">
+            <button type="button" class="btn-primary" id="scrub-btn">Scrub Sensitive Fields</button>
+          </div>
+          <label for="pii-output" class="small-label">Publication-Safe Redacted Output</label>
+          <textarea id="pii-output" rows="4" readonly></textarea>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Publication Asset Vault Path-Traversal Guard</h2>
+            <p class="muted">Confines chart data files, SVGs &amp; Flourish exports strictly inside <code>CDP-DataViz-2027/</code>; fails closed on traversal, URL encoding, Windows drives &amp; null bytes.</p>
+          </div>
+          <label for="vault-input" class="small-label">Candidate Asset Path</label>
+          <input id="vault-input" type="text" value="CDP-DataViz-2027/paf-2027/figure-01-mix.csv" />
+          <div class="action-bar">
+            <button type="button" class="btn-primary" id="vault-check-btn">Validate Asset Path</button>
+            <button type="button" class="btn-secondary" id="vault-attack-btn">Simulate Null-Byte Traversal</button>
+          </div>
+          <div id="vault-result" class="takeaway-box"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>12-Month Illustrative Call-Off DAG (&le; 2,000-Node Guard)</h2>
+            <p class="muted">Validates acyclic dependency order, exact 20.0-day cap parity, bounded traversal (&le; 2,000 nodes), and prototype-pollution resistance.</p>
+          </div>
+          <div id="dag-summary" class="takeaway-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Exact 0.04045 sRGB WCAG 2.1 AAA Contrast Audit</h2>
+            <p class="muted">Directly demonstrates ToR p. 2 &ldquo;skills in designing accessible materials (for example, colour contrast)&rdquo; &mdash; 10/10 rendered pairings &ge; 7.0:1.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token Pair</th>
+                  <th>FG / BG</th>
+                  <th>Ratio</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="aaa-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>NhanNT Studio &bull; Thanh Nhan Nguyen &bull; Data Visualisation Portfolio Specimen for Centre for Disaster Protection</span>
+      <span>Zero Dependencies &bull; MIT Open-Source &bull; WCAG 2.1 AAA Verified</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
