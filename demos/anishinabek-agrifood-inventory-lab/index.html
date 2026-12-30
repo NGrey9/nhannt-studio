@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anishinabek Nation — Agrifood Asset Inventory &amp; OCAP Sovereignty Workbench</title>
+  <meta name="description" content="Zero-dependency WCAG 2.1 AAA / AODA pre-build GIS Agrifood Asset Inventory, Regional Service-Gap Planner, Farmer Intake &amp; First Nations OCAP Data Sovereignty Workbench for the Anishinabek Nation (Union of Ontario Indians)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236E1B14'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23FAF7F1' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23FAF7F1'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-kicker">PRE-BUILD OPEN-SOURCE GIS SPECIMEN &bull; DEMO #64 &bull; ZERO EXTERNAL CDNS</div>
+        <h1>Anishinabek Agrifood Asset Inventory &amp; OCAP Sovereignty Workbench</h1>
+        <p class="topbar-sub">Union of Ontario Indians (Anishinabek Nation) &bull; 39 Member First Nations &bull; 4 Ontario Regions &bull; Enhancing Food Security &amp; Sovereignty (GGI)</p>
+      </div>
+      <div class="topbar-badges">
+        <span class="pill">WCAG 2.1 AAA / AODA</span>
+        <span class="pill">FIRST NATIONS OCAP</span>
+        <span class="pill">0 LICENCE LOCK-IN</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="honesty-banner" role="note">
+      <strong>Pre-Build Prototype Notice (RFP Sec. 5.0):</strong> The <strong>39 Member First Nations</strong>, <strong>4 strategic regions</strong>, and <strong>5 UOI office locations</strong> reflect official public Anishinabek Nation records. All <strong>20 agrifood asset rows</strong> below are <strong>illustrative synthetic placeholders</strong> built to demonstrate interactive GIS mapping, community submission moderation, regional gap planning, and First Nations OCAP data sovereignty before Phase 1 data validation with the Economic Development Department.
+    </div>
+
+    <section class="kpi-strip" aria-label="Agrifood inventory summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Anishinabek Member Nations</div>
+        <div class="kpi-val" id="kpiNations">39 Nations</div>
+        <div class="kpi-note">4 Ontario Regions (~65,000 citizens)</div>
+      </div>
+      <div class="kpi-card pine">
+        <div class="kpi-label">Approved Agrifood Assets</div>
+        <div class="kpi-val" id="kpiApproved">19 Assets</div>
+        <div class="kpi-note" id="kpiPendingNote">1 pending community review</div>
+      </div>
+      <div class="kpi-card water">
+        <div class="kpi-label">Visible Under Active Role</div>
+        <div class="kpi-val" id="kpiVisible">19 Visible</div>
+        <div class="kpi-note" id="kpiRoleNote">Role: Anishinabek Nation Staff (Admin)</div>
+      </div>
+      <div class="kpi-card harvest">
+        <div class="kpi-label">OCAP Sovereignty Guard</div>
+        <div class="kpi-val" id="kpiOcap">Fail-Closed</div>
+        <div class="kpi-note">Role-tiered &amp; harvest-GPS protected</div>
+      </div>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Agrifood inventory modules">
+      <button type="button" class="tab-btn" role="tab" id="tab-map" aria-selected="true" aria-controls="panel-map">1. Territory Map &amp; Asset Inventory</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-gaps" aria-selected="false" aria-controls="panel-gaps">2. Regional Gaps &amp; GGI Planner</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-intake" aria-selected="false" aria-controls="panel-intake">3. Community &amp; Farmer Submission</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-ocap" aria-selected="false" aria-controls="panel-ocap">4. OCAP Sovereignty &amp; Security</button>
+    </nav>
+
+    <!-- TAB 1: TERRITORY MAP & ASSET INVENTORY -->
+    <section id="panel-map" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-map">
+      <div class="grid-asymm">
+        <div class="panel">
+          <h2>
+            <span>Interactive 39-First-Nation Territory Map (4 Regions)</span>
+            <span class="badge water">Keyboard + SVG GIS</span>
+          </h2>
+          <div class="region-chips" id="regionChips" role="group" aria-label="Filter map by region">
+            <button type="button" class="chip-btn is-active" data-region="ALL">All 4 Regions (39)</button>
+            <button type="button" class="chip-btn" data-region="Southwest">Southwest (4)</button>
+            <button type="button" class="chip-btn" data-region="Southeast">Southeast (8)</button>
+            <button type="button" class="chip-btn" data-region="Lake Huron">Lake Huron (18)</button>
+            <button type="button" class="chip-btn" data-region="Northern Superior">Northern Superior (9)</button>
+          </div>
+          <div id="territoryMapBox" class="svg-box"></div>
+          <div id="selectedFnBanner" class="status-out" style="margin-top:10px;" aria-live="polite">
+            Click or focus+Enter any First Nation marker on the territory map to inspect community-level agrifood assets.
+          </div>
+          <h3>Union of Ontario Indians Offices (RFP Sec. 2.0)</h3>
+          <div id="officeGrid" class="office-grid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>Community Agrifood Asset Register</span>
+            <span class="badge pine">OCAP Role-Filtered</span>
+          </h2>
+          <div class="controls-row">
+            <label for="roleSelect"><strong>View Role:</strong></label>
+            <select id="roleSelect" class="select-ctrl">
+              <option value="AN_ADMIN">Anishinabek Nation Staff (Admin)</option>
+              <option value="MEMBER_FN_EDO">Member First Nation EDO (Curve Lake)</option>
+              <option value="FUNDER_AGGREGATE">External Funder / GGI Auditor</option>
+              <option value="PUBLIC">Public Directory Visitor</option>
+            </select>
+            <label for="catFilter"><strong>Category:</strong></label>
+            <select id="catFilter" class="select-ctrl">
+              <option value="ALL">All 6 Categories</option>
+            </select>
+          </div>
+          <div class="controls-row">
+            <button type="button" id="exportCsvBtn" class="btn secondary sm">Export OWASP-Safe CSV</button>
+            <button type="button" id="exportGeoBtn" class="btn water sm">Export ArcGIS/QGIS GeoJSON</button>
+            <button type="button" id="clearFnBtn" class="btn secondary sm">Show All Communities</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>First Nation / Region</th>
+                  <th>Illustrative Activity</th>
+                  <th>OCAP Tier</th>
+                </tr>
+              </thead>
+              <tbody id="assetTbody"></tbody>
+            </table>
+          </div>
+          <div id="exportPreview" class="status-out" style="margin-top:10px;" aria-live="polite">
+            Use "Export OWASP-Safe CSV" or "Export ArcGIS/QGIS GeoJSON" to preview OCAP-filtered, CWE-1236 neutralised outputs.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REGIONAL GAPS & GGI INVESTMENT PLANNER -->
+    <section id="panel-gaps" class="tab-panel" role="tabpanel" aria-labelledby="tab-gaps">
+      <div class="panel" style="margin-bottom:16px;">
+        <h2>
+          <span>Grassroots Growth Initiative (GGI) Alignment (RFP Sec. 3.0)</span>
+          <span class="badge harvest">Ontario Agri-Food Mandate</span>
+        </h2>
+        <div id="ggiGrid" class="ggi-grid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Anishinabek Region</th>
+                <th>Mapped Nations</th>
+                <th>Approved Assets</th>
+                <th>Youth / GGI</th>
+                <th>Readiness</th>
+                <th>Identified Regional Service Gap</th>
+              </tr>
+            </thead>
+            <tbody id="gapTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>
+            <span>Regional Funding &amp; Capacity Scenario Modeller</span>
+            <span class="badge pine">Decision Support</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Test how future GGI, provincial, or federal capital envelopes close cold-chain, greenhouse, and youth-leadership gaps across all four regions.
+          </p>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slBudget">Multi-Community Grant Envelope (CAD)</label>
+              <span class="val" id="valBudget">$250,000 CAD</span>
+            </div>
+            <input type="range" id="slBudget" min="50000" max="1000000" step="25000" value="250000" />
+            <div class="slider-help">Supports Chiefs Council on the Economy &amp; EDO funding proposals.</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slCold">Cold-Chain &amp; Processing Infrastructure Share</label>
+              <span class="val" id="valCold">40%</span>
+            </div>
+            <input type="range" id="slCold" min="15" max="60" step="5" value="40" />
+            <div class="slider-help">Addresses storage, wash-pack &amp; regional food aggregation bottlenecks.</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slYouth">Youth Agri-Leadership &amp; Training Share</label>
+              <span class="val" id="valYouth">30%</span>
+            </div>
+            <input type="range" id="slYouth" min="15" max="50" step="5" value="30" />
+            <div class="slider-help">Directly advances GGI Objective #2 (youth leadership in agri-food).</div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slNorth">Northern Superior Remoteness Weighting</label>
+              <span class="val" id="valNorth">1.25x</span>
+            </div>
+            <input type="range" id="slNorth" min="1.0" max="1.6" step="0.05" value="1.25" />
+            <div class="slider-help">Adjusts equity weighting for northern shipping &amp; shorter growing seasons.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>Projected Regional Allocation &amp; Impact</span>
+            <span class="badge water">Illustrative Model</span>
+          </h2>
+          <div id="scenarioMetrics" class="metric-cards"></div>
+          <div id="scenarioChartBox" class="svg-box"></div>
+          <p id="scenarioNote" class="slider-help" style="margin-top:8px;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMMUNITY & FARMER SUBMISSION PROTOCOL -->
+    <section id="panel-intake" class="tab-panel" role="tabpanel" aria-labelledby="tab-intake">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>
+            <span>Community &amp; Farmer Activity Intake Form (RFP Sec. 4.0)</span>
+            <span class="badge pine">Moderated Workflow</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            First Nation farmers, EDOs, and coordinators submit new or past food activities into a moderated review queue. Sensitive PII &amp; raw harvest GPS coordinates are scrubbed automatically before review.
+          </p>
+          <form id="intakeForm">
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="subFn">Member First Nation (All 39 Nations)</label>
+                <select id="subFn" class="select-ctrl" required></select>
+              </div>
+              <div class="form-field full">
+                <label for="subTitle">Agrifood Activity / Asset Title</label>
+                <input type="text" id="subTitle" class="input-ctrl" placeholder="e.g., Serpent River Youth Hydroponic Greenhouse" maxlength="110" required />
+              </div>
+              <div class="form-field">
+                <label for="subCategory">Asset Category</label>
+                <select id="subCategory" class="select-ctrl"></select>
+              </div>
+              <div class="form-field">
+                <label for="subOcap">OCAP Sharing Tier</label>
+                <select id="subOcap" class="select-ctrl">
+                  <option value="PUBLIC">Public Directory (Community-Approved)</option>
+                  <option value="MEMBER_FN" selected>Member First Nations &amp; AN Staff Only</option>
+                  <option value="BAND_RESTRICTED">Band-Restricted (Own Nation + AN Admin)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="subSeason">Seasonality</label>
+                <input type="text" id="subSeason" class="input-ctrl" value="May-Oct" maxlength="24" />
+              </div>
+              <div class="form-field">
+                <label for="subYouthChk">GGI Youth Leadership</label>
+                <div class="check-row" style="margin:0;">
+                  <input type="checkbox" id="subYouthChk" checked />
+                  <label for="subYouthChk" style="font-weight:400;">Includes youth training / mentorship</label>
+                </div>
+              </div>
+              <div class="form-field full">
+                <label for="subNote">Activity Notes (auto-scrubs PII &amp; exact harvest GPS)</label>
+                <textarea id="subNote" class="textarea-ctrl" placeholder="Describe crops, storage, training needs, or outreach support..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn pine">Submit to Moderation Queue</button>
+          </form>
+          <div id="intakeStatus" class="status-out" style="margin-top:10px;" aria-live="polite">
+            Ready to accept new or past community agrifood submissions.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>Agriculture Lead &amp; EDO Moderation Queue</span>
+            <span class="badge harvest">Two-Key Validation</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Approving a pending record updates the live Territory Map, Regional Service-Gap Matrix, and KPI strip immediately without developer intervention.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Community &amp; Activity</th>
+                  <th>OCAP Tier</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="moderationTbody"></tbody>
+            </table>
+          </div>
+          <h3>Safe Export Basename Check (Path-Traversal Guard)</h3>
+          <div class="controls-row">
+            <label for="exportPathInput"><strong>Filename:</strong></label>
+            <input type="text" id="exportPathInput" class="input-ctrl" style="max-width:260px;" value="an_agrifood_inventory_2027.geojson" />
+            <button type="button" id="checkPathBtn" class="btn water sm">Validate Path</button>
+          </div>
+          <div id="pathCheckOut" class="status-out" aria-live="polite">Enter a filename (e.g., an_agrifood_inventory_2027.geojson or ../secrets.csv) to verify path-traversal blocking.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OCAP SOVEREIGNTY, PII SCRUBBER & DAG GOVERNANCE -->
+    <section id="panel-ocap" class="tab-panel" role="tabpanel" aria-labelledby="tab-ocap">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>
+            <span>First Nations OCAP Fail-Closed Consent Control</span>
+            <span class="badge">Ownership &bull; Control &bull; Access &bull; Possession</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Per RFP Sec. 1.0 &amp; Sec. 14.0, all data remains the express sovereign property of UOI and participating First Nations, hosted exclusively in Canada (<code>ca-central-1</code>) with zero third-party ad/analytics telemetry.
+          </p>
+          <div class="check-row">
+            <input type="checkbox" id="chkWithdrawCurve" />
+            <label for="chkWithdrawCurve"><strong>Simulate Band Consent Withdrawal — Curve Lake First Nation (FN08):</strong> Immediately hides FN08 records from Public &amp; Funder views while preserving internal Band/UOI ownership.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="chkWithdrawNipissing" />
+            <label for="chkWithdrawNipissing"><strong>Simulate Band Consent Withdrawal — Nipissing First Nation (FN21):</strong> Fail-closed removal from external exports with zero data loss.</label>
+          </div>
+          <div id="ocapSummaryOut" class="status-out" aria-live="polite"></div>
+
+          <h3>Bounded OCAP Governance Workflow DAG Validator (&le;2,000 Nodes)</h3>
+          <p style="font-size:12.5px; color:var(--ink-muted); margin:4px 0 8px;">
+            Validates the 6-stage community submission-to-publication pipeline (blocking circular approvals, node overflow &gt;2,000, and prototype-pollution keys).
+          </p>
+          <div class="controls-row">
+            <button type="button" id="runValidDagBtn" class="btn pine sm">Verify Production Workflow DAG</button>
+            <button type="button" id="runCycleDagBtn" class="btn secondary sm">Test Cycle / Prototype Attack</button>
+          </div>
+          <div id="dagOut" class="status-out" aria-live="polite">Click a DAG test above to verify deterministic topological validation.</div>
+        </div>
+
+        <div class="panel">
+          <h2>
+            <span>Canadian PII &amp; Traditional Harvest GPS Scrubber</span>
+            <span class="badge water">OCAP Site Protection</span>
+          </h2>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:0;">
+            Protects farmer personal contact details and sensitive wild-rice/medicine harvesting coordinates from accidental inclusion in shared notes or regional reports.
+          </p>
+          <div class="form-field">
+            <label for="piiInput">Test Raw Community Field Note</label>
+            <textarea id="piiInput" class="textarea-ctrl">Farmer contact: 705-555-0192, email elder.demo@example.ca, postal P1B 8G5, STATUS 123-456-7890. Wild rice bed near 46.3612, -79.7721 requires cold-storage support.</textarea>
+          </div>
+          <button type="button" id="runPiiBtn" class="btn">Run OCAP &amp; PII Scrubber</button>
+          <div id="piiOut" class="status-out" style="margin-top:10px;" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span><strong>NhanNT Studio</strong> &bull; Pre-Build Open-Source (MIT) Specimen for the Anishinabek Nation (Union of Ontario Indians) RFP &bull; Zero External CDNs</span>
+      <span><a href="../../">Back to NhanNT Studio Portfolio</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
