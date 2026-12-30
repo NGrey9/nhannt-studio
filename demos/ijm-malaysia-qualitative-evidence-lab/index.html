@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IJM Malaysia Qualitative Evidence &amp; Performance Integration Lab — Demo #68</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132D68'/%3E%3Cpath d='M8 16h16M16 8v16' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Pre-Build Open-Source M&amp;E Specimen &bull; Demo #68 &bull; Zero External CDNs</div>
+      <h1>IJM Malaysia — Qualitative Evidence Assessment &amp; Integration Workbench</h1>
+      <p class="hero-sub">Interactive companion to IJM Malaysia&rsquo;s Public Justice System Performance Baseline ToR — Step 1 Rapid Coverage Gate (ILED / Legal / Aftercare), 6-Category Integration Matrix &amp; Enterprise-Only AI Safeguarding</p>
+      <div class="pill-row">
+        <span class="pill">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill">ILED &bull; LEGAL &bull; AFTERCARE</span>
+        <span class="pill">6 VERBATIM CONTRIBUTION CLASSES</span>
+        <span class="pill">ZERO PUBLIC AI GUARD</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="notice-bar">
+      <strong>Synthetic Illustrative Specimen Notice (IJM ToR Sec. 4):</strong> All 14 Step 1 sample transcript records and 5 Step 2 indicator integration rows below are <strong>synthetic illustrative examples</strong> demonstrating our exact analytical methodology across IJM&rsquo;s three Public Justice System Performance pillars (ILED, Legal/Prosecution, Aftercare). Zero real survivor, enforcement, or IJM Malaysia baseline data are used. Sampled counts reflect coverage only &mdash; never prevalence estimates.
+    </div>
+
+    <section class="kpi-grid" aria-label="Step 1 coverage and decision-gate indicators">
+      <div class="kpi-card">
+        <div class="kpi-label">Step 1 Purposive Sample</div>
+        <div class="kpi-val" id="kpiSampled">14 Records</div>
+        <div class="kpi-sub" id="kpiSampleSub">7 ILED &bull; 3 Legal &bull; 4 Aftercare</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Sufficient Themes</div>
+        <div class="kpi-val" id="kpiSuff">4 Themes</div>
+        <div class="kpi-sub">Approved for full ~60-transcript Step 2</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Limited / Bounded</div>
+        <div class="kpi-val" id="kpiLim">1 Theme</div>
+        <div class="kpi-sub">Illustrative context only &mdash; no overclaim</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Insufficient / Gap</div>
+        <div class="kpi-val" id="kpiInsuff">1 Theme</div>
+        <div class="kpi-sub">Flagged for complementary measurement</div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="IJM Malaysia Evidence Modules">
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">1. Step 1 Coverage &amp; Decision Gate</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2">2. Step 2 Integration &amp; Safe CSV</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3">3. Enterprise AI Gate &amp; Human QA</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4">4. Survivor PII Guard &amp; Workflow DAG</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="panel-1" class="tab-panel" role="tabpanel" aria-labelledby="tab-1">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Step 1 Rapid Transcript Coverage &amp; Decision Gate (ToR Sec. 4)</h2>
+          <span class="tag">Non-Prevalence Coverage Counts Only</span>
+        </div>
+        <div class="filter-row" id="pillarFilters" role="group" aria-label="Filter by IJM Performance Pillar">
+          <button type="button" class="filter-btn" data-pillar="ALL" aria-pressed="true">All 3 Pillars (14)</button>
+          <button type="button" class="filter-btn" data-pillar="ILED" aria-pressed="false">ILED Enforcement (7)</button>
+          <button type="button" class="filter-btn" data-pillar="Legal" aria-pressed="false">Legal / Prosecution (3)</button>
+          <button type="button" class="filter-btn" data-pillar="Aftercare" aria-pressed="false">Aftercare / Survivors (4)</button>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="svg-box" id="coverageSvgWrap"></div>
+            <div class="recon-bar" id="nonPrevBar"></div>
+            <div class="recon-bar" style="margin-top:10px;border-left-color:#132D68;display:block;line-height:1.5;">
+              <strong style="color:#132D68;display:block;margin-bottom:4px;">Step 1 &rarr; Step 2 Proportionality Rules (IJM ToR Sec. 4)</strong>
+              <div><strong>SUFFICIENT:</strong> &ge;2 substantive direct/partial transcripts &rarr; Approve full ~60-transcript Step 2 thematic coding.</div>
+              <div><strong>LIMITED:</strong> 1+ direct/partial operational record &rarr; Retain as bounded illustrative context only; zero overclaiming.</div>
+              <div><strong>INSUFFICIENT:</strong> Indirect or non-covered &rarr; Exclude from Step 2 findings; convert to complementary measurement gap.</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pillar &amp; Theme</th>
+                  <th class="num">Sampled</th>
+                  <th class="num">Substantive</th>
+                  <th>Step 1 Gate Recommendation</th>
+                </tr>
+              </thead>
+              <tbody id="themeGateBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Purposive Sample Transcript Screening Log (Synthetic 14-Record Example)</h2>
+          <span class="tag">Direct / Indirect / Partial / Not Covered</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transcript ID</th>
+                <th>Pillar</th>
+                <th>Performance Theme</th>
+                <th>Respondent Role</th>
+                <th>Knowledge Tier</th>
+                <th>Coverage</th>
+                <th>Evidence Depth</th>
+              </tr>
+            </thead>
+            <tbody id="sampleLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Step 2 Qualitative&ndash;Quantitative Integration Matrix (6 Verbatim Classes)</h2>
+          <span class="tag">Traceable Transcript References</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicator</th>
+                <th>Pillar &amp; Theme</th>
+                <th>Verbatim Contribution Class</th>
+                <th>Confidence</th>
+                <th>What IJM CAN Conclude</th>
+                <th>What IJM CANNOT Conclude</th>
+                <th>Transcript IDs</th>
+              </tr>
+            </thead>
+            <tbody id="integrationBody"></tbody>
+          </table>
+        </div>
+
+        <div class="action-row">
+          <label for="exportFilename" style="font-weight:700;font-size:13.5px;">Safe Export File:</label>
+          <input type="text" id="exportFilename" class="input-field" style="max-width:300px;" value="ijm_malaysia_qual_matrix.csv" />
+          <button type="button" class="action-btn" id="btnExportCsv">Generate OWASP-Safe CSV Preview</button>
+          <span id="filenameStatus" style="font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="output-box" id="csvPreview" aria-live="polite">Click "Generate OWASP-Safe CSV Preview" to verify CWE-1236 formula neutralization and strict filename path-traversal checks.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Enterprise-Only AI Governance Gate (ToR Sec. 4)</h2>
+            <span class="tag">Public AI Strictly Blocked</span>
+          </div>
+          <label for="aiToolInput" style="font-weight:700;font-size:13.5px;display:block;margin-bottom:6px;">Test any proposed qualitative coding / AI tool against IJM policy:</label>
+          <input type="text" id="aiToolInput" class="input-field" value="ChatGPT Public Free LLM" />
+          <div class="action-row">
+            <button type="button" class="action-btn" id="btnCheckAi">Test Tool Compliance</button>
+            <button type="button" class="action-btn secondary" id="btnLoadApproved">Test Enterprise Copilot</button>
+          </div>
+          <div class="output-box" id="aiToolOut" aria-live="polite"></div>
+
+          <div style="margin-top:14px;">
+            <strong style="color:#132D68;display:block;margin-bottom:6px;">Survivor Subgroup Wilson 95% CI Anonymity Guard (n &lt; 5 Suppression):</strong>
+            <div class="action-row" style="margin-top:4px;">
+              <label for="wilsonK" style="font-size:13px;font-weight:700;">Mentioned (k):</label>
+              <input type="number" id="wilsonK" class="input-field" style="width:84px;" min="0" max="60" value="3" />
+              <label for="wilsonN" style="font-size:13px;font-weight:700;">Subgroup (n):</label>
+              <input type="number" id="wilsonN" class="input-field" style="width:84px;" min="1" max="60" value="4" />
+              <button type="button" class="action-btn secondary" id="btnSafeN">Test n=18</button>
+            </div>
+            <div class="output-box" id="wilsonOut" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Mandatory 6-Point Human QA Protocol (ToR Sec. 4)</h2>
+            <span class="tag" id="qaBadge">6 / 6 Mandatory Checks</span>
+          </div>
+          <div class="chk-list" id="humanQaList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Malaysia Survivor &amp; Informant PII Scrubber</h2>
+            <span class="tag">Safeguarding &amp; PSEAH Guard</span>
+          </div>
+          <label for="piiInput" style="font-weight:700;font-size:13.5px;display:block;margin-bottom:6px;">Test redaction (Case ID, MyKad, Passport, MY Phone, Email):</label>
+          <textarea id="piiInput" class="textarea-field">Survivor SURV-2026-084 (MyKad 910412-10-5432, Passport A4829104, tel +60-12-345-6789, shelter@example.my) interviewed at Penang transit shelter.</textarea>
+          <div class="action-row">
+            <button type="button" class="action-btn" id="btnScrubPii">Scrub Sensitive Identifiers</button>
+          </div>
+          <div class="output-box" id="piiOut" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>2-Step Decision-Gate Workflow DAG (&le; 2,000 Nodes)</h2>
+            <span class="tag" id="dagBadge">10 Nodes &bull; Acyclic</span>
+          </div>
+          <p style="margin-top:0;font-size:13.5px;">Validates the 25-working-day IJM Malaysia consultancy sequence (29 Jan &rarr; 30 Apr 2027) using a prototype-pollution-safe (`Object.create(null)`) topological validator capped at 2,000 nodes.</p>
+          <div class="output-box" id="dagOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>NhanNT Studio &bull; Pre-Build Open-Source (MIT) Specimen for IJM Malaysia Performance Qualitative Evidence ToR &bull; Zero External CDNs</span>
+      <a href="../../index.html">Back to NhanNT Studio Portfolio</a>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
