@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT4D AANZFTA — EPR &amp; Circular Economy Policy Readiness Lab</title>
+  <meta name="description" content="Zero-dependency, WCAG 2.1 AAA policy-design companion for the RT4D AANZFTA Implementation Support Program (AISP) Extended Producer Responsibility (EPR) and Circular Economy Transition Project Design." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B4B4D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2322A699' stroke-width='3' stroke-dasharray='14 5'/%3E%3Cpath d='M16 7l4 3-4 3zM25 16l-3 4-3-4zM7 16l3-4 3 4z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">RT4D &bull; AANZFTA Implementation Support Program (AISP) &bull; Trade &amp; Sustainable Development</div>
+      <h1>AANZFTA Extended Producer Responsibility (EPR) &amp; Circular Economy Lab</h1>
+      <p class="hero-sub">
+        Interactive, zero-dependency policy-design companion mapping EPR regulatory readiness across all 12 AANZFTA Parties (10 ASEAN Member States, Australia &amp; New Zealand), MSME eco-modulated compliance costs, RT4D&rsquo;s 9-section Project Design template, MEL/GEDSI mainstreaming, and SharePoint security controls.
+      </p>
+      <div class="pill-row" role="list" aria-label="Core engineering and compliance highlights">
+        <span class="pill" role="listitem">12 AANZFTA Parties</span>
+        <span class="pill" role="listitem">4 AISP Activities (Apr&ndash;Dec 2027)</span>
+        <span class="pill" role="listitem">MSME Eco-Modulation</span>
+        <span class="pill" role="listitem">9-Section RT4D Template</span>
+        <span class="pill" role="listitem">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill" role="listitem">Zero External CDNs</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <div class="notice-bar" role="note">
+      <strong>Illustrative Policy-Design Companion (Pre-Inception):</strong> All regulatory benchmarks, MSME fee parameters, and stakeholder consultation figures below are structured illustrative datasets prepared for RT4D AISP, the AANZFTA Economic Cooperation Sub-Committee (EC-SC), and the ASEAN Secretariat (EERD / CCPID Week 1 alignment). Actual baseline parameters are validated during Activity 2 Stakeholder Consultations on RT4D&rsquo;s secure SharePoint workspace.
+    </div>
+
+    <section class="kpi-grid" aria-label="Key AANZFTA EPR design metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">AANZFTA Coverage</span>
+        <strong class="kpi-val" id="kpiParties">12 Parties</strong>
+        <span class="kpi-sub">10 ASEAN States + Australia + NZ</span>
+      </article>
+      <article class="kpi-card indigo">
+        <span class="kpi-label">Design Effort &amp; Window</span>
+        <strong class="kpi-val">15 Days / 8 Wks</strong>
+        <span class="kpi-sub">Jan&ndash;Mar 2027 &bull; 2 Review Rounds</span>
+      </article>
+      <article class="kpi-card forest">
+        <span class="kpi-label">Implemented Project Horizon</span>
+        <strong class="kpi-val">4 Activities</strong>
+        <span class="kpi-sub">Apr&ndash;Dec 2027 &bull; 100&ndash;150 Workshop Reach</span>
+      </article>
+      <article class="kpi-card amber">
+        <span class="kpi-label">Security &amp; Accessibility</span>
+        <strong class="kpi-val" id="kpiAudit">10/10 AAA</strong>
+        <span class="kpi-sub">SharePoint Guard &bull; CWE-1236 &bull; n&lt;5 Mask</span>
+      </article>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="AANZFTA EPR workbench modules">
+      <button type="button" class="tab-btn is-active" role="tab" id="tabBtnLandscape" aria-selected="true" aria-controls="panelLandscape" data-tab="landscape">
+        1. 12-Party EPR Landscape &amp; Alignment
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnMsme" aria-selected="false" aria-controls="panelMsme" data-tab="msme">
+        2. MSME Fee Modeller &amp; Safe CSV
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnBlueprint" aria-selected="false" aria-controls="panelBlueprint" data-tab="blueprint">
+        3. 9-Section Design, MEL &amp; GEDSI
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnSecurity" aria-selected="false" aria-controls="panelSecurity" data-tab="security">
+        4. SharePoint, PII, 8-Wk DAG &amp; AAA
+      </button>
+    </nav>
+
+    <!-- TAB 1: 12-PARTY AANZFTA LANDSCAPE -->
+    <section id="panelLandscape" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnLandscape">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>AANZFTA EPR Regulatory Landscape &amp; Priority Material Harmonisation</h2>
+            <p class="card-desc">Filter all 12 AANZFTA Parties by priority waste stream and sub-region to identify regional alignment corridors for Activity 2 (Regional Scoping Study, Jun/Jul 2027) and Activity 3 (National EPR Framework Guideline, Sep&ndash;Oct 2027).</p>
+          </div>
+          <div class="controls-inline">
+            <label class="field-inline">
+              <span>Priority Material</span>
+              <select id="materialFilter" aria-label="Filter by priority EPR material stream">
+                <option value="all">All 5 Material Streams</option>
+                <option value="packaging">Packaging (Paper/PET/Metal/Glass)</option>
+                <option value="plastics">Single-Use &amp; Flexible Plastics</option>
+                <option value="ewaste">E-Waste / WEEE</option>
+                <option value="batteries">Batteries &amp; Accumulators</option>
+                <option value="tyres">Tyres &amp; Waste Lubricants</option>
+              </select>
+            </label>
+            <label class="field-inline">
+              <span>Sub-Region</span>
+              <select id="subregionFilter" aria-label="Filter by AANZFTA sub-region">
+                <option value="all">All 12 AANZFTA Parties</option>
+                <option value="ASEAN-6">ASEAN-6 (BN, ID, MY, PH, SG, TH)</option>
+                <option value="CLMV">CLMV (KH, LA, MM, VN)</option>
+                <option value="ANZ">Australia &amp; New Zealand</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="subpanel">
+            <h3>Harmonisation Readiness Index (0&ndash;100) by Party</h3>
+            <div id="landscapeSvgWrap" class="svg-wrap" aria-live="polite"></div>
+            <p class="caption" id="landscapeSummary"></p>
+          </div>
+
+          <div class="subpanel">
+            <h3>Material Stream Alignment Opportunities (ToR Objective 3)</h3>
+            <div id="streamCards" class="mini-grid"></div>
+            <div class="callout-box" id="alignmentCallout"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">AANZFTA Party</th>
+                <th scope="col">Sub-Region</th>
+                <th scope="col">Regulatory Maturity Tier</th>
+                <th scope="col">Anchor Legal / Policy Instrument</th>
+                <th scope="col">Active Streams</th>
+                <th scope="col">MSME Interface</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody id="partyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Four Implemented AISP Project Activities Being Designed (ToR Sec. III, Apr&ndash;Dec 2027)</h2>
+        <p class="card-desc">The Consultant&rsquo;s 15-day Jan&ndash;Mar 2027 design translates AANZFTA&rsquo;s Trade &amp; Sustainable Development (TSD) mandate into four sequenced implementation deliverables.</p>
+        <div class="four-col" id="implementedActivitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MSME COMPLIANCE-COST & FEE-MODULATION MODELLER -->
+    <section id="panelMsme" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMsme">
+      <div class="card">
+        <h2>MSME vs. Large-Producer EPR Eco-Modulation &amp; Proportionality Modeller</h2>
+        <p class="card-desc">Model practical policy-to-business interfaces (ToR Objective 1 &amp; Activity 3) comparing compliance fees, eco-modulation incentives, and de minimis MSME thresholds so National EPR Frameworks drive recyclability without imposing regressive costs on small enterprises.</p>
+
+        <div class="two-col">
+          <div class="subpanel">
+            <h3>Policy &amp; Producer Parameters</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>National EPR Archetype</span>
+                <select id="simArchetype">
+                  <option value="mandatory_pro">Mandatory Statutory PRO (e.g., VN / PH / SG)</option>
+                  <option value="coregulatory">Co-Regulatory &amp; Regulated Priority Products (AU / NZ / ID)</option>
+                  <option value="emerging_phase">Phased ASEAN Adoption (Drafting / Pilot Tier)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Enterprise Size Tier</span>
+                <select id="simTier">
+                  <option value="micro">Micro Enterprise (&le; 5 t/yr placed on market)</option>
+                  <option value="small" selected>Small Enterprise (5&ndash;25 t/yr)</option>
+                  <option value="medium">Medium Enterprise (25&ndash;100 t/yr)</option>
+                  <option value="large">Large Producer / Importer (100&ndash;500 t/yr)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Material Design / Eco-Modulation Grade</span>
+                <select id="simGrade">
+                  <option value="mono">Mono-Material PET / HDPE / Paper (-25% Eco-Bonus)</option>
+                  <option value="standard" selected>Standard Multi-Component Packaging (0% Baseline)</option>
+                  <option value="hard">Hard-to-Recycle Multi-Layer / PVC (+35% Eco-Malus)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Annual Tonnage Placed on Market: <strong id="tonnageLabel">18 t/yr</strong></span>
+                <input type="range" id="simTonnage" min="1" max="500" step="1" value="18" />
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <label class="check-label">
+                <input type="checkbox" id="simDeMinimis" checked />
+                <span>Apply MSME <em>De Minimis</em> Threshold (&le; 10 t/yr simplified flat fee / exemption)</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="simProPool" checked />
+                <span>Enable Collective PRO Pooling (reduces MSME reporting hours by 55%)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="subpanel" aria-live="polite">
+            <h3>Deterministic Policy-Impact Output</h3>
+            <div class="metric-strip" id="simOutputMetrics"></div>
+            <div class="callout-box" id="simGuidance"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Confidential Ministry &amp; Business Consultation Synthesis + OWASP CWE-1236 Safe CSV</h2>
+            <p class="card-desc">Aggregates Activity 2 stakeholder readiness feedback with Wilson 95% confidence intervals and automatic small-cell suppression (<code>n &lt; 5</code>) to protect sensitive party positions, paired with CRLF-safe CSV formula neutralisation.</p>
+          </div>
+          <div class="controls-inline">
+            <button type="button" class="btn-primary" id="btnPreviewCsv">Generate CWE-1236 Safe CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Consultation Cohort</th>
+                <th scope="col">Respondents (n)</th>
+                <th scope="col">Endorsing Packaging Harmonisation</th>
+                <th scope="col">Rate &amp; Wilson 95% CI</th>
+                <th scope="col">Disclosure Guard</th>
+              </tr>
+            </thead>
+            <tbody id="wilsonTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="csv-box">
+          <label for="csvPreview" class="mono-label">CWE-1236 Neutralised CSV Output (tests leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> &amp; embedded CRLF formula payloads)</label>
+          <textarea id="csvPreview" rows="8" readonly aria-label="Neutralised CSV export preview"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 9-SECTION RT4D DESIGN, MEL & GEDSI -->
+    <section id="panelBlueprint" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnBlueprint">
+      <div class="card">
+        <h2>RT4D AISP 9-Section Project Design Template Blueprint (ToR Sec. IV.A.3)</h2>
+        <p class="card-desc">Every mandatory section required in Activity 3 (Draft Project Design, Week 4) and finalised through two approval rounds with RT4D, EC-SC, and ASEC (EERD / CCPID confirmed in Week 1).</p>
+        <div class="three-col" id="templateGrid"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>ToR Section V — MEL Indicators (&ldquo;Number of... / Percent of...&rdquo;)</h2>
+          <p class="card-desc">Co-developed with RT4D MEL Manager Lia Lairing to ensure concrete, verifiable knowledge, behaviour, policy, and gender indicators.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Activity / Level</th>
+                  <th scope="col">Verbatim-Style Indicator</th>
+                  <th scope="col">Collection Tool &amp; Owner</th>
+                </tr>
+              </thead>
+              <tbody id="melTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>ToR Section VI &amp; VII — GEDSI Do-No-Harm &amp; 3-Stage Comms</h2>
+          <p class="card-desc">Co-developed with GEDSI &amp; Trade Manager Yooke Damopolii and PPQ Lead Sebastian Cortes Sanchez.</p>
+          <div id="gedsiCards" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHAREPOINT SECURITY, PII SCRUBBER, 8-WEEK DAG & WCAG AAA -->
+    <section id="panelSecurity" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSecurity">
+      <div class="two-col">
+        <div class="card">
+          <h2>Consultation &amp; Business PII Scrubber (ToR Sec. X)</h2>
+          <p class="card-desc">Redacts delegate emails, ASEAN/ANZ phone numbers, business tax/registration IDs, and confidential producer tonnage before uploading notes to RT4D SharePoint.</p>
+          <label for="piiInput" class="mono-label">Sample Stakeholder Consultation Note</label>
+          <textarea id="piiInput" rows="4">Delegate: Nguyen Thi Lan (lan.nguyen@moit-example.vn, +84 912 345 678), Tax ID VN-0108844221, reported proprietary 2026 PET output of 42,500 tonnes for PacificPack Co. via contact@pacificpack-example.com (+61 412 889 220).</textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnScrubPii">Scrub PII</button>
+          </div>
+          <div class="output-pre" id="piiOutput" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h2>RT4D SharePoint Path-Traversal Guard (ToR Sec. X p.11)</h2>
+          <p class="card-desc">Enforces strict confinement inside <code>RT4D-AISP/AANZFTA-EPR-Design/</code>, blocking <code>..</code>, encoded traversal, Windows backslashes, null bytes, and drive escapes.</p>
+          <label for="pathInput" class="mono-label">Candidate SharePoint Upload Path</label>
+          <input type="text" id="pathInput" value="RT4D-AISP/AANZFTA-EPR-Design/WorkPlan/AISP_EPR_WorkPlan_v1.docx" />
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnCheckPath">Validate Path</button>
+            <button type="button" class="btn-secondary" id="btnAttackPath">Test Traversal Attack</button>
+          </div>
+          <div class="output-pre" id="pathOutput" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>8-Week RT4D / EC-SC / ASEC Approval DAG (&le; 2,000 Nodes)</h2>
+          <p class="card-desc">Prototype-pollution-safe (<code>Object.create(null)</code>) topological validator covering all 14 verbatim ToR Sec. IV.B tasks (Tasks 1.1&ndash;4.5, 15.0 person-days) and bounded to <code>2,000</code> nodes.</p>
+          <div id="dagSummary" class="callout-box"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Owner</th>
+                  <th scope="col">Week</th>
+                  <th scope="col">Days</th>
+                  <th scope="col">Depends On</th>
+                </tr>
+              </thead>
+              <tbody id="dagTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live WCAG 2.1 AAA Contrast Audit (&ge; 7.0:1 Exact sRGB)</h2>
+          <p class="card-desc">Evaluates every foreground/background pair using the exact IEC 61966-2-1 <code>0.04045</code> linearisation threshold at runtime.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">UI Token Pair</th>
+                  <th scope="col">Swatch</th>
+                  <th scope="col">Ratio</th>
+                  <th scope="col">WCAG 2.1</th>
+                </tr>
+              </thead>
+              <tbody id="contrastTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>NhanNT Studio &bull; Thanh Nhan Nguyen &bull; Live Policy-Design Companion for RT4D AISP (AANZFTA EPR &amp; Circular Economy)</span>
+      <span>Zero Dependencies &bull; MIT Open-Source &bull; WCAG 2.1 AAA Verified</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
