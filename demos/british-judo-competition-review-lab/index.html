@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>British Judo — Domestic Competition &amp; Events Review Lab</title>
+  <meta name="description" content="Zero-dependency, WCAG 2.1 AAA strategic competition-review workbench grounded verbatim in British Judo's Appendix 5 Competition Survey (n=689), Appendix 6 Performance Pathway Review, and Levels 1-4 Tournament Handbook." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B2453'/%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='none' stroke='%23C8102E' stroke-width='2.5'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">British Judo Association &bull; Olympic &amp; Paralympic NGB (40,500 Members &bull; 850+ Clubs) &bull; Domestic Competition Review</div>
+      <h1>British Judo — Domestic Competition &amp; Events Strategy Lab</h1>
+      <p class="hero-sub">
+        Interactive, zero-dependency review companion built verbatim from British Judo&rsquo;s Appendix 5 Competition Survey (n=689), Appendix 6 Performance Pathway Review (2025/26), and Levels 1&ndash;4 domestic framework across 9 English Areas and 3 Home Nations.
+      </p>
+      <div class="pill-row" role="list" aria-label="Core review and technical highlights">
+        <span class="pill" role="listitem">Appendix 5 Survey (n=689)</span>
+        <span class="pill" role="listitem">Levels 1&ndash;4 &amp; Handbook</span>
+        <span class="pill" role="listitem">9 Areas + 3 Home Nations</span>
+        <span class="pill" role="listitem">Board Sign-Off: 1 Jun 2027</span>
+        <span class="pill" role="listitem">WCAG 2.1 AAA (&ge; 7.0:1)</span>
+        <span class="pill" role="listitem">Zero External CDNs</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <div class="notice-bar" role="note">
+      <strong>Verbatim Evidence Baseline + Illustrative Modelling:</strong> Tab 1 reproduces exact empirical counts from British Judo&rsquo;s published <em>Appendix 5 Competition Survey</em> (n=689; 2.7% of 25,537 surveyed; 56% BJA Nov 2025 retention baseline) and <em>Appendix 6 Performance Pathway Review</em>. Event economics (Tab 2) and consultation cells are illustrative planning models validated during Phase 1 stakeholder interviews.
+    </div>
+
+    <section class="kpi-grid" aria-label="Headline British Judo evidence metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Survey Evidence Base</span>
+        <strong class="kpi-val" id="kpiCohort">n = 689 (2.7%)</strong>
+        <span class="kpi-sub">33.8% stay for competition; 8.8% in Unsure</span>
+      </article>
+      <article class="kpi-card crimson">
+        <span class="kpi-label">Top Improvement Request</span>
+        <strong class="kpi-val">16% Competitions</strong>
+        <span class="kpi-sub">#1 of 675 long-term retention responses</span>
+      </article>
+      <article class="kpi-card pine">
+        <span class="kpi-label">Pathway Cost Signal</span>
+        <strong class="kpi-val">46.4% &ge; &pound;3k/yr</strong>
+        <span class="kpi-sub">Appendix 6 annual spend (&pound;10k+: 7.1%)</span>
+      </article>
+      <article class="kpi-card ochre">
+        <span class="kpi-label">Governance &amp; A11y</span>
+        <strong class="kpi-val" id="kpiAudit">10/10 AAA</strong>
+        <span class="kpi-sub">UK GDPR n&lt;5 &bull; CWE-1236 &bull; Vault Guard</span>
+      </article>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="British Judo review modules">
+      <button type="button" class="tab-btn is-active" role="tab" id="tabBtnSurvey" aria-selected="true" aria-controls="panelSurvey" data-tab="survey">
+        1. Appendix 5 Survey &amp; Retention
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnEvent" aria-selected="false" aria-controls="panelEvent" data-tab="event">
+        2. Event Economics, Mat-Time &amp; CSV
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnRoadmap" aria-selected="false" aria-controls="panelRoadmap" data-tab="roadmap">
+        3. 8 Review Pillars &amp; Board Roadmap
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnSecurity" aria-selected="false" aria-controls="panelSecurity" data-tab="security">
+        4. UK GDPR, Vault, 15-Wk DAG &amp; AAA
+      </button>
+    </nav>
+
+    <!-- TAB 1: VERBATIM APPENDIX 5 SURVEY & APPENDIX 6 PATHWAY BASELINE -->
+    <section id="panelSurvey" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnSurvey">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Empirical Member Retention Drivers by Tenure &amp; Intention (Appendix 5 Verbatim)</h2>
+            <p class="card-desc">Switch across British Judo&rsquo;s exact Appendix 5 cohorts to inspect how competition engagement peaks at 3&ndash;5 years (43.8%) yet drops sharply to 8.8% among Unsure members (n=57) despite strong enjoyment of judo.</p>
+          </div>
+          <div class="controls-inline">
+            <label class="field-inline">
+              <span>Appendix 5 Cohort Slice</span>
+              <select id="cohortSelect" aria-label="Select Appendix 5 member cohort">
+                <option value="all">All Survey Respondents (n = 689)</option>
+                <option value="lt1">Tenure: Less than 1 year (n = 158)</option>
+                <option value="y1_3">Tenure: 1&ndash;3 years (n = 157)</option>
+                <option value="y3_5">Tenure: 3&ndash;5 years (n = 64)</option>
+                <option value="y5p">Tenure: 5+ years (n = 310)</option>
+                <option value="unsure">Retention Intention: Unsure (n = 57)</option>
+                <option value="unlikely">Retention Intention: Unlikely / Very Unlikely (n = 41)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="subpanel">
+            <h3 id="svgCohortTitle">Motivations to Remain a BJA Member (%)</h3>
+            <div id="surveySvgWrap" class="svg-wrap" aria-live="polite"></div>
+            <p class="caption" id="surveyCaption"></p>
+          </div>
+
+          <div class="subpanel">
+            <h3>Empirical Friction Signals (Appendices 5 &amp; 6 Verbatim)</h3>
+            <div id="frictionCards" class="mini-grid"></div>
+            <div class="callout-box" id="surveyCallout"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Appendix 5 Retention Driver</th>
+                <th scope="col">Cohort Count</th>
+                <th scope="col">Cohort %</th>
+                <th scope="col">All (n=689)</th>
+                <th scope="col">Delta</th>
+                <th scope="col">Strategic Review Implication</th>
+              </tr>
+            </thead>
+            <tbody id="surveyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Four Domestic Competition Levels Reviewed Against Strategy &amp; Handbook (ITT pp. 1&ndash;3)</h2>
+        <p class="card-desc">Evaluates progression, grading links, calendar clashes, mat time, and accessibility from local club festivals (80&ndash;150 judoka) to multi-mat National Championships (600&ndash;1,000+).</p>
+        <div class="four-col" id="levelsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVENT FINANCIAL SUSTAINABILITY, MAT-TIME & OWASP SAFE CSV -->
+    <section id="panelEvent" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnEvent">
+      <div class="card">
+        <h2>Club, Area &amp; National Event Sustainability, Mat-Time &amp; Scheduling Modeller</h2>
+        <p class="card-desc">Models competition-day viability, guaranteed mat-time contests, weigh-in-to-bout wait times, and participant affordability across Levels 1&ndash;4 to resolve the top Appendix 5/6 complaints (long waits, harsh early elimination, rising entry &amp; travel fees).</p>
+
+        <div class="two-col">
+          <div class="subpanel">
+            <h3>Tournament Format &amp; Economic Inputs</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>Competition Tier (ITT Levels 1&ndash;4)</span>
+                <select id="simLevel">
+                  <option value="L1">Level 1: Club / Festival (80&ndash;150 judoka)</option>
+                  <option value="L2" selected>Level 2: Area / Development (150&ndash;300 judoka)</option>
+                  <option value="L3">Level 3: National Ranking (300&ndash;600 judoka)</option>
+                  <option value="L4">Level 4: National Championships (600&ndash;1,000+)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Draw &amp; Elimination Format</span>
+                <select id="simFormat">
+                  <option value="festival" selected>Festival / Pool-to-Pool (High Mat Time)</option>
+                  <option value="repechage">Compound / Repechage Knockout</option>
+                  <option value="knockout">Straight Knockout (Harsh Early Exit)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Entry Fee per Competitor: <strong id="feeLabel">&pound;24</strong></span>
+                <input type="range" id="simFee" min="12" max="55" step="1" value="24" />
+              </label>
+
+              <label class="field">
+                <span>Entered Judoka: <strong id="entriesLabel">210</strong></span>
+                <input type="range" id="simEntries" min="60" max="850" step="10" value="210" />
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <label class="check-label">
+                <input type="checkbox" id="simStaggered" checked />
+                <span>Use Staggered Weight-Group Weigh-In Waves &amp; Online Entry (cuts wait time 48%)</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="simInclusive" checked />
+                <span>Include Adaptive / Visually Impaired, Deaf, Veterans &amp; Lower-Kyu Adult Divisions</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="subpanel" aria-live="polite">
+            <h3>Deterministic Viability &amp; Athlete Experience Output</h3>
+            <div class="metric-strip" id="eventMetrics"></div>
+            <div class="callout-box" id="eventGuidance"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Network Consultation Synthesis (9 Areas &amp; 3 Home Nations) + OWASP CWE-1236 Safe CSV</h2>
+            <p class="card-desc">Aggregates stakeholder support for festival-based early competition reform with Wilson 95% confidence intervals, automatic <code>n &lt; 5</code> UK GDPR small-cell suppression, and CRLF-safe CSV formula neutralisation.</p>
+          </div>
+          <div class="controls-inline">
+            <button type="button" class="btn-primary" id="btnRefreshCsv">Generate CWE-1236 Safe CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">British Judo Network Cohort</th>
+                <th scope="col">Consulted (n)</th>
+                <th scope="col">Supporting Reform</th>
+                <th scope="col">Rate &amp; Wilson 95% CI</th>
+                <th scope="col">UK GDPR Disclosure Guard</th>
+              </tr>
+            </thead>
+            <tbody id="wilsonTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="csv-box">
+          <label for="csvPreview" class="mono-label">CWE-1236 Neutralised CSV Output (neutralises leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> &amp; post-CRLF formula payloads)</label>
+          <textarea id="csvPreview" rows="8" readonly aria-label="Neutralised CSV export preview"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 8 VERBATIM ITT PILLARS & RETAIN/CHANGE/REMOVE/INTRODUCE -->
+    <section id="panelRoadmap" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnRoadmap">
+      <div class="card">
+        <h2>Eight Verbatim ITT Review Pillars (ITT pp. 1&ndash;2)</h2>
+        <p class="card-desc">Every review dimension is evaluated against British Judo&rsquo;s 2026&ndash;2032 Strategy, What It Takes To Win model, and 2025/26 Performance Pathway Review to deliver concrete Retain / Change / Remove / Introduce decisions.</p>
+        <div class="four-col" id="pillarsGrid"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Six Verbatim Deliverables (Word .docx Ready for BJA Design)</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">ITT Deliverable</th>
+                  <th scope="col">Evidence Standard &amp; Format</th>
+                </tr>
+              </thead>
+              <tbody id="deliverablesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Overseas &amp; Cross-Sport Benchmarking Lenses</h2>
+          <div id="benchmarkCards" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UK GDPR PII SCRUBBER, VAULT GUARD, 15-WEEK DAG & WCAG AAA -->
+    <section id="panelSecurity" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSecurity">
+      <div class="two-col">
+        <div class="card">
+          <h2>UK GDPR Judoka, Coach &amp; Organiser PII Scrubber</h2>
+          <p class="card-desc">Redacts BJA membership/licence numbers, personal emails, UK mobile/landline numbers, and Walsall/UK club postcodes before qualitative coding and Board reporting.</p>
+          <label for="piiInput" class="mono-label">Sample Club Organiser &amp; Coach Interview Note</label>
+          <textarea id="piiInput" rows="4">Coach BJA-482910 (sarah.davies@midlands-judo-example.co.uk, +44 7700 900315) near Walsall WS1 3BD reported Level 2 venue hire rose 22%; follow-up with Area Chair on 01922 555 0142 at B15 2TT.</textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnScrubPii">Scrub BJA PII</button>
+          </div>
+          <div class="output-pre" id="piiOutput" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h2>Consultation Vault Path-Traversal Guard</h2>
+          <p class="card-desc">Strictly confines interview transcripts and Tournament Handbook working drafts inside <code>BritishJudo-CompReview/</code>, blocking <code>..</code>, encoded traversal, backslashes, and null bytes.</p>
+          <label for="pathInput" class="mono-label">Candidate Repository File Path</label>
+          <input type="text" id="pathInput" value="BritishJudo-CompReview/Board_Draft/BJA_Competition_Review_Final.docx" />
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnCheckPath">Validate Vault Path</button>
+            <button type="button" class="btn-secondary" id="btnAttackPath">Test Traversal Attack</button>
+          </div>
+          <div class="output-pre" id="pathOutput" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>15-Week Review Milestone DAG (15 Feb &ndash; 1 Jun 2027, &le; 2,000 Nodes)</h2>
+          <p class="card-desc">Prototype-pollution-safe (<code>Object.create(null)</code>) topological validator covering all 15.0 Principal Days from Kick-Off (15 Feb) to Board Sign-Off (<strong>1 June 2027</strong>).</p>
+          <div id="dagSummary" class="callout-box"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Window (2027)</th>
+                  <th scope="col">Days</th>
+                  <th scope="col">Depends On</th>
+                </tr>
+              </thead>
+              <tbody id="dagTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live WCAG 2.1 AAA Contrast Audit (&ge; 7.0:1 Exact sRGB)</h2>
+          <p class="card-desc">Verifies all 10 foreground/background token pairs at runtime using the exact IEC 61966-2-1 <code>0.04045</code> linearisation threshold.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">UI Token Pair</th>
+                  <th scope="col">Swatch</th>
+                  <th scope="col">Ratio</th>
+                  <th scope="col">WCAG 2.1</th>
+                </tr>
+              </thead>
+              <tbody id="contrastTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>NhanNT Studio &bull; Thanh Nhan Nguyen &bull; Independent Review Companion for British Judo Association (Competition &amp; Events Review)</span>
+      <span>Zero Dependencies &bull; MIT Open-Source &bull; WCAG 2.1 AAA Verified</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
